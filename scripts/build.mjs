@@ -79,14 +79,14 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  walls:['east-gate','damascus-citadel','salam-gate-matson','st-paul-wall-memory'],
-  archaeology:['east-gate','ramad-excavations','aswad-fieldwork','old-city-boundary','roman-walls-farhi','aqqad-roman-theatre'],
-  buildings:['azm-palace','umayyad-mosque','damascus-citadel','zahiriyya-school','roman-walls-farhi','rukniyya-salihiyya','salimiyya-and-takkiya','farhi-family-damascus','antun-shamiyya','quwatli-house-phases','sibai-repair-after-earthquake','nizam-house-adaptation','aqqad-conservation-work','qaymari-hospital-patronage','darwishiyya-inscription'],
-  worship:['umayyad-mosque','sulaymaniyya','zahiriyya-school','hanania-photo-register','rabia-khatun-waqf','sinaniyya-sukariyya','darwishiyya-inscription','umayyad-mosaic-fragments'],
-  learning:['nuriyya-teaching','house-hadith','zahiriyya-school','adiliyya-school','anbar-house','rukniyya-salihiyya','rabia-khatun-waqf','salimiyya-and-takkiya','mujahidiyya-bab-faradis','aqqad-conservation-work','yarmouk-institutions-recovery'],
-  transport:['maps-1919','nuri-hospital','midan-hajj-route','damascus-tram-electricity','tura-tram-supplies','yarmouk-institutions-recovery'],
-  trade:['khan-asad','trade-khans','damascene-glass','hamidiyya-phases','midan-hajj-route','abu-jabr-farwa','khan-sulayman-midhat','sinaniyya-sukariyya','damascene-tiles-regional-attribution'],
-  memory:['aerial-damascus','meidan-photo','barada-stereo','salihiyya-photo-view','salam-gate-matson','hanania-photo-register','straight-street-photo-series','anonymous-street-archive','st-paul-wall-memory']
+  walls:['east-gate','damascus-citadel','salam-gate-matson','st-paul-wall-memory','damascus-wall-material-evidence','northwall-between-two-walls'],
+  archaeology:['east-gate','ramad-excavations','aswad-fieldwork','old-city-boundary','roman-walls-farhi','aqqad-roman-theatre','hadad-orthostat-urban-layer','damascus-wall-material-evidence','1929-mosaic-uncovering'],
+  buildings:['azm-palace','umayyad-mosque','damascus-citadel','zahiriyya-school','roman-walls-farhi','rukniyya-salihiyya','salimiyya-and-takkiya','farhi-family-damascus','antun-shamiyya','quwatli-house-phases','sibai-repair-after-earthquake','nizam-house-adaptation','aqqad-conservation-work','qaymari-hospital-patronage','darwishiyya-inscription','azm-palace-reused-materials','ecochard-album-photography'],
+  worship:['umayyad-mosque','sulaymaniyya','zahiriyya-school','hanania-photo-register','rabia-khatun-waqf','sinaniyya-sukariyya','darwishiyya-inscription','umayyad-mosaic-fragments','umayyad-courtyard-public-assembly'],
+  learning:['nuriyya-teaching','house-hadith','zahiriyya-school','adiliyya-school','anbar-house','rukniyya-salihiyya','rabia-khatun-waqf','salimiyya-and-takkiya','mujahidiyya-bab-faradis','aqqad-conservation-work','yarmouk-institutions-recovery','abbasid-folio-attribution','zabdin-field-schools-market'],
+  transport:['maps-1919','nuri-hospital','midan-hajj-route','damascus-tram-electricity','tura-tram-supplies','yarmouk-institutions-recovery','hejaz-ahmad-izzet','hejaz-first-section-1903','hauran-competing-rails','damascus-plan-1968-mezzeh'],
+  trade:['khan-asad','trade-khans','damascene-glass','hamidiyya-phases','midan-hajj-route','abu-jabr-farwa','khan-sulayman-midhat','sinaniyya-sukariyya','damascene-tiles-regional-attribution','sulayman-azm-inventory','damascus-mint-dirham','damask-name-versus-production'],
+  memory:['aerial-damascus','meidan-photo','barada-stereo','salihiyya-photo-view','salam-gate-matson','hanania-photo-register','straight-street-photo-series','anonymous-street-archive','st-paul-wall-memory','sanjakdar-named-photo','abana-photo-cataloguing','azm-palace-reused-materials','ecochard-album-photography']
 };
 const layersFor = a => mapLayers.filter(([key,,axis]) =>
   layerMembership[key]?.includes(a.id) || (!Object.hasOwn(layerMembership,key) && axis===a.axis) ||
@@ -145,6 +145,9 @@ assert(ids(articles).size===articles.length && new Set(articles.map(a=>a.title))
 assert(ids(families).size===families.length && ids(places).size===places.length,'Duplicate family or place');
 assert(plan.batches.length===30 && plan.batchSize*plan.batches.length===plan.goal,'Invalid plan totals');
 assert(plan.batches.every((b,i)=>b.id===i+1 && countFor(b.id)<=plan.batchSize),'Batch sequence or count');
+for (const [layer, listed] of Object.entries(layerMembership)) {
+ assert(listed.every(id=>by(articles,id)),layer+' has an unknown study');
+}
 const refsOk=rs=>rs.length>0 && rs.every(id=>Object.hasOwn(sources,id));
 for(const a of articles) {
  assert(a.summary && a.paragraphs.length>=3 && a.paragraphs.every(([t,rs])=>t && refsOk(rs)),a.id+' lacks evidence or a summary');

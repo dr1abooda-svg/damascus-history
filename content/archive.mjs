@@ -2,12 +2,16 @@ import { expandedArticles, expandedSources, additionalPlaces } from './first-bat
 import { completionStudies, completionSources, completionPlaces, completionFamilies, completionEvents } from './first-batch-completion.mjs';
 import { secondStudies, secondSources, secondPlaces, secondFamilies, secondEvents } from './second-batch.mjs';
 import { streetsStudies, streetsSources, streetsPlaces, streetsFamilies, streetsEvents } from './second-batch-streets.mjs';
+import { documentaryStudies, documentarySources, documentaryPlaces, documentaryEvents } from './second-batch-documents.mjs';
+import { civicStudies, civicSources, civicPlaces, civicEvents } from './second-batch-civic.mjs';
 
 export const sources = {
   ...expandedSources,
   ...completionSources,
   ...secondSources,
   ...streetsSources,
+  ...documentarySources,
+  ...civicSources,
   unesco: ['اليونسكو، مدينة دمشق القديمة', 'https://whc.unesco.org/en/list/20/', 'الوصف ومعايير القيمة العالمية، والخرائط الملحقة'],
   heritage: ['لجنة التراث العالمي، متابعة حالة حفظ دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'البنود المتعلقة بالتوثيق والترميم والارتباط بالريف'],
   mosque: ['آرك نت، الجامع الأموي الكبير', 'https://www.archnet.org/sites/31', 'وصف الموضع ومراحل البناء والزخرفة'],
@@ -41,6 +45,8 @@ export const places = [
   ...completionPlaces,
   ...secondPlaces,
   ...streetsPlaces,
+  ...documentaryPlaces,
+  ...civicPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -55,10 +61,11 @@ export const families = [
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat'],claims:[
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials'],claims:[
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
     ['موثّق في السجل المعماري','تنقل بطاقة خان سليمان باشا عن نقش المدخل نسبة إنشاء الخان إلى سليمان باشا العظم وتذكر موضعه على محور الشارع المستقيم.', ['khanSulayman']],
+    ['موثّق بطريق النقل','تربط دراسة بريجيت مارينو بين أملاك سليمان باشا العظم في دمشق وقيود الإدارة والأوقاف عند تتبع خان ومدرسة وحمّامين.', ['azmInvestment']],
     ['قيد التحقيق','يحتاج تعيين الفروع ومواعيد الإقامة وانتقال الملكية إلى حجج أو شهادات تخصّ كل صلة.', ['azm','restoration']]
   ]},
   {id:'al-harastani',title:'أسرة ابن الحرستاني',aliases:['ابن الحرستاني','بنو الحرستاني','Al-Harastani'],summary:'صلات تاريخية بين حرستا وباب توما، مع حضور بعض أفراد الأسرة في قضاء دمشق.',places:['bab-tuma','harasta'],articles:['harastani-bab-tuma'],claims:[
@@ -144,7 +151,9 @@ export const articles = [
   ...expandedArticles,
   ...completionStudies,
   ...secondStudies,
-  ...streetsStudies
+  ...streetsStudies,
+  ...documentaryStudies,
+  ...civicStudies
 ];
 
 export const events = [
@@ -158,5 +167,7 @@ export const events = [
   {year:'١٩٧٦',label:'اقتناء مكتب عنبر للترميم',range:[1976,1976],refs:['school'],article:'anbar-house'},
   ...completionEvents,
   ...secondEvents,
-  ...streetsEvents
+  ...streetsEvents,
+  ...documentaryEvents,
+  ...civicEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
