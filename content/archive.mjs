@@ -1,7 +1,9 @@
 import { expandedArticles, expandedSources, additionalPlaces } from './first-batch.mjs';
+import { completionStudies, completionSources, completionPlaces, completionFamilies, completionEvents } from './first-batch-completion.mjs';
 
 export const sources = {
   ...expandedSources,
+  ...completionSources,
   unesco: ['اليونسكو، مدينة دمشق القديمة', 'https://whc.unesco.org/en/list/20/', 'الوصف ومعايير القيمة العالمية، والخرائط الملحقة'],
   heritage: ['لجنة التراث العالمي، متابعة حالة حفظ دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'البنود المتعلقة بالتوثيق والترميم والارتباط بالريف'],
   mosque: ['آرك نت، الجامع الأموي الكبير', 'https://www.archnet.org/sites/31', 'وصف الموضع ومراحل البناء والزخرفة'],
@@ -32,6 +34,7 @@ export const eras = [
 
 export const places = [
   ...additionalPlaces,
+  ...completionPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -43,6 +46,7 @@ export const places = [
 ];
 
 export const families = [
+  ...completionFamilies,
   {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخان أسعد باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city'],articles:['azm-palace','khan-asad'],claims:[
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
@@ -92,7 +96,7 @@ export const articles = [
     ['تقع القلعة في النسيج العمراني عند طرف المدينة القديمة. وتلفت بطاقة آرك نت إلى أن تحصينها شُيّد على مستوى المدينة، وهي خاصية تُقرأ مع شكل الأسوار والأبراج.', ['citadel','unesco']],
     ['تُرجع البطاقة إعادة التشييد الرئيسة إلى عهد العادل الأيوبي بين ١٢٠٣ و١٢١٦. يفصل هذا التأريخ بين تحصينات سابقة والهيئة التي صارت مرجعًا لوصف القلعة.', ['citadel']],
     ['تظهر القلعة أيضًا في متابعة الترميم المعاصر. وتدوّن دراسة الموقع مراحل البناء المبكر والخطط الحديثة في مواضع مختلفة من الخط الزمني، مع بيان نوع الدليل على كل مرحلة.', ['citadel','heritage']]
-  ]),
+  ],{families:['ayyubids']}),
   article('damascus-room','ما الذي يؤرّخه نقش القاعة الدمشقية؟','ottoman','الفنون والحياة اليومية','يؤرّخ النقش معظم العناصر الخشبية في مثال محفوظ من القاعات الدمشقية، مع دلائل على تعديلات لاحقة.',['damascus'],[
     ['يخصص سجل المتروبوليتان القطعة لقاعة استقبال شتوية دمشقيّة. يبيّن الوصف اختلاف منسوب الجزء المعد للجلوس عن المساحة القريبة من مدخل الفناء.', ['room']],
     ['يضع النقش معظم الخشب المزخرف في ١١١٩هـ / ١٧٠٧م. يميّز المتحف بين هذا التاريخ والتعديلات التي أجريت خلال القرون التالية، وهو فرق يفيد في تأريخ مكونات الدور ذات الطبقات المتعددة.', ['room']],
@@ -128,7 +132,8 @@ export const articles = [
     ['يتناول أحد القرارات تقدم التوثيق الرقمي المبلّغ عنه وخطط ترميم معالم بينها القلعة وإيجاد صلات مع المحيط الريفي. تُحفظ صفة كل نشاط بوصفه مسحًا أو خطة أو متابعة.', ['heritage']],
     ['تُربط المتابعة بموقع التراث كما تعيّنه خرائط اليونسكو. وتحتاج دراسة أحياء دمشق الحديثة وأضرارها وتحولاتها إلى مصادر تتناولها بأسمائها ونطاقاتها.', ['unesco','heritage']]
   ]),
-  ...expandedArticles
+  ...expandedArticles,
+  ...completionStudies
 ];
 
 export const events = [
@@ -139,5 +144,6 @@ export const events = [
   {year:'١٩٠٣',label:'نشر مخطط دمشق ومحيطها',range:[1903,1903],refs:['map'],article:'damascus-1903'},
   {year:'١٩٢٥',label:'أضرار أصابت قصر العظم',range:[1925,1925],refs:['restoration'],article:'azm-palace'},
   {year:'١٩٥٤',label:'استخدام قصر العظم متحفًا',range:[1954,1954],refs:['restoration'],article:'azm-palace'},
-  {year:'١٩٧٦',label:'اقتناء مكتب عنبر للترميم',range:[1976,1976],refs:['school'],article:'anbar-house'}
-];
+  {year:'١٩٧٦',label:'اقتناء مكتب عنبر للترميم',range:[1976,1976],refs:['school'],article:'anbar-house'},
+  ...completionEvents
+].sort((a,b)=>a.range[0]-b.range[0]);

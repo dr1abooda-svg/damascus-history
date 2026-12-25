@@ -79,13 +79,14 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  walls:['east-gate','damascus-citadel'],
-  archaeology:['east-gate','ramad-excavations','aswad-fieldwork','old-city-boundary'],
-  buildings:['azm-palace','umayyad-mosque','damascus-citadel','zahiriyya-school'],
-  worship:['umayyad-mosque','sulaymaniyya','zahiriyya-school'],
-  transport:['maps-1919','nuri-hospital'],
-  trade:['khan-asad','trade-khans','damascene-glass'],
-  memory:['aerial-damascus','meidan-photo','barada-stereo']
+  walls:['east-gate','damascus-citadel','salam-gate-matson'],
+  archaeology:['east-gate','ramad-excavations','aswad-fieldwork','old-city-boundary','roman-walls-farhi'],
+  buildings:['azm-palace','umayyad-mosque','damascus-citadel','zahiriyya-school','roman-walls-farhi','rukniyya-salihiyya','salimiyya-and-takkiya','farhi-family-damascus'],
+  worship:['umayyad-mosque','sulaymaniyya','zahiriyya-school','hanania-photo-register','rabia-khatun-waqf'],
+  learning:['nuriyya-teaching','house-hadith','zahiriyya-school','adiliyya-school','anbar-house','rukniyya-salihiyya','rabia-khatun-waqf','salimiyya-and-takkiya'],
+  transport:['maps-1919','nuri-hospital','midan-hajj-route','damascus-tram-electricity'],
+  trade:['khan-asad','trade-khans','damascene-glass','hamidiyya-phases','midan-hajj-route','abu-jabr-farwa'],
+  memory:['aerial-damascus','meidan-photo','barada-stereo','salihiyya-photo-view','salam-gate-matson','hanania-photo-register']
 };
 const layersFor = a => mapLayers.filter(([key,,axis]) =>
   layerMembership[key]?.includes(a.id) || (!Object.hasOwn(layerMembership,key) && axis===a.axis) ||
@@ -103,8 +104,19 @@ page('timeline.html','الخط الزمني','<p class="lead">محطات مؤر�
 
 page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div><p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
-const countFor = id=>articles.filter(a=>a.batch===id).length;
-page('program.html','سجل الدفعات','<p class="lead">تستهدف الخطة '+ar(plan.goal)+' دراسة في '+ar(plan.batches.length)+' دفعة. اكتمل تحرير '+ar(articles.length)+' دراسة في النسخة الحالية. تُراجع كل دفعة عند بلوغ '+ar(plan.batchSize)+' دراسة فريدة مستوفية لشروط التوثيق.</p><div class="table-scroll"><table><thead><tr><th>الدفعة</th><th>المحور والشواهد المرشحة</th><th>الحصيلة</th></tr></thead><tbody>'+plan.batches.map(b=>'<tr id="batch-'+b.id+'"><td>'+ar(b.id)+'</td><td><details><summary>'+safe(b.title)+'</summary><p>'+safe(b.topics)+'</p><p>'+safe(b.source)+'</p><p>'+safe(b.links)+'</p><p>'+safe(b.review)+'</p></details></td><td class="inline-number">'+ar(countFor(b.id))+' / '+ar(plan.batchSize)+'</td></tr>').join('')+'</tbody></table></div>');
+const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
+for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
+const countFor = id=>studiesByBatch.get(id).length;
+const completedBatches = plan.batches.filter(b=>countFor(b.id)===plan.batchSize).length;
+function batchRow(batch){
+  const studies = studiesByBatch.get(batch.id);
+  const list = studies.length
+    ? '<details><summary>الدراسات المنشورة ('+ar(studies.length)+')</summary><ol>'+studies.map(a=>'<li>'+link(pArticle(a.id),a.title)+'</li>').join('')+'</ol></details>'
+    : '';
+  const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
+  return '<tr id="batch-'+batch.id+'"><td>'+ar(batch.id)+'</td><td><details><summary>'+safe(batch.title)+'</summary><p>'+safe(batch.topics)+'</p><p>'+safe(batch.source)+'</p><p>'+safe(batch.links)+'</p><p>'+safe(batch.review)+'</p></details>'+list+'</td><td class="inline-number">'+ar(studies.length)+' / '+ar(plan.batchSize)+'<br>'+state+'</td></tr>';
+}
+page('program.html','سجل الدفعات','<p class="lead">نُشرت '+ar(articles.length)+' دراسة، وبلغت '+ar(completedBatches)+' من الدفعات حد الاكتمال العددي. تستهدف الخطة '+ar(plan.goal)+' دراسة على '+ar(plan.batches.length)+' دفعة. تضم الدفعة المكتملة '+ar(plan.batchSize)+' دراسة فريدة بإحالات إلى الشواهد.</p><div class="table-scroll"><table><thead><tr><th>الدفعة</th><th>الموضوع والدراسات</th><th>الحصيلة</th></tr></thead><tbody>'+plan.batches.map(batchRow).join('')+'</tbody></table></div>');
 
 page('search.html','البحث في الأرشيف','<form class="toolbar" id="search-form"><label>الكلمات أو الاسم<input type="search" name="q" placeholder="قصر العظم أو باب توما"></label>'+selection('type','نوع المادة',[['study','دراسة'],['family','عائلة'],['source','مصدر'],['place','موضع']])+'<button type="submit" class="button">بحث</button></form><p id="search-status" aria-live="polite"></p><div class="listings" id="hits"></div><noscript><p>يمكنك تصفح <a href="archive.html">الموسوعة</a> أو <a href="families.html">دليل العائلات</a> مباشرة.</p></noscript>',{indexable:false});
 page('saved.html','المحفوظات','<p class="lead">تُحفظ الصفحات التي تختارها داخل هذا المتصفح.</p><ul id="saved-pages"></ul><p id="saved-status" aria-live="polite"></p>',{indexable:false});
@@ -128,9 +140,11 @@ const refsOk=rs=>rs.length>0 && rs.every(id=>Object.hasOwn(sources,id));
 for(const a of articles) {
  assert(a.summary && a.paragraphs.length>=3 && a.paragraphs.every(([t,rs])=>t && refsOk(rs)),a.id+' lacks evidence or a summary');
  assert(known.has(a.era) && plan.subjects.some(([s])=>s===a.axis) && plan.batches.some(b=>b.id===a.batch),a.id+' has invalid classification');
- assert(a.places.every(id=>by(places,id)) && (a.families??[]).every(id=>by(families,id)),a.id+' has an unknown place or family');
+ assert(a.places.every(id=>by(places,id)) && (a.families??[]).every(id=>by(families,id)?.articles.includes(a.id)),a.id+' has an unknown place or an unlinked family');
 }
-for(const f of families) assert(f.claims.every(([,t,rs])=>t && refsOk(rs)) && f.articles.every(id=>by(articles,id)) && f.places.every(id=>by(places,id)),f.id);
+for(const f of families) {
+ assert(f.claims.every(([,t,rs])=>t && refsOk(rs)) && f.articles.every(id=>by(articles,id)?.families?.includes(f.id)) && f.places.every(id=>by(places,id)),f.id);
+}
 for(const p of places) assert(refsOk(p.refs),p.id);
 for(const e of events) assert(refsOk(e.refs) && by(articles,e.article) && e.range[1]>=e.range[0],e.label);
 for(const [,url] of Object.values(sources)) assert(new URL(url).protocol==='https:',url);
