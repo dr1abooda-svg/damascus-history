@@ -64,12 +64,39 @@ for(const f of families) {
 
 page('sources.html','دليل المصادر','<p class="lead">تُعرّف كل بطاقة بالشاهد الذي استُخدم، وتذكر نطاقه وطريقة الرجوع إليه. فهرس الوثيقة يعين موضعها ويظل منفصلًا عن قراءة نصها.</p><ol class="refs">'+Object.entries(sources).map(([id,[t,url,loc]])=>'<li id="'+id+'"><strong>'+link(url,t)+'</strong>'+paragraph(loc)+'</li>').join('')+'</ol>');
 
-const atlasFilters = '<form class="toolbar" data-filter="atlas">'+selection('place','الموضع',places.map(p=>[p.id,p.title]))+selection('era','الحقبة',eras)+'<button class="action" type="reset">إعادة الضبط</button></form>';
+const mapLayers = [
+  ['neighborhoods','الأحياء والحارات','الأحياء والعمران'],
+  ['walls','الأسوار والأبواب','الآثار والعمارة'],
+  ['water','بردى والغوطة','المياه والغوطة والبيئة'],
+  ['families','العائلات والبيوت','العائلات والأعلام'],
+  ['trade','الأسواق والحرف','الحرف والأسواق والتجارة'],
+  ['buildings','العمارة','الآثار والعمارة'],
+  ['worship','دور العبادة','التعليم والأديان والأوقاف'],
+  ['learning','التعليم والثقافة','التعليم والأديان والأوقاف'],
+  ['transport','النقل والمواصلات','النقل والخدمات والصحة'],
+  ['archaeology','الآثار','الآثار والعمارة'],
+  ['change','التحولات التاريخية','الحكم والإدارة والسياسة'],
+  ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
+];
+const layerMembership = {
+  walls:['east-gate','damascus-citadel'],
+  archaeology:['east-gate','ramad-excavations','aswad-fieldwork','old-city-boundary'],
+  buildings:['azm-palace','umayyad-mosque','damascus-citadel','zahiriyya-school'],
+  worship:['umayyad-mosque','sulaymaniyya','zahiriyya-school'],
+  transport:['maps-1919','nuri-hospital'],
+  trade:['khan-asad','trade-khans','damascene-glass'],
+  memory:['aerial-damascus','meidan-photo','barada-stereo']
+};
+const layersFor = a => mapLayers.filter(([key,,axis]) =>
+  layerMembership[key]?.includes(a.id) || (!Object.hasOwn(layerMembership,key) && axis===a.axis) ||
+  (key==='families' && a.families?.length)
+).map(([key])=>key);
+const atlasFilters = '<form class="toolbar" data-filter="atlas">'+selection('place','الموضع',places.map(p=>[p.id,p.title]))+selection('era','الحقبة',eras)+selection('layer','الطبقة',mapLayers.map(([k,n])=>[k,n]))+'<button class="action" type="reset">إعادة الضبط</button></form>';
 const picture = galleryPicture('damascus-map-1903.png','مخطط مطبوع لمحيط دمشق من عام ١٩٠٣','مخطط دمشق ومحيطها، نُشر عام ١٩٠٣.','map');
 const currentMap = '<figure><div class="atlas" dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى">'+places.filter(p=>p.point).map((p,i)=>'<button class="pin" style="left:'+p.point[0]+'%;top:'+p.point[1]+'%" data-place="'+p.id+'" aria-label="'+safe(p.title)+'" aria-pressed="false">'+ar(i+1)+'</button>').join('')+'</div><figcaption>مرجع أرشيف دوما من بيانات OpenStreetMap ‏(ODbL) وGeoNames ‏(CC BY 4.0). '+link('sources.html#atlas','الإسناد')+'</figcaption></figure>';
 page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div><div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
-  return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'" data-eras="'+[...new Set(matched.map(a=>a.era))].join(' ')+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li>'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
+  return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
 
 page('timeline.html','الخط الزمني','<p class="lead">محطات مؤرّخة في الشواهد المفحوصة، مع إبقاء التاريخ الهجري أو المدى كما ورد عندما يتاح. يمكن إدخال سنوات قبل الميلاد بإشارة السالب.</p><form data-filter="timeline" class="toolbar"><label>من سنة<input name="from" inputmode="text" size="9"></label><label>إلى سنة<input name="to" inputmode="text" size="9"></label><button type="reset" class="action">مسح الفترة</button></form><p data-filter-status aria-live="polite"></p><div class="table-scroll"><table><thead><tr><th>التاريخ</th><th>الشاهد أو الحدث</th><th>المصدر</th></tr></thead><tbody data-results>'+events.map(e=>'<tr data-start="'+e.range[0]+'" data-end="'+e.range[1]+'"><td class="inline-number">'+safe(e.year+(e.calendar?' '+e.calendar:''))+'</td><td>'+link(pArticle(e.article),e.label)+'</td><td>'+refLinks(e.refs)+'</td></tr>').join('')+'</tbody></table></div>');

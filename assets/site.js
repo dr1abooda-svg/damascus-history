@@ -135,19 +135,38 @@
         switch(filter.dataset.filter){
           case 'articles':match=(!v.era||v.era===d.era)&&(!v.axis||v.axis===d.axis);break;
           case 'families':match=!v.name||normalize(d.name).includes(normalize(v.name));break;
-          case 'atlas':match=(!v.place||v.place===d.itemPlace)&&(!v.era||d.eras.split(' ').includes(v.era));break;
+          case 'atlas':{
+            const studies=[...node.querySelectorAll('[data-study-era]')];
+            for(const study of studies){
+              study.hidden=(v.era&&study.dataset.studyEra!==v.era)||
+                (v.layer&&!study.dataset.studyLayers.split(' ').includes(v.layer));
+            }
+            match=(!v.place||v.place===d.itemPlace)&&((!v.era&&!v.layer)||studies.some(study=>!study.hidden));
+            if (match) for(const a of node.querySelectorAll('a[href*="?atlas="]')){
+              const u=new URL(a.href);
+              for(const field of ['era','layer']) {
+                if(v[field])u.searchParams.set(field,v[field]);else u.searchParams.delete(field);
+              }
+              a.href=u;
+            }
+            break;
+          }
           case 'timeline':match=!invalid&&Number(d.start)<=end&&Number(d.end)>=start;break;
         }
         node.hidden=!match;
         if(match) count++;
       }
-      for(const pin of pins)pin.setAttribute('aria-pressed',String(v.place===pin.dataset.place));
+      for(const pin of pins) {
+        pin.setAttribute('aria-pressed',String(v.place===pin.dataset.place));
+        const loc=document.getElementById('place-'+pin.dataset.place);
+        pin.hidden=Boolean((v.era||v.layer)&&loc?.hidden&&v.place!==pin.dataset.place);
+      }
       status.textContent=invalid?'أدخل سنوات صحيحة، مع بداية تسبق النهاية.':count===0?'لا توجد مواد مفهرسة بهذه المرشّحات.':'المواد المعروضة '+new Intl.NumberFormat('ar-SY').format(count);
     }
     function sync(){
       const url=new URL(location.href);
       for(const c of fields) {
-        if (!['place','era','axis','from','to'].includes(c.name)) continue;
+        if (!['place','era','axis','layer','from','to'].includes(c.name)) continue;
         if(c.value) url.searchParams.set(c.name,c.value);
         else url.searchParams.delete(c.name);
       }
@@ -173,7 +192,12 @@
   const atlasContext=params.get('atlas');
   if(atlasContext&&/^[a-z0-9-]+$/.test(atlasContext)&&document.body.dataset.page.startsWith('studies/')){
     const a=el('a','العودة إلى الموضع في الأطلس');
-    a.href=root+'atlas.html?place='+atlasContext+'#place-'+atlasContext;
+    const back=new URLSearchParams({place:atlasContext});
+    for(const field of ['era','layer']){
+      const v=params.get(field);
+      if(v&&/^[a-z]+$/.test(v)) back.set(field,v);
+    }
+    a.href=root+'atlas.html?'+back+'#place-'+atlasContext;
     document.querySelector('.actions')?.append(a);
   }
   const correction=document.getElementById('correction');
