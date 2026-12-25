@@ -79,14 +79,14 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  walls:['east-gate','damascus-citadel','salam-gate-matson'],
-  archaeology:['east-gate','ramad-excavations','aswad-fieldwork','old-city-boundary','roman-walls-farhi'],
-  buildings:['azm-palace','umayyad-mosque','damascus-citadel','zahiriyya-school','roman-walls-farhi','rukniyya-salihiyya','salimiyya-and-takkiya','farhi-family-damascus'],
-  worship:['umayyad-mosque','sulaymaniyya','zahiriyya-school','hanania-photo-register','rabia-khatun-waqf'],
-  learning:['nuriyya-teaching','house-hadith','zahiriyya-school','adiliyya-school','anbar-house','rukniyya-salihiyya','rabia-khatun-waqf','salimiyya-and-takkiya'],
-  transport:['maps-1919','nuri-hospital','midan-hajj-route','damascus-tram-electricity'],
-  trade:['khan-asad','trade-khans','damascene-glass','hamidiyya-phases','midan-hajj-route','abu-jabr-farwa'],
-  memory:['aerial-damascus','meidan-photo','barada-stereo','salihiyya-photo-view','salam-gate-matson','hanania-photo-register']
+  walls:['east-gate','damascus-citadel','salam-gate-matson','st-paul-wall-memory'],
+  archaeology:['east-gate','ramad-excavations','aswad-fieldwork','old-city-boundary','roman-walls-farhi','aqqad-roman-theatre'],
+  buildings:['azm-palace','umayyad-mosque','damascus-citadel','zahiriyya-school','roman-walls-farhi','rukniyya-salihiyya','salimiyya-and-takkiya','farhi-family-damascus','antun-shamiyya','quwatli-house-phases','sibai-repair-after-earthquake','nizam-house-adaptation','aqqad-conservation-work','qaymari-hospital-patronage','darwishiyya-inscription'],
+  worship:['umayyad-mosque','sulaymaniyya','zahiriyya-school','hanania-photo-register','rabia-khatun-waqf','sinaniyya-sukariyya','darwishiyya-inscription','umayyad-mosaic-fragments'],
+  learning:['nuriyya-teaching','house-hadith','zahiriyya-school','adiliyya-school','anbar-house','rukniyya-salihiyya','rabia-khatun-waqf','salimiyya-and-takkiya','mujahidiyya-bab-faradis','aqqad-conservation-work','yarmouk-institutions-recovery'],
+  transport:['maps-1919','nuri-hospital','midan-hajj-route','damascus-tram-electricity','tura-tram-supplies','yarmouk-institutions-recovery'],
+  trade:['khan-asad','trade-khans','damascene-glass','hamidiyya-phases','midan-hajj-route','abu-jabr-farwa','khan-sulayman-midhat','sinaniyya-sukariyya','damascene-tiles-regional-attribution'],
+  memory:['aerial-damascus','meidan-photo','barada-stereo','salihiyya-photo-view','salam-gate-matson','hanania-photo-register','straight-street-photo-series','anonymous-street-archive','st-paul-wall-memory']
 };
 const layersFor = a => mapLayers.filter(([key,,axis]) =>
   layerMembership[key]?.includes(a.id) || (!Object.hasOwn(layerMembership,key) && axis===a.axis) ||
@@ -94,7 +94,16 @@ const layersFor = a => mapLayers.filter(([key,,axis]) =>
 ).map(([key])=>key);
 const atlasFilters = '<form class="toolbar" data-filter="atlas">'+selection('place','الموضع',places.map(p=>[p.id,p.title]))+selection('era','الحقبة',eras)+selection('layer','الطبقة',mapLayers.map(([k,n])=>[k,n]))+'<button class="action" type="reset">إعادة الضبط</button></form>';
 const picture = galleryPicture('damascus-map-1903.png','مخطط مطبوع لمحيط دمشق من عام ١٩٠٣','مخطط دمشق ومحيطها، نُشر عام ١٩٠٣.','map');
-const currentMap = '<figure><div class="atlas" dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى">'+places.filter(p=>p.point).map((p,i)=>'<button class="pin" style="left:'+p.point[0]+'%;top:'+p.point[1]+'%" data-place="'+p.id+'" aria-label="'+safe(p.title)+'" aria-pressed="false">'+ar(i+1)+'</button>').join('')+'</div><figcaption>مرجع أرشيف دوما من بيانات OpenStreetMap ‏(ODbL) وGeoNames ‏(CC BY 4.0). '+link('sources.html#atlas','الإسناد')+'</figcaption></figure>';
+const mapCoordinates={
+  damascus:[36.29128,33.5102],
+  douma:[36.4027,33.57175],
+  harasta:[36.36515,33.55869]
+};
+const mapPins = places.filter(p=>p.point).map((p,i)=>{
+  const [lon,lat]=mapCoordinates[p.id];
+  return '<button class="pin" style="left:'+p.point[0]+'%;top:'+p.point[1]+'%" data-place="'+p.id+'" data-lon="'+lon+'" data-lat="'+lat+'" aria-label="'+safe(p.title)+'" aria-pressed="false">'+ar(i+1)+'</button>';
+}).join('');
+const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption>مرجع حديث للطرق والمياه من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) ولمواضع المدن من GeoNames ‏(CC BY 4.0). '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','البيانات')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
 page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div><div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
@@ -158,7 +167,7 @@ for(const [path,{html}] of output) {
    const url=new URL(href,new URL(path,base));
    if(url.origin!==base.origin || !url.pathname.startsWith(base.pathname)) continue;
    const target=url.pathname.slice(base.pathname.length)||'index.html';
-   assert(output.has(target),path+' -> '+target);
+   assert(output.has(target)||target==='assets/basemap.json',path+' -> '+target);
    if(url.hash) assert(output.get(target).html.includes('id="'+decodeURIComponent(url.hash.slice(1))+'"'),path+' -> '+url.hash);
  }
  const local=join(root,path);

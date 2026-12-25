@@ -1,0 +1,183 @@
+(() => {
+  'use strict';
+  const viewport = document.querySelector('[data-modern-atlas]');
+  if (!viewport) return;
+  const canvas = viewport.querySelector('canvas');
+  const preview = viewport.querySelector('img');
+  const controls = document.querySelector('[data-map-actions]');
+  const description = document.querySelector('[data-map-scale]');
+  const layer = document.querySelector('select[name="layer"]');
+  const place = layer.form.elements.place;
+  const pins = [...viewport.querySelectorAll('button[data-lon][data-lat]')];
+  const memory = 'damascus-map-camera-v1';
+  const coordScale = Math.cos(33.55 * Math.PI / 180);
+  const root = document.body.dataset.root;
+  let view;
+  let frame;
+  let bounds;
+  let lines;
+  let ctx;
+  let camera;
+  let drag;
+  let ready = false;
+
+  const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+  function middle() {
+    const [west,south,east,north] = bounds;
+    return {lon:(west+east)/2,lat:(south+north)/2,zoom:1};
+  }
+  function readCamera() {
+    try {
+      const item = JSON.parse(sessionStorage.getItem(memory));
+      if(item && [item.lon,item.lat,item.zoom].every(Number.isFinite)) {
+        const [west,south,east,north] = bounds;
+        return {lon:clamp(item.lon,west,east),lat:clamp(item.lat,south,north),zoom:clamp(item.zoom,1,4)};
+      }
+    } catch {}
+    return middle();
+  }
+  function keep() {
+    try { sessionStorage.setItem(memory,JSON.stringify(camera)); } catch {}
+  }
+  function saveAndDraw() {
+    keep();
+    requestDraw();
+  }
+  function requestDraw() {
+    if(!ready)return;
+    if(!frame) frame=requestAnimationFrame(()=>{
+      frame=0;
+      draw();
+    });
+  }
+  function scaleText(){
+    const format = new Intl.NumberFormat('ar-SY',{maximumFractionDigits:1});
+    description.textContent='التكبير '+format.format(camera.zoom)+'×';
+    controls.querySelector('[data-zoom="down"]').disabled=camera.zoom<=1;
+    controls.querySelector('[data-zoom="up"]').disabled=camera.zoom>=4;
+  }
+  function draw() {
+    const {width,height}=viewport.getBoundingClientRect();
+    if(!width || !height) return;
+    const density=Math.min(window.devicePixelRatio||1,2);
+    if(canvas.width!==Math.ceil(width*density)||canvas.height!==Math.ceil(height*density)){
+      canvas.width=Math.ceil(width*density);
+      canvas.height=Math.ceil(height*density);
+    }
+    const [w,s,e,n]=bounds;
+    const scale=Math.min(width/((e-w)*coordScale),height/(n-s))*camera.zoom;
+    view={scale,width,height};
+    const x=lon=>(lon-camera.lon)*coordScale*scale+width/2;
+    const y=lat=>(camera.lat-lat)*scale+height/2;
+    ctx.setTransform(density,0,0,density,0,0);
+    ctx.fillStyle='#e9e8db';
+    ctx.fillRect(0,0,width,height);
+    ctx.fillStyle='#f5f2e4';
+    ctx.fillRect(x(w),y(n),Math.max(0,x(e)-x(w)),Math.max(0,y(s)-y(n)));
+
+    for(const [kind,path] of lines){
+      const isWater=kind==='river';
+      const highPriority=kind==='primary'||kind==='trunk'||kind==='motorway';
+      const fade=(layer.value==='water'&&!isWater)||(layer.value==='transport'&&isWater);
+      ctx.beginPath();
+      ctx.moveTo(x(path[0]),y(path[1]));
+      for(let i=2;i<path.length;i+=2) ctx.lineTo(x(path[i]),y(path[i+1]));
+      ctx.strokeStyle=isWater?'#337b91':highPriority?'#9a7454':'#ac9c87';
+      ctx.globalAlpha=fade?0.22:isWater?0.88:highPriority?0.8:0.61;
+      ctx.lineWidth=isWater?1.35:highPriority?1:0.64;
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    for(const pin of pins){
+      const ox=x(Number(pin.dataset.lon)),oy=y(Number(pin.dataset.lat));
+      const outside=ox<15||ox>width-15||oy<15||oy>height-15;
+      pin.style.left=ox+'px';
+      pin.style.top=oy+'px';
+      pin.style.visibility=outside?'hidden':'visible';
+    }
+    canvas.dataset.zoom=String(camera.zoom);
+    scaleText();
+  }
+  function zoom(delta) {
+    if(!ready) return;
+    camera.zoom=clamp(camera.zoom*delta,1,4);
+    if(camera.zoom===1)camera=middle();
+    saveAndDraw();
+  }
+  function pan(px,py){
+    if(!view) return;
+    const [west,south,east,north]=bounds;
+    camera.lon=clamp(camera.lon-px/(view.scale*coordScale),west,east);
+    camera.lat=clamp(camera.lat+py/view.scale,south,north);
+    saveAndDraw();
+  }
+  async function load(){
+    try {
+      const response=await fetch(root+'assets/basemap.json');
+      if(!response.ok) return;
+      const data=await response.json();
+      const target=canvas.getContext('2d',{alpha:false});
+      if(!target||!Array.isArray(data.bound)||data.bound.length!==4||
+         !data.bound.every(Number.isFinite)||!Number.isFinite(data.precision)||
+         data.precision<=0||!Array.isArray(data.features))return;
+      bounds=data.bound;
+      const projects=[];
+      for(const [,kind,coords] of data.features) {
+        if(!['river','primary','secondary','trunk','motorway'].includes(kind)||
+           !Array.isArray(coords)||coords.length<4||coords.length%2)continue;
+        projects.push([kind,coords.map(n=>n/data.precision)]);
+      }
+      lines=projects;
+      ctx=target;
+      camera=readCamera();
+      preview.hidden=true;
+      canvas.hidden=false;
+      controls.hidden=false;
+      ready=true;
+      draw();
+      if('ResizeObserver' in window) new ResizeObserver(requestDraw).observe(viewport);
+      else window.addEventListener('resize',requestDraw);
+    } catch { /* Keep the static map and directory available when the layer cannot load. */ }
+  }
+
+  controls.addEventListener('click',event=>{
+    const action=event.target.closest('button')?.dataset.zoom;
+    if(action==='up')zoom(1.4);
+    else if(action==='down')zoom(1/1.4);
+    else if(action==='reset'&&ready){camera=middle();saveAndDraw();}
+  });
+  layer.addEventListener('change',requestDraw);
+  place.addEventListener('change',()=>{
+    if(!ready||camera.zoom===1)return;
+    const pin=pins.find(p=>p.dataset.place===place.value);
+    if(!pin)return;
+    camera.lon=Number(pin.dataset.lon);
+    camera.lat=Number(pin.dataset.lat);
+    saveAndDraw();
+  });
+  layer.form.addEventListener('reset',()=>setTimeout(requestDraw,0));
+  canvas.addEventListener('keydown',event=>{
+    const arrows={ArrowLeft:[45,0],ArrowRight:[-45,0],ArrowUp:[0,45],ArrowDown:[0,-45]};
+    if(arrows[event.key]){event.preventDefault();pan(...arrows[event.key]);}
+    else if(event.key==='+'||event.key==='='){event.preventDefault();zoom(1.4);}
+    else if(event.key==='-'){event.preventDefault();zoom(1/1.4);}
+  });
+  canvas.addEventListener('pointerdown',event=>{
+    if(event.button!==0 || !ready) return;
+    if(event.pointerType==='touch' && camera.zoom===1)return;
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove',event=>{
+    if(drag?.id!==event.pointerId) return;
+    pan(event.clientX-drag.x,event.clientY-drag.y);
+    drag.x=event.clientX;drag.y=event.clientY;
+  });
+  canvas.addEventListener('lostpointercapture',()=>drag=null);
+  if('IntersectionObserver' in window) {
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();load();}
+    },{rootMargin:'200px'});
+    observer.observe(viewport);
+  } else load();
+})();

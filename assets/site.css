@@ -48,7 +48,7 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .channels span{display:block;color:var(--dim);font-size:.9rem}
 .band{background:#ebe6d5}
 .listings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.6rem;margin-block:1rem}
-.listing{display:grid;align-content:start;gap:.35rem;border-top:2px solid var(--faint);padding:.85rem .25rem 1.15rem}
+.listing{display:grid;align-content:start;gap:.35rem;min-width:0;border-top:2px solid var(--faint);padding:.85rem .25rem 1.15rem}
 .listing p,.refs li{font-size:.94rem}
 .listing p{margin:0}
 .kicker,.meta{font-size:.84rem;color:var(--dim)}
@@ -58,7 +58,7 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .study{max-width:760px}
 .study>section{padding-block:1.35rem;border-top:1px solid var(--faint)}
 .study section h2{margin-bottom:.65rem}
-.citation{font-family:var(--body);font-size:.77em;white-space:nowrap;margin-inline-start:.4rem}
+.citation{font-family:var(--body);font-size:.77em;overflow-wrap:anywhere;margin-inline-start:.4rem}
 .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}
 .action{padding:.42rem .7rem;border:1px solid #8a8f7f;background:transparent}
 .notice{padding:.75rem .9rem;background:#e9e6d5;margin-block:1rem;border-inline-start:3px solid var(--mark)}
@@ -68,6 +68,13 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .clips figcaption{font-size:.87rem}
 .atlas{position:relative;isolation:isolate}
 .atlas img{width:100%}
+.atlas-modern{aspect-ratio:768/481;background:#e9e8db;overflow:hidden}
+.atlas-modern canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.atlas-modern canvas:active{cursor:grabbing}
+.atlas-modern canvas:not([data-zoom="1"]){touch-action:none}
+.atlas-modern canvas:focus-visible{outline-offset:-4px}
+.atlas-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.5rem 0}
+.atlas-actions button:disabled{opacity:.55;cursor:default}
 .pin{position:absolute;transform:translate(-50%,-50%);min-width:27px;min-height:27px;padding:0 .33rem;border:2px solid white;background:var(--olive);color:white;border-radius:50%;font-size:.8rem}
 .pin[aria-pressed="true"]{background:#8b401d}
 table{width:100%;border-collapse:collapse}
