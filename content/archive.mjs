@@ -6,6 +6,9 @@ import { documentaryStudies, documentarySources, documentaryPlaces, documentaryE
 import { civicStudies, civicSources, civicPlaces, civicEvents } from './second-batch-civic.mjs';
 import { wallStudies, wallSources, wallPlaces, wallEvents } from './third-batch-walls.mjs';
 import { wallPeopleStudies, wallPeopleSources, wallPeoplePlaces, wallPeopleFamilies } from './third-batch-people.mjs';
+import { stonesStudies, stonesSources, stonesPlaces, stonesEvents } from './third-batch-stones.mjs';
+import { deedStudies, deedSources, deedPlaces, deedFamilies } from './third-batch-deeds.mjs';
+import { workshopStudies, workshopSources, workshopPlaces, workshopFamilies, workshopEvents } from './third-batch-workshops.mjs';
 
 export const sources = {
   ...expandedSources,
@@ -16,6 +19,9 @@ export const sources = {
   ...civicSources,
   ...wallSources,
   ...wallPeopleSources,
+  ...stonesSources,
+  ...deedSources,
+  ...workshopSources,
   unesco: ['اليونسكو، مدينة دمشق القديمة', 'https://whc.unesco.org/en/list/20/', 'الوصف ومعايير القيمة العالمية، والخرائط الملحقة'],
   heritage: ['لجنة التراث العالمي، قرار ٤٨ COM 7A.15 بشأن دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'قرار سنة ٢٠٢٦ عن نتائج بعثة ٢٠٢٥، والتوثيق والترميم والارتباط بالريف.'],
   mosque: ['آرك نت، الجامع الأموي الكبير', 'https://www.archnet.org/sites/31', 'وصف الموضع ومراحل البناء والزخرفة'],
@@ -53,6 +59,9 @@ export const places = [
   ...civicPlaces,
   ...wallPlaces,
   ...wallPeoplePlaces,
+  ...stonesPlaces,
+  ...deedPlaces,
+  ...workshopPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -68,6 +77,8 @@ export const families = [
   ...secondFamilies,
   ...streetsFamilies,
   ...wallPeopleFamilies,
+  ...deedFamilies,
+  ...workshopFamilies,
   {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials'],claims:[
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
@@ -162,7 +173,10 @@ export const articles = [
   ...documentaryStudies,
   ...civicStudies,
   ...wallStudies,
-  ...wallPeopleStudies
+  ...wallPeopleStudies,
+  ...stonesStudies,
+  ...deedStudies,
+  ...workshopStudies
 ];
 
 export const events = [
@@ -179,5 +193,7 @@ export const events = [
   ...streetsEvents,
   ...documentaryEvents,
   ...civicEvents,
-  ...wallEvents
+  ...wallEvents,
+  ...stonesEvents,
+  ...workshopEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
