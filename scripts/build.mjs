@@ -1,0 +1,134 @@
+import { readFile, mkdir, writeFile, readdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join, dirname } from 'node:path';
+import { articles, sources, places, events, eras, families } from '../content/archive.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const plan = JSON.parse(await readFile(join(root,'content/program.json'),'utf8'));
+const config = JSON.parse(await readFile(join(root,'content/public.json'),'utf8'));
+const base = new URL(config.base);
+const by = (items,id) => items.find(item => item.id === id);
+const ar = n => new Intl.NumberFormat('ar-SY',{useGrouping:false}).format(n);
+const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const known = new Map(eras);
+const link = (href,title) => '<a href="'+safe(href)+'">'+safe(title)+'</a>';
+const pArticle = id => 'studies/'+id+'.html';
+const pFamily = id => 'families/'+id+'.html';
+const nav = [['index.html','الرئيسية'],['archive.html','الموسوعة'],['families.html','العائلات'],['atlas.html','الأطلس'],['sources.html','المصادر'],['search.html','البحث']];
+const output = new Map();
+
+function shell(path,title,main,{description='دراسات وخرائط ومصادر عن مدينة دمشق وأحيائها وعائلاتها.',indexable=true,bodyClass=''}={}) {
+  const prefix = path.includes('/') ? '../' : './';
+  const headTitle = path === 'index.html' ? 'أرشيف مدينة دمشق' : title+' | أرشيف مدينة دمشق';
+  const canon = new URL(path === 'index.html' ? '' : path,base);
+  const verify = config.searchConsole && path === 'index.html' ? '<meta name="google-site-verification" content="'+safe(config.searchConsole)+'">' : '';
+  return '<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe(headTitle)+'</title><meta name="description" content="'+safe(description)+'"><meta name="referrer" content="strict-origin-when-cross-origin">'+verify+(indexable?'':'<meta name="robots" content="noindex,follow">')+'<link rel="canonical" href="'+safe(canon)+'"><link rel="stylesheet" href="'+prefix+'assets/site.css"><script src="'+prefix+'assets/site.js" defer></script><script src="'+prefix+'assets/metrics-config.js" defer></script><script src="'+prefix+'assets/metrics.js" defer></script></head><body class="'+safe(bodyClass)+'" data-root="'+prefix+'" data-page="'+safe(path)+'"><a class="skip" href="#content">انتقل إلى المحتوى</a><header class="top"><div class="wrap"><a class="brand" href="'+prefix+'index.html">أرشيف دمشق</a><nav aria-label="التنقل الرئيسي">'+nav.map(([href,label])=>'<a href="'+prefix+href+'"'+(path===href?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav></div></header><main id="content">'+main+'</main><footer><div class="wrap">'+[['timeline.html','الخط الزمني'],['library.html','مكتبة الوثائق'],['program.html','سجل الدفعات'],['about.html','المنهجية والخصوصية'],['corrections.html','التصحيحات'],['saved.html','المحفوظات']].map(([h,t])=>link(prefix+h,t)).join('')+'<button data-privacy hidden type="button">خيارات القياس</button></div></footer><dialog id="privacy"><h2>خيارات قياس الزيارات</h2><p>يمكن السماح بقياس استخدام الموقع أو رفضه. تستطيع تغيير الاختيار من أسفل الصفحة.</p><div class="actions"><button class="button" value="yes">أوافق</button><button class="action" value="no">أرفض</button></div></dialog></body></html>\n';
+}
+function page(file,title,body,opts={}) {
+  const main = opts.landing ? body : '<div class="wrap page"><h1>'+safe(title)+'</h1>'+body+'</div>';
+  output.set(file,{html:shell(file,title,main,opts),indexable:opts.indexable!==false});
+}
+function paragraph(str){return '<p>'+safe(str)+'</p>'}
+function searchBox(cls='search-inline'){return '<form class="'+cls+'" action="search.html" method="get" role="search"><label class="skip" for="search-home">ابحث في الأرشيف</label><input type="search" id="search-home" name="q" placeholder="اسم حارة أو عائلة أو وثيقة" required><button type="submit">بحث</button></form>'}
+function listing(title, url, text, metadata='') {
+  return '<article class="listing">'+(metadata?'<span class="kicker">'+safe(metadata)+'</span>':'')+'<h3>'+link(url,title)+'</h3>'+paragraph(text)+'</article>';
+}
+function selection(name,label,values) {
+  return '<label>'+safe(label)+'<select name="'+name+'"><option value="">الكل</option>'+values.map(([v,t])=>'<option value="'+safe(v)+'">'+safe(t)+'</option>').join('')+'</select></label>';
+}
+function refLinks(ids,prefix=''){
+  return ids.map(id=>'<a class="citation" href="'+prefix+'sources.html#'+safe(id)+'">'+safe(sources[id][0])+'</a>').join('');
+}
+function paragraphRefs(item){return '<p>'+safe(item[0])+' '+refLinks(item[1],'../')+'</p>'}
+function galleryPicture(img,alt,cap,ref){
+  return '<figure><img loading="lazy" src="assets/'+safe(img)+'" alt="'+safe(alt)+'"><figcaption>'+safe(cap)+' '+link('sources.html#'+ref,'بطاقة المصدر')+'</figcaption></figure>';
+}
+function recordingActions(title){
+  return '<div class="actions"><button class="action" data-save="'+safe(title)+'">احفظ هذه الصفحة</button><button class="action" data-cite="'+safe(title)+'">انسخ الاستشهاد</button></div><p aria-live="polite" data-message></p>';
+}
+
+page('index.html','أرشيف مدينة دمشق','<section class="hero"><div class="wrap hero-grid"><div class="hero-text"><h1>أرشيف مدينة<br>دمشق</h1><p>تاريخ المدينة من الحارة والبيت إلى الغوطة، في دراسات وخرائط ووثائق يمكن الرجوع إلى شواهدها.</p>'+searchBox()+'</div><figure><img src="assets/damascus-aerial.jpg" width="1024" height="757" alt="صورة جوية تاريخية تظهر أبنية دمشق الكثيفة والأراضي الزراعية المحيطة بها"><figcaption>'+link('sources.html#aerial','دمشق من الجو، مجموعة ماتسون في مكتبة الكونغرس')+'</figcaption></figure></div></section><div class="wrap section"><div class="channels"><a href="archive.html"><h2>الموسوعة</h2><span>الدراسات والأحياء والحقب</span></a><a href="families.html"><h2>العائلات</h2><span>الأسماء والفروع وشواهد الصلة بالمدينة</span></a><a href="atlas.html"><h2>الأطلس</h2><span>مواضع دمشق وخرائط الغوطة</span></a></div></div><section class="band"><div class="wrap section"><h2>من دراسات الأرشيف</h2><div class="listings">'+articles.filter(a=>a.featured).map(a=>listing(a.title,pArticle(a.id),a.summary,known.get(a.era))).join('')+'</div><a href="archive.html">جميع الدراسات المنشورة</a></div></section><section class="wrap section"><h2>سجل النشر</h2><p class="lead">يضم الأرشيف '+ar(articles.length)+' دراسة منشورة و'+ar(families.length)+' ملفّات عائلية. يسجل برنامج النشر الموضوعات المقترحة وحصيلة كل دفعة.</p><a href="program.html">افتح سجل الدفعات</a></section>',{landing:true});
+
+page('archive.html','الموسوعة','<p class="lead">اقرأ خلاصة الدراسة أو تابع البحث وإحالاته، وصفِّ النتائج بالحقبة والموضوع.</p><form data-filter="articles" class="toolbar">'+selection('era','الحقبة',eras)+selection('axis','المحور',plan.subjects.map(([t])=>[t,t]))+'<button type="reset" class="action">مسح المرشّحات</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+articles.map(a=>'<div data-era="'+safe(a.era)+'" data-axis="'+safe(a.axis)+'">'+listing(a.title,pArticle(a.id),a.summary,known.get(a.era))+'</div>').join('')+'</div>');
+
+for (const a of articles) {
+  const assoc = (label,items,find,href)=>items?.length?'<h3>'+label+'</h3><ul>'+items.map(id=>'<li>'+link('../'+href(id),find(id).title)+'</li>').join('')+'</ul>':'';
+  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
+}
+
+page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
+
+for(const f of families) {
+  page(pFamily(f.id),f.title,'<div class="study"><p class="lead">'+safe(f.summary)+'</p><p class="meta">صيغ الاسم '+safe(f.aliases.join('، '))+'</p>'+recordingActions(f.title)+'<section><h2>ما تقوله الشواهد</h2>'+f.claims.map(([confidence,t,refs])=>'<div><strong>'+safe(confidence)+'</strong><p>'+safe(t)+' '+refLinks(refs,'../')+'</p></div>').join('')+'</section><section><h2>الدراسات والأماكن</h2><ul>'+f.articles.map(id=>'<li>'+link('../'+pArticle(id),by(articles,id).title)+'</li>').join('')+f.places.map(id=>'<li>'+link('../atlas.html?place='+id+'#place-'+id,by(places,id).title)+'</li>').join('')+'</ul></section></div>',{description:f.summary});
+}
+
+page('sources.html','دليل المصادر','<p class="lead">تُعرّف كل بطاقة بالشاهد الذي استُخدم، وتذكر نطاقه وطريقة الرجوع إليه. فهرس الوثيقة يعين موضعها ويظل منفصلًا عن قراءة نصها.</p><ol class="refs">'+Object.entries(sources).map(([id,[t,url,loc]])=>'<li id="'+id+'"><strong>'+link(url,t)+'</strong>'+paragraph(loc)+'</li>').join('')+'</ol>');
+
+const atlasFilters = '<form class="toolbar" data-filter="atlas">'+selection('place','الموضع',places.map(p=>[p.id,p.title]))+selection('era','الحقبة',eras)+'<button class="action" type="reset">إعادة الضبط</button></form>';
+const picture = galleryPicture('damascus-map-1903.png','مخطط مطبوع لمحيط دمشق من عام ١٩٠٣','مخطط دمشق ومحيطها، نُشر عام ١٩٠٣.','map');
+const currentMap = '<figure><div class="atlas" dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى">'+places.filter(p=>p.point).map((p,i)=>'<button class="pin" style="left:'+p.point[0]+'%;top:'+p.point[1]+'%" data-place="'+p.id+'" aria-label="'+safe(p.title)+'" aria-pressed="false">'+ar(i+1)+'</button>').join('')+'</div><figcaption>مرجع أرشيف دوما من بيانات OpenStreetMap ‏(ODbL) وGeoNames ‏(CC BY 4.0). '+link('sources.html#atlas','الإسناد')+'</figcaption></figure>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div><div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+  const matched = articles.filter(a=>a.places.includes(p.id));
+  return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'" data-eras="'+[...new Set(matched.map(a=>a.era))].join(' ')+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li>'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
+}).join('')+'</div></div>');
+
+page('timeline.html','الخط الزمني','<p class="lead">محطات مؤرّخة في الشواهد المفحوصة، مع إبقاء التاريخ الهجري أو المدى كما ورد عندما يتاح. يمكن إدخال سنوات قبل الميلاد بإشارة السالب.</p><form data-filter="timeline" class="toolbar"><label>من سنة<input name="from" inputmode="text" size="9"></label><label>إلى سنة<input name="to" inputmode="text" size="9"></label><button type="reset" class="action">مسح الفترة</button></form><p data-filter-status aria-live="polite"></p><div class="table-scroll"><table><thead><tr><th>التاريخ</th><th>الشاهد أو الحدث</th><th>المصدر</th></tr></thead><tbody data-results>'+events.map(e=>'<tr data-start="'+e.range[0]+'" data-end="'+e.range[1]+'"><td class="inline-number">'+safe(e.year+(e.calendar?' '+e.calendar:''))+'</td><td>'+link(pArticle(e.article),e.label)+'</td><td>'+refLinks(e.refs)+'</td></tr>').join('')+'</tbody></table></div>');
+
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div><p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+
+const countFor = id=>articles.filter(a=>a.batch===id).length;
+page('program.html','سجل الدفعات','<p class="lead">تستهدف الخطة '+ar(plan.goal)+' دراسة في '+ar(plan.batches.length)+' دفعة. اكتمل تحرير '+ar(articles.length)+' دراسة في النسخة الحالية. تُراجع كل دفعة عند بلوغ '+ar(plan.batchSize)+' دراسة فريدة مستوفية لشروط التوثيق.</p><div class="table-scroll"><table><thead><tr><th>الدفعة</th><th>المحور والشواهد المرشحة</th><th>الحصيلة</th></tr></thead><tbody>'+plan.batches.map(b=>'<tr id="batch-'+b.id+'"><td>'+ar(b.id)+'</td><td><details><summary>'+safe(b.title)+'</summary><p>'+safe(b.topics)+'</p><p>'+safe(b.source)+'</p><p>'+safe(b.links)+'</p><p>'+safe(b.review)+'</p></details></td><td class="inline-number">'+ar(countFor(b.id))+' / '+ar(plan.batchSize)+'</td></tr>').join('')+'</tbody></table></div>');
+
+page('search.html','البحث في الأرشيف','<form class="toolbar" id="search-form"><label>الكلمات أو الاسم<input type="search" name="q" placeholder="قصر العظم أو باب توما"></label>'+selection('type','نوع المادة',[['study','دراسة'],['family','عائلة'],['source','مصدر'],['place','موضع']])+'<button type="submit" class="button">بحث</button></form><p id="search-status" aria-live="polite"></p><div class="listings" id="hits"></div><noscript><p>يمكنك تصفح <a href="archive.html">الموسوعة</a> أو <a href="families.html">دليل العائلات</a> مباشرة.</p></noscript>',{indexable:false});
+page('saved.html','المحفوظات','<p class="lead">تُحفظ الصفحات التي تختارها داخل هذا المتصفح.</p><ul id="saved-pages"></ul><p id="saved-status" aria-live="polite"></p>',{indexable:false});
+page('about.html','المنهجية والخصوصية','<div class="study"><div class="lead">يوثّق الأرشيف أحياء دمشق عبر العصور وصلاتها بالغوطة والريف، ويُحيل إلى أرشيفات البلدات عند وجود شاهد مشترك.</div><section><h2>الشواهد والثقة</h2><p>يوضع مرجع بجوار كل فقرة. تُسند الرواية إلى مصدرها وتُعرض درجة الثقة على مستوى كل معلومة. تحتاج القرابة والأصول إلى شواهد تخصها. تُحجب البيانات الخاصة بالأحياء والمواقع الحساسة.</p></section><section><h2>حقوق الصور والخرائط</h2><p>يُذكر مصدر كل مادة وبيان حق العرض في بطاقتها. تعرض المقارنة طبقات ذات أزمنة ومقاييس مختلفة، ويظهر موضع المكان التقريبي بصفة واضحة.</p></section><section><h2>قياس الاستخدام</h2><p>عند تفعيل خدمة قياس، يعمل إعدادها ضمن النطاق العام للموقع وبحسب خيار الزائر. لا تتضمن المشاهدات المرسلة نص البحث أو مسودة التصحيح أو عناوين ملفات العائلات. يتم حفظ الاختيار في المتصفح.</p><p>المحفوظات والتصحيحات المعدة للنسخ محلية.</p></section><section><h2>سجل المشروع</h2><p>'+link('program.html','خطة الدفعات وحصيلة الدراسات')+'، '+link(config.repository,'المستودع العام')+'</p></section></div>');
+page('corrections.html','تصحيح مادة أرشيفية','<div class="study"><p class="lead">أضف رابط الفقرة والبيان المقترح وموضع الشاهد. يهيئ الموقع مسودة للنسخ على جهازك.</p><form id="correction"><label>رابط الفقرة<input name="link" type="url" required></label><label>التصحيح والشاهد<textarea rows="5" name="details" required></textarea></label><button class="button" type="submit">جهّز المسودة</button></form><p aria-live="polite" data-message></p><textarea id="correction-draft" readonly hidden rows="6" aria-label="نص المسودة"></textarea></div>',{indexable:false});
+
+const index = [
+ ...articles.map(a=>({title:a.title,path:pArticle(a.id),summary:a.summary,type:'study',terms:[a.axis,known.get(a.era),...a.places.map(id=>by(places,id).title),...a.paragraphs.map(([p])=>p)].join(' ')})),
+ ...families.map(f=>({title:f.title,path:pFamily(f.id),summary:f.summary,type:'family',terms:f.aliases.join(' ')})),
+ ...places.map(p=>({title:p.title,path:'atlas.html?place='+p.id+'#place-'+p.id,summary:p.description,type:'place',terms:''})),
+ ...Object.entries(sources).map(([id,[title,,summary]])=>({title,path:'sources.html#'+id,summary,type:'source',terms:''}))
+];
+
+function assert(ok,msg){if(!ok)throw new Error(msg)}
+const ids = items=>new Set(items.map(x=>x.id));
+assert(ids(articles).size===articles.length && new Set(articles.map(a=>a.title)).size===articles.length,'Duplicate study');
+assert(ids(families).size===families.length && ids(places).size===places.length,'Duplicate family or place');
+assert(plan.batches.length===30 && plan.batchSize*plan.batches.length===plan.goal,'Invalid plan totals');
+assert(plan.batches.every((b,i)=>b.id===i+1 && countFor(b.id)<=plan.batchSize),'Batch sequence or count');
+const refsOk=rs=>rs.length>0 && rs.every(id=>Object.hasOwn(sources,id));
+for(const a of articles) {
+ assert(a.summary && a.paragraphs.length>=3 && a.paragraphs.every(([t,rs])=>t && refsOk(rs)),a.id+' lacks evidence or a summary');
+ assert(known.has(a.era) && plan.subjects.some(([s])=>s===a.axis) && plan.batches.some(b=>b.id===a.batch),a.id+' has invalid classification');
+ assert(a.places.every(id=>by(places,id)) && (a.families??[]).every(id=>by(families,id)),a.id+' has an unknown place or family');
+}
+for(const f of families) assert(f.claims.every(([,t,rs])=>t && refsOk(rs)) && f.articles.every(id=>by(articles,id)) && f.places.every(id=>by(places,id)),f.id);
+for(const p of places) assert(refsOk(p.refs),p.id);
+for(const e of events) assert(refsOk(e.refs) && by(articles,e.article) && e.range[1]>=e.range[0],e.label);
+for(const [,url] of Object.values(sources)) assert(new URL(url).protocol==='https:',url);
+if(config.ga4) assert(/^G-[A-Z0-9]+$/.test(config.ga4),'Invalid public GA4 measurement ID');
+if(config.cloudflare) assert(/^[a-f\d]{32}$/i.test(config.cloudflare),'Invalid public Cloudflare beacon ID');
+
+for(const [path,{html}] of output) {
+ const re=/<a [^>]*href="([^"]+)"/g;
+ for(const m of html.matchAll(re)){
+   const href=m[1].replaceAll('&amp;','&');
+   const url=new URL(href,new URL(path,base));
+   if(url.origin!==base.origin || !url.pathname.startsWith(base.pathname)) continue;
+   const target=url.pathname.slice(base.pathname.length)||'index.html';
+   assert(output.has(target),path+' -> '+target);
+   if(url.hash) assert(output.get(target).html.includes('id="'+decodeURIComponent(url.hash.slice(1))+'"'),path+' -> '+url.hash);
+ }
+ const local=join(root,path);
+ await mkdir(dirname(local),{recursive:true});
+ await writeFile(local,html);
+}
+const published=[...output.entries()].filter(([,v])=>v.indexable).map(([p])=>new URL(p==='index.html'?'':p,base).href);
+await writeFile(join(root,'assets/search-index.json'),JSON.stringify(index));
+await writeFile(join(root,'assets/metrics-config.js'),'window.DAMASCUS_METRICS = '+JSON.stringify(config)+';\n');
+await writeFile(join(root,'sitemap.txt'),published.join('\n')+'\n');
+await writeFile(join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+published.map(url=>'<url><loc>'+safe(url)+'</loc></url>').join('\n')+'</urlset>\n');
+await writeFile(join(root,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+new URL('sitemap.xml',base).href+'\n');
+await writeFile(join(root,'.nojekyll'),'');
+console.log(JSON.stringify({pages:output.size,studies:articles.length,families:families.length,places:places.length,sources:Object.keys(sources).length,batches:plan.batches.length,sitemap:published.length}));

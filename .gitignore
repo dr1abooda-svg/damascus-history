@@ -1,0 +1,11 @@
+.env
+.env.*
+node_modules/
+*.zip
+*.bundle
+*.docx
+*.log
+backups/
+private/
+qa/
+.DS_Store
