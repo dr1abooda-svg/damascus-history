@@ -17,7 +17,7 @@ export const sources = {
   ...wallSources,
   ...wallPeopleSources,
   unesco: ['اليونسكو، مدينة دمشق القديمة', 'https://whc.unesco.org/en/list/20/', 'الوصف ومعايير القيمة العالمية، والخرائط الملحقة'],
-  heritage: ['لجنة التراث العالمي، متابعة حالة حفظ دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'البنود المتعلقة بالتوثيق والترميم والارتباط بالريف'],
+  heritage: ['لجنة التراث العالمي، قرار ٤٨ COM 7A.15 بشأن دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'قرار سنة ٢٠٢٦ عن نتائج بعثة ٢٠٢٥، والتوثيق والترميم والارتباط بالريف.'],
   mosque: ['آرك نت، الجامع الأموي الكبير', 'https://www.archnet.org/sites/31', 'وصف الموضع ومراحل البناء والزخرفة'],
   azm: ['آرك نت، قصر العظم في دمشق', 'https://www.archnet.org/sites/3074', 'وصف المنشأة وحقل الأحداث'],
   restoration: ['جائزة الآغا خان للعمارة، ترميم قصر العظم', 'https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/azem-palace', 'وصف أضرار ١٩٢٥، وتحويل القصر إلى متحف، وأدلة الترميم'],
