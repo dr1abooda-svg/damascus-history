@@ -24,7 +24,7 @@ export const secondPlaces = [
   {id:'bayt-nizam',title:'بيت نظام',description:'دار في المدينة القديمة، تتاح بطاقة موضعها ووصف مشروع تأهيلها.',refs:['nizamSite','nizamWorks']},
   {id:'bayt-aqqad',title:'بيت العقاد',description:'دار تاريخية أعاد المعهد الدنماركي استخدامها، وورد فيها شاهد أثري مرجعه دراسة ترميم المبنى.',refs:['aqqad','aqqadInstitute']},
   {id:'suq-midhat',title:'سوق مدحت باشا',description:'قسم من محور الشارع المستقيم ترد تسميته في وصف خان سليمان باشا.',refs:['khanSulayman','oldplan']},
-  {id:'bab-faradis',title:'باب الفراديس',description:'تستعمل بطاقة المجاهدية اسم الباب عند تحديد موضع المدرسة في سوق الحرير.',refs:['mujahid']},
+  {id:'bab-faradis',title:'باب الفراديس',description:'تستعمل بطاقة المجاهدية اسم الباب عند تحديد موضع المدرسة في سوق الحرير. تشير العلامة إلى موضع البوابة الحديثة.',refs:['mujahid','faradisCoordinate']},
   {id:'madira',title:'مديرا',description:'موضع من الغوطة ورد في قيد بيع حصص وصفه باحث في سجلات محكمة دمشق.',refs:['rayyis']}
 ];
 

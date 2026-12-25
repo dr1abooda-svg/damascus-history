@@ -23,7 +23,7 @@ export const documentarySources = {
 };
 
 export const documentaryPlaces = [
- {id:'bab-jabiya',title:'باب الجابية',description:'باب غربي تظهر تسميته في أبحاث السور وقراءات وثائق حمّامات وخانات السوق.',refs:['azmBaths','wallDating']},
+ {id:'bab-jabiya',title:'باب الجابية',description:'باب غربي تظهر تسميته في أبحاث السور وقراءات وثائق حمّامات وخانات السوق. تستند العلامة إلى فهرس المواضع الحديث.',refs:['azmBaths','wallDating','jabiyaCoordinate']},
  {id:'bayn-surayn',title:'بين السورين',description:'اسم في بحث القطاع الشمالي من السور، ذُكر ضمن فرضيات تحوّل خط التحصين.',refs:['doubleWalls']},
  {id:'zabdin',title:'زبدين',description:'بلدة في الغوطة الشرقية يذكرها ملف تدريب زراعي وصل منتَجات المشاركات إلى سوق في دمشق.',refs:['faoSchools']},
  {id:'hejaz-link',title:'مسار سكة الحجاز من دمشق',description:'مسار نقل إقليمي توثّقه مواد عن أقسام افتتاح السكة ووظائفها، ويظهر هنا كدليل نصي.',refs:['hejazNomination','zimmermann1904']}

@@ -9,6 +9,9 @@
   const layer = document.querySelector('select[name="layer"]');
   const place = layer.form.elements.place;
   const pins = [...viewport.querySelectorAll('button[data-lon][data-lat]')];
+  const gatePins = pins.filter(pin=>pin.hasAttribute('data-gate'));
+  const maxZoom = 24;
+  const gateZoom = 8;
   const memory = 'damascus-map-camera-v1';
   const coordScale = Math.cos(33.55 * Math.PI / 180);
   const root = document.body.dataset.root;
@@ -31,7 +34,7 @@
       const item = JSON.parse(sessionStorage.getItem(memory));
       if(item && [item.lon,item.lat,item.zoom].every(Number.isFinite)) {
         const [west,south,east,north] = bounds;
-        return {lon:clamp(item.lon,west,east),lat:clamp(item.lat,south,north),zoom:clamp(item.zoom,1,4)};
+        return {lon:clamp(item.lon,west,east),lat:clamp(item.lat,south,north),zoom:clamp(item.zoom,1,maxZoom)};
       }
     } catch {}
     return middle();
@@ -54,7 +57,20 @@
     const format = new Intl.NumberFormat('ar-SY',{maximumFractionDigits:1});
     description.textContent='التكبير '+format.format(camera.zoom)+'×';
     controls.querySelector('[data-zoom="down"]').disabled=camera.zoom<=1;
-    controls.querySelector('[data-zoom="up"]').disabled=camera.zoom>=4;
+    controls.querySelector('[data-zoom="up"]').disabled=camera.zoom>=maxZoom;
+  }
+  function baseScale(width,height) {
+    const [west,south,east,north]=bounds;
+    return Math.min(width/((east-west)*coordScale),height/(north-south));
+  }
+  function oldCityView() {
+    const {width,height}=viewport.getBoundingClientRect();
+    const lons=gatePins.map(pin=>Number(pin.dataset.lon));
+    const lats=gatePins.map(pin=>Number(pin.dataset.lat));
+    const west=Math.min(...lons),east=Math.max(...lons);
+    const south=Math.min(...lats),north=Math.max(...lats);
+    const scale=Math.min((width-76)/((east-west)*coordScale),(height-64)/(north-south));
+    return {lon:(east+west)/2,lat:(north+south)/2,zoom:clamp(scale/baseScale(width,height),gateZoom,maxZoom)};
   }
   function draw() {
     const {width,height}=viewport.getBoundingClientRect();
@@ -65,7 +81,7 @@
       canvas.height=Math.ceil(height*density);
     }
     const [w,s,e,n]=bounds;
-    const scale=Math.min(width/((e-w)*coordScale),height/(n-s))*camera.zoom;
+    const scale=baseScale(width,height)*camera.zoom;
     view={scale,width,height};
     const x=lon=>(lon-camera.lon)*coordScale*scale+width/2;
     const y=lat=>(camera.lat-lat)*scale+height/2;
@@ -90,7 +106,8 @@
     ctx.globalAlpha=1;
     for(const pin of pins){
       const ox=x(Number(pin.dataset.lon)),oy=y(Number(pin.dataset.lat));
-      const outside=ox<15||ox>width-15||oy<15||oy>height-15;
+      const outside=ox<15||ox>width-15||oy<15||oy>height-15||
+        (pin.hasAttribute('data-gate')&&camera.zoom<gateZoom);
       pin.style.left=ox+'px';
       pin.style.top=oy+'px';
       pin.style.visibility=outside?'hidden':'visible';
@@ -100,7 +117,7 @@
   }
   function zoom(delta) {
     if(!ready) return;
-    camera.zoom=clamp(camera.zoom*delta,1,4);
+    camera.zoom=clamp(camera.zoom*delta,1,maxZoom);
     if(camera.zoom===1)camera=middle();
     saveAndDraw();
   }
@@ -130,9 +147,15 @@
       lines=projects;
       ctx=target;
       camera=readCamera();
+      const selected=pins.find(pin=>pin.dataset.place===place.value);
+      if(camera.zoom<gateZoom&&(selected?.hasAttribute('data-gate')||layer.value==='walls')) {
+        camera=oldCityView();
+        keep();
+      }
       preview.hidden=true;
       canvas.hidden=false;
       controls.hidden=false;
+      viewport.dataset.mapReady='';
       ready=true;
       draw();
       if('ResizeObserver' in window) new ResizeObserver(requestDraw).observe(viewport);
@@ -144,13 +167,25 @@
     const action=event.target.closest('button')?.dataset.zoom;
     if(action==='up')zoom(1.4);
     else if(action==='down')zoom(1/1.4);
+    else if(action==='old-city'&&ready){camera=oldCityView();saveAndDraw();}
     else if(action==='reset'&&ready){camera=middle();saveAndDraw();}
   });
-  layer.addEventListener('change',requestDraw);
+  layer.addEventListener('change',()=>{
+    if(ready&&layer.value==='walls'&&camera.zoom<gateZoom){
+      camera=oldCityView();
+      saveAndDraw();
+    } else requestDraw();
+  });
   place.addEventListener('change',()=>{
-    if(!ready||camera.zoom===1)return;
+    if(!ready)return;
     const pin=pins.find(p=>p.dataset.place===place.value);
     if(!pin)return;
+    if(pin.hasAttribute('data-gate')&&camera.zoom<gateZoom){
+      camera=oldCityView();
+      saveAndDraw();
+      return;
+    }
+    if(camera.zoom===1)return;
     camera.lon=Number(pin.dataset.lon);
     camera.lat=Number(pin.dataset.lat);
     saveAndDraw();

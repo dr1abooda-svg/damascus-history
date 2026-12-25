@@ -25,7 +25,7 @@ export const expandedSources = {
 };
 
 export const additionalPlaces = [
- {id:'bab-sharqi',title:'باب شرقي',description:'الباب الشرقي للمدينة المسورة ومنشأة ذات مراحل ترميم متعددة.',refs:['eastgate','unesco']},
+ {id:'bab-sharqi',title:'باب شرقي',description:'الباب الشرقي للمدينة المسورة ومنشأة ذات مراحل ترميم متعددة.',refs:['eastgate','sharqiCoordinate','unesco']},
  {id:'khayyatin',title:'سوق الخياطين',description:'يظهر اسم السوق في تحديد موضع المدرسة النورية الكبرى.',refs:['nuriyya']},
  {id:'al-mrah',title:'المراح',description:'بلدة يُنسب إليها ملف صون ممارسات الوردة الدمشقية في ريف دمشق.',refs:['rose']},
  {id:'tell-ramad',title:'تل الرماد',description:'موقع في محيط دمشق تناولته تقارير الحفريات عن العصر الحجري الحديث.',refs:['ramad','ramadCompare']},

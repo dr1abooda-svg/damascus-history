@@ -4,6 +4,8 @@ import { secondStudies, secondSources, secondPlaces, secondFamilies, secondEvent
 import { streetsStudies, streetsSources, streetsPlaces, streetsFamilies, streetsEvents } from './second-batch-streets.mjs';
 import { documentaryStudies, documentarySources, documentaryPlaces, documentaryEvents } from './second-batch-documents.mjs';
 import { civicStudies, civicSources, civicPlaces, civicEvents } from './second-batch-civic.mjs';
+import { wallStudies, wallSources, wallPlaces, wallEvents } from './third-batch-walls.mjs';
+import { wallPeopleStudies, wallPeopleSources, wallPeoplePlaces, wallPeopleFamilies } from './third-batch-people.mjs';
 
 export const sources = {
   ...expandedSources,
@@ -12,6 +14,8 @@ export const sources = {
   ...streetsSources,
   ...documentarySources,
   ...civicSources,
+  ...wallSources,
+  ...wallPeopleSources,
   unesco: ['اليونسكو، مدينة دمشق القديمة', 'https://whc.unesco.org/en/list/20/', 'الوصف ومعايير القيمة العالمية، والخرائط الملحقة'],
   heritage: ['لجنة التراث العالمي، متابعة حالة حفظ دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'البنود المتعلقة بالتوثيق والترميم والارتباط بالريف'],
   mosque: ['آرك نت، الجامع الأموي الكبير', 'https://www.archnet.org/sites/31', 'وصف الموضع ومراحل البناء والزخرفة'],
@@ -47,12 +51,14 @@ export const places = [
   ...streetsPlaces,
   ...documentaryPlaces,
   ...civicPlaces,
+  ...wallPlaces,
+  ...wallPeoplePlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
   {id:'barada',title:'بردى',description:'مجرى ذو فروع وأسماء تتبدّل بين الخرائط. يحفظ الأرشيف تاريخ كل تمثيل ودقته.',refs:['map','river']},
   {id:'old-city',title:'المدينة القديمة',description:'تُراجع حدود موقع التراث العالمي في خرائط اليونسكو، وتُفصل عن نطاقات الأحياء الإدارية.',refs:['unesco','heritage']},
-  {id:'bab-tuma',title:'باب توما',description:'يستعمل الاسم في خبر الانتقال الوارد عن والد القاضي ابن الحرستاني. يُفهرس الخبر بقدر دلالة المصدر.',refs:['harasta']},
+  {id:'bab-tuma',title:'باب توما',description:'الباب الشمالي الشرقي، ويستعمل الاسم أيضًا في وصف الحي وراء المدخل. تمثل العلامة مبنى الباب.',refs:['tumaArchitecture','tumaCoordinate','harasta']},
   {id:'bazuriyya',title:'سوق البزورية',description:'معلم مرجعي في وصف موقع قصر العظم، جنوب الجامع الأموي.',refs:['azm']},
   {id:'al-midan',title:'الميدان',description:'يظهر الاسم في مخطط منشور عام ١٩٠٣. يخضع تحديد نطاق الحي التاريخي لمراجعة مستقلة.',refs:['map']}
 ];
@@ -61,6 +67,7 @@ export const families = [
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
+  ...wallPeopleFamilies,
   {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials'],claims:[
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
@@ -108,7 +115,7 @@ export const articles = [
     ['تذكر البطاقة توسعة سنة ١٢٤٢ مرتبطة بطبيب. تسجّل هذه التوسعة حدثًا مستقلًا لأن المبنى استمر في أداء وظائفه خلال أكثر من مرحلة تاريخية.', ['hospital']],
     ['يكشف الجمع بين العلاج والتعليم أهمية سجل البيمارستان في تاريخ مؤسسات المدينة. وتحتاج تفاصيل عدد المرضى أو طرائق تعليمهم إلى نصوص مؤسسة أو شهادات تخص الممارسة اليومية.', ['hospital']]
   ]),
-  article('damascus-citadel','قلعة دمشق وإعادة البناء الأيوبية','medieval','الآثار والعمارة','يربط البحث بين موقع القلعة داخل المستوى العمراني للمدينة وإعادة بنائها في مطلع القرن الثالث عشر.',['old-city','damascus'],[
+  article('damascus-citadel','قلعة دمشق وإعادة البناء الأيوبية','medieval','الآثار والعمارة','يربط البحث بين موقع القلعة داخل المستوى العمراني للمدينة وإعادة بنائها في مطلع القرن الثالث عشر.',['old-city','damascus','damascus-citadel'],[
     ['تقع القلعة في النسيج العمراني عند طرف المدينة القديمة. وتلفت بطاقة آرك نت إلى أن تحصينها شُيّد على مستوى المدينة، وهي خاصية تُقرأ مع شكل الأسوار والأبراج.', ['citadel','unesco']],
     ['تُرجع البطاقة إعادة التشييد الرئيسة إلى عهد العادل الأيوبي بين ١٢٠٣ و١٢١٦. يفصل هذا التأريخ بين تحصينات سابقة والهيئة التي صارت مرجعًا لوصف القلعة.', ['citadel']],
     ['تظهر القلعة أيضًا في متابعة الترميم المعاصر. وتدوّن دراسة الموقع مراحل البناء المبكر والخطط الحديثة في مواضع مختلفة من الخط الزمني، مع بيان نوع الدليل على كل مرحلة.', ['citadel','heritage']]
@@ -153,7 +160,9 @@ export const articles = [
   ...secondStudies,
   ...streetsStudies,
   ...documentaryStudies,
-  ...civicStudies
+  ...civicStudies,
+  ...wallStudies,
+  ...wallPeopleStudies
 ];
 
 export const events = [
@@ -169,5 +178,6 @@ export const events = [
   ...secondEvents,
   ...streetsEvents,
   ...documentaryEvents,
-  ...civicEvents
+  ...civicEvents,
+  ...wallEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
