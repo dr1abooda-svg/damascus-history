@@ -6,10 +6,12 @@
   const preview = viewport.querySelector('img');
   const controls = document.querySelector('[data-map-actions]');
   const description = document.querySelector('[data-map-scale]');
+  const waterLegend = document.querySelector('[data-water-legend]');
   const layer = document.querySelector('select[name="layer"]');
   const place = layer.form.elements.place;
   const pins = [...viewport.querySelectorAll('button[data-lon][data-lat]')];
   const gatePins = pins.filter(pin=>pin.hasAttribute('data-gate'));
+  const baradaWays = new Set(canvas.dataset.baradaWays.split(',').map(Number));
   const maxZoom = 24;
   const gateZoom = 8;
   const memory = 'damascus-map-camera-v1';
@@ -91,16 +93,19 @@
     ctx.fillStyle='#f5f2e4';
     ctx.fillRect(x(w),y(n),Math.max(0,x(e)-x(w)),Math.max(0,y(s)-y(n)));
 
-    for(const [kind,path] of lines){
+    const showWater=layer.value==='water';
+    waterLegend.hidden=!showWater;
+    for(const [kind,path,id] of lines){
       const isWater=kind==='river';
       const highPriority=kind==='primary'||kind==='trunk'||kind==='motorway';
-      const fade=(layer.value==='water'&&!isWater)||(layer.value==='transport'&&isWater);
+      const markedBarada=showWater&&baradaWays.has(id);
+      const fade=(showWater&&!isWater)||(layer.value==='transport'&&isWater);
       ctx.beginPath();
       ctx.moveTo(x(path[0]),y(path[1]));
       for(let i=2;i<path.length;i+=2) ctx.lineTo(x(path[i]),y(path[i+1]));
-      ctx.strokeStyle=isWater?'#337b91':highPriority?'#9a7454':'#ac9c87';
-      ctx.globalAlpha=fade?0.22:isWater?0.88:highPriority?0.8:0.61;
-      ctx.lineWidth=isWater?1.35:highPriority?1:0.64;
+      ctx.strokeStyle=markedBarada?'#16567d':isWater?'#337b91':highPriority?'#9a7454':'#ac9c87';
+      ctx.globalAlpha=markedBarada?1:fade?0.22:isWater?0.88:highPriority?0.8:0.61;
+      ctx.lineWidth=markedBarada?2.6:isWater?1.35:highPriority?1:0.64;
       ctx.stroke();
     }
     ctx.globalAlpha=1;
@@ -139,10 +144,10 @@
          data.precision<=0||!Array.isArray(data.features))return;
       bounds=data.bound;
       const projects=[];
-      for(const [,kind,coords] of data.features) {
+      for(const [id,kind,coords] of data.features) {
         if(!['river','primary','secondary','trunk','motorway'].includes(kind)||
            !Array.isArray(coords)||coords.length<4||coords.length%2)continue;
-        projects.push([kind,coords.map(n=>n/data.precision)]);
+        projects.push([kind,coords.map(n=>n/data.precision),id]);
       }
       lines=projects;
       ctx=target;

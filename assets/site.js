@@ -117,6 +117,8 @@
   }
   const filter=document.querySelector('[data-filter]');
   if(filter) {
+    const riverInfo=document.getElementById('barada-network');
+    if(riverInfo && (params.get('layer')==='water'||location.hash==='#barada-network'))riverInfo.open=true;
     const fields=[...filter.elements].filter(c=>c.name);
     const grid=document.querySelector('[data-results]');
     const status=document.querySelector('[data-filter-status]');

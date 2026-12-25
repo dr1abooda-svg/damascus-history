@@ -9,6 +9,9 @@ import { wallPeopleStudies, wallPeopleSources, wallPeoplePlaces, wallPeopleFamil
 import { stonesStudies, stonesSources, stonesPlaces, stonesEvents } from './third-batch-stones.mjs';
 import { deedStudies, deedSources, deedPlaces, deedFamilies } from './third-batch-deeds.mjs';
 import { workshopStudies, workshopSources, workshopPlaces, workshopFamilies, workshopEvents } from './third-batch-workshops.mjs';
+import { riverStudies, riverSources, riverPlaces, riverEvents } from './fourth-batch-rivers.mjs';
+import { waterRightsStudies, waterRightsSources, waterRightsPlaces, waterRightsFamilies, waterRightsEvents } from './fourth-batch-water-rights.mjs';
+import { gardenStudies, gardenSources, gardenPlaces, gardenFamilies } from './fourth-batch-gardens.mjs';
 
 export const sources = {
   ...expandedSources,
@@ -22,6 +25,9 @@ export const sources = {
   ...stonesSources,
   ...deedSources,
   ...workshopSources,
+  ...riverSources,
+  ...waterRightsSources,
+  ...gardenSources,
   unesco: ['اليونسكو، مدينة دمشق القديمة', 'https://whc.unesco.org/en/list/20/', 'الوصف ومعايير القيمة العالمية، والخرائط الملحقة'],
   heritage: ['لجنة التراث العالمي، قرار ٤٨ COM 7A.15 بشأن دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'قرار سنة ٢٠٢٦ عن نتائج بعثة ٢٠٢٥، والتوثيق والترميم والارتباط بالريف.'],
   mosque: ['آرك نت، الجامع الأموي الكبير', 'https://www.archnet.org/sites/31', 'وصف الموضع ومراحل البناء والزخرفة'],
@@ -62,10 +68,13 @@ export const places = [
   ...stonesPlaces,
   ...deedPlaces,
   ...workshopPlaces,
+  ...riverPlaces,
+  ...waterRightsPlaces,
+  ...gardenPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
-  {id:'barada',title:'بردى',description:'مجرى ذو فروع وأسماء تتبدّل بين الخرائط. يحفظ الأرشيف تاريخ كل تمثيل ودقته.',refs:['map','river']},
+  {id:'barada',title:'بردى',aliases:['نهر بردى','أبانا','Barada','Abana'],description:'المجرى الرئيس لشبكة من القنوات التي تتفرع عند مدخل دمشق وتروي أجزاء من المدينة والغوطة.',refs:['map','river','bianquisBranches','baradaOsmWays']},
   {id:'old-city',title:'المدينة القديمة',description:'تُراجع حدود موقع التراث العالمي في خرائط اليونسكو، وتُفصل عن نطاقات الأحياء الإدارية.',refs:['unesco','heritage']},
   {id:'bab-tuma',title:'باب توما',description:'الباب الشمالي الشرقي، ويستعمل الاسم أيضًا في وصف الحي وراء المدخل. تمثل العلامة مبنى الباب.',refs:['tumaArchitecture','tumaCoordinate','harasta']},
   {id:'bazuriyya',title:'سوق البزورية',description:'معلم مرجعي في وصف موقع قصر العظم، جنوب الجامع الأموي.',refs:['azm']},
@@ -79,11 +88,14 @@ export const families = [
   ...wallPeopleFamilies,
   ...deedFamilies,
   ...workshopFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials'],claims:[
+  ...waterRightsFamilies,
+  ...gardenFamilies,
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752'],claims:[
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
     ['موثّق في السجل المعماري','تنقل بطاقة خان سليمان باشا عن نقش المدخل نسبة إنشاء الخان إلى سليمان باشا العظم وتذكر موضعه على محور الشارع المستقيم.', ['khanSulayman']],
     ['موثّق بطريق النقل','تربط دراسة بريجيت مارينو بين أملاك سليمان باشا العظم في دمشق وقيود الإدارة والأوقاف عند تتبع خان ومدرسة وحمّامين.', ['azmInvestment']],
+    ['موثّق بطريق النقل','تنقل دراسة مارينو وماير خبر تدخّل أسعد باشا العظم لإعادة ماء الشاغور سنة ١٧٥٢م بعد شكوى أهل الحي.', ['marinoMeierFullCopy']],
     ['قيد التحقيق','يحتاج تعيين الفروع ومواعيد الإقامة وانتقال الملكية إلى حجج أو شهادات تخصّ كل صلة.', ['azm','restoration']]
   ]},
   {id:'al-harastani',title:'أسرة ابن الحرستاني',aliases:['ابن الحرستاني','بنو الحرستاني','Al-Harastani'],summary:'صلات تاريخية بين حرستا وباب توما، مع حضور بعض أفراد الأسرة في قضاء دمشق.',places:['bab-tuma','harasta'],articles:['harastani-bab-tuma'],claims:[
@@ -156,9 +168,9 @@ export const articles = [
     ['ترسم اللقطة فرقًا ظاهرًا في الكثافة بين الأبنية وقطع الأرض المزروعة في المحيط. تحتاج قراءة حدود الأحياء من الصورة إلى صور إضافية ومواضع مرجعية معروفة، وتكتفي هذه القراءة بالمشهد العام.', ['aerial']],
     ['يساعد مخطط المنطقة المنشور في وقت قريب على مقارنة أسماء المواضع. ويظل التاريخ المدوّن في فهرس الصورة منفصلًا عن تاريخ رسم الطرق ونشر الخريطة.', ['aerial','map']]
   ]),
-  article('tura-water','قسمة مياه تورا في صلات الغوطة','ottoman','المياه والغوطة والبيئة','يُظهر المحضر أهمية تتبع حق الماء مستقلًا عن حدود البلدة كما تظهر على خريطة اليوم.',['harasta','douma','barada'],[
-    ['يُحيل أرشيف دوما إلى محضر في مسألة قسمة مياه تورا. تُظهر القراءة المنشورة صلة دوما وحرستا ومسرابا في سجل يتعلق بالانتفاع بالمجرى.', ['water']],
-    ['تتعلق الحجة بحقوق مورد مائي. وعلى محرر الخريطة أن يحفظ البلدات التي يسميها النص في مسار البحث وأن يطلب شاهدًا مستقلًا قبل رسم المصب أو الساقية التي توصل كل حصة.', ['water','atlas']],
+  article('tura-water','قسمة مياه تورا في صلات الغوطة','medieval','المياه والغوطة والبيئة','يُظهر المحضر أهمية تتبع حق الماء مستقلًا عن حدود البلدة كما تظهر على خريطة اليوم.',['harasta','douma','misraba','nahr-tora','barada'],[
+    ['يُحيل أرشيف دوما إلى محضر في مسألة قسمة مياه تورا. وتؤرخ طبعة المنجد الشهادة في ٦٤٧هـ والثبوت عند قاضي دمشق في ٦٤٨هـ. وترد دوما وحرستا ومسرابا في سجل الانتفاع بالمجرى.', ['water','turaDeedEdition']],
+    ['يصف النص حصة مشتركة مناصفة لأهل دوما وحرستا على ثمانية أيام متتالية ويذكر وحدة العداد في تقديرها. أما تحديد مقدار الماء بوحدة حديثة أو موقع بستان يملك حصة فتحتاج إلى شاهد إضافي.', ['water','turaDeedEdition']],
     ['تُفيد مقابلة الاسم بخرائط دمشق ومحيطها في ربط الأشكال الإملائية. تُسجّل الصلة الوثائقية أولًا ويظهر موقع المجرى التاريخي بحسب قوة الشاهد وإمكان مطابقته.', ['water','map']]
   ]),
   article('conservation-followup','حفظ دمشق القديمة في تقارير التراث المعاصرة','current','الحكم والإدارة والسياسة','تميّز قرارات لجنة التراث بين تقدم الأعمال المبلّغ عنه وطلبات الفحص والإدارة المستقبلية.',['old-city','damascus'],[
@@ -176,7 +188,10 @@ export const articles = [
   ...wallPeopleStudies,
   ...stonesStudies,
   ...deedStudies,
-  ...workshopStudies
+  ...workshopStudies,
+  ...riverStudies,
+  ...waterRightsStudies,
+  ...gardenStudies
 ];
 
 export const events = [
@@ -195,5 +210,7 @@ export const events = [
   ...civicEvents,
   ...wallEvents,
   ...stonesEvents,
-  ...workshopEvents
+  ...workshopEvents,
+  ...riverEvents,
+  ...waterRightsEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
