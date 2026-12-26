@@ -115,6 +115,8 @@
     search.addEventListener('submit',e=>{e.preventDefault();show()});
     show();
   }
+  const localDistances=document.getElementById('qada-distances');
+  if(localDistances && location.hash==='#qada-distances')localDistances.open=true;
   const distanceFilter=document.getElementById('vilayet-distance-filter');
   if(distanceFilter){
     const guide=document.getElementById('vilayet-distances');

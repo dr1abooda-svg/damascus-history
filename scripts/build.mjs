@@ -8,6 +8,7 @@ import { cityWaterCoordinates } from '../content/fourth-batch-city-water.mjs';
 import { marketCoordinates, marketWalkways } from '../content/fifth-batch-markets.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
+import { changedProvincialHours, comparativeLocalHours } from '../content/seventh-batch-directory-comparison.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const plan = JSON.parse(await readFile(join(root,'content/program.json'),'utf8'));
@@ -161,15 +162,25 @@ const endowmentGuide = '<details class="section" id="school-endowments"><summary
   }).join('')+'</tbody></table></div><p>داخل السور '+['ashrafiyya-juwwaniyya','shamiyya-juwwaniyya-madrasa','tankiziyya-damascus'].map(id=>
     link('atlas.html?place='+id+'&layer=learning#place-'+id,by(places,id).title)
   ).join(' · ')+'، وخارجه '+link('atlas.html?place=shamiyya-barraniyya-madrasa&layer=learning#place-shamiyya-barraniyya-madrasa','الشامية البرّانية عند العقيبة')+'.</p></details>';
-const provincialDistanceGuide = '<details class="section" id="vilayet-distances"><summary>المسافات إلى دمشق ومراكز الألوية سنة ١٣١٦هـ</summary>'+
-  '<p>تعرض الأرقام صيغة السالنامة بالساعات. مركز الولاية دمشق، ويبيّن عمود اللواء مرجعًا ثانيًا يختلف بحسب القضاء. '+refLinks(['annual1316Distances'])+'</p>'+
+const provincialDistanceGuide = '<details class="section" id="vilayet-distances"><summary>المسافات إلى دمشق ومراكز الألوية في طبعتَي ١٣١٦ و١٣١٧هـ</summary>'+
+  '<p>تعرض الأرقام صيغة السالنامة بالساعات. مركز الولاية دمشق، ويبيّن عمود اللواء مرجعًا ثانيًا يختلف بحسب القضاء. '+refLinks(['annual1316Distances','annual1317Distances'])+'</p>'+
   '<form class="toolbar" id="vilayet-distance-filter" hidden>'+selection('district','اللواء',[['الشام','الشام'],['حماة','حماة']])+'</form>'+
-  '<div class="table-scroll" tabindex="0" role="region" aria-label="جدول المسافات التاريخية بالساعات"><table><thead><tr><th scope="col">الموضع</th><th scope="col">اللواء</th><th scope="col">إلى مركز الولاية</th><th scope="col">إلى مركز اللواء</th></tr></thead><tbody>'+
-  provincialDistanceRows.map(({place,district,provinceHours,districtHours})=>'<tr data-district="'+safe(district)+'"><th scope="row">'+
-    link('atlas.html?place='+place+'&layer=change#place-'+place,place==='douma'?'دوما':by(places,place).title)+'</th><td>'+safe(district)+
-    '</td><td class="inline-number">'+ar(provinceHours)+'</td><td class="inline-number">'+ar(districtHours)+'</td></tr>'
-  ).join('')+'</tbody></table></div><p>'+link(pArticle('sham-sanjak-distance-hours-1316'),'قراءة جدول الشام')+' · '+link(pArticle('hama-sanjak-vilayet-distance-columns-1316'),'قراءة جدول حماة')+'</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+endowmentGuide+provincialDistanceGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="جدول المسافات التاريخية بالساعات"><table><thead><tr><th scope="col" rowspan="2">الموضع</th><th scope="col" rowspan="2">اللواء</th><th scope="colgroup" colspan="2">١٣١٦هـ</th><th scope="colgroup" colspan="2">١٣١٧هـ</th></tr>'+
+  '<tr><th scope="col">إلى مركز الولاية</th><th scope="col">إلى مركز اللواء</th><th scope="col">إلى مركز الولاية</th><th scope="col">إلى مركز اللواء</th></tr></thead><tbody>'+
+  provincialDistanceRows.map(({place,district,provinceHours,districtHours})=>{
+    const secondEdition=changedProvincialHours[place] ?? [provinceHours,districtHours];
+    return '<tr data-district="'+safe(district)+'"><th scope="row">'+
+      link('atlas.html?place='+place+'&layer=change#place-'+place,by(places,place).title)+'</th><td>'+safe(district)+'</td>'+
+      [provinceHours,districtHours,...secondEdition].map(n=>'<td class="inline-number">'+ar(n)+'</td>').join('')+'</tr>';
+  }).join('')+'</tbody></table></div><p>'+link(pArticle('sham-sanjak-distance-hours-1316'),'قراءة جدول الشام')+' · '+link(pArticle('hama-sanjak-vilayet-distance-columns-1316'),'قراءة جدول حماة')+' · '+link(pArticle('vilayet-distance-editions-1316-1317-collation'),'قراءة اختلاف الطبعتين')+'</p></details>';
+const localDistanceGuide = '<details class="section" id="qada-distances"><summary>مسافات القرى من دوما وقطنا والنبك سنة ١٣١٧هـ</summary>'+
+  '<p>المدد من مركز القضاء المذكور في كل جدول. يحفظ الدليل الساعات والدقائق كما طُبعت في السالنامة.</p>'+
+  comparativeLocalHours.map(({center,origin,study,ref,entries})=>'<section><h3>'+link('atlas.html?place='+origin+'&era=ottoman#place-'+origin,center)+'</h3><div class="table-scroll" tabindex="0" role="region" aria-label="المسافات من '+safe(center)+'">'+
+    '<table><thead><tr><th scope="col">الموضع في الدليل</th><th scope="col">الساعات</th><th scope="col">الدقائق</th></tr></thead><tbody>'+
+    entries.map(([id,hour,minute])=>'<tr><th scope="row">'+link('atlas.html?place='+id+'&era=ottoman#place-'+id,by(places,id).title)+'</th><td class="inline-number">'+ar(hour)+'</td><td class="inline-number">'+ar(minute)+'</td></tr>').join('')+
+    '</tbody></table></div><p>'+link(pArticle(study),'قراءة الجدول')+' · '+refLinks([ref])+'</p></section>'
+  ).join('')+'</details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+endowmentGuide+provincialDistanceGuide+localDistanceGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -206,7 +217,12 @@ const coinShelf = '<section class="section" id="numismatics"><h2>المسكوك�
   ].map(([inventory,year,mint,id,ref])=>'<tr><th scope="row">'+link('sources.html#'+ref,inventory)+'</th><td class="inline-number">'+ar(year)+'</td><td>'+safe(mint)+
     '</td><td>'+link(pArticle(id),by(articles,id).title)+'</td></tr>'
   ).join('')+'</tbody></table></div></section>';
-const annualShelf = '<section class="section" id="provincial-yearbook"><h2>سالنامة ولاية سورية ١٣١٦هـ</h2>'+
+const annualShelf = '<section class="section" id="provincial-yearbook"><h2>سالنامات ولاية سورية</h2>'+
+  '<h3>١٢٨٥هـ، الطبعة الأولى</h3><ul>'+[
+    ['annual1285Preface','syria-salname-1285-1317-editorial-structure'],
+    ['annual1285LandRegister','damascus-defter-khakani-sanjak-registers-1285'],
+    ['annual1285DamascusNahiyes','damascus-rural-nahiye-to-qada-1285-1317']
+  ].map(([ref,id])=>'<li>'+link(pArticle(id),by(articles,id).title)+' · '+link(sources[ref][1],'صورة الصفحة')+'</li>').join('')+'</ul><h3>١٣١٦هـ، الطبعة الثلاثون</h3>'+
   '<p>الدفعة الثلاثون من سالنامات الولاية. يفتح رابط المصدر الصفحة المقصودة من النسخة المصورة. '+refLinks(['annual1316Edition'])+'</p><ul>'+
   [
     ['ص ٩٦–٩٨','annual1316ProvincialCouncil','vilayet-council-members-1316'],
@@ -216,8 +232,25 @@ const annualShelf = '<section class="section" id="provincial-yearbook"><h2>سا�
     ['ص ٣٣٢–٣٣٣','annual1316Population','sham-city-versus-sanjak-population-1316'],
     ['ص ٣٤٥','annual1316Distances','sham-sanjak-distance-hours-1316']
   ].map(([printed,ref,id])=>'<li>'+link(pArticle(id),by(articles,id).title)+' · '+link(sources[ref][1],printed+' في الأصل المطبوع')+'</li>').join('')+
-  '</ul></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+  '</ul><h3>١٣١٧هـ، الطبعة الحادية والثلاثون</h3><ul>'+[
+    ['annual1317Council','syria-vilayet-council-1285-and-1317'],
+    ['annual1317RailBeirut','beirut-damascus-rail-schedule-1317'],
+    ['annual1317Distances','vilayet-distance-editions-1316-1317-collation'],
+    ['annual1317DoumaVillages','douma-village-hours-1317'],
+    ['annual1317QatanaVillages','qatana-wadi-ajm-village-hours-1317'],
+    ['annual1317NabkVillages','nabk-qalamun-village-hours-1317']
+  ].map(([ref,id])=>'<li>'+link(pArticle(id),by(articles,id).title)+' · '+link(sources[ref][1],'صورة الصفحة')+'</li>').join('')+'</ul></section>';
+const capitalDocumentShelf = '<section class="section" id="capital-documents"><h2>وثائق الحكم والمجلس في دمشق</h2><ul>'+
+  [
+    ['kingCraneCongressCable','damascus-congress-1919-resolutions'],
+    ['bnfDamascusTreaty1936','franco-syrian-treaty-damascus-ratification-1936'],
+    ['frusDamascusTransition1943','damascus-elections-bread-provisional-government-1943'],
+    ['frusDamascusAddress1945','damascus-may-1945-letter-and-casualty-estimates'],
+    ['frusDamascusCivilBuildings1945','damascus-serai-parliament-witness-1945'],
+    ['unSyriaFoundingMembership','syria-un-membership-steps-1945'],
+    ['parliamentRestoration2025','damascus-parliament-restoration-report-2025']
+  ].map(([ref,id])=>'<li>'+link(pArticle(id),by(articles,id).title)+' '+refLinks([ref])+'</li>').join('')+'</ul></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -242,7 +275,7 @@ function batchRow(batch){
     : '';
   const batchGuides = {
     6:[['atlas.html?layer=learning#school-endowments','خريطة المدارس والأوقاف'],['library.html#manuscripts','فهرس المخطوطات وقيودها']],
-    7:[['atlas.html?layer=change#vilayet-distances','مسافات الولاية بالساعات'],['library.html#provincial-yearbook','دليل صفحات السالنامة'],['library.html#numismatics','المسكوكات ودار الضرب']]
+    7:[['atlas.html?layer=change#vilayet-distances','مسافات الولاية بالساعات'],['library.html#provincial-yearbook','دليل صفحات السالنامة'],['library.html#numismatics','المسكوكات ودار الضرب'],['library.html#capital-documents','وثائق الحكم والمجلس']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
