@@ -9,6 +9,8 @@ const zul = 'dhul-ghina-midan-family';
 const bahija = 'bahija-al-baytar-and-abd-al-hadi-dhul-ghina';
 const said = 'rida-said-damascus-medical-institute';
 const mamish = 'khayriya-mamish-said-ituni';
+const mamishAzhari = 'omar-mamish-majd-al-din-azhari-latakia-archive';
+const saidAunts = 'hazama-rasha-umayma-said-family-notice';
 const adnan = 'adnan-rida-said-ituni-ophthalmology';
 const hamawi = 'fatima-al-hamawi-midan-household';
 const maqsousa = 'maqsousa-midan-household';
@@ -78,7 +80,7 @@ export const priorityFamilyGroups=[
   wattarFamilyGroup,
   hallaqFamilyGroup,
   ['آل ذو الغنى والأسر المرتبطة بهم',[zul,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus',ayman]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice','aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
@@ -157,12 +159,14 @@ export const priorityFamilyStudies=[
   ]),
   article('maqsousa-dhul-ghina-midan-textile-marriage','مصاهرة مقصوصة وذو الغنى من الميدان إلى حرفة التريكو','modern','يوثق المصاهرة بقدر تسمية المصدر، ويتتبع انتقال الحرفة بين دمشق والعراق.',[midan,city],[zul,textile,maqsousa],[
     ['تنسب ترجمة محمد بن عبد الرحمن ذو الغنى إحدى زوجاته إلى آل مقصوصة في الميدان. تعتمد البطاقة على نسبة الأسرة التي صرح بها كاتب الترجمة، وتبقي اسم الزوجة الشخصي في انتظار وثيقة تسميه.',['dhulGhinaTextileFamilyBio']],
+    ['يذكر سعيد حوّى كمال الدين مقصوصة من حي الميدان في روايته عن فترة خدمته في السجلات العسكرية. يضيف ذلك شاهدًا مستقلًا على استعمال اسم الأسرة في الحي، وتبقى صلة بيت كمال الدين بزوجة أبي الوليد قيد البحث.',['kamalMaqsousaHawwaMemoir','dhulGhinaTextileFamilyBio']],
     ['تقول الترجمة إنه تعلم صنع التريكو في دمشق ثم سافر إلى العراق سنة ١٩٦٨ واستمر هناك في العمل بالصناعات النسيجية. تلتقي أخبار المصاهرة والحرفة في سيرة واحدة، ويخص كل منها شاهدًا ومكانًا وزمنًا.',['dhulGhinaTextileFamilyBio']],
     ['يرد في افتتاح الترجمة تسلسل محمد بن عبد الرحمن بن أحمد بن محمود بن محمد ذو الغنى. وتفرد فقرة تالية لعبد الرحمن بن أحمد، والد أبي الوليد، وتصف نشاطه في تجارة الحبوب في خربة غزالة. تُنسب الصلات الأقدم إلى صيغة النسب التي أوردها الكاتب.',['dhulGhinaTextileFamilyBio']],
     ['ينسب تعليق الصورة الأخيرة المسودة إلى خط أبي الوليد. وتُظهر اللقطة المحفوظة في الأرشيف الشبكي منذ ١ حزيران ٢٠١٣ المشجّر المرسوم وتسميات على الأغصان والأوراق. يعتمد تسلسل الأسماء هنا على نص الترجمة، وتحتاج مقابلته بالأغصان الباهتة نسخة أوضح.',['dhulGhinaTextileFamilyBio','dhulGhinaTextileTreeSnapshot2013']]
   ]),
   article('ayesha-dhul-ghina-and-majid-al-shibl-midan','عائشة ذو الغنى وماجد الشبل في شواهد الميدان','modern','يقابل شهادة ماجد عن الميدان بحاشية الصواف وصورة عائلية لتعيين أولاد عائشة وبعض مصاهراتهم.',[midan,city],[zul,shibl],[
     ['تسمي ترجمة محمد علي ذو الغنى ابنته عائشة وتعيّنها بأنها أم ماجد الشبل. وتقدم مقابلة ماجد في عكاظ شاهدًا مستقلاً على نشأته في الميدان وأصل أمه الدمشقي، من دون أن تورد المقابلة اسمها الشخصي.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus']],
+    ['يصف أيمن ذو الغنى في بطاقة صورة مؤرخة في ١١ آب ٢٠١٣ المربّي أحمد ذو الغنى بأنه خال ماجد الشبل. وتعين ترجمة محمد علي وحاشية الصواف عائشةَ حلقة الوصل بينهما.',['ahmadMajidFamilyPortrait2013','dhulGhinaAliFamilyBio','sawwafDhulGhinaFamilyScan']],
     ['قال الشبل إن والده سماه محمدًا على اسم الجد لأبيه، بينما اختارت له والدته اسم ماجد. وتسميه سيرة الوطن السعودية محمد عبد الله محمد الشبل، وتذكر أن جده غادر عنيزة إلى الشام مع العقيلات.',['shiblFirstPersonDamascus','shiblMidanUneyzahBiography']],
     ['تنقل موسوعة محمد سليمان الطيب عن عبد الله بن يوسف الشبل قولَه إن سليمان بن عبد الله بن عبد المحسن، شيخ العقيلات في الشام، كان جدّ والد ماجد. وتبقى مقابلة الأسماء في الأجيال الوسيطة بسجلات مستقلة قيد البحث.',['shiblAlTayyibTribalEncyclopedia','shiblFirstPersonDamascus']],
     ['تسمي حاشية الصواف عاطفًا وغالبًا وبشارًا من أولاد عائشة. ويسمّيهم أيمن ذو الغنى في وصف صورة التقطها سنة ٢٠١٣ مع أبيه أحمد. وفي تغطية الرياض سنة ٢٠١٠ يرد بشار بوصفه شقيق ماجد.',['sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013','shiblBasharRiyadh2010']],
@@ -178,6 +182,7 @@ export const priorityFamilyStudies=[
     ['تسمّي جريدة الوطن، في عرضها لكتاب صباح قباني، خيرية خانم ماميش من اللاذقية، وتؤرخ زواجها من رضا سعيد في ١٩٢٥. ويورد عرض في الأسبوع الأدبي اسمها الكامل «خيرية خليل ماميش».',['saidQabbaniWatanNotice','saidQabbaniFamilyReview']],
     ['يذكر عرض سناك سوري صيغتي الزواج من مارسيل ثم خيرية ماميش، وينسب إلى أحمد بوبس خبر وفاة مارسيل في حلب سنة ١٩١٨. يحتفظ الفهرس بخبر كل زواج بإحالته المنشورة.',['saidMarriageBobesReading','saidQabbaniWatanNotice']],
     ['تذكر قائمة أسماء صورة وليمة جيمس بالف خليل ماميش بالرقم ٢٥ في حزيران ١٩٢٦. ويؤرخ وصف صورة أخرى من أرشيف عمر ماميش جنازةً باسمه في اللاذقية سنة ١٩٣٦. يحدد ملف 348PO/1/16 مجموعة من مستندات الحالة المدنية للفترة نفسها. بقي تعيين والد خيرية بحاجة إلى قيد يسمّيه.',['mamishLatakiaAlbumJune1926','mamishKhalilFuneral1936','mamishLatakiaCivilInventory']],
+    ['تنسب بطاقة صورة الوليمة إلى عمر ماميش حفظ الصورة وتصفه بأنه أحد أحفاد صاحب الدار مجد الدين أزهري. وتحدد صورة أخرى من محفوظات أسعد الأزهري تاريخ المناسبة ومكانها. تفيد المقابلة في تعيين مصدر الصورة وبيئتها العائلية، وتظل واسطة قرابة عمر وأصل صلة خيرية بخليل بحاجة إلى وثائق مسمّاة.',['mamishLatakiaAlbumJune1926','azhariLatakiaBalfReception1926','mamishLatakiaCivilInventory']],
     ['يروي وفيق رضا سعيد أن والدته شجعته على مغادرة دمشق سنة ١٩٦٣، ويذكر أثرها في عمله الخيري. ويسمي عرض السيرة خيرية أمًّا لابن يصفه برجل الأعمال، ويورده باسم رضا. وتظل مطابقة هذا الاسم بوفيق في سياق الأمومة بحاجة إلى نص يصرح بالصلة.',['waficSaidMotherOwnAccount2015','saidFoundationWaficFather','saidQabbaniWatanNotice']]
   ]),
   article('adnan-rida-said-ituni-medical-graduates-1939','عدنان بن رضا سعيد الأيتوني في قائمة خريجي الطب ١٩٣٨–١٩٣٩','modern','ينقل السطر الذي يصرح باسم الأب ويقارنه بذكر الابن في مادة الأسرة.',[medical,city],[said,adnan],[
@@ -291,18 +296,18 @@ export const priorityFamilyProfiles=[
       ['ثقة محدودة في تسلسل الأجيال الأقدم','يضع النص أحمد بن محمود بن محمد بعد عبد الرحمن في سلسلة النسب. وتظهر مسودة المشجّر المنسوبة إلى أبي الوليد في لقطة مؤرشفة. تحتاج قراءة مواضع التسلسل على الأغصان إلى نسخة أوضح.',['dhulGhinaTextileFamilyBio','dhulGhinaTextileTreeSnapshot2013']],
       ['ثقة محدودة في مصاهرة آل مقصوصة','تذكر الترجمة عائلة الزوجة الدمشقية ومحلّها في الميدان. ويظل اسمها الشخصي وتاريخ الزواج قيد البحث.',['dhulGhinaTextileFamilyBio']]
     ]},
-  {id:maqsousa,title:'آل مقصوصة في رواية مصاهرة آل ذو الغنى',aliases:['مقصوصة','مقصوصه','آل مقصوصة','بيت مقصوصة','Maqsousa'],
+  {id:maqsousa,title:'آل مقصوصة في الميدان ومصاهرة آل ذو الغنى',aliases:['مقصوصة','مقصوصه','آل مقصوصة','بيت مقصوصة','كمال الدين مقصوصة','كمال مقصوصة','Maqsousa'],
     summary:'مدخل للمصاهرة التي تسمي آل مقصوصة في سيرة محمد بن عبد الرحمن ذو الغنى في الميدان.',
     places:[midan],articles:['maqsousa-dhul-ghina-midan-textile-marriage'],claims:[
       ['رواية عائلية باسم الأسرة','تنسب السيرة زوجة محمد بن عبد الرحمن ذو الغنى الدمشقية إلى مقصوصة في الميدان.',['dhulGhinaTextileFamilyBio']],
-      ['اسم الشخص قيد التحقق','تورد الترجمة اسم الأسرة واتصالها بالميدان. وتبقى تسمية الزوجة كاملةً وسنة الزواج رهن وثيقة إضافية.',['dhulGhinaTextileFamilyBio']]
+      ['تعيين اسم في رواية مستقلة','يذكر سعيد حوّى كمال الدين مقصوصة ويصفه بأنه من حي الميدان. وتظل صلته ببيت الزوجة واسمها الكامل قيد التحقق.',['kamalMaqsousaHawwaMemoir','dhulGhinaTextileFamilyBio']]
     ]},
   {id:shibl,title:'فرع الشبل في الميدان وصلته بعائشة ذو الغنى',aliases:['ماجد الشبل','محمد عبد الله محمد الشبل','آل الشبل','بيت الشبل','عاطف الشبل','غالب الشبل','بشار الشبل','رحاب الشبل','صياح المصري','هدى التقي','ماجدة الشبل','شكران الشبل','سليمان بن عبد الله بن عبد المحسن الشبل','Al-Shibl'],
     summary:'يجمع شواهد صلة عائشة ذو الغنى وأولادها بالميدان، ويقابل مصاهرات فرع الشبل بحديث ماجد وصورة عائلية.',
     places:[midan,city],articles:['ayesha-dhul-ghina-and-majid-al-shibl-midan','al-shibl-dhul-ghina-damascus-early-television-work'],claims:[
       ['اسم الزوج في موسوعة الأسر','تسمي موسوعة الصواف عبد الله بن محمد الشبل زوجًا لعائشة في مادة ذو الغنى، وتذكر ماجد ضمن أولادها.',['sawwafDhulGhinaFamilyScan']],
       ['صورة من محفوظات الأسرة','يسمي أيمن عاطفًا وغالبًا وبشارًا من أبناء أخت أبيه في وصف صورة التقطها سنة ٢٠١٣. وتسمّي الحاشية أمّهم عائشة.',['dhulGhinaShiblFamilyPhoto2013','sawwafDhulGhinaFamilyScan']],
-      ['اسم الأم في شهادة الأسرة','يسمي أيمن ذو الغنى عائشة بنت محمد علي ذو الغنى أمًّا لماجد الشبل. ويقول الشبل في مقابلة إنه نشأ في الميدان وأن والدته شامية.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus']],
+      ['اسم الأم في شهادة الأسرة','يسمي أيمن ذو الغنى عائشة بنت محمد علي ذو الغنى أمًّا لماجد. ويصف أحمد بصفة خال ماجد في بطاقة صورة ١١ آب ٢٠١٣. ويذكر ماجد في مقابلة أصل والدته الدمشقي.',['dhulGhinaAliFamilyBio','ahmadMajidFamilyPortrait2013','shiblFirstPersonDamascus']],
       ['سيرة صحافية ومقابلة شخصية','تسجل مصادر الشبل اسمه الرسمي محمد عبد الله محمد الشبل واسم الشهرة ماجد. وتصف انتقال أسرته من القصيم إلى دمشق. ويقول ماجد إن أباه عبد الله سمّاه محمدًا باسم جدّه.',['shiblMidanUneyzahBiography','shiblFirstPersonDamascus','sawwafDhulGhinaFamilyScan']],
       ['ثقة محدودة في تعيين جدّ والد ماجد','تنقل موسوعة الطيب عن عبد الله بن يوسف الشبل تسمية سليمان بن عبد الله بن عبد المحسن جدًّا لوالد ماجد. ويظل وصل سلسلة الأسماء إلى سليمان بحاجة إلى سجل مستقل.',['shiblAlTayyibTribalEncyclopedia']]
     ]}
@@ -327,6 +332,7 @@ export const priorityFamilyEvents=[
   {year:'١٩٤٦–١٩٥٠م',label:'دراسة أحمد ذو الغنى في كلية العلوم بحسب ترجمة ابنه',range:[1946,1950],refs:['ahmadDhulGhinaScienceBiography'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
   {year:'١٩٦١م',label:'صدور الجزء الثاني من الوجيز في أمراض العين لعدنان رضا سعيد في فهرس الجامعة',range:[1961,1961],refs:['adnanSaidEyeBookUniversityCatalogue'],article:'adnan-rida-said-ophthalmology-book-1961'},
   {year:'١٩٢٥م',label:'زواج رضا سعيد وخيرية ماميش بحسب عرض كتاب صباح قباني',range:[1925,1925],refs:['saidQabbaniWatanNotice','saidMarriageBobesReading'],article:'khayriya-mamish-rida-said-marriage-1925'},
+  {year:'١ شباط ١٩٥٠',label:'كتاب استقالة خيرات ماميش من مفوضية كشاف اللاذقية بحسب نص الخبر',range:[1950,1950],refs:['khayratMamishResignation1950'],family:mamishAzhari},
   {year:'١٩٣٦م',label:'جنازة خليل ماميش في اللاذقية بحسب تعليق الصورة العائلية',range:[1936,1936],refs:['mamishKhalilFuneral1936'],article:'khayriya-mamish-rida-said-marriage-1925'},
   {year:'٢٢ شباط ١٩٨٩',label:'إهداء نزار الداودي بخطّه إلى ابن أخته أيمن ذو الغنى',range:[1989,1989],refs:['nizarDaoudiDedication1989'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
   {year:'١٩٣٨–١٩٣٩م',label:'إدراج عدنان بن رضا سعيد الأيتوني في قائمة خريجي الطب',range:[1938,1939],refs:['saidAdnanMedicalGraduates1939'],article:'adnan-rida-said-ituni-medical-graduates-1939'},
