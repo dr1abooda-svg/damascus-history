@@ -98,7 +98,15 @@ import { hospitalServiceSources, hospitalServicePlaces, hospitalServiceStudies }
 
 import { familyPhotographySources, familyPhotographyPlaces, familyPhotographyFamilies, familyPhotographyStudies, familyPhotographyEvents } from './twentieth-batch-photographic-memory.mjs';
 
+import { migrationAlbumSources, migrationAlbumPlaces, migrationAlbumFamilies, migrationAlbumStudies, migrationAlbumEvents } from './twentieth-batch-migration-albums.mjs';
+import { photoAndOralSources, photoAndOralPlaces, photoAndOralFamilies, photoAndOralStudies, photoAndOralEvents } from './twentieth-batch-photo-oral-collections.mjs';
+
+import { photoClosingSources, photoClosingPlaces, photoClosingFamilies, photoClosingStudies, photoClosingEvents } from './twentieth-batch-photo-memory-completion.mjs';
+
 export const sources = {
+  ...photoClosingSources,
+  ...migrationAlbumSources,
+  ...photoAndOralSources,
   ...familyPhotographySources,
   ...tramTraceSources,
   ...hospitalHistorySources,
@@ -227,6 +235,9 @@ export const places = [
   ...hospitalHistoryPlaces,
   ...hospitalServicePlaces,
   ...familyPhotographyPlaces,
+  ...migrationAlbumPlaces,
+  ...photoAndOralPlaces,
+  ...photoClosingPlaces,
   ...additionalPlaces,
   ...completionPlaces,
   ...secondPlaces,
@@ -318,6 +329,9 @@ export const families = [
   ...medicalSchoolFamilies,
   ...hospitalHistoryFamilies,
   ...familyPhotographyFamilies,
+  ...migrationAlbumFamilies,
+  ...photoAndOralFamilies,
+  ...photoClosingFamilies,
   ...neighborhoodMigrationFamilies,
   ...salihiyyaQuarterFamilies,
   ...outerDistrictFamilies,
@@ -543,11 +557,17 @@ export const articles = [
   ...tramTraceStudies,
   ...hospitalHistoryStudies,
   ...hospitalServiceStudies,
-  ...familyPhotographyStudies
+  ...familyPhotographyStudies,
+  ...migrationAlbumStudies,
+  ...photoAndOralStudies,
+  ...photoClosingStudies
 ];
 
 export const events = [
   ...familyPhotographyEvents,
+  ...migrationAlbumEvents,
+  ...photoAndOralEvents,
+  ...photoClosingEvents,
   {year:'١٨٩٦',label:'افتتاح مشفى فيكتوريا بحسب فهرس فيبر',range:[1896,1896],refs:['weberVictoria173'],article:'victoria-zahrawi-hospital-1889-permit-and-1896-opening'},
   {year:'١٩٠٢–١٩٠٤',label:'إنشاء مستشفى القديس لويس كما يؤرخه نقش البناء',range:[1902,1904],refs:['weberSaintLouis170'],article:'saint-louis-qassaa-hospital-1902-1904-foundation-inscription'},
   {year:'٧ شباط ١٩٠٧',label:'مراسم تدشين الترام بحسب تعريف الصورة 3033',range:[1907,1907],refs:['tramCeremonyPhoto3033'],article:'damascus-tram-1907-ceremony-photo-and-route-openings'},

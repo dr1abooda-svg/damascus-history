@@ -32,6 +32,8 @@ npm test
 
 - يعرض قسم الصالحية لوحي المستعمرة الأميركية في القدس من مجموعة ماتسون بأرقام LC-DIG-matpc-07041 وLC-DIG-matpc-07042. حفظت الصورتان كما وردتا من ويكيميديا كومنز. تقتصر المحاذاة على العرض، وتُبيّن المقارنة العلامات المرجعية وأكبر فرق عندها. لوحة والتر تيرويت من TIMEA ‏(10209) وفق CC BY-SA 2.5. [بطاقة مكتبة الكونغرس](https://www.loc.gov/pictures/item/2019698766/) · [بطاقة اللوح الثاني](https://commons.wikimedia.org/wiki/File:Damascus_%28Esh-Sham%29._View_of_Damascus_from_Es-Salahiyeh_LOC_matpc.07042.jpg) · [ترخيص لوحة تيرويت](https://creativecommons.org/licenses/by-sa/2.5/)
 
+- تعرض [مختارات الصور والوثائق](library.html#family-photo-gallery) طبعتين من متحف ريكز في الملك العام وطبعة من برنامج الإتاحة المفتوحة في متحف كليفلاند. نسخة عقد الزواج الدمشقي لعام ١٨٨٣ من مجموعة المكتبة الوطنية الإسرائيلية، محفوظة كما نُشرت برخصة [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [بطاقة النسخة](https://commons.wikimedia.org/wiki/File:Ketubah_from_Damascus_1883.jpg)
+
 ## النشر والقياس
 
 يبني المحرر الموقع محليًا، ثم ينشر فرع main في GitHub Pages من جذر المستودع. تبقى أصول العمل الخاصة والنسخ الاحتياطية خارج المستودع العام.

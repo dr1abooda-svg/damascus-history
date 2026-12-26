@@ -57,6 +57,9 @@ import { hospitalHistoryStudies, hospitalHistoryCoordinates } from '../content/n
 import { hospitalServiceStudies } from '../content/nineteenth-batch-hospital-services.mjs';
 import { tramMedicalKinds, tramMedicalRows, tramMedicalAtlasGroups } from '../content/nineteenth-batch-evidence-register.mjs';
 import { familyPhotographyStudies } from '../content/twentieth-batch-photographic-memory.mjs';
+import { migrationAlbumStudies } from '../content/twentieth-batch-migration-albums.mjs';
+import { photoAndOralStudies, photoMemoryGallery } from '../content/twentieth-batch-photo-oral-collections.mjs';
+import { photoClosingStudies } from '../content/twentieth-batch-photo-memory-completion.mjs';
 import { photoEvidenceKinds, photoEvidenceRows, photoEvidenceAtlasGroups } from '../content/twentieth-batch-evidence-register.mjs';
 import { foodAndPerformanceKinds, foodAndPerformanceRows } from '../content/eighteenth-batch-evidence-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
@@ -113,8 +116,9 @@ page('index.html','أرشيف مدينة دمشق','<section class="hero"><div c
 page('archive.html','الموسوعة','<p class="lead">اقرأ خلاصة الدراسة أو تابع البحث وإحالاته، وصفِّ النتائج بالحقبة والموضوع.</p><form data-filter="articles" class="toolbar">'+selection('era','الحقبة',eras)+selection('axis','المحور',plan.subjects.map(([t])=>[t,t]))+'<button type="reset" class="action">مسح المرشّحات</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+articles.map(a=>'<div data-era="'+safe(a.era)+'" data-axis="'+safe(a.axis)+'">'+listing(a.title,pArticle(a.id),a.summary,known.get(a.era))+'</div>').join('')+'</div>');
 
 for (const a of articles) {
+  const featuredPhoto=photoMemoryGallery.find(photo=>photo.article===a.id);
   const assoc = (label,items,find,href)=>items?.length?'<h3>'+label+'</h3><ul>'+items.map(id=>'<li>'+link('../'+href(id),find(id).title)+'</li>').join('')+'</ul>':'';
-  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
+  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'')+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
 }
 
 page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p><p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
@@ -152,7 +156,7 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  'family-photography':familyPhotographyStudies.map(study=>study.id),
+  'family-photography':[...familyPhotographyStudies,...migrationAlbumStudies,...photoAndOralStudies,...photoClosingStudies].map(study=>study.id),
   'tram-medicine':[...tramEvidenceStudies,...medicalSchoolStudies,...tramTraceStudies,...hospitalHistoryStudies,...hospitalServiceStudies].map(study=>study.id),
   'library-history':[...ashrafiyyaBookStudies,...libraryInstitutionStudies,...qubbaCirculationStudies,...mibradCirculationStudies,...rifaiyaCirculationStudies].map(study=>study.id),
   'craft-supply':[...aghabaniStudies,...silkSupplyStudies,...metalworkStudies,...glassWoodStudies,...craftWorkshopStudies].map(study=>study.id),
@@ -799,9 +803,15 @@ const tramMedicalShelf = '<section class="section" id="tram-medicine-register" d
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(tramMedicalColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=tram-medicine#tram-medicine-places','مواضع الترام والطبابة في الأطلس')+'</p></section>';
+const familyPhotoGallery = '<section class="section" id="family-photo-gallery"><h2>مختارات من الصور والوثائق المتاحة</h2><div class="clips">'+
+  photoMemoryGallery.map(({file,width,height,alt,caption,source,article,license})=>
+    '<figure id="photo-'+safe(article)+'"><img loading="lazy" src="assets/'+safe(file)+'" width="'+width+'" height="'+height+'" alt="'+safe(alt)+'">'+
+    '<figcaption>'+safe(caption)+' '+link('sources.html#'+source,'بطاقة المصدر')+' · '+link(pArticle(article),'اقرأ الدراسة')+
+    (license?' · '+link(license[1],license[0]):'')+'</figcaption></figure>'
+  ).join('')+'</div></section>';
 const photoEvidenceColumns = ['الدراسة','المعرّف أو التأريخ','ما يثبته الشاهد ودرجة تعيينه','المصادر'];
 const photoEvidenceShelf = '<section class="section" id="family-photo-evidence" data-name-evidence><h2>سجل الذاكرة والصور العائلية</h2>'+
-  '<p>توضح كل بطاقة نوع الشاهد وحدود تأريخه ونسبة الأشخاص أو المكان. تفتح روابط الصور بطاقاتها لدى الجهات الحافظة، حيث تظهر شروط استعمالها.</p>'+
+  '<p>توضح كل بطاقة نوع الشاهد وحدود تأريخه ونسبة الأشخاص أو المكان. تفتح روابط الصور بطاقاتها لدى الجهات الحافظة، حيث تظهر شروط استعمالها. '+link('library.html#family-photo-gallery','شاهد مختارات من الصور والوثائق المتاحة')+'</p>'+
   '<div class="toolbar" data-name-evidence-controls hidden>'+selection('family-photo-kind','نوع الشاهد',photoEvidenceKinds)+
   '<label>اسم أو تاريخ أو معرّف <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
   '<div class="table-scroll" role="region" aria-label="جدول شواهد الذاكرة والصور العائلية"><table role="table"><thead role="rowgroup"><tr role="row">'+
@@ -812,7 +822,7 @@ const photoEvidenceShelf = '<section class="section" id="family-photo-evidence" 
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(photoEvidenceColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=family-photography#family-photo-places','مواضع الصور وإقامة الأسر')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+familyPhotoGallery+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -850,7 +860,7 @@ function batchRow(batch){
     17:[['library.html#municipal-court-registers','دليل القيود البلدية والقضائية'],['atlas.html?layer=municipal-justice#municipal-justice-places','مواضع البلدية والقضاء']],
     18:[['library.html#food-performance-register','دليل المقاهي والعروض والمطابخ والمؤونة'],['atlas.html?layer=food-performance#food-performance-places','مواضع الدفعة في الأطلس']],
     19:[['library.html#tram-medicine-register','سجل الترام والطبابة'],['atlas.html?layer=tram-medicine#tram-medicine-places','مواضع الترام والطبابة']],
-    20:[['library.html#family-photo-evidence','سجل الذاكرة والصور العائلية'],['atlas.html?layer=family-photography#family-photo-places','مواضع الصور وإقامة الأسر']]
+    20:[['library.html#family-photo-evidence','سجل الذاكرة والصور العائلية'],['atlas.html?layer=family-photography#family-photo-places','مواضع الصور وإقامة الأسر'],['library.html#family-photo-gallery','مختارات من الصور والوثائق']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -931,12 +941,19 @@ assert(tramMedicalRows.every(([kind,article,locator,detail,place,refs])=>{
     study?.batch===19 && study.places.includes(place) && refsOk(refs) &&
     refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
 }), 'Invalid tram or medical evidence');
-assert(photoEvidenceRows.every(([kind,article,locator,detail,place,refs])=>{
+assert(new Set(photoEvidenceRows.map(([,article])=>article)).size===layerMembership['family-photography'].length && photoEvidenceRows.every(([kind,article,locator,detail,place,refs])=>{
   const study=by(articles,article);
   return photoEvidenceKinds.some(([key])=>key===kind) && locator && detail &&
     study?.batch===20 && study.places.includes(place) && refsOk(refs) &&
     refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
 }) && photoEvidenceAtlasGroups.every(([,ids])=>ids.every(id=>by(places,id))), 'Invalid family photo evidence');
+for(const {file,width,height,alt,caption,source,article,license} of photoMemoryGallery){
+  assert(Number.isInteger(width) && width>0 && Number.isInteger(height) && height>0 && alt && caption &&
+    refsOk([source]) && by(articles,article)?.paragraphs.some(([,refs])=>refs.includes(source)) &&
+    (!license || (license[0] && new URL(license[1]).protocol==='https:')),file+' has invalid gallery metadata');
+  const image=await readFile(join(root,'assets',file));
+  assert(image[0]===0xff && image[1]===0xd8 || image.toString('ascii',8,12)==='WEBP',file+' is not a supported photo');
+}
 assert(new Set(register56Cases.map(([number])=>number)).size===register56Cases.length &&
   register56Cases.every(([number,kind,localities,id,refs])=>
     Number.isInteger(number) && number>=839 && number<=1208 && kind && localities &&
