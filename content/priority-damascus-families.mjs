@@ -66,7 +66,7 @@ export const priorityFamilyPlaces=[
 
 export const priorityFamilyGroups=[
   ['آل ذو الغنى والأسر المرتبطة بهم',[zul,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi',ayman]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,mamish,adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','naamat-ata-al-ayyubi-and-rafiq-said','omar-rafiq-said-ahram-notice']],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,mamish,adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation','rasha-wafic-said-foundation','naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
@@ -169,10 +169,11 @@ export const priorityFamilyStudies=[
     ['تذكر مادة الأسرة رفيقًا ووفيقًا وعدنان من أبناء رضا. ويظهر نص اسم أبي عدنان في قائمة خريجي الطب لعام ١٩٣٨–١٩٣٩. وتشهد صفحة مؤسسة سعيد على علاقة وفيق بوالده بنص له بصيغة المتكلم؛ وتسند صلة رفيق إلى مادة الأسرة مع إحالتها.',['saidItuniAwqaf','saidItuniFamilyDirectory','saidFoundationWaficFather','saidAdnanMedicalGraduates1939']],
     ['تؤرخ الموسوعة العربية حياة رضا إلى ١٨٧٦–١٩٤٦، بينما تورد مادة الأوقاف ١٨٧٨–١٩٤٥. يُبحث عن أصل تاريخ الميلاد والوفاة في وثائق تسمي الشخص، وتحدد سيرة حافظ قرقوط يوم ٢٨ تشرين الأول ١٩٤٥. تُراجع الفروع الأخرى التي تحمل اسم سعيد بصورة مستقلة.',['ridaSaidArabEncyclopedia','saidItuniAwqaf','saidItuniFamilyDirectory','saidMemorialDateQaqarut']]
   ]),
-  article('said-ituni-education-family-foundation-1982','التعليم في فرع سعيد الإيتوني من الجامعة السورية إلى مؤسسة سعيد','modern','يتتبع عمل جيلين في التعليم ويقابل تواريخ تأسيس المؤسسة في المصادر.',[city,medical],[said,'rosemary-thompson-said','karim-rida-wafic-said'],[
+  article('said-ituni-education-family-foundation-1982','التعليم في فرع سعيد الإيتوني من الجامعة السورية إلى مؤسسة سعيد','modern','يتتبع عمل جيلين في التعليم ويقابل تواريخ تأسيس المؤسسة في المصادر.',[city,medical],[said,'rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation','rasha-wafic-said-foundation'],[
     ['تربط ترجمة الموسوعة العربية رضا سعيد بإدارة المعهد الطبي ثم رئاسة الجامعة السورية سنة ١٩٢٣. ويستعيد وفيق سعيد هذا المسار في نص منشور لدى مؤسسته عن اهتمامه بالتعليم وصلته بجيل والده.',['ridaSaidArabEncyclopedia','saidFoundationWaficFather']],
-    ['يؤرخ سجل المؤسسة الرسمي إنشاء مؤسسة كريم رضا سعيد الخيرية إلى ١٩٨٢، ويذكر أن برنامج المنح بدأ في ١٩٨٤. وترد سنة ١٩٨١ في مادة الأسرة المنقولة في موسوعة الصواف. تحمل كل سنة صفة الخبر الذي وردت فيه.',['saidFoundation1982History','saidItuniAwqaf','saidItuniFamilyDirectory']],
-    ['يصرّح وفيق في كلمة التقرير السنوي لسنة ٢٠١٩ بأن روزماري زوجته وأن كريم ابنهما، ويؤرخ تأسيس المؤسسة إحياءً لذكراه سنة ١٩٨٢. يتطابق مدخلا وفيق سعيد وآن ر. تومبسون في فهرس زواج وستمنستر للربع الثاني من ١٩٦٩، المجلد 5e الصفحة 1847.',['waficSaidAnnualReview2019Family','waficSaidGROMarriage1969','annThompsonGROMarriage1969']]
+    ['تؤرخ صفحة المؤسسة إنشاء مؤسسة كريم رضا سعيد الخيرية إلى ١٩٨٢ وبدء المنح إلى ١٩٨٤. وتذكر مادة الصواف سنة ١٩٨١، بينما يؤرخ التقرير المودع لدى سجل الشركات إنشاء المؤسسة السابقة إلى ١٩٨٦. يحتاج اختلاف تاريخ الإنشاء إلى مراجعة وثيقة التأسيس الأولى.',['saidFoundation1982History','saidItuniAwqaf','saidItuniFamilyDirectory','saidFoundationTrustees2025']],
+    ['يصرّح وفيق في كلمة التقرير السنوي لسنة ٢٠١٩ بأن روزماري زوجته وأن كريم ابنهما، ويؤرخ تأسيس المؤسسة إحياءً لذكراه سنة ١٩٨٢. يتطابق مدخلا وفيق سعيد وآن ر. تومبسون في فهرس زواج وستمنستر للربع الثاني من ١٩٦٩، المجلد 5e الصفحة 1847.',['waficSaidAnnualReview2019Family','waficSaidGROMarriage1969','annThompsonGROMarriage1969']],
+    ['يصرّح تقرير المؤسسة المودع لدى سجل الشركات البريطاني بأن خالدًا ابن وفيق وروزماري عند ذكر انتقال رئاسة المجلس إليه. وترد رشا ضمن أولاد وفيق في شكر مايا رضا سعيد، وفي قائمة الأمناء بصفتها نائبة رئيس المجلس.',['saidFoundationTrustees2025','mayaSaidMITAcknowledgements2005','saidFoundationTrusteesRoster']]
   ])
 ];
 
@@ -264,7 +265,7 @@ export const priorityFamilyProfiles=[
     places:[midan,city],articles:['ayesha-dhul-ghina-and-majid-al-shibl-midan','al-shibl-dhul-ghina-damascus-early-television-work'],claims:[
       ['اسم الزوج في موسوعة الأسر','تسمي موسوعة الصواف عبد الله بن محمد الشبل زوجًا لعائشة في مادة ذو الغنى، وتذكر ماجد ضمن أولادها.',['sawwafDhulGhinaFamilyScan']],
       ['اسم الأم في شهادة الأسرة','يسمي أيمن ذو الغنى عائشة بنت محمد علي ذو الغنى أمًّا لماجد الشبل. ويقول الشبل في مقابلة إنه نشأ في الميدان وأن والدته شامية.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus']],
-      ['سيرة صحافية ومقابلة شخصية','تسجل مصادر الشبل اسمه الرسمي محمد عبد الله محمد الشبل واسم الشهرة ماجد. وتصف الروايات انتقال جده من القصيم إلى دمشق.',['shiblMidanUneyzahBiography','shiblFirstPersonDamascus']]
+      ['سيرة صحافية ومقابلة شخصية','تسجل مصادر الشبل اسمه الرسمي محمد عبد الله محمد الشبل واسم الشهرة ماجد. وتصف الروايات انتقال أسرته من القصيم إلى دمشق. وفي مقابلة ماجد يصرّح باسم أبيه عبد الله ويروي أنه سُمّي محمدًا باسم جدّه.',['shiblMidanUneyzahBiography','shiblFirstPersonDamascus','sawwafDhulGhinaFamilyScan']]
     ]}
 ];
 
