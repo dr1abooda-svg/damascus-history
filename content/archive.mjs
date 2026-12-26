@@ -64,6 +64,9 @@ import { millSources, millPlaces, millFamilies, millStudies } from './fourteenth
 import { orchardSources, orchardPlaces, orchardFamilies, orchardStudies } from './fourteenth-batch-orchards.mjs';
 import { millSiteSources, millSitePlaces, millSiteFamilies, millSiteStudies } from './fourteenth-batch-mill-sites.mjs';
 import { ghoutaEstateSources, ghoutaEstatePlaces, ghoutaEstateStudies } from './fourteenth-batch-ghouta-estates.mjs';
+import { aghabaniSources, aghabaniPlaces, aghabaniFamilies, aghabaniStudies } from './fifteenth-batch-aghabani.mjs';
+import { silkSupplySources, silkSupplyPlaces, silkSupplyStudies } from './fifteenth-batch-silk-supplies.mjs';
+import { metalworkSources, metalworkPlaces, metalworkFamilies, metalworkStudies } from './fifteenth-batch-metalwork.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -90,6 +93,9 @@ export const sources = {
   ...orchardSources,
   ...millSiteSources,
   ...ghoutaEstateSources,
+  ...aghabaniSources,
+  ...silkSupplySources,
+  ...metalworkSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -211,6 +217,9 @@ export const places = [
   ...orchardPlaces,
   ...millSitePlaces,
   ...ghoutaEstatePlaces,
+  ...aghabaniPlaces,
+  ...silkSupplyPlaces,
+  ...metalworkPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -235,6 +244,8 @@ export const families = [
   ...millFamilies,
   ...orchardFamilies,
   ...millSiteFamilies,
+  ...aghabaniFamilies,
+  ...metalworkFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -408,7 +419,10 @@ export const articles = [
   ...millStudies,
   ...orchardStudies,
   ...millSiteStudies,
-  ...ghoutaEstateStudies
+  ...ghoutaEstateStudies,
+  ...aghabaniStudies,
+  ...silkSupplyStudies,
+  ...metalworkStudies
 ];
 
 export const events = [
@@ -474,5 +488,9 @@ export const events = [
   {year:'١٩٣٩م',label:'إيداع دراسة أنماط الزراعة في الغوطة بالجامعة الأميركية في بيروت',range:[1939,1939],refs:['ghoutaDalati1939'],article:'ghouta-mixed-orchard-and-ground-crops-1939'},
   {year:'٣٠ تشرين الأول ٢٠١٠',label:'نشر خبر اكتشاف طاحونة دير العصافير',range:[2010,2010],refs:['dayrAsafirMillSana'],article:'dayr-asafir-haroush-mill-discovery-2010'},
   {year:'٢٧ تشرين الثاني ٢٠٢٥',label:'افتتاح محطة زبدين ضمن مشروع تحسين مياه الري',range:[2025,2025],refs:['ghoutaZabdinPlant2025'],article:'zabdin-wastewater-irrigation-network-2025-2026'},
-  {year:'١٢ تشرين الثاني ٢٠٢٦',label:'إعلان إنجاز مشروع الغوطة الشرقية وذكر تأهيل مشتل خرابو',range:[2026,2026],refs:['ghoutaNurseryCompletion2026'],article:'kharabo-nursery-fruit-tree-recovery-ghouta-2026'}
+  {year:'١٢ تشرين الثاني ٢٠٢٦',label:'إعلان إنجاز مشروع الغوطة الشرقية وذكر تأهيل مشتل خرابو',range:[2026,2026],refs:['ghoutaNurseryCompletion2026'],article:'kharabo-nursery-fruit-tree-recovery-ghouta-2026'},
+  {year:'٦٣٩هـ / ١٢٤١–١٢٤٢م',label:'تأريخ آلة محمد بن ختلخ الموصلي في المتحف البريطاني',range:[1241,1242],refs:['metalKhutlukhBritishMuseum'],article:'khutlukh-dated-instrument-attribution'},
+  {year:'٦٥٧هـ / ١٢٥٨–١٢٥٩م',label:'توقيع النقّاش بدمشق على إبريق الناصر يوسف',range:[1258,1259],refs:['metalNasirEwerLouvre'],article:'nasir-yusuf-ewer-louvre-maker-record-and-signature'},
+  {year:'١٧ نيسان ١٩٢٨',label:'مشاهدة فريا ستارك لتلميع النحاس في دمشق',range:[1928,1928],refs:['metalDamascusTinStark'],article:'damascus-tinsmith-polishing-stark-1928'},
+  {year:'٢٧ حزيران ٢٠٢٦',label:'نشر تقرير محاضرة أحمد برهوم عن أغباني دوما وأسواقه',range:[2026,2026],refs:['aghabaniBarhoum2026'],article:'aghabani-douma-hamidiyya-and-harir-deliveries'}
 ].sort((a,b)=>a.range[0]-b.range[0]);

@@ -112,7 +112,7 @@ table{width:100%;border-collapse:collapse}
 th,td{text-align:start;padding:.52rem .62rem;border-block-end:1px solid var(--faint);vertical-align:top}
 th{background:#ebe6d5}
 .table-scroll{overflow-x:auto}
-.water-estate-label{display:none}
+.table-cell-label{display:none}
 @media(max-width:620px){
   :is([data-name-evidence],[data-court-case-index],[data-building-phases],[data-water-estates]) :is(table,tbody,th,td){display:block}
   :is([data-name-evidence],[data-court-case-index],[data-building-phases],[data-water-estates]) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -120,7 +120,7 @@ th{background:#ebe6d5}
   :is([data-name-evidence],[data-court-case-index],[data-building-phases],[data-water-estates]) td{border:0;padding:.26rem .72rem}
   :is([data-name-evidence],[data-court-case-index],[data-building-phases],[data-water-estates]) td:first-of-type{color:var(--ink);font-size:.88rem;padding-block-start:.55rem}
   :is([data-name-evidence],[data-court-case-index],[data-building-phases],[data-water-estates]) td:last-child{padding-block-end:.6rem}
-  .water-estate-label{display:inline;font-weight:700;margin-inline-end:.5rem}
+  .table-cell-label{display:inline;font-weight:700;margin-inline-end:.5rem}
   [data-name-evidence] bdi{white-space:nowrap}
 }
 .inline-number{white-space:nowrap}

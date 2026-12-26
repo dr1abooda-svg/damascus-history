@@ -25,6 +25,10 @@ import { millPlaces, millStudies } from '../content/fourteenth-batch-watermills.
 import { orchardPlaces, orchardStudies, waterEstateRows as damascusEstateRows } from '../content/fourteenth-batch-orchards.mjs';
 import { millSitePlaces, millSiteStudies } from '../content/fourteenth-batch-mill-sites.mjs';
 import { ghoutaEstatePlaces, ghoutaEstateStudies, ghoutaEstateRows } from '../content/fourteenth-batch-ghouta-estates.mjs';
+import { aghabaniPlaces, aghabaniStudies } from '../content/fifteenth-batch-aghabani.mjs';
+import { silkSupplyPlaces, silkSupplyStudies } from '../content/fifteenth-batch-silk-supplies.mjs';
+import { metalworkPlaces, metalworkStudies } from '../content/fifteenth-batch-metalwork.mjs';
+import { craftSupplyKinds, craftSupplyRows } from '../content/fifteenth-batch-craft-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
@@ -99,6 +103,7 @@ const mapLayers = [
   ['families','العائلات والأعلام','العائلات والأعلام'],
   ['homes','دور دمشق وقاعاتها','الآثار والعمارة'],
   ['trade','الأسواق والحرف','الحرف والأسواق والتجارة'],
+  ['craft-supply','الحرف وسلاسل التوريد','الحرف والأسواق والتجارة'],
   ['buildings','العمارة','الآثار والعمارة'],
   ['building-history','القصور والخانات والحمّامات','الآثار والعمارة'],
   ['worship','دور العبادة','التعليم والأديان والأوقاف'],
@@ -112,6 +117,7 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
+  'craft-supply':[...aghabaniStudies,...silkSupplyStudies,...metalworkStudies].map(study=>study.id),
   'mills-gardens':[...millStudies,...orchardStudies,...millSiteStudies,...ghoutaEstateStudies].map(study=>study.id),
   'building-history':[...buildingUseStudies,...bathHistoryStudies,...bathRestorationStudies,...conservationStudies].map(study=>study.id),
   courts:[...courtNameStudies,...register56Studies].map(study=>study.id),
@@ -323,7 +329,13 @@ const waterEstateAtlas = '<details class="section" id="mills-gardens-places"><su
   [['الطواحين',[...millPlaces,...millSitePlaces]],['البساتين والأراضي',[...orchardPlaces,...ghoutaEstatePlaces]]].map(([label,items])=>'<h3>'+safe(label)+'</h3><ul>'+
     items.map(({id,title})=>'<li>'+link('atlas.html?place='+id+'&layer=mills-gardens#place-'+id,title)+'</li>').join('')+'</ul>'
   ).join('')+'<p>'+link('library.html#mill-and-orchard-registers','قارن قيود الإيراد ووحدات الحساب')+'</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const craftAtlasLink = id => 'atlas.html?place='+encodeURIComponent(id)+'&layer=craft-supply#place-'+id;
+const craftSupplyAtlas = '<details class="section" id="craft-supply-places"><summary>مواضع الحرف وسلاسل التوريد</summary>'+
+  '<p>يفتح كل رابط بطاقة موضع العمل أو التداول. ويستند تعيين مواقع الورش التاريخية إلى دقة الوصف في الشاهد.</p>'+
+  [['الأغباني',aghabaniPlaces],['الحرير والنسيج',silkSupplyPlaces],['النحاس والمعادن',metalworkPlaces]].map(([title,items])=>
+    '<h3>'+safe(title)+'</h3><ul>'+items.map(({id,title})=>'<li>'+link(craftAtlasLink(id),title)+'</li>').join('')+'</ul>'
+  ).join('')+'<p>'+link('library.html#craft-supply-register','تتبّع مراحل الخامة والعمل والتداول')+'</p></details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -622,10 +634,23 @@ const waterEstateShelf = '<section class="section" id="mill-and-orchard-register
   waterEstateRows.map(([kind,number,id,title,calculation,recorded,computed,ref])=>
     '<tr role="row" data-name-evidence-kind="'+kind+'"><th scope="row" role="rowheader">'+link(pArticle(id),title)+'</th>'+
     [safe(number),safe(calculation),safe(recorded),safe(computed),refLinks([ref])].map((value,index)=>
-      '<td role="cell"><span class="water-estate-label" aria-hidden="true">'+safe(waterEstateColumns[index+1])+'</span>'+value+'</td>'
+      '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(waterEstateColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=mills-gardens#mills-gardens-places','مواضع البساتين والطواحين في الأطلس')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+buildingPhaseShelf+waterEstateShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const craftRegisterColumns = ['الحرفة والدراسة','تاريخ الشاهد أو سياقه','المراحل أو جهات التداول','الشاهد'];
+const craftSupplyShelf = '<section class="section" id="craft-supply-register" data-name-evidence><h2>مراحل العمل والتوريد في الحرف الدمشقية</h2>'+
+  '<p>تعرض الصفوف ما سمّاه كل شاهد من أدوار ومواضع، من المواد والخيوط إلى تصنيع القطعة وبيعها أو عرضها.</p>'+
+  '<div class="toolbar" data-name-evidence-controls hidden>'+selection('craft-supply-kind','مرحلة العمل',craftSupplyKinds)+
+  '<span data-name-evidence-count role="status"></span></div>'+
+  '<div class="table-scroll" role="region" aria-label="جدول الحرف والتوريد"><table role="table"><thead role="rowgroup"><tr role="row">'+
+  craftRegisterColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
+  craftSupplyRows.map(({kind,article,title,year,stages,ref})=>
+    '<tr role="row" data-name-evidence-kind="'+kind+'"><th role="rowheader" scope="row">'+link(pArticle(article),title)+'</th>'+
+    [safe(year),'<ul>'+stages.map(({label,place})=>'<li>'+(place ? link(craftAtlasLink(place),label) : safe(label))+'</li>').join('')+'</ul>',refLinks([ref])].map((value,index)=>
+      '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(craftRegisterColumns[index+1])+'</span>'+value+'</td>'
+    ).join('')+'</tr>'
+  ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=craft-supply#craft-supply-places','مواضع الحرف وسلاسل التوريد في الأطلس')+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -657,7 +682,8 @@ function batchRow(batch){
     11:[['library.html#hillside-panorama','قارن صور الصالحية التاريخية'],['atlas.html?layer=hillside#salihiyya-hillside','مواضع الصالحية والسفح'],['atlas.html?layer=hillside#outside-walls-places','مواضع الأحياء خارج السور'],['library.html#outside-walls-documents','سجلات الدور والطرق']],
     12:[['library.html#name-evidence','قارن الأسماء والشواهد'],['atlas.html?layer=courts#court-register-places','مواضع المحاكم والعقارات'],['library.html#register-250-56','ابحث برقم القضية في سجل العدلية']],
     13:[['library.html#building-phases','قارن مراحل الإنشاء والترميم والاستعمال'],['atlas.html?layer=building-history#building-history-places','مواضع القصور والخانات والحمّامات']],
-    14:[['library.html#mill-and-orchard-registers','قارن بنود الإيراد في دفتر طابو ٤٧٤'],['atlas.html?layer=mills-gardens#mills-gardens-places','مواضع البساتين والطواحين']]
+    14:[['library.html#mill-and-orchard-registers','قارن بنود الإيراد في دفتر طابو ٤٧٤'],['atlas.html?layer=mills-gardens#mills-gardens-places','مواضع البساتين والطواحين']],
+    15:[['library.html#craft-supply-register','تتبّع مراحل العمل والتوريد'],['atlas.html?layer=craft-supply#craft-supply-places','مواضع الحرف والورش']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -708,6 +734,12 @@ assert(new Set(waterEstateRows.map(([,number])=>number)).size===waterEstateRows.
     waterEstateKinds.some(([key])=>key===kind) && number && title && calculation && recorded && computed &&
     refsOk([ref]) && by(articles,id)?.batch===14 && by(articles,id).paragraphs.some(([,refs])=>refs.includes(ref))
   ), 'Invalid mill or orchard register entry');
+assert(craftSupplyRows.every(({kind,article,title,year,stages,ref})=>{
+  const study=by(articles,article);
+  return craftSupplyKinds.some(([key])=>key===kind) && title && year && stages.length>=2 &&
+    study?.batch===15 && refsOk([ref]) && study.paragraphs.some(([,refs])=>refs.includes(ref)) &&
+    stages.every(({label,place})=>label && (!place || study.places.includes(place)));
+}), 'Invalid craft supply register entry');
 assert(new Set(register56Cases.map(([number])=>number)).size===register56Cases.length &&
   register56Cases.every(([number,kind,localities,id,refs])=>
     Number.isInteger(number) && number>=839 && number<=1208 && kind && localities &&
