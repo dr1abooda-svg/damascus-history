@@ -111,7 +111,10 @@ import { edgeCompletingSources, edgeCompletingPlaces, edgeCompletingFamilies, ed
 
 import { householdWaqfSources, householdWaqfPlaces, householdWaqfFamilies, householdWaqfStudies, householdWaqfEvents } from './twenty-second-batch-household-waqf.mjs';
 
+import { craftFamilySources, craftFamilyPlaces, craftFamilyFamilies, craftFamilyStudies, craftFamilyEvents } from './twenty-second-batch-craft-families.mjs';
+
 export const sources = {
+  ...craftFamilySources,
   ...householdWaqfSources,
   ...planningEdgeSources,
   ...edgeNeighborhoodSources,
@@ -236,6 +239,7 @@ export const eras = [
 
 export const places = [
   ...householdWaqfPlaces,
+  ...craftFamilyPlaces,
   ...coffeePlaces,
   ...performancePlaces,
   ...foodPlaces,
@@ -338,6 +342,7 @@ export const places = [
 
 export const families = [
   ...householdWaqfFamilies,
+  ...craftFamilyFamilies,
   ...edgeCompletingFamilies,
   ...performanceFamilies,
   ...foodFamilies,
@@ -583,11 +588,13 @@ export const articles = [
   ...planningEdgeStudies,
   ...edgeNeighborhoodStudies,
   ...edgeCompletingStudies,
-  ...householdWaqfStudies
+  ...householdWaqfStudies,
+  ...craftFamilyStudies
 ];
 
 export const events = [
   ...householdWaqfEvents,
+  ...craftFamilyEvents,
   ...familyPhotographyEvents,
   ...migrationAlbumEvents,
   ...photoAndOralEvents,

@@ -13,7 +13,7 @@ export const bookHistorySources = {
 export const bookHistoryPlaces = [
   {id:'rifaiya-damascus-library',title:'الخزانة الرفاعية في دمشق العثمانية',aliases:['مكتبة الرفاعية','الرفاعية الحموية','Refaiya','Rifa’iya'],description:'خزانة عائلة عمر أفندي الرفاعي الحموي. تثبت المراسلات صلتها بدمشق في القرن التاسع عشر وبيعها سنة ١٨٥٣. عنوان الخزانة التاريخي في المدينة قيد التحقيق.',refs:['rifaiyaLiebrenz','rifaiyaLeipzigProject']},
   {id:'leipzig-university-library-rifaiya',title:'مجموعة الرفاعية في مكتبة جامعة لايبزيغ',aliases:['الرفاعية في لايبزيغ','Universitätsbibliothek Leipzig Refaiya'],description:'موضع حفظ المجموعة وفهرستها بعد نقلها من دمشق عبر بيروت، ويظهر اسمها أيضًا في فهرس فولرس.',refs:['rifaiyaLeipzigProject','rifaiyaLeipzigExhibition','rifaiyaContentsWiesmuller']},
-  {id:'damascus-exhibition-city-book-fair',title:'مدينة المعارض في سجل معرض الكتاب بدمشق',aliases:['مدينة المعارض السورية','معرض دمشق الدولي للكتاب'],description:'يحددها البرنامج المنشور موقعًا لدورة معرض الكتاب التي استقبلت الجمهور في شباط ٢٠٢٦.',refs:['damascusBookFair2026Venue','nationalLibraryBookFair2026']}
+  {id:'damascus-exhibition-city-book-fair',title:'مدينة المعارض في دمشق',aliases:['مدينة المعارض السورية','معرض دمشق الدولي للكتاب'],description:'يحددها البرنامج المنشور موقعًا لدورة معرض الكتاب التي استقبلت الجمهور في شباط ٢٠٢٦.',refs:['damascusBookFair2026Venue','nationalLibraryBookFair2026']}
 ];
 
 export const bookHistoryFamilies = [

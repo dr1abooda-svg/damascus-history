@@ -65,6 +65,7 @@ import { edgeNeighborhoodStudies } from '../content/twenty-first-batch-neighborh
 import { urbanEdgeKinds, urbanEdgeRows } from '../content/twenty-first-batch-evidence-register.mjs';
 import { edgeCompletingStudies, edgeCompletingEvidence } from '../content/twenty-first-batch-edge-completion.mjs';
 import { householdWaqfStudies, householdWaqfEvidence, householdWaqfKinds, householdWaqfStatuses } from '../content/twenty-second-batch-household-waqf.mjs';
+import { craftFamilyStudies, craftFamilyEvidence, craftFamilyKinds } from '../content/twenty-second-batch-craft-families.mjs';
 import { photoEvidenceKinds, photoEvidenceRows, photoEvidenceAtlasGroups } from '../content/twentieth-batch-evidence-register.mjs';
 import { foodAndPerformanceKinds, foodAndPerformanceRows } from '../content/eighteenth-batch-evidence-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
@@ -163,7 +164,7 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  'household-waqf':householdWaqfStudies.map(study=>study.id),
+  'household-waqf':[...householdWaqfStudies,...craftFamilyStudies].map(study=>study.id),
   'urban-growth':[...planningEdgeStudies,...edgeNeighborhoodStudies,...edgeCompletingStudies].map(study=>study.id),
   'family-photography':[...familyPhotographyStudies,...migrationAlbumStudies,...photoAndOralStudies,...photoClosingStudies].map(study=>study.id),
   'tram-medicine':[...tramEvidenceStudies,...medicalSchoolStudies,...tramTraceStudies,...hospitalHistoryStudies,...hospitalServiceStudies].map(study=>study.id),
@@ -383,7 +384,9 @@ const householdWaqfAtlasLink = id=>'atlas.html?layer=household-waqf&place='+id+'
 const householdWaqfAtlasGroups = [
   ['المزة والقنوات والأسواق',['nafisa-azm-mezzeh-waqf-orchards','mezzeh','ummayad-mosque','hafiza-murahli-qanawat-household','hafiza-murahli-damascus-waqf-shops','suq-suf','qanawat']],
   ['العقيبة والقيمرية وساروجة',['uqayba-oil-khan-weaving-neighbors','al-uqayba-damascus','qaymariyya','sarouja-house-khadija-himsi-1828','souk-sarouja-damascus']],
-  ['باب توما والغوطة ومحكمة الباب',['kharij-bab-tuma-ibn-al-qamar-orchard','bab-tuma','ghouta','bab-court-nuriyya-damascus']]
+  ['باب توما والغوطة ومحكمة الباب',['kharij-bab-tuma-ibn-al-qamar-orchard','bab-tuma','ghouta','bab-court-nuriyya-damascus']],
+  ['بيوت وأعيان وقفية في القدم والبحصة والأسواق',['muradi-qadam-orchards-waqf-lease','aisha-kurdi-bahsa-waqf-house','kayyal-tanning-shop-taht-al-qalaa','suq-al-niswan-near-al-arwam']],
+  ['الحرف في المقابلات والمعارض',['shaqqaqi-loom-handicrafts-market','derki-sulaymaniyya-brocade-shop','abu-rummaneh-handmade-exhibition','damascus-exhibition-city-book-fair','dummar-craft-incubator']]
 ];
 const householdWaqfAtlas = '<details class="section" id="household-waqf-places"><summary>مواضع أوقاف النساء وعقود الحرف</summary>'+
   '<p>اتبع مواضع الأعيان في المزة والأسواق، ثم مواضع الصرف أو الإدارة التي تذكرها الحجج. بطاقات الدليل تبيّن دقة التعيين المتاحة لكل موضع.</p>'+
@@ -877,17 +880,19 @@ const urbanEdgeShelf = '<section class="section" id="urban-edge-register" data-n
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(urbanEdgeColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=urban-growth#urban-settlement-growth','خريطة لاندسات وجدول مساحات الرصد')+'</p></section>';
+const allHouseholdWaqfEvidence = [...householdWaqfEvidence,...craftFamilyEvidence];
+const allHouseholdWaqfKinds = [...householdWaqfKinds,...craftFamilyKinds];
 const householdWaqfColumns = ['الدراسة','نوع القيد','درجة الإثبات','رقم القيد أو تاريخه','صفة الأطراف','ما يثبته الشاهد','المصادر'];
-const householdWaqfKindLabels = new Map(householdWaqfKinds);
+const householdWaqfKindLabels = new Map(allHouseholdWaqfKinds);
 const householdWaqfStatusLabels = new Map(householdWaqfStatuses);
 const householdWaqfShelf = '<section class="section" id="household-waqf-register" data-name-evidence><h2>سجل النساء وأصحاب الحرف في الوقف والعقود</h2>'+
-  '<p>ابحث بالاسم أو رقم القضية، واختر نوع القيد أو درجة إثباته. تعرض الصفوف صفة الواقفة والناظرة والوارثة وصاحب الحرفة كما وردت في القراءة المنشورة.</p>'+
-  '<div class="toolbar" data-name-evidence-controls hidden>'+selection('household-waqf-kind','نوع القيد',householdWaqfKinds)+
+  '<p>ابحث بالاسم أو رقم القضية، واختر نوع القيد أو درجة إثباته. تعرض الصفوف صفة الواقفة والناظرة والوارثة وصاحب الحرفة كما وردت في قراءة الوثيقة أو المقابلة المنشورة.</p>'+
+  '<div class="toolbar" data-name-evidence-controls hidden>'+selection('household-waqf-kind','نوع القيد',allHouseholdWaqfKinds)+
   selection('evidence-confidence','درجة الإثبات',householdWaqfStatuses)+
   '<label>اسم أو رقم أو تاريخ <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
   '<div class="table-scroll" role="region" aria-label="سجل النساء وأصحاب الحرف"><table role="table"><thead role="rowgroup"><tr role="row">'+
   householdWaqfColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
-  householdWaqfEvidence.map(([kind,status,article,locator,role,detail,place,refs])=>
+  allHouseholdWaqfEvidence.map(([kind,status,article,locator,role,detail,place,refs])=>
     '<tr role="row" data-name-evidence-kind="'+kind+'" data-evidence-confidence="'+status+'"><th scope="row" role="rowheader">'+link(pArticle(article),by(articles,article).title)+'</th>'+
     [safe(householdWaqfKindLabels.get(kind)),safe(householdWaqfStatusLabels.get(status)),'<bdi>'+safe(locator)+'</bdi>',safe(role),
       safe(detail)+' '+link(householdWaqfAtlasLink(place),'الموضع في الأطلس'),refLinks(refs)].map((value,index)=>
@@ -1033,7 +1038,7 @@ assert(new Set(register56Cases.map(([number])=>number)).size===register56Cases.l
     Number.isInteger(number) && number>=839 && number<=1208 && kind && localities &&
     register56Studies.some(study=>study.id===id) && refsOk(refs)), 'Invalid case in the register 56 index');
 assert(hillsideViewPlates.length===3 && hillsideViewPlates.every(photo=>refsOk([photo.ref])) && hillsideViewControls.length===7 && hillsideViewControls.every(([,x,y,u,v])=>[x,u].every(c=>Number.isInteger(c)&&c>=0&&c<hillsideRegistration.width) && [y,v].every(c=>Number.isInteger(c)&&c>=0&&c<hillsideRegistration.height)),'Invalid records in the hillside photo comparison');
-assert(householdWaqfEvidence.length===layerMembership['household-waqf'].length && new Set(householdWaqfEvidence.map(([, ,id])=>id)).size===householdWaqfEvidence.length && householdWaqfEvidence.every(([kind,status,id,locator,role,detail,place,refs])=>{
+assert(allHouseholdWaqfEvidence.length===layerMembership['household-waqf'].length && new Set(allHouseholdWaqfEvidence.map(([, ,id])=>id)).size===allHouseholdWaqfEvidence.length && allHouseholdWaqfEvidence.every(([kind,status,id,locator,role,detail,place,refs])=>{
   const study=by(articles,id);
   return householdWaqfKindLabels.has(kind) && householdWaqfStatusLabels.has(status) && study?.batch===22 && locator && role && detail && study.places.includes(place) && refsOk(refs) && refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
 }),'Invalid household waqf evidence');
