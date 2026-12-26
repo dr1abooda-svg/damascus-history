@@ -25,8 +25,9 @@ export const performancePlaces = [
 ];
 
 export const performanceFamilies = [
-  {id:'rashid-shadi-hallaq-nawfara-shadow-play',title:'رشيد وشادي الحلاق في الحكواتي وخيال الظل',aliases:['رشيد الحلاق','أبو شادي','شادي الحلاق','شادي حلاق','Rashid al-Hallaq','Shadi Hallaq'],summary:'يوثق الملف رواية شادي عن أبيه رشيد، وورود اسم شادي بوصفه مخايلًا في ملف الترشيح السوري.',places:[nawfara,'damascus'],articles:['rashid-hallaq-nawfara-revival-1990','shadi-hallaq-shadow-workshops-2014-2017'],claims:[
-    ['أبوة مصرّح بها في الشهادة المنشورة','سمّى التقرير شادي ابن رشيد الحلاق قبل إيراد شهادته. وتثبت مقابلة رشيد ونعيه دوره في إحياء مجلس الحكواتي.', ['rashidShadiHallaqInterview','hallaqAlBayan2008','rashidHallaqObituary']],
+  {id:'rashid-shadi-hallaq-nawfara-shadow-play',title:'رشيد وشادي الحلاق في الحكواتي وخيال الظل',aliases:['رشيد الحلاق','أبو شادي','شادي الحلاق','شادي حلاق','Rashid al-Hallaq','Rashid Saeed al-Hallaq','رشيد سعيد الحلاق','Shadi Hallaq'],summary:'يوثق الملف رواية شادي عن أبيه رشيد، وورود اسم شادي بوصفه مخايلًا في ملف الترشيح السوري.',places:[nawfara,'damascus'],articles:['rashid-hallaq-nawfara-revival-1990','shadi-hallaq-shadow-workshops-2014-2017'],claims:[
+    ['أبوّة مصرّح بها في المقابلات','يسمّي خبر أسوشيتد برس شادي ابن رشيد الحلاق، ويتحدث شادي مباشرة عن عمله مع أبيه في العصرونية قبل التخصص في خيال الظل. وتضبط الهيئة العامة السورية للكتاب اسم الأب بصيغة رشيد سعيد الحلاق.', ['hallaqRashidSyriaAP2014','hallaqShadiShadowInterview2018','hallaqRashidSaeedSyrianBook']],
+    ['صلة بتراث سيرة بيبرس','يذكر المعهد الفرنسي تعاون رشيد الحلاق مع محققي سيرة بيبرس لتوضيح جانبها الشفوي، ويقدم الجزء الثاني عشر بإهداء يخلد ذكراه. وتختلف التغطيات في تعيين مسقط رأسه بين دمشق والغوطة.', ['hallaqRashidBaybarsIfpo','hallaqRashidSyriaAP2014','hallaqRashidSaeedSyrianBook']],
     ['دور شادي مؤيد بوثيقة الترشيح','يذكر خطاب تنسيق ورش خيال الظل اسم شادي حلاق بوصفه مخايلًا. ويثبت مجموع الشاهدين نشاط الأب والابن في صورتين من فنون السرد.', ['unescoShadowConsent','rashidShadiHallaqInterview']]
   ]},
   {id:'al-rabbat-nawfara-cafe-public-testimony',title:'أسرة الرباط في روايات مقهى النوفرة',aliases:['الرباط','محمد يامن الرباط','آل الرباط','al-Rabbat'],summary:'يربط الملف شهادة ابن صاحب المقهى بنشاط الأسرة في حفظ مجلسه، ضمن ما سمّته الصحافة.',places:[nawfara],articles:['al-rabbat-nawfara-cafe-stewardship-2026'],claims:[
