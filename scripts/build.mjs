@@ -74,6 +74,9 @@ import { waterChangeStudies, waterChangeEvidence, waterChangeKinds, waterChangeS
 import { priorityFamilyGroups, priorityFamilyRelations } from '../content/priority-damascus-families.mjs';
 import { surfaceWaterStudies, surfaceWaterEvidence, surfaceWaterLayers, surfaceWaterWindows, surfaceAtlas } from '../content/twenty-fourth-batch-surface-water.mjs';
 
+import { outsideTradeStudies, outsideTradeEvidence, outsideTradeKinds, outsideTradeScopes, outsideTradePaths, outsideTradeGrain1910, outsideTradeFamilyLinks } from '../content/twenty-fifth-batch-outside-trade.mjs';
+
+const archiveFamilyRelations=[...priorityFamilyRelations,...outsideTradeFamilyLinks];
 const fullWaterChangeEvidence = [...waterChangeEvidence,...surfaceWaterEvidence];
 const changedLandmarkEvidence = [...vanishedLandmarkEvidence,...landmarkTransferEvidence];
 const changedLandmarkCoordinates = {...vanishedLandmarkCoordinates,...landmarkTransferCoordinates};
@@ -138,18 +141,20 @@ for (const a of articles) {
   const featuredPhoto=[...photoMemoryGallery,...changedLandmarkPhotos,...waterChangePhotos].find(photo=>photo.article===a.id);
   const rechargeLink=[modelRecharge.monthlyStudy,modelRecharge.annualStudy].includes(a.id)?'<p>'+link('../library.html#groundwater-recharge-series','قارن القيم في الجدولين')+'</p>':'';
   const waterMapLink=a.batch===24&&a.paragraphs.some(([,refs])=>refs.some(ref=>ref.startsWith('jrcDamascus')))?'<p>'+link('../atlas.html#surface-water-atlas','خرائط رصد المياه السطحية')+'</p>':'';
+  const grainTableLink=a.id===outsideTradeGrain1910.article?'<p>'+link('../library.html#grain-estimates-1910','قارن تقديرات الحبوب في الجدول')+'</p>':'';
   const assoc = (label,items,find,href)=>items?.length?'<h3>'+label+'</h3><ul>'+items.map(id=>'<li>'+link('../'+href(id),find(id).title)+'</li>').join('')+'</ul>':'';
-  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'')+rechargeLink+waterMapLink+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
+  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'') +rechargeLink+waterMapLink+grainTableLink+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
 }
 
+const familyGuideGroups=[...priorityFamilyGroups,['التجارة وملفات الأسماء في مجلس الغرفة',['salim-badr-ratib-shallah-damascus','iqbal-amin-tinawi-sarouja-household','muhammad-said-hunaydi-chamber-1935','muhammad-said-zaim-chamber-1935']]];
 const priorityFamilyGuide = '<section class="section" id="damascus-family-profiles"><h2>ملفات الأسر الدمشقية</h2>'+
   '<p>ابدأ بفرعي ذو الغنى وسعيد الإيتوني. تصل كل بطاقة إلى الدراسات والمصادر، وتبين طبيعة الصلة بالأسر الأخرى حين يسميها الشاهد.</p>'+
-  '<div class="channels">'+priorityFamilyGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
+  '<div class="channels">'+familyGuideGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
     '<li>'+link(pFamily(id),by(families,id).title)+'</li>').join('')+'</ul></section>').join('')+'</div></section>';
 page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p>'+priorityFamilyGuide+'<p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+' · '+link('library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
 
 for(const f of families) {
-  const relations=priorityFamilyRelations.filter(([first,second])=>first===f.id||second===f.id);
+  const relations=archiveFamilyRelations.filter(([first,second])=>first===f.id||second===f.id);
   const relationSection=relations.length?'<section><h2>الأسر المرتبطة بحسب الشواهد</h2><ul>'+relations.map(([first,second,detail,refs])=>{
     const related=by(families,first===f.id?second:first);
     return '<li>'+link('../'+pFamily(related.id),related.title)+paragraph(detail)+'<p>'+refLinks(refs,'../')+'</p></li>';
@@ -186,12 +191,14 @@ const mapLayers = [
   ['household-waqf','أوقاف النساء وعقود الحرف','العائلات والأعلام'],
   ['changed-landmarks','المعالم المتغيرة والمفقودة','الآثار والعمارة'],
   ['water-change','المياه وتغيّر البيئة','المياه والغوطة والبيئة'],
+  ['outside-trade','التجارة خارج دمشق','الحرف والأسواق والتجارة'],
   ['urban-growth','امتداد العمران بحسب لاندسات','الأحياء والعمران'],
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
   'changed-landmarks':[...vanishedLandmarkStudies,...landmarkTransferStudies].map(study=>study.id),
   'water-change':[...waterChangeStudies,...surfaceWaterStudies].map(study=>study.id),
+  'outside-trade':outsideTradeStudies.map(study=>study.id),
   'household-waqf':[...householdWaqfStudies,...craftFamilyStudies].map(study=>study.id),
   'urban-growth':[...planningEdgeStudies,...edgeNeighborhoodStudies,...edgeCompletingStudies].map(study=>study.id),
   'family-photography':[...familyPhotographyStudies,...migrationAlbumStudies,...photoAndOralStudies,...photoClosingStudies].map(study=>study.id),
@@ -584,7 +591,16 @@ const surfaceAtlasGuide='<details class="section" id="surface-water-atlas" data-
   }).join('')+
   '<p>حُسبت المساحة من أبعاد خلايا <bdi>0.00025°</bdi> على سطح الأرض حسب خط العرض، وتعرض الجداول أعداد الخلايا ومساحات الفئات في كل نافذة. مصدر البيانات EC JRC/Google، تحت '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+
   '، وقصّها ولونها أرشيف دمشق. '+refLinks(['jrcSurfaceWaterAccess','jrcSurfaceWaterRelease'])+'</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+vanishedAtlasGuide+waterChangeAtlasGuide+surfaceAtlasGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const outsideTradeAtlasLink=id=>'atlas.html?layer=outside-trade&place='+id+'#place-'+id;
+const outsideTradeAtlasPaths='<section class="section" id="outside-trade-atlas"><h2>طرق التجارة بين دمشق ومدن الشام</h2>'+
+  '<p>تبيّن المسارات ترتيب المواضع التي يذكرها الشاهد. اضغط على الموضع لقراءة بطاقته، أو افتح الدراسة لمعرفة زمن الرحلة ومسار السلع.</p>'+
+  '<div class="trade-paths">'+outsideTradePaths.map(([id,title,description,stops,study,refs])=>
+    '<figure id="trade-path-'+safe(id)+'"><figcaption><h3>'+safe(title)+'</h3><p>'+safe(description)+'</p></figcaption>'+
+    '<ol class="trade-stops">'+stops.map(place=>'<li>'+link(outsideTradeAtlasLink(place),by(places,place).title)+'</li>').join('')+'</ol>'+
+    '<p>'+link(pArticle(study),'قراءة المسار')+' · '+refLinks(refs)+'</p></figure>'
+  ).join('')+'</div><p>تتبع الأسهم ترتيب المواضع في الشاهد، وتُعطى المسافات من مصدرها حين تتوفر. '+
+  link('library.html#outside-trade-register','سجل التجارة')+' · '+link(sources.aleppoArchiveCaravanLink[1],'قافلة حلب في أرشيف حلب')+'</p></section>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+vanishedAtlasGuide+waterChangeAtlasGuide+surfaceAtlasGuide+outsideTradeAtlasPaths+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -1068,7 +1084,32 @@ const waterChangePhotoGallery = '<section class="section" id="water-change-photo
     '<figcaption><strong>'+safe(label)+'</strong><br>'+safe(artist)+' · '+link(licenseUrl,license)+' · '+link(sources[ref][1],'بطاقة المصدر')+
     '<br>'+link(pArticle(article),'الدراسة')+' · '+link(waterChangeAtlasLink(place),'الموضع في الأطلس')+'</figcaption></figure>'
   ).join('')+'</div></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+familyPhotoGallery+urbanEdgeShelf+householdWaqfShelf+vanishedRegister+vanishedPhotoGallery+waterChangeRegister+rechargeSeries+waterChangePhotoGallery+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const outsideTradeKindLabels=new Map(outsideTradeKinds);
+const outsideTradeScopeLabels=new Map(outsideTradeScopes);
+const outsideTradeColumns=['الدراسة','نوع الشاهد','النطاق','مرجع أو تاريخ','موضوع الشاهد','المصادر'];
+const outsideTradeRegister='<section class="section" id="outside-trade-register" data-name-evidence><h2>سجل التجارة خارج دمشق</h2>'+
+  '<p>ابحث باسم تاجر أو سوق أو تاريخ، ثم اختر نوع الشاهد أو نطاقه. توضح بطاقات المصادر طريق الوصول إلى الشواهد وما نُقل منها.</p>'+
+  '<div class="toolbar" data-name-evidence-controls hidden>'+selection('outside-trade-kind','نوع الشاهد',outsideTradeKinds)+
+  selection('building-stage','النطاق',outsideTradeScopes)+
+  '<label>اسم أو رقم أو تاريخ <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
+  '<div class="table-scroll" role="region" aria-label="سجل التجارة خارج دمشق"><table role="table"><thead role="rowgroup"><tr role="row">'+
+  outsideTradeColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
+  outsideTradeEvidence.map(([kind,scope,id,locator,summary,place,refs])=>
+    '<tr role="row" data-name-evidence-kind="'+kind+'" data-building-stage="'+scope+'"><th scope="row" role="rowheader">'+link(pArticle(id),by(articles,id).title)+'</th>'+
+    [safe(outsideTradeKindLabels.get(kind)),safe(outsideTradeScopeLabels.get(scope)),'<bdi>'+safe(locator)+'</bdi>',
+      safe(summary)+' '+link(outsideTradeAtlasLink(place),'الموضع في الأطلس'),refLinks(refs)].map((value,index)=>
+      '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(outsideTradeColumns[index+1])+'</span>'+value+'</td>'
+    ).join('')+'</tr>'
+  ).join('')+'</tbody></table></div><p>'+link('atlas.html#outside-trade-atlas','مسارات التجارة في الأطلس')+'</p></section>';
+const outsideTradeGrainTable='<section class="section" id="grain-estimates-1910"><h2>تقديرات الحبوب في تقرير ويكلي حول سنة ١٩١٠</h2>'+
+  '<p>يعرض الجدول أربع مناطق كما نقلها رجا أبو حسن من تقديرات ويكلي. الوحدة البوشل والمحصول سنوي تقريبي، وصفّ جنوب دمشق يخص عشر قرى.</p>'+
+  '<div class="table-scroll" role="region" tabindex="0" aria-label="مقارنة تقديرات المحصول"><table><thead><tr><th scope="col">المنطقة</th>'+
+  '<th scope="col">القمح</th><th scope="col">الشعير</th><th scope="col">حبوب أخرى</th></tr></thead><tbody>'+
+  outsideTradeGrain1910.rows.map(([area,...values])=>'<tr><th scope="row">'+safe(area)+'</th>'+
+    values.map(n=>'<td><bdi>'+n.toLocaleString('ar-SY')+'</bdi></td>').join('')+'</tr>'
+  ).join('')+'</tbody></table></div><p>'+link(pArticle(outsideTradeGrain1910.article),'قراءة الجدول ونطاقه')+' · '+
+  refLinks(outsideTradeGrain1910.refs)+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+familyPhotoGallery+urbanEdgeShelf+householdWaqfShelf+vanishedRegister+vanishedPhotoGallery+waterChangeRegister+rechargeSeries+waterChangePhotoGallery+outsideTradeRegister+outsideTradeGrainTable+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -1111,6 +1152,7 @@ function batchRow(batch){
     22:[['library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود'],['atlas.html?layer=household-waqf#household-waqf-places','مواضع الأوقاف والعقود']],
     23:[['library.html#changed-landmark-register','سجل المعالم المتغيرة والمفقودة'],['atlas.html?layer=changed-landmarks#changed-landmark-places','دليل مواضع المعالم'],['library.html#changed-landmark-photos','الصور المؤرّخة']],
     24:[['library.html#water-change-register','سجل المياه وتغيّر البيئة'],['atlas.html?layer=water-change#water-change-places','دليل مواضع المياه'],['library.html#groundwater-recharge-series','جدولا التغذية الجوفية'],['atlas.html#surface-water-atlas','خرائط المياه السطحية']],
+    25:[['library.html#outside-trade-register','سجل التجارة خارج دمشق'],['atlas.html#outside-trade-atlas','مسارات القوافل والشحن'],['library.html#grain-estimates-1910','تقديرات الحبوب سنة ١٩١٠']],
     30:[['families.html#damascus-family-profiles','ملفات الأسر الدمشقية وروابطها']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
@@ -1214,6 +1256,20 @@ assert(changedLandmarkEvidence.length===layerMembership['changed-landmarks'].len
   const study=by(articles,id);
   return vanishedKindLabels.has(kind) && vanishedStatusLabels.has(status) && study?.batch===23 && locator && detail && study.places.includes(place) && refsOk(refs) && refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
 }),'Invalid changed landmark evidence');
+assert(outsideTradeEvidence.length===layerMembership['outside-trade'].length &&
+  new Set(outsideTradeEvidence.map(([, ,id])=>id)).size===outsideTradeEvidence.length &&
+  outsideTradeEvidence.every(([kind,scope,id,locator,summary,place,refs])=>{
+    const study=by(articles,id);
+    return outsideTradeKindLabels.has(kind) && outsideTradeScopeLabels.has(scope) && study?.batch===25 &&
+      locator && summary && study.places.includes(place) && refsOk(refs) &&
+      refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
+  }),'Invalid outside trade evidence');
+assert(new Set(outsideTradePaths.map(([id])=>id)).size===outsideTradePaths.length &&
+  outsideTradePaths.every(([id,title,description,stops,study,refs])=>id && title && description && stops.length>=2 &&
+    new Set(stops).size===stops.length && stops.every(place=>by(places,place) && by(articles,study)?.places.includes(place)) &&
+    refsOk(refs) && by(articles,study)?.batch===25),'Invalid outside trade route');
+assert(outsideTradeGrain1910.rows.every(([area,...values])=>area && values.length===3 && values.every(n=>Number.isInteger(n) && n>=0)) &&
+  by(articles,outsideTradeGrain1910.article)?.batch===25 && refsOk(outsideTradeGrain1910.refs),'Invalid 1910 grain estimates');
 assert(fullWaterChangeEvidence.length===layerMembership['water-change'].length &&
   new Set(fullWaterChangeEvidence.map(([, ,id])=>id)).size===fullWaterChangeEvidence.length &&
   fullWaterChangeEvidence.every(([kind,scope,id,locator,summary,place,refs])=>{
@@ -1264,7 +1320,7 @@ assert(settlementYears.years.length===31 && settlementYears.years.every((year,i)
   ),'Invalid settlement grid values');
 assert(new Set(settlementRegister.map(({place})=>place)).size===settlementRegister.length && settlementRegister.every(({place,number,study,ref})=>by(places,place)?.refs.includes(ref) && Number.isInteger(number) && number>0 && by(articles,study)?.places.includes(place) && refsOk([ref])),'Invalid entry in the settlement register');
 assert(populationComparisons.every(({study,unit,values})=>by(articles,study)?.batch===10 && unit && values.length>=2 && values.every(([year,n,ref])=>Number.isInteger(year) && Number.isInteger(n) && n>0 && refsOk([ref]))),'Invalid entry in the population index');
-assert(priorityFamilyRelations.every(([first,second,detail,refs])=>first!==second && by(families,first) && by(families,second) && detail && refsOk(refs)),'Invalid family relationship');
+assert(archiveFamilyRelations.every(([first,second,detail,refs])=>first!==second && by(families,first) && by(families,second) && detail && refsOk(refs)),'Invalid family relationship');
 for(const a of articles) {
  assert(a.summary && a.paragraphs.length>=3 && a.paragraphs.every(([t,rs])=>t && refsOk(rs)),a.id+' lacks evidence or a summary');
  assert(known.has(a.era) && plan.subjects.some(([s])=>s===a.axis) && plan.batches.some(b=>b.id===a.batch),a.id+' has invalid classification');

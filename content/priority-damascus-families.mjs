@@ -82,7 +82,8 @@ export const priorityFamilyStudies=[
 export const priorityFamilyProfiles=[
   {id:zul,title:'آل ذو الغنى في الميدان الدمشقي',aliases:['ذو الغنى','ذوالغنى','ذي الغنى','ذو الغنا','آل ذو الغنى','Zoulghina','Dhū al-Ghanī','محمد علي ذو الغنى','محمد بن سليمان ذو الغنى','أمينة ذو الغنى','عائشة ذو الغنى','قشاط'],
     summary:'دليل لبيوت من الأسرة في الميدان، يربط تجارة الحبوب وحرفة التريكو والتعليم بروايات الأسرة ووثائقها المصورة.',
-    places:[midan,jazmatiyya,'al-asruniyeh'],articles:priorityFamilyStudies.filter(study=>study.families.includes(zul)).map(study=>study.id),claims:[
+    places:[midan,jazmatiyya,'al-asruniyeh','busra-dhul-ghina-grain-market','musayfira-dhul-ghina-grain-shop','khirbet-ghazaleh-dhul-ghina-market'],
+    articles:[...priorityFamilyStudies.filter(study=>study.families.includes(zul)).map(study=>study.id),'dhul-ghina-busra-and-musayfira-two-grain-shops','dhul-ghina-khirbet-ghazaleh-grain-corridor'],claims:[
       ['رواية عائلية بأسماء الأطراف','تذكر التراجم محمد علي بن حسن، ومحمد بن عبد الرحمن، ومحمد بن سليمان، وتعين أدوارهم في التجارة والحرفة والتعليم.',['dhulGhinaAliFamilyBio','dhulGhinaTextileFamilyBio','dhulGhinaSulaymanBio']],
       ['صورة مؤرخة بحسب صاحب المجموعة','ترجع بطاقة الصورة إلى ٢٥ كانون الثاني ١٩٤٢، ويسمي صاحبها محمد علي بن حسن في وسط المجموعة.',['dhulGhinaMidan1942Photo','dhulGhinaAliFamilyBio']],
       ['قرابة وردت في ترجمة عائلية','يذكر الحفيد حسيبة بنت أحمد ذو الغنى قشّاط أمًّا لمحمد علي، وتذكره الترجمة زوجًا لفاطمة الحموي. ويعين نص آخر أمينة ابنته زوجةً لمحمد بن سليمان.',['dhulGhinaAliFamilyBio','dhulGhinaSulaymanBio']]
