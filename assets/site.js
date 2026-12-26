@@ -146,6 +146,8 @@
     if(courtInfo && (params.get('layer')==='courts'||location.hash==='#court-register-places'))courtInfo.open=true;
     const buildingInfo=document.getElementById('building-history-places');
     if(buildingInfo && (params.get('layer')==='building-history'||location.hash==='#building-history-places'))buildingInfo.open=true;
+    const waterEstateInfo=document.querySelector('#mills-gardens-places');
+    if(waterEstateInfo && (params.get('layer')==='mills-gardens'||location.hash==='#mills-gardens-places'))waterEstateInfo.open=true;
     const populationInfo=document.getElementById('population-places');
     if(populationInfo && (params.get('layer')==='population'||location.hash==='#population-places'))populationInfo.open=true;
     const schoolInfo=document.getElementById('salihiyya-schools');
@@ -254,7 +256,7 @@
     });
     controls.hidden=false;
   }
-  for(const evidence of document.querySelectorAll('[data-name-evidence],[data-building-phases]')){
+  for(const evidence of document.querySelectorAll('[data-name-evidence],[data-building-phases],[data-water-estates]')){
     const controls=evidence.querySelector('[data-name-evidence-controls]');
     const select=controls.querySelector('select');
     const stage=controls.querySelector('[name="building-stage"]');
