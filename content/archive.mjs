@@ -32,7 +32,14 @@ import { provincialPressSources, provincialPressStudies, provincialPressEvents }
 import { comparativeDirectorySources, comparativeDirectoryPlaces, comparativeDirectoryStudies, comparativeDirectoryEvents } from './seventh-batch-directory-comparison.mjs';
 import { capitalTransitionSources, capitalTransitionPlaces, capitalTransitionFamilies, capitalTransitionStudies, capitalTransitionEvents } from './seventh-batch-capital-transitions.mjs';
 
+import { receptionRoomSources, receptionRoomPlaces, receptionRoomStudies, receptionRoomEvents } from './eighth-batch-reception-rooms.mjs';
+import { roomCollectionSources, roomCollectionPlaces, roomCollectionStudies, roomCollectionEvents } from './eighth-batch-room-collections.mjs';
+import { domesticCraftSources, domesticCraftPlaces, domesticCraftStudies, domesticCraftFamilies, domesticCraftEvents } from './eighth-batch-domestic-craft.mjs';
+
 export const sources = {
+  ...receptionRoomSources,
+  ...roomCollectionSources,
+  ...domesticCraftSources,
   ...expandedSources,
   ...completionSources,
   ...secondSources,
@@ -119,6 +126,9 @@ export const places = [
   ...provincialRuralPlaces,
   ...comparativeDirectoryPlaces,
   ...capitalTransitionPlaces,
+  ...receptionRoomPlaces,
+  ...roomCollectionPlaces,
+  ...domesticCraftPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -149,7 +159,8 @@ export const families = [
   ...bookHistoryFamilies,
   ...provincialDirectoryFamilies,
   ...capitalTransitionFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316'],claims:[
+  ...domesticCraftFamilies,
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316'],claims:[
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
@@ -168,7 +179,7 @@ const article = (id,title,era,axis,summary,places,paragraphs,extra={}) =>
   ({id,title,era,axis,summary,places,paragraphs,batch:1,...extra});
 
 export const articles = [
-  article('azm-palace','قصر العظم بين دار الحكم ومتحف التقاليد','ottoman','الآثار والعمارة','يربط القصر تاريخ العمارة المنزلية بذاكرة الأسرة وتوثيق الترميم بعد ١٩٢٥. نقرأ تواريخ البناء والتحول في مواضعها المختلفة.',['bazuriyya','old-city'],[
+  article('azm-palace','قصر العظم بين دار الحكم ومتحف التقاليد','ottoman','الآثار والعمارة','يربط القصر تاريخ العمارة المنزلية بذاكرة الأسرة وتوثيق الترميم بعد ١٩٢٥. نقرأ تواريخ البناء والتحول في مواضعها المختلفة.',['azm-palace-damascus','bazuriyya','old-city'],[
     ['يضع وصف آرك نت القصر قرب البزورية وجنوب الجامع الأموي، ويربط إنشاءه بأسعد باشا العظم. يورد الوصف ١٧٥٠، فيما يظهر في حقل الأحداث ١٧٤٩ / ١١٦٣هـ. يظل تعيين بداية العمل وتاريخ اكتماله بحاجة إلى شاهد أكثر تحديدًا.', ['azm']],
     ['تتوزع مساحات القصر بين استقبال الضيوف والحياة المنزلية والخدمة. تساعد هذه الوظائف في قراءة علاقة الأفنية والغرف، ويحدد الملف المعماري مواضع المرافق على مستوى جناح المبنى.', ['azm']],
     ['تضرّر المبنى سنة ١٩٢٥، ثم صار متحفًا للتقاليد الشعبية سنة ١٩٥٤. استعان المرممون بمخططات وأوصاف نقلها أفراد الأسرة. تكشف وثائق الإصلاح نفسها طبقة من تاريخ الدار تختلف عن تاريخ إنشائها.', ['restoration']]
@@ -267,7 +278,10 @@ export const articles = [
   ...provincialRuralStudies,
   ...provincialPressStudies,
   ...comparativeDirectoryStudies,
-  ...capitalTransitionStudies
+  ...capitalTransitionStudies,
+  ...receptionRoomStudies,
+  ...roomCollectionStudies,
+  ...domesticCraftStudies
 ];
 
 export const events = [
@@ -302,5 +316,8 @@ export const events = [
   ...provincialDirectoryEvents,
   ...provincialPressEvents,
   ...comparativeDirectoryEvents,
-  ...capitalTransitionEvents
+  ...capitalTransitionEvents,
+  ...receptionRoomEvents,
+  ...roomCollectionEvents,
+  ...domesticCraftEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);

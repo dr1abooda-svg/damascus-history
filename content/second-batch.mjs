@@ -21,8 +21,8 @@ export const secondPlaces = [
   {id:'bayt-shamiyya',title:'بيت الشامية',description:'دار تاريخية قرب باب توما، موثقة في سجل معماري ولقطة من أرشيف التراث السوري.',refs:['shamiyya','shamPhoto']},
   {id:'bayt-quwatli',title:'بيت القوتلي',description:'دار تاريخية في المدينة القديمة دخلت مع بيتَي السباعي ونظام ضمن ملف تأهيل مبانٍ قائمة.',refs:['sibaiWorks','nizamWorks']},
   {id:'bayt-sibai',title:'بيت السباعي',description:'دار ذات فناء في دمشق القديمة، وفي ملف ترميمها تاريخ لإعادة البناء والملكية العامة.',refs:['sibaiWorks']},
-  {id:'bayt-nizam',title:'بيت نظام',description:'دار في المدينة القديمة، تتاح بطاقة موضعها ووصف مشروع تأهيلها.',refs:['nizamSite','nizamWorks']},
-  {id:'bayt-aqqad',title:'بيت العقاد',description:'دار تاريخية أعاد المعهد الدنماركي استخدامها، وورد فيها شاهد أثري مرجعه دراسة ترميم المبنى.',refs:['aqqad','aqqadInstitute']},
+  {id:'bayt-nizam',title:'بيت نظام',description:'دار في المدينة القديمة، تتاح بطاقة موضعها ووصف مشروع تأهيلها.',refs:['nizamSite','nizamWorks','nizamHouseCoordinate']},
+  {id:'bayt-aqqad',title:'بيت العقاد',description:'دار تاريخية أعاد المعهد الدنماركي استخدامها، وورد فيها شاهد أثري مرجعه دراسة ترميم المبنى.',refs:['aqqad','aqqadInstitute','aqqadHouseCoordinate']},
   {id:'suq-midhat',title:'سوق مدحت باشا',description:'قسم من محور الشارع المستقيم ترد تسميته في وصف خان سليمان باشا. تعيّن العلامة نقطة في الممر الحديث.',refs:['khanSulayman','oldplan','midhatMarketCoordinate']},
   {id:'bab-faradis',title:'باب الفراديس',description:'تستعمل بطاقة المجاهدية اسم الباب عند تحديد موضع المدرسة في سوق الحرير. تشير العلامة إلى موضع البوابة الحديثة.',refs:['mujahid','faradisCoordinate']},
   {id:'madira',title:'مديرا',description:'موضع من الغوطة ورد في قيد بيع حصص وصفه باحث في سجلات محكمة دمشق.',refs:['rayyis']}
@@ -40,7 +40,8 @@ export const secondFamilies = [
     ['موثّق بطريق النقل','تذكر أطروحة أوزلم هاستورك بهيّة بنت عبد الله المرادي زوجةً لأحمد عزت وأمًّا لأبنائه سنية وعبد الرحمن ورفيق ومحمد علي. ويحيل عرض الوقف إلى أملاك في دمشق ودوما ومواضع أخرى.', ['abidThesis','abidWaqf']],
     ['مرجّح','رجّح محررو دوما تعيين مصطفى يمني في قيد أملاك يُعرّف الرجل بمنصبه واليًا على الموصل، وذكروا الحاجة إلى ورقة القيد للتحقق من الاسم الكامل.', ['abidDouma']]
   ]},
-  {id:'quwatli-household',title:'آل القوتلي في سجل البيت ومجلس الولاية',aliases:['القوتلي','بيت القوتلي','شكري القوتلي','Quwatli'],summary:'يربط ملف مشروع إعادة تأهيل الدور بيت القوتلي باسم إحدى العائلات الدمشقية التاريخية.',places:['bayt-quwatli','old-city','syria-vilayet-seat-damascus'],articles:['quwatli-house-phases','vilayet-council-members-1316','damascus-may-1945-letter-and-casualty-estimates'],claims:[
+  {id:'quwatli-household',title:'آل القوتلي في سجل البيت ومجلس الولاية',aliases:['القوتلي','بيت القوتلي','شكري القوتلي','Quwatli'],summary:'يربط ملف مشروع إعادة تأهيل الدور بيت القوتلي باسم إحدى العائلات الدمشقية التاريخية.',places:['bayt-quwatli','old-city','syria-vilayet-seat-damascus','shangri-la-syrian-room','nyu-quwatli-room-panels'],articles:['quwatli-house-phases','vilayet-council-members-1316','damascus-may-1945-letter-and-casualty-estimates','damascus-panels-shipped-1934-two-assemblies','shangri-syrian-room-quwatli-attribution'],claims:[
+    ['رواية منقولة في فهرس الاقتناء','يذكر فهرس شانغري لا على سبيل الرواية أن بعض ألواح القاعة السورية جاءت من دار للقوتلي. ويميز سجل شحنة سنة ١٩٣٤ في نيويورك مجموعة أخرى مسماة على حدة.', ['shangriSyrianRoom','metRoomSales']],
     ['موثّق في مراسلة معاصرة','تربط برقية ٣١ أيار ١٩٤٥ رسالة رسمية عن أضرار دمشق بشكري القوتلي رئيسًا لسورية. يحفظ الملف هذه الصلة السياسية مستقلة عن توثيق ملكية الدار.', ['frusDamascusAddress1945']],
     ['موثّق في السالنامة','تسجل طبعة ١٣١٦هـ محمد مراد أفندي قوتلي زاده عضوًا منتخبًا في مجلس الولاية، وتسميه في رئاسة هيئة عند المجلس. وتحتاج صلته بملكية الدار المذكورة إلى حجة خاصة بالعقار.', ['annual1316ProvincialCouncil']],
     ['موثّق في سجل المشروع','يذكر ملف التأهيل اسم بيت القوتلي وتاريخ بنائه سنة ١٨٦٨ ويضعه مع ثلاثة مبانٍ تاريخية كانت في ملكية أسر دمشقية قبل انتقالها إلى الملكية العامة.', ['sibaiWorks','nizamWorks']],

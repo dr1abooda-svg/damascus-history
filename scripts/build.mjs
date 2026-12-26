@@ -6,6 +6,8 @@ import { gateCoordinates } from '../content/third-batch-walls.mjs';
 import { baradaWayIds, riverBranches } from '../content/fourth-batch-rivers.mjs';
 import { cityWaterCoordinates } from '../content/fourth-batch-city-water.mjs';
 import { marketCoordinates, marketWalkways } from '../content/fifth-batch-markets.mjs';
+import { domesticHouseCoordinates } from '../content/eighth-batch-domestic-craft.mjs';
+import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
 import { changedProvincialHours, comparativeLocalHours } from '../content/seventh-batch-directory-comparison.mjs';
@@ -75,7 +77,8 @@ const mapLayers = [
   ['neighborhoods','الأحياء والحارات','الأحياء والعمران'],
   ['walls','الأسوار والأبواب','الآثار والعمارة'],
   ['water','بردى والغوطة','المياه والغوطة والبيئة'],
-  ['families','العائلات والبيوت','العائلات والأعلام'],
+  ['families','العائلات والأعلام','العائلات والأعلام'],
+  ['homes','دور دمشق وقاعاتها','الآثار والعمارة'],
   ['trade','الأسواق والحرف','الحرف والأسواق والتجارة'],
   ['buildings','العمارة','الآثار والعمارة'],
   ['worship','دور العبادة','التعليم والأديان والأوقاف'],
@@ -86,6 +89,7 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
+  homes:['azm-palace','damascus-room','anbar-house','roman-walls-farhi','farhi-family-damascus','quwatli-house-phases','sibai-repair-after-earthquake','nizam-house-adaptation','aqqad-conservation-work','aqqad-roman-theatre','azm-palace-reused-materials'],
   walls:['east-gate','damascus-citadel','salam-gate-matson','st-paul-wall-memory','damascus-wall-material-evidence','northwall-between-two-walls','tuma-gate-building','damascus-jabiya-axis','kisan-chapel-material','faradis-inner-gate','faraj-citadel-neighbour','saghir-gate-cemetery','wall-farayyin-2019','citadel-gates-building-stages','watzinger-wulzinger-survey','unesco-map-editions-1979-2011','old-quarters-gate-connectivity','sharqi-1998-viewpoint','burton-gate-itinerary','damascus-aman-baladhuri','muazzam-isa-sharqi-inscription','nurid-wall-inscriptions','jabiya-pilgrimage-market','wall-neighbourhood-conservation-survey'],
   archaeology:['east-gate','ramad-excavations','aswad-fieldwork','old-city-boundary','roman-walls-farhi','aqqad-roman-theatre','hadad-orthostat-urban-layer','damascus-wall-material-evidence','1929-mosaic-uncovering','western-temple-approach','fatima-al-sibti-epitaph','badr-al-sharafi-surviving-drawing','saghir-epitaph-catalogue-plan','damascus-southwest-hypogeum','damascus-severus-city-legend','damascus-philip-coin-berlin'],
   buildings:['azm-palace','umayyad-mosque','damascus-citadel','zahiriyya-school','roman-walls-farhi','rukniyya-salihiyya','salimiyya-and-takkiya','farhi-family-damascus','antun-shamiyya','quwatli-house-phases','sibai-repair-after-earthquake','nizam-house-adaptation','aqqad-conservation-work','qaymari-hospital-patronage','darwishiyya-inscription','azm-palace-reused-materials','ecochard-album-photography','western-temple-approach','bab-al-barid-bronze-door-photo','khan-jaqmaq-market-corner','asruniyeh-ottoman-bank-restoration'],
@@ -103,7 +107,7 @@ const waterPlaceIds = new Set([
 const layersFor = a => mapLayers.filter(([key,,axis]) =>
   layerMembership[key]?.includes(a.id) || (!Object.hasOwn(layerMembership,key) && axis===a.axis) ||
   (key==='families' && a.families?.length) || (key==='water' && a.batch===4 && a.places.some(id=>waterPlaceIds.has(id))) ||
-  (key==='trade' && a.batch===5) || (key==='learning' && a.batch===6)
+  (key==='trade' && a.batch===5) || (key==='learning' && a.batch===6) || (key==='homes' && a.batch===8)
 ).map(([key])=>key);
 const atlasFilters = '<form class="toolbar" data-filter="atlas">'+selection('place','الموضع',places.map(p=>[p.id,p.title]))+selection('era','الحقبة',eras)+selection('layer','الطبقة',mapLayers.map(([k,n])=>[k,n]))+'<button class="action" type="reset">إعادة الضبط</button></form>';
 const picture = galleryPicture('damascus-map-1903.png','مخطط مطبوع لمحيط دمشق من عام ١٩٠٣','مخطط دمشق ومحيطها، نُشر عام ١٩٠٣.','map');
@@ -114,17 +118,19 @@ const mapCoordinates={
   ...gateCoordinates,
   ...cityWaterCoordinates,
   ...marketCoordinates,
-  ...salihiyyaSchoolCoordinates
+  ...salihiyyaSchoolCoordinates,
+  ...domesticHouseCoordinates
 };
 const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
   const p=by(places,id);
   const fallback=p.point?' style="left:'+p.point[0]+'%;top:'+p.point[1]+'%"':
     Object.hasOwn(cityWaterCoordinates,id)?' data-water-site data-detail-layer="water"':
     Object.hasOwn(marketCoordinates,id)?' data-market-site data-detail-layer="trade"':
-    Object.hasOwn(salihiyyaSchoolCoordinates,id)?' data-school-site data-detail-layer="learning"':' data-gate';
+    Object.hasOwn(salihiyyaSchoolCoordinates,id)?' data-school-site data-detail-layer="learning"':
+    Object.hasOwn(domesticHouseCoordinates,id)?' data-home-site data-detail-layer="homes"':' data-gate';
   return '<button class="pin"'+fallback+' data-place="'+id+'" data-lon="'+lon+'" data-lat="'+lat+'" aria-label="'+safe(p.title)+'" title="'+safe(p.title)+'" aria-pressed="false">'+ar(i+1)+'</button>';
 }).join('');
-const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
+const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="home-sites" data-focus-layer="homes" hidden>تكبير مواضع الدور</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span><span data-legend-layer="homes" hidden>تمثل العلامات قصر العظم وبيت نظام وبيت العقاد وفق إحداثياتها الحديثة.</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
 const riverGuide = '<details class="section" id="barada-network"><summary>مجرى بردى والفروع الستة</summary>'+
   '<p>الضفة في هذا الجدول تُقرأ باتجاه جريان الماء. تستند الأسماء إلى وصف ١٩٠٣، وتستند وجهات الري إلى المسح المنشور عام ١٩٧٧. '+refLinks(['damascusCanals1903','bianquisBranches'])+'</p>'+
   '<p>'+link('atlas.html?place=barada&layer=water#place-barada','المجرى الرئيس لبردى')+' · '+link('atlas.html?place=al-rabweh&layer=water#place-al-rabweh','الربوة عند مدخل الوادي')+' · '+link(pArticle('barada-six-canal-banks'),'دراسة الفروع')+'</p>'+
@@ -180,7 +186,12 @@ const localDistanceGuide = '<details class="section" id="qada-distances"><summar
     entries.map(([id,hour,minute])=>'<tr><th scope="row">'+link('atlas.html?place='+id+'&era=ottoman#place-'+id,by(places,id).title)+'</th><td class="inline-number">'+ar(hour)+'</td><td class="inline-number">'+ar(minute)+'</td></tr>').join('')+
     '</tbody></table></div><p>'+link(pArticle(study),'قراءة الجدول')+' · '+refLinks([ref])+'</p></section>'
   ).join('')+'</details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+endowmentGuide+provincialDistanceGuide+localDistanceGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const homeGuide = '<details class="section" id="damascene-homes"><summary>دور دمشق ومصادر مواضعها</summary>'+
+  '<p>تظهر الدور الثلاث ذات المواضع المعيّنة عند اختيار طبقة الدور وتكبير الخريطة. ويضم دليل المواضع دورًا أخرى تحفظ الإحالات اسمها ووصفها.</p><ul>'+
+  [...Object.keys(domesticHouseCoordinates),'bayt-quwatli','bayt-nabulusi-ajami'].map(id=>
+    '<li>'+link('atlas.html?place='+id+'&layer=homes#place-'+id,by(places,id).title)+'</li>'
+  ).join('')+'</ul><p>'+link('library.html#damascus-rooms','سجلات القاعات المحفوظة في المتاحف وصورها')+'</p></details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+endowmentGuide+provincialDistanceGuide+localDistanceGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -250,7 +261,22 @@ const capitalDocumentShelf = '<section class="section" id="capital-documents"><h
     ['unSyriaFoundingMembership','syria-un-membership-steps-1945'],
     ['parliamentRestoration2025','damascus-parliament-restoration-report-2025']
   ].map(([ref,id])=>'<li>'+link(pArticle(id),by(articles,id).title)+' '+refLinks([ref])+'</li>').join('')+'</ul></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const roomShelf = '<section class="section" id="damascus-rooms"><h2>قاعات دمشق في مجموعات المتاحف</h2>'+
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="مقارنة سجلات القاعات"><table><thead><tr><th scope="col">المجموعة</th><th scope="col">التأريخ والنسبة في السجل</th><th scope="col">الدراسة</th></tr></thead><tbody>'+
+  [
+    ['المتروبوليتان، ١٩٧٠٫١٧٠','الخشب المنقوش مؤرخ في ١١١٩هـ. يظهر بعض الأجزاء ضمن مراحل تركيب لاحقة.','met-damascus-room-floor-fountain-provenance','room'],
+    ['مركز كيفوركيان، جامعة نيويورك','مجموعة أخرى ضمن شحنة سنة ١٩٣٤، ترد فيها نسبة إلى القوتلي.','damascus-panels-shipped-1934-two-assemblies','metRoomSales'],
+    ['متحف الآغا خان، AKM810','يسجل المتحف ١٢١٤هـ من حساب التاريخ في خاتمة القصيدة.','akm810-inscribed-date-al-burai','agaKhanRoom810'],
+    ['القصر الياباني في درسدن','صناعة نحو ١٨١٠–١٨١١م، واقتناء سنة ١٨٩٩، وهبة للمتاحف سنة ١٩٣٠.','dresden-room-damascus-hagen-1930','dresdenRoomOpening'],
+    ['شانغري لا، القاعة الدمشقية','ألواح من ١٧٥٠–١٨٠٠م، وأجزاء أضيفت في ١٩٥٣–١٩٥٤م.','shangri-la-damascus-room-panels-1953-54','shangriDamascusWalls'],
+    ['شانغري لا، القاعة السورية','عناصر مؤرخة في ١٢٧١هـ، ورواية نسبة إلى دار للقوتلي، وأجزاء صنعت في هاواي.','shangri-syrian-room-quwatli-attribution','shangriSyrianRoom']
+  ].map(([label,note,id,ref])=>'<tr><th scope="row">'+safe(label)+'</th><td>'+safe(note)+'</td><td>'+
+    link(pArticle(id),by(articles,id).title)+' '+refLinks([ref])+'</td></tr>').join('')+
+  '</tbody></table></div><h3>صور القاعة ١٩٧٠٫١٧٠</h3><p>المتروبوليتان، صور متاحة بموجب CC0. يظهر مع كل صورة رقمها والدراسة المرتبطة بها.</p><div class="clips">'+
+  receptionRoomPhotos.map(photo=>'<figure><img src="assets/'+photo.file+'" width="'+photo.width+'" height="'+photo.height+'" loading="lazy" alt="'+safe(photo.alt)+'"><figcaption>'+
+    safe(photo.caption)+' <span dir="ltr">'+safe(photo.image)+'</span> '+link(pArticle(photo.study),'الدراسة')+' '+refLinks(['metRoomOpenImages'])+'</figcaption></figure>').join('')+
+  '</div></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -275,7 +301,8 @@ function batchRow(batch){
     : '';
   const batchGuides = {
     6:[['atlas.html?layer=learning#school-endowments','خريطة المدارس والأوقاف'],['library.html#manuscripts','فهرس المخطوطات وقيودها']],
-    7:[['atlas.html?layer=change#vilayet-distances','مسافات الولاية بالساعات'],['library.html#provincial-yearbook','دليل صفحات السالنامة'],['library.html#numismatics','المسكوكات ودار الضرب'],['library.html#capital-documents','وثائق الحكم والمجلس']]
+    7:[['atlas.html?layer=change#vilayet-distances','مسافات الولاية بالساعات'],['library.html#provincial-yearbook','دليل صفحات السالنامة'],['library.html#numismatics','المسكوكات ودار الضرب'],['library.html#capital-documents','وثائق الحكم والمجلس']],
+    8:[['atlas.html?layer=homes#damascene-homes','مواضع الدور في الأطلس'],['library.html#damascus-rooms','سجلات القاعات وصورها']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -304,7 +331,7 @@ const riverWays=new Set(baseMap.features.filter(([,kind])=>kind==='river').map((
 assert(new Set(baradaWayIds).size===baradaWayIds.length && baradaWayIds.every(id=>riverWays.has(id)),'Barada labels must refer to distinct water lines in the base map');
 assert(new Set(riverBranches.map(branch=>branch.id)).size===6 && riverBranches.length===6 &&
   riverBranches.every(({id,bank,use})=>by(places,id) && bank && use),'Incorrect Barada branch index');
-assert(Object.entries({...gateCoordinates,...cityWaterCoordinates,...marketCoordinates,...salihiyyaSchoolCoordinates}).every(([id,coords])=>
+assert(Object.entries({...gateCoordinates,...cityWaterCoordinates,...marketCoordinates,...salihiyyaSchoolCoordinates,...domesticHouseCoordinates}).every(([id,coords])=>
   by(places,id)?.refs.some(ref=>ref.endsWith('Coordinate')) &&
   coords.length===2 && coords.every(Number.isFinite)
 ),'An atlas marker has invalid coordinates or lacks a source');

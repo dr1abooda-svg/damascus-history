@@ -23,7 +23,8 @@
   const clusterPoints = {
     water:pins.filter(pin=>pin.dataset.detailLayer==='water').map(pinPoint),
     trade:marketPoints,
-    learning:pins.filter(pin=>pin.dataset.detailLayer==='learning').map(pinPoint)
+    learning:pins.filter(pin=>pin.dataset.detailLayer==='learning').map(pinPoint),
+    homes:pins.filter(pin=>pin.dataset.detailLayer==='homes').map(pinPoint)
   };
   const maxZoom = 24;
   const detailZoom = 8;

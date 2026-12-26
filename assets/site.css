@@ -81,6 +81,7 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .pin[data-water-site]:not([aria-pressed="true"]){background:#16567d}
 .pin[data-market-site]:not([aria-pressed="true"]){background:#704479}
 .pin[data-school-site]:not([aria-pressed="true"]){background:#366146}
+.pin[data-home-site]:not([aria-pressed="true"]){background:#8b4626}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:start;padding:.52rem .62rem;border-block-end:1px solid var(--faint);vertical-align:top}
 th{background:#ebe6d5}
