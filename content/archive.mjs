@@ -96,7 +96,10 @@ import { tramTraceSources, tramTracePlaces, tramTraceStudies } from './nineteent
 import { hospitalHistorySources, hospitalHistoryPlaces, hospitalHistoryFamilies, hospitalHistoryStudies } from './nineteenth-batch-hospital-history.mjs';
 import { hospitalServiceSources, hospitalServicePlaces, hospitalServiceStudies } from './nineteenth-batch-hospital-services.mjs';
 
+import { familyPhotographySources, familyPhotographyPlaces, familyPhotographyFamilies, familyPhotographyStudies, familyPhotographyEvents } from './twentieth-batch-photographic-memory.mjs';
+
 export const sources = {
+  ...familyPhotographySources,
   ...tramTraceSources,
   ...hospitalHistorySources,
   ...hospitalServiceSources,
@@ -223,6 +226,7 @@ export const places = [
   ...tramTracePlaces,
   ...hospitalHistoryPlaces,
   ...hospitalServicePlaces,
+  ...familyPhotographyPlaces,
   ...additionalPlaces,
   ...completionPlaces,
   ...secondPlaces,
@@ -313,6 +317,7 @@ export const families = [
   ...seasonFamilies,
   ...medicalSchoolFamilies,
   ...hospitalHistoryFamilies,
+  ...familyPhotographyFamilies,
   ...neighborhoodMigrationFamilies,
   ...salihiyyaQuarterFamilies,
   ...outerDistrictFamilies,
@@ -359,7 +364,8 @@ export const families = [
   ...olderHouseFamilies,
   ...courtyardHouseFamilies,
   ...hejazStationFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture','ismail-al-azm-waqf-agricultural-leases-market-rent','azm-palace-two-kitchens-stores-and-guests','azm-museum-coffeehouse-hakawati-shadow-wonder-box','azm-museum-salamlik-copper-tableware-display','azm-museum-visitor-announcement-january-2025'],claims:[
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture','ismail-al-azm-waqf-agricultural-leases-market-rent','azm-palace-two-kitchens-stores-and-guests','azm-museum-coffeehouse-hakawati-shadow-wonder-box','azm-museum-salamlik-copper-tableware-display','azm-museum-visitor-announcement-january-2025','azm-family-portraits-1919-and-1925-caption-comparison'],claims:[
+    ['منسوب في فهرس الصور','تعين بطاقتا ١٩١٩ و١٩٢٥ أسماء عدد من أفراد العائلة ضمن صورتين جماعيتين. يستند كل تعيين إلى ترتيب صفه في التعليق المنشور.', ['azmFamilyPhoto1919','azmFamilyPhoto1925']],
     ['موثّق في وصف معماري','يضع مشروع عنقاء بيع جناح الحرملك في ١٩٢٢، وشراء الحكومة السورية باقي القصر في ١٩٥١. ويفرد ملف الترميم بدء أعمال السلاملك في الستينيات.',['azmAnqaResearch','azmMitConservation']],
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
     ['موثّق في مسح أثري','تسمي بطاقة البيت في ساروجة محمد فوزي باشا والد خالد العظم، وتصف مراحل توسعة الدار واتصالها بسوق ساروجة.', ['saroujaAzmHouseSurvey']],
@@ -536,10 +542,12 @@ export const articles = [
   ...medicalSchoolStudies,
   ...tramTraceStudies,
   ...hospitalHistoryStudies,
-  ...hospitalServiceStudies
+  ...hospitalServiceStudies,
+  ...familyPhotographyStudies
 ];
 
 export const events = [
+  ...familyPhotographyEvents,
   {year:'١٨٩٦',label:'افتتاح مشفى فيكتوريا بحسب فهرس فيبر',range:[1896,1896],refs:['weberVictoria173'],article:'victoria-zahrawi-hospital-1889-permit-and-1896-opening'},
   {year:'١٩٠٢–١٩٠٤',label:'إنشاء مستشفى القديس لويس كما يؤرخه نقش البناء',range:[1902,1904],refs:['weberSaintLouis170'],article:'saint-louis-qassaa-hospital-1902-1904-foundation-inscription'},
   {year:'٧ شباط ١٩٠٧',label:'مراسم تدشين الترام بحسب تعريف الصورة 3033',range:[1907,1907],refs:['tramCeremonyPhoto3033'],article:'damascus-tram-1907-ceremony-photo-and-route-openings'},

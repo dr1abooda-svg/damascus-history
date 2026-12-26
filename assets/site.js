@@ -150,6 +150,8 @@
     if(foodPerformanceInfo && (params.get('layer')==='food-performance'||location.hash==='#food-performance-places'))foodPerformanceInfo.open=true;
     const tramMedicalInfo=document.getElementById('tram-medicine-places');
     if(tramMedicalInfo && (params.get('layer')==='tram-medicine'||location.hash==='#tram-medicine-places'))tramMedicalInfo.open=true;
+    const photoEvidenceInfo=document.getElementById('family-photo-places');
+    if(photoEvidenceInfo && (params.get('layer')==='family-photography'||location.hash==='#family-photo-places'))photoEvidenceInfo.open=true;
     const buildingInfo=document.getElementById('building-history-places');
     if(buildingInfo && (params.get('layer')==='building-history'||location.hash==='#building-history-places'))buildingInfo.open=true;
     const waterEstateInfo=document.querySelector('#mills-gardens-places');

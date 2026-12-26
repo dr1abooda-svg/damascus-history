@@ -29,7 +29,8 @@ export const secondPlaces = [
 ];
 
 export const secondFamilies = [
-  {id:'shamiyya-family',title:'آل الشاميّة في باب توما',aliases:['الشاميّة','شامية','أنطون الشامي','شامية أفندي','Shamiyya'],summary:'صلة فرع تاريخي ببيت في باب توما شهد تجديدًا في القرن التاسع عشر.',places:['bayt-shamiyya','bab-tuma'],articles:['antun-shamiyya'],claims:[
+  {id:'shamiyya-family',title:'آل الشاميّة في باب توما',aliases:['الشاميّة','شامية','أنطون الشامي','شامية أفندي','Shamiyya'],summary:'صلة فرع تاريخي ببيت في باب توما شهد تجديدًا في القرن التاسع عشر.',places:['bayt-shamiyya','bab-tuma'],articles:['antun-shamiyya','bonfils-chamieh-house-albumen-print-797-damascus'],claims:[
+    ['موثّق في فهرس طبعة','تحفظ مكتبة الكونغرس طبعة تحمل تسمية بيت شامية من دار بونفيس، برقم اللوحة 797 ونطاق ١٨٦٧–١٨٩٩.', ['bonfilsChamieh797']],
     ['موثّق في السجل المعماري','تنسب بطاقة آرك نت بناء الدار سنة ١٨٦٣ إلى أنطون أفندي الشامي وتصفه بالتاجر والمترجم للإسبانية. يخص التعيين الدار والناحية اللتين تصفهما البطاقة.', ['shamiyya']],
     ['موثّق في عنوان الصورة','تسجل صورة من أرشيف التراث السوري صيغة بيت جبران أفندي شامية في باب توما. يحتاج ربط التسميتين وسلسلة الإشغال إلى وثائق عقار إضافية.', ['shamPhoto','shamiyya']]
   ]},
@@ -42,7 +43,8 @@ export const secondFamilies = [
     ['موثّق بطريق النقل','تذكر أطروحة أوزلم هاستورك بهيّة بنت عبد الله المرادي زوجةً لأحمد عزت وأمًّا لأبنائه سنية وعبد الرحمن ورفيق ومحمد علي. ويحيل عرض الوقف إلى أملاك في دمشق ودوما ومواضع أخرى.', ['abidThesis','abidWaqf']],
     ['مرجّح','رجّح محررو دوما تعيين مصطفى يمني في قيد أملاك يُعرّف الرجل بمنصبه واليًا على الموصل، وذكروا الحاجة إلى ورقة القيد للتحقق من الاسم الكامل.', ['abidDouma']]
   ]},
-  {id:'quwatli-household',title:'آل القوتلي في سجل البيت ومجلس الولاية',aliases:['القوتلي','بيت القوتلي','شكري القوتلي','Quwatli'],summary:'يربط ملف مشروع إعادة تأهيل الدور بيت القوتلي باسم إحدى العائلات الدمشقية التاريخية.',places:['bayt-quwatli','old-city','syria-vilayet-seat-damascus','shangri-la-syrian-room','nyu-quwatli-room-panels'],articles:['quwatli-house-phases','vilayet-council-members-1316','damascus-may-1945-letter-and-casualty-estimates','damascus-panels-shipped-1934-two-assemblies','shangri-syrian-room-quwatli-attribution','damascus-mujtahid-hospital-foundation-stone-1947','mouwasat-association-founders-and-building-1943-1946'],claims:[
+  {id:'quwatli-household',title:'آل القوتلي في سجل البيت ومجلس الولاية',aliases:['القوتلي','بيت القوتلي','شكري القوتلي','Quwatli'],summary:'يربط ملف مشروع إعادة تأهيل الدور بيت القوتلي باسم إحدى العائلات الدمشقية التاريخية.',places:['bayt-quwatli','old-city','syria-vilayet-seat-damascus','shangri-la-syrian-room','nyu-quwatli-room-panels'],articles:['quwatli-house-phases','vilayet-council-members-1316','damascus-may-1945-letter-and-casualty-estimates','damascus-panels-shipped-1934-two-assemblies','shangri-syrian-room-quwatli-attribution','damascus-mujtahid-hospital-foundation-stone-1947','mouwasat-association-founders-and-building-1943-1946','hana-quwatli-fayez-ujl-wedding-photo-1956'],claims:[
+    ['منسوب في تعليقي صورتين','تسمي بطاقة الزفاف هناء القوتلي وفايز العجل، وتسمّي صورة سنة ١٩٥٧ هناء ابنة شكري القوتلي وبهيرة الدالاتي.', ['quwatliWeddingPhoto3599','quwatliFamilyPhoto1957']],
     ['رواية منقولة في فهرس الاقتناء','يذكر فهرس شانغري لا على سبيل الرواية أن بعض ألواح القاعة السورية جاءت من دار للقوتلي. ويميز سجل شحنة سنة ١٩٣٤ في نيويورك مجموعة أخرى مسماة على حدة.', ['shangriSyrianRoom','metRoomSales']],
     ['موثّق في مراسلة معاصرة','تربط برقية ٣١ أيار ١٩٤٥ رسالة رسمية عن أضرار دمشق بشكري القوتلي رئيسًا لسورية. يحفظ الملف هذه الصلة السياسية مستقلة عن توثيق ملكية الدار.', ['frusDamascusAddress1945']],
     ['موثّق في السالنامة','تسجل طبعة ١٣١٦هـ محمد مراد أفندي قوتلي زاده عضوًا منتخبًا في مجلس الولاية، وتسميه في رئاسة هيئة عند المجلس. وتحتاج صلته بملكية الدار المذكورة إلى حجة خاصة بالعقار.', ['annual1316ProvincialCouncil']],
