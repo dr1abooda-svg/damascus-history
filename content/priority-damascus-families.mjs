@@ -75,7 +75,7 @@ export const priorityFamilySources={
 export const priorityFamilyPlaces=[
   ...wattarPlaces,
   {id:'wiqayat-al-abnaa-midan',title:'مدرسة وقاية الأبناء في الميدان',aliases:['وقاية الأبناء','مدرسة الغرّاء في الميدان','مدرسة وقاية الأبناء قرب الجزماتية'],description:'تضع مادة ذو الغنى المدرسة في الميدان الوسطاني قرب الجزماتية، وتذكر مساندة محمد عيد بن سعيد لطلابها. ويعيّن بيان الجمعية الغرّاء المدرسة ضمن مؤسساتها التاريخية في الحي.',refs:['sawwafMuhammadEidDhulGhina124','gharraaWiqayatSchoolStatement','habannakaWiqayatSchoolBiography']},
-  {id:'al-harra-dhul-ghina-lakud',title:'الحارّة في حوران وصلات ذو الغنى ولكود',aliases:['الحارة','الحارّة','الحارة في درعا','Al-Hara','Harra'],description:'بلدة في شمال غربي محافظة درعا. ترد في رواية الصوّاف عن فرع ذي الغنى، وفي مدخل عصيرية بنت سليم في كتاب لكود القشعم. تعيّن الإحالة الجغرافية موضع البلدة، فيما تخص إحالة الكتاب الصلة العائلية.',refs:['harraDaraaTownMap','sawwafDhulGhinaBranches116','lakudAsiriyaMarriageHarra']},
+  {id:'al-harra-dhul-ghina-lakud',title:'الحارّة في حوران وصلات ذو الغنى ولكود',aliases:['الحارة','الحارّة','الحارة في درعا','Al-Hara','Harra'],description:'بلدة في شمال غربي درعا. يدرجها ملف لكود موضعًا لآل ذو الغنى في معجم المصاهرات، ويفهرس صلاتهم بفروع فندي وفرحان والسعيد. ويحيل الصوّاف إليها في مادته عن ذو الغنى.',refs:['harraDaraaTownMap','sawwafDhulGhinaBranches116','lakudQashamWordSecondEdition','lakudAishaMuhammadFahmi75','lakudMaryamMuhammadHilal136']},
   {id:'housh-al-burj-dhul-ghina-midan',title:'حوش البرج في الميدان',aliases:['حوش البرج','بايكة محمود ذو الغنى'],description:'يضع الصوّاف في ص ١١٦–١١٧ مركز تجارة الحبوب لمحمود بن محمد ذو الغنى في حوش البرج بالميدان. وتذكر حاشيته انتقال الملك إلى آل الهايني في مطلع الأربعينيات. تعيّن البطاقة الحي والموضع كما وردا في النص.',refs:['sawwafDhulGhinaBranches116','sawwafDhulGhinaBranches117']},
   {id:'latakia-mamish-ituni-family-origin',title:'اللاذقية في سيرة خيرية ماميش',aliases:['اللاذقية','Latakia','خيرية ماميش'],description:'تنسب عروض سيرة رضا سعيد زوجته خيرية ماميش إلى اللاذقية. ومن أرشيف الأسرة صورتا وليمة سنة ١٩٢٦ وجنازة باسم خليل ماميش سنة ١٩٣٦.',refs:['saidQabbaniWatanNotice','mamishLatakiaAlbumJune1926','mamishKhalilFuneral1936']}
 ];
@@ -84,7 +84,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman]],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman]],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -92,6 +92,8 @@ export const priorityFamilyGroups=[
 export const priorityFamilyRelations=[
   ...araqsoosiFamilyRelations,
   ...hallaqFamilyRelations,
+  [harraMarriage,'fandi-lakud-and-said-harra-family','يقابل الكتاب خبرَي مريم وعصرية في مدخلي فندي والسعيد من لكود.',['lakudAsriyaMahmudHarra','lakudMaryamMuhammadHilal136','lakudAsiriyaMarriageHarra']],
+  [harraMarriage,'fahmi-and-hamdan-dhul-ghina-harra','يذكر كتاب لكود بيوت فهمي وحمدان ذو الغنى في أخبار المصاهرات بالحارّة.',['lakudAishaMuhammadFahmi75','lakudAnaNasirFahmi76','lakudFandiyaHamdan98']],
   [zul,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa','يذكر الصوّاف بيت محمد عيد في تراجم آل ذو الغنى بالميدان.',['sawwafMuhammadEidDhulGhina124','sawwafDhulGhinaContributor123']],
   ['ahmad-dhul-ghina-and-nadia-daoudi','yasin-shakib-said-al-daoudi-damascus','تعيّن ترجمة أيمن ناديا بنت ياسين وشقيقها نزار.',['sawwafDaoudiFamilyScan','nizarDaoudiDedication1989']],
   ['naamat-ata-al-ayyubi-and-rafiq-said','ata-ayyubi-children-and-said-affinity','يسمّي نعي عمر رفيق سعيد أمه وإخوتها في بيت عطا الأيوبي.',['saidFamilyAhramNotice2022','ataAyyubiMardamFamilyAccount']],
