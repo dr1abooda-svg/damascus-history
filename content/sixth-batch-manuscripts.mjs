@@ -29,7 +29,7 @@ export const manuscriptPlaces = [
 ];
 
 export const manuscriptFamilies = [
-  {id:'ibn-al-mibrad-salihiyya-house',title:'بيت ابن المبرد في الصالحية',aliases:['يوسف بن عبد الهادي','ابن عبد الهادي','ابن المبرد','ابن المبرّد','Ibn al-Mibrad'],summary:'يتتبع الملف يوسف بن عبد الهادي من قيود السماع وإفراد كتبه بالوقف، ويصل أسرته بالمصادر التي سمّت أفرادها.',places:['salihiyya','umariyya-madrasa','asad-national-library'],articles:['ibn-al-mibrad-private-library-endowment','ibn-al-mibrad-house-samaa-897','fatima-harastaniyya-licence-ms-3823-8-63a','hasan-ibn-mibrad-reading-licence-and-umariyya-feast'],claims:[
+  {id:'ibn-al-mibrad-salihiyya-house',title:'بيت ابن المبرد في الصالحية',aliases:['يوسف بن عبد الهادي','ابن عبد الهادي','ابن المبرد','ابن المبرّد','Ibn al-Mibrad'],summary:'يتتبع الملف يوسف بن عبد الهادي من قيود السماع وإفراد كتبه بالوقف، ويصل أسرته بالمصادر التي سمّت أفرادها.',places:['salihiyya','umariyya-madrasa','asad-national-library'],articles:['ibn-al-mibrad-private-library-endowment','ibn-al-mibrad-house-samaa-897','fatima-harastaniyya-licence-ms-3823-8-63a','hasan-ibn-mibrad-reading-licence-and-umariyya-feast','ibn-mibrad-tabakha-damascus-book-and-edition'],claims:[
     ['موثّق بطريق الفهرس','ينسب هيرشلر فهرس الكتب إلى يوسف بن عبد الهادي، ويصل ما أورده فيه بمجلدات تُعرّفها أرقام حفظها اليوم.', ['ibnMibradFihrist','majmu3817Binding']],
     ['موثّق بطريق قيود السماع','يورد جدول الأسرة أمثلة تسمّي الحسن وأحمد وأمهما بلبل في سماع سنة ٨٩٧هـ. يُستعمل كل قيد لإثبات الصلة التي يذكرها.', ['ibnMibradHouseSama']],
     ['موثّق بطريق لوحة من المخطوط','تظهر أسماء عبد الله والحسن وبلبل في الورقة 63أ من 3823/8، وتسبقها إجازة فاطمة الحرستانية لابن عبد الهادي.', ['mibradTransmission63a']]

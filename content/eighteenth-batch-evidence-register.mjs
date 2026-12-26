@@ -1,5 +1,5 @@
 export const foodAndPerformanceKinds = [
-  ['cafe','مقهى ومجلس'],
+  ['cafe','مقهى وسوق'],
   ['performance','عرض وصون'],
   ['kitchen','مطبخ ومعجم'],
   ['pantry','مؤونة وموسم']
@@ -23,5 +23,27 @@ export const foodAndPerformanceRows = [
   ['pantry','munir-kayyal-shaghur-pantry-barter-memory','إعادة رواية منشورة سنة ٢٠٢٦','يتذكر منير كيّال مسار المقايضة من الشاغور إلى قرى محيطة.','shaghur',['commercialPantryDamascus2026']],
   ['pantry','suad-baqdunis-mouneh-three-generations-2026','٧ أيلول ٢٠٢٦','تسمي سعاد بقدونس خبرة أمها وجدتها والعمل مع البنات والكنّات.','pantry-households-damascus-rif',['commercialPantryDamascus2026']],
   ['pantry','rif-damascus-apricot-harvest-2026-irrigated-rainfed','٢٥ حزيران ٢٠٢٦','يؤرخ تقدير إنتاج المشمش الخام في خمس مناطق زراعية.','ghouta-apricot-season-2026-zone',['apricotRifHarvestJune2026']],
-  ['pantry','qamar-al-din-drying-boards-packaging-testimony-2026','٢٩ حزيران ٢٠٢٦','يسند وصف الدفوف والتقطيع والتوضيب إلى منتجَي قمر الدين.','ghouta-apricot-season-2026-zone',['qamarDinWorkshopJune2026']]
+  ['pantry','qamar-al-din-drying-boards-packaging-testimony-2026','٢٩ حزيران ٢٠٢٦','يسند وصف الدفوف والتقطيع والتوضيب إلى منتجَي قمر الدين.','ghouta-apricot-season-2026-zone',['qamarDinWorkshopJune2026']],
+  ['kitchen','damascus-iftar-house-and-mosque-ibn-battuta-726','رمضان ٧٢٦هـ، فصل أوقاف دمشق','يدون الرحالة إعداد الإفطار وتشاركه في دور ومساجد دمشق.','damascus',['ibnBattutaIftar726']],
+  ['kitchen','sumaysati-khanqah-friday-bread-ibn-jubayr','الرحلة، ج ١ ص ٢٧٣','يعيّن شروط خبز الجمعة في وقف السميساطي عند باب الناطفيين.','sumaysati-khanqah-bread-endowment',['ibnJubayrSumaysatiBread']],
+  ['kitchen','ibn-mibrad-tabakha-damascus-book-and-edition','المشرق ١٩٣٧ والحاشية ١١ عند يونغمان','يصل نسبة كتاب الطباخة إلى ابن المبرد ببطاقة نشره وبالعد الحديث للوصفات.','ibn-mibrad-study-house-salihiyya',['mibradTabakhaMashriq1937','yungmanMibradRecipeCount']],
+  ['performance','azm-museum-coffeehouse-hakawati-shadow-wonder-box','١٣ أيلول ١٩٥٤ ومخطط القاعات','يحدد وصف المقهى الشعبي أنماط الفرجة المعروضة.','azm-museum-popular-coffeehouse-display',['azmMuseumDisplayArabic','azmMuseumRoomPlan1997']],
+  ['kitchen','azm-museum-salamlik-copper-tableware-display','جرد جناح السلاملك','يحدد جناح عرض الصحون والأواني والقناديل المصنوعة من النحاس.','azm-palace-damascus',['azmMuseumDisplayArabic']],
+  ['performance','tinawi-glass-workshop-signature-bab-jabiya','دليل المعرض ص ٢٥','يضع التوقيع محترف أبي صبحي التيناوي في زاوية الهند عند باب الجابية.','tinawi-zawiyat-al-hind-studio',['tinawiSignatureAtassi25']],
+  ['performance','azm-museum-visitor-announcement-january-2025','٧ كانون الثاني ٢٠٢٥','ينقل موعد استقبال الزوار المعلن عن المديرية العامة للآثار والمتاحف.','azm-palace-damascus',['azmVisitorsJanuary2025']],
+  ['kitchen','tatari-baraka-friday-breakfast-apprenticeship','مقابلة الحمصاني وصورة الابن','يثبت وصف الصورة مشاركة ابن رؤوف الططري في عمل المحل بالمهاجرين.','baraka-hummus-shop-muhajirin',['qatfBreakfastDamascus']],
+  ['pantry','rihan-and-yabrud-pantry-drying-2024','١٤ حزيران ٢٠٢٤','يوثق روايتين عن تجفيف الخضار بالريحان وإعداد القمح في يبرود.','rihan-ghouta-pantry-testimony',['rihanYabroudMouneh2024']],
+  ['pantry','shaalan-tanabel-vegetable-preparation-market','٢٠٢٤ و٧ أيار ٢٠٢٦، العقدة 10008611416','يصل شهادة المؤونة بخدمة تقشير الخضار وتحضيرها للبيع في الشعلان.','tanabel-shaalan-market',['rihanYabroudMouneh2024','shaalanTanabelSana2026','tanabelMarketCoordinate']],
+  ['pantry','mrah-rose-buds-petals-syrup-jam-2019','الملف 01369 والقرار 14.COM 10.b.35','يوثق فرز براعم الورد وتجفيفها وإعداد الشراب والمربّى في المراح.','al-mrah',['rose','roseMrahDecision2019']],
+  ['pantry','mrah-nabk-damask-rose-harvest-2026-rif-estimate','٢١ أيار ٢٠٢٦','يميّز بدء القطاف في المراح والنبك من تقدير المحافظة للمساحة والإنتاج.','al-mrah',['roseMrahHarvestMay2026']],
+  ['pantry','atif-sukkar-arbin-qamar-workshop-return-plan-2025','١٠ تموز ٢٠٢٥','يتناول معمل الحميرة السابق والاستعداد لإعادة الفتح في عربين.','arbin-qamar-din-workshops',['sukkarArbin2025']],
+  ['pantry','arbin-binish-qamar-din-displaced-workshop-2024','١٢ حزيران ٢٠٢٤','يروي صانع من عربين انتقال عمله إلى بنّش وتوقيت تشغيله هناك.','binish-qamar-din-arbin-workshop-testimony',['qamarBinish2024']],
+  ['pantry','munir-kayyal-shaghur-pantry-barter-memory','الثقافة الشعبية، العدد ٣١','يوثق ذكر المقايضة بالزجاج وطريق المؤونة من القرى إلى الشاغور.','shaghur',['kayyalOralInterview']],
+  ['performance','damascus-musaharati-matafat-and-guild-memory','مجلة العربي ٣٥٣، ص ١٨، ١٩٨٨','يسند ذكر المطافات وتنظيم الجولات إلى شاكر مصطفى.','damascus-musaharati-neighbourhood-rounds',['shakirMustafaArabi353','sanaMusaharatiTradition2026']],
+  ['performance','damascus-musaharati-rushu-rounds-2022','١١ نيسان ٢٠٢٢','يوثق حديث شريف رشو عن تعلم التسحير من والده وجولته مع حسن.','damascus-musaharati-neighbourhood-rounds',['sharjahMusaharati2022']],
+  ['performance','shaghur-citadel-ramadan-iftar-signal-memory','شهادة منشورة في ٢٥ شباط ٢٠٢٦','يضع الاستماع إلى إشارة الإفطار في الشاغور ضمن ذاكرة الراوي.','shaghur',['sanaRamadanSignal2026']],
+  ['cafe','jazmatiyya-ramadan-drink-calls-and-sweet-purchases-2026','روايتا السوق في رمضان','يسند وصف نداء بائع السوس وتحول شراء الحلوى إلى الشاهدين.','jazmatiyya-food-market-midan',['jazmatiyyaEnabRamadan','jazmatiyyaSweetsPrices2026']],
+  ['kitchen','qazzazin-naem-carts-and-maarouk-bakeries-2024-2026','٢ نيسان ٢٠٢٤ و١ آذار ٢٠٢٦','يقابل بيع الناعم على العربة والمعروك في الأفران.','qazzazin-ramadan-naem-stalls',['qazzazinNaem2024','naemMaaroukDamascus2026']],
+  ['pantry','damascus-ramadan-food-market-specializations-2026','١ آذار ٢٠٢٦','ينسب الألبان إلى الشاغور وباب سريجة والخضر إلى باب الجابية في وصف الأسواق.','bab-sreija-ramadan-market',['sanaRamadanMarketRoles2026']],
+  ['kitchen','midan-and-bab-sreija-ramadan-sharing-2026','٢٢ شباط ٢٠٢٦','يعرّف تبييض السفرة والسكبة والتكريزة في شهادتَي الميدان وباب سريجة.','bab-sreija-ramadan-market',['damascusRamadanSharing2026']]
 ];

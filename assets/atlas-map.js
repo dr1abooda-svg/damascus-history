@@ -232,7 +232,7 @@
     else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
     else if(ready&&button?.dataset.focusLayer){
       const group=button.dataset.focusLayer;
-      if(group==='building-history'){
+      if(group==='building-history'||group==='food-performance'){
         place.value='';
         layer.form.elements.era.value='';
         place.dispatchEvent(new Event('change'));

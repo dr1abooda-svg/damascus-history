@@ -47,6 +47,9 @@ import { manuscriptProvenanceKinds, manuscriptProvenanceRows } from '../content/
 import { coffeePlaces, coffeeStudies, coffeeCoordinates } from '../content/eighteenth-batch-coffeehouses.mjs';
 import { performancePlaces, performanceStudies } from '../content/eighteenth-batch-performance.mjs';
 import { foodPlaces, foodStudies } from '../content/eighteenth-batch-pantry.mjs';
+import { exhibitPlaces, exhibitStudies } from '../content/eighteenth-batch-food-and-museum.mjs';
+import { householdFoodPlaces, householdFoodStudies, householdFoodCoordinates } from '../content/eighteenth-batch-household-food.mjs';
+import { seasonPlaces, seasonStudies } from '../content/eighteenth-batch-ramadan-season.mjs';
 import { foodAndPerformanceKinds, foodAndPerformanceRows } from '../content/eighteenth-batch-evidence-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
@@ -143,7 +146,7 @@ const layerMembership = {
   'craft-supply':[...aghabaniStudies,...silkSupplyStudies,...metalworkStudies,...glassWoodStudies,...craftWorkshopStudies].map(study=>study.id),
   'mills-gardens':[...millStudies,...orchardStudies,...millSiteStudies,...ghoutaEstateStudies].map(study=>study.id),
   'building-history':[...buildingUseStudies,...bathHistoryStudies,...bathRestorationStudies,...conservationStudies].map(study=>study.id),
-  'food-performance':[...coffeeStudies,...performanceStudies,...foodStudies].map(study=>study.id),
+  'food-performance':[...coffeeStudies,...performanceStudies,...foodStudies,...exhibitStudies,...householdFoodStudies,...seasonStudies].map(study=>study.id),
   'municipal-justice':[...commerceCourtStudies,...municipalityCouncilStudies,...civicJurisdictionStudies,
     ...judicialRecoveryStudies,...damascusSulhStudies,...mandateCadastreStudies].map(study=>study.id),
   courts:[...courtNameStudies,...register56Studies].map(study=>study.id),
@@ -171,6 +174,7 @@ const layersFor = a => mapLayers.filter(([key,,axis]) =>
 ).map(([key])=>key);
 const atlasFilters = '<form class="toolbar" data-filter="atlas">'+selection('place','الموضع',places.map(p=>[p.id,p.title]))+selection('era','الحقبة',eras)+selection('layer','الطبقة',mapLayers.map(([k,n])=>[k,n]))+'<button class="action" type="reset">إعادة الضبط</button></form>';
 const picture = galleryPicture('damascus-map-1903.png','مخطط مطبوع لمحيط دمشق من عام ١٩٠٣','مخطط دمشق ومحيطها، نُشر عام ١٩٠٣.','map');
+const foodPerformanceCoordinates={...coffeeCoordinates,...householdFoodCoordinates};
 const mapCoordinates={
   damascus:[36.29128,33.5102],
   douma:[36.4027,33.57175],
@@ -183,7 +187,7 @@ const mapCoordinates={
   ...hejazStationCoordinates,
   ...bathHistoryCoordinates,
   ...conservationCoordinates,
-  ...coffeeCoordinates
+  ...foodPerformanceCoordinates
 };
 const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
   const p=by(places,id);
@@ -191,13 +195,13 @@ const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
     Object.hasOwn(cityWaterCoordinates,id)?' data-water-site data-detail-layer="water"':
     Object.hasOwn(marketCoordinates,id)?' data-market-site data-detail-layer="trade"':
     Object.hasOwn(salihiyyaSchoolCoordinates,id)?' data-school-site data-detail-layer="learning"':
-    Object.hasOwn(coffeeCoordinates,id)?' data-detail-layer="food-performance"':
+    Object.hasOwn(foodPerformanceCoordinates,id)?' data-detail-layer="food-performance"':
     Object.hasOwn(domesticHouseCoordinates,id)?' data-home-site data-detail-layer="homes"':
     Object.hasOwn(hejazStationCoordinates,id)?' data-rail-station data-detail-layer="transport"':
     Object.hasOwn(bathHistoryCoordinates,id)||Object.hasOwn(conservationCoordinates,id)?' data-building-site data-detail-layer="building-history"':' data-gate';
   return '<button class="pin"'+fallback+' data-place="'+id+'" data-lon="'+lon+'" data-lat="'+lat+'" aria-label="'+safe(p.title)+'" title="'+safe(p.title)+'" aria-pressed="false">'+ar(i+1)+'</button>';
 }).join('');
-const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="home-sites" data-focus-layer="homes" hidden>تكبير مواضع الدور</button><button class="action" type="button" data-zoom="rail-sites" data-focus-layer="transport" hidden>عرض محطّتَي الحجاز والقدم</button><button class="action" type="button" data-zoom="building-sites" data-focus-layer="building-history" hidden>عرض علامات المنشآت</button><button class="action" type="button" data-zoom="coffee-sites" data-focus-layer="food-performance" hidden>تكبير موضع النوفرة</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span><span data-legend-layer="homes" hidden>تمثل العلامات قصر العظم وبيوت نظام والعقاد والسباعي وفق إحداثياتها الحديثة.</span><span data-legend-layer="transport" hidden>تمثّل العلامتان محطّتَي الحجاز والقدم. تظهر المواضع الأخرى بأسمائها في الدليل وفق دقة مصادرها.</span><span data-legend-layer="building-history" hidden>تظهر علامات خان أسعد باشا وحمّامَي البكري والتيروزي بحسب مواضعها الحديثة. وتُقرأ بقية المنشآت من الدليل.</span><span data-legend-layer="food-performance" hidden>تعيّن العلامة موضع مقهى النوفرة القائم اليوم. وتبيّن بطاقات الدليل مدى دقة مواضع المقاهي والعروض والمطابخ الأخرى.</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
+const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="home-sites" data-focus-layer="homes" hidden>تكبير مواضع الدور</button><button class="action" type="button" data-zoom="rail-sites" data-focus-layer="transport" hidden>عرض محطّتَي الحجاز والقدم</button><button class="action" type="button" data-zoom="building-sites" data-focus-layer="building-history" hidden>عرض علامات المنشآت</button><button class="action" type="button" data-zoom="food-performance-sites" data-focus-layer="food-performance" hidden>تكبير موضعَي النوفرة والتنابل</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span><span data-legend-layer="homes" hidden>تمثل العلامات قصر العظم وبيوت نظام والعقاد والسباعي وفق إحداثياتها الحديثة.</span><span data-legend-layer="transport" hidden>تمثّل العلامتان محطّتَي الحجاز والقدم. تظهر المواضع الأخرى بأسمائها في الدليل وفق دقة مصادرها.</span><span data-legend-layer="building-history" hidden>تظهر علامات خان أسعد باشا وحمّامَي البكري والتيروزي بحسب مواضعها الحديثة. وتُقرأ بقية المنشآت من الدليل.</span><span data-legend-layer="food-performance" hidden>تعيّن العلامتان موضعَي مقهى النوفرة وسوق التنابل اليوم. وتبيّن بطاقات الدليل مدى دقة مواضع المقاهي والعروض والمطابخ الأخرى.</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
 const riverGuide = '<details class="section" id="barada-network"><summary>مجرى بردى والفروع الستة</summary>'+
   '<p>الضفة في هذا الجدول تُقرأ باتجاه جريان الماء. تستند الأسماء إلى وصف ١٩٠٣، وتستند وجهات الري إلى المسح المنشور عام ١٩٧٧. '+refLinks(['damascusCanals1903','bianquisBranches'])+'</p>'+
   '<p>'+link('atlas.html?place=barada&layer=water#place-barada','المجرى الرئيس لبردى')+' · '+link('atlas.html?place=al-rabweh&layer=water#place-al-rabweh','الربوة عند مدخل الوادي')+' · '+link(pArticle('barada-six-canal-banks'),'دراسة الفروع')+'</p>'+
@@ -390,11 +394,13 @@ const municipalAtlas = '<details class="section" id="municipal-justice-places"><
   '</ul><p>'+link('library.html#municipal-court-registers','افتح دليل القيود البلدية والقضائية')+'</p></details>';
 const foodPerformanceAtlasLink = id => 'atlas.html?place='+encodeURIComponent(id)+'&layer=food-performance#place-'+id;
 const foodPerformancePlaces = [
-  ...coffeePlaces,...performancePlaces,...foodPlaces,
-  ...['bab-jayrun','bab-al-barid','darwishiyya','bab-salam','azm-palace-damascus','takiyya-sulaymaniyya','al-midan','shaghur','ghouta'].map(id=>by(places,id))
+  ...coffeePlaces,...performancePlaces,...foodPlaces,...exhibitPlaces,...householdFoodPlaces,...seasonPlaces,
+  ...['bab-jayrun','bab-al-barid','darwishiyya','bab-salam','azm-palace-damascus','takiyya-sulaymaniyya','al-midan','shaghur','ghouta','al-mrah','nabk-ottoman-qada',
+    'shaalan-district','muhajirin-tram-district','damascus-citadel','bazuriyya','ibn-mibrad-study-house-salihiyya',
+    'yabrud-nabk-1317','arbin-zamalka-rural','bab-jabiya'].map(id=>by(places,id))
 ];
 const foodPerformanceAtlas = '<details class="section" id="food-performance-places"><summary>مواضع المقاهي والعروض والمطابخ والمؤونة</summary>'+
-  '<p>تربط البطاقات مكان العرض أو المطبخ أو نطاق التوريد بمصدره. يقرّب زر موضع النوفرة العلامة الحديثة عند باب جيرون.</p><ul>'+
+  '<p>تربط البطاقات مكان العرض أو المطبخ أو نطاق التوريد بمصدره. يعرض زر التكبير علامتَي النوفرة عند باب جيرون وسوق التنابل في الشعلان.</p><ul>'+
   foodPerformancePlaces.map(({id,title})=>'<li>'+link(foodPerformanceAtlasLink(id),title)+'</li>').join('')+
   '</ul><p>'+link('library.html#food-performance-register','افتح دليل الشواهد')+'</p></details>';
 page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
@@ -818,7 +824,7 @@ const riverWays=new Set(baseMap.features.filter(([,kind])=>kind==='river').map((
 assert(new Set(baradaWayIds).size===baradaWayIds.length && baradaWayIds.every(id=>riverWays.has(id)),'Barada labels must refer to distinct water lines in the base map');
 assert(new Set(riverBranches.map(branch=>branch.id)).size===6 && riverBranches.length===6 &&
   riverBranches.every(({id,bank,use})=>by(places,id) && bank && use),'Incorrect Barada branch index');
-assert(Object.entries({...gateCoordinates,...cityWaterCoordinates,...marketCoordinates,...salihiyyaSchoolCoordinates,...domesticHouseCoordinates,...hejazStationCoordinates,...coffeeCoordinates}).every(([id,coords])=>
+assert(Object.entries({...gateCoordinates,...cityWaterCoordinates,...marketCoordinates,...salihiyyaSchoolCoordinates,...domesticHouseCoordinates,...hejazStationCoordinates,...foodPerformanceCoordinates}).every(([id,coords])=>
   by(places,id)?.refs.some(ref=>ref.endsWith('Coordinate')) &&
   coords.length===2 && coords.every(Number.isFinite)
 ),'An atlas marker has invalid coordinates or lacks a source');

@@ -85,7 +85,14 @@ import { coffeeSources, coffeePlaces, coffeeStudies } from './eighteenth-batch-c
 import { performanceSources, performancePlaces, performanceFamilies, performanceStudies } from './eighteenth-batch-performance.mjs';
 import { foodSources, foodPlaces, foodFamilies, foodStudies } from './eighteenth-batch-pantry.mjs';
 
+import { exhibitSources, exhibitPlaces, exhibitFamilies, exhibitStudies } from './eighteenth-batch-food-and-museum.mjs';
+import { householdFoodSources, householdFoodPlaces, householdFoodFamilies, householdFoodStudies } from './eighteenth-batch-household-food.mjs';
+import { seasonSources, seasonPlaces, seasonFamilies, seasonStudies } from './eighteenth-batch-ramadan-season.mjs';
+
 export const sources = {
+  ...exhibitSources,
+  ...householdFoodSources,
+  ...seasonSources,
   ...coffeeSources,
   ...performanceSources,
   ...foodSources,
@@ -196,6 +203,9 @@ export const places = [
   ...coffeePlaces,
   ...performancePlaces,
   ...foodPlaces,
+  ...exhibitPlaces,
+  ...householdFoodPlaces,
+  ...seasonPlaces,
   ...additionalPlaces,
   ...completionPlaces,
   ...secondPlaces,
@@ -281,6 +291,9 @@ export const places = [
 export const families = [
   ...performanceFamilies,
   ...foodFamilies,
+  ...exhibitFamilies,
+  ...householdFoodFamilies,
+  ...seasonFamilies,
   ...neighborhoodMigrationFamilies,
   ...salihiyyaQuarterFamilies,
   ...outerDistrictFamilies,
@@ -327,7 +340,7 @@ export const families = [
   ...olderHouseFamilies,
   ...courtyardHouseFamilies,
   ...hejazStationFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture','ismail-al-azm-waqf-agricultural-leases-market-rent','azm-palace-two-kitchens-stores-and-guests'],claims:[
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture','ismail-al-azm-waqf-agricultural-leases-market-rent','azm-palace-two-kitchens-stores-and-guests','azm-museum-coffeehouse-hakawati-shadow-wonder-box','azm-museum-salamlik-copper-tableware-display','azm-museum-visitor-announcement-january-2025'],claims:[
     ['موثّق في وصف معماري','يضع مشروع عنقاء بيع جناح الحرملك في ١٩٢٢، وشراء الحكومة السورية باقي القصر في ١٩٥١. ويفرد ملف الترميم بدء أعمال السلاملك في الستينيات.',['azmAnqaResearch','azmMitConservation']],
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
     ['موثّق في مسح أثري','تسمي بطاقة البيت في ساروجة محمد فوزي باشا والد خالد العظم، وتصف مراحل توسعة الدار واتصالها بسوق ساروجة.', ['saroujaAzmHouseSurvey']],
@@ -496,10 +509,21 @@ export const articles = [
   ...mandateCadastreStudies,
   ...coffeeStudies,
   ...performanceStudies,
-  ...foodStudies
+  ...foodStudies,
+  ...exhibitStudies,
+  ...householdFoodStudies,
+  ...seasonStudies
 ];
 
 export const events = [
+  {year:'رمضان ٧٢٦هـ / ١٣٢٦م',label:'وصف ابن بطوطة الإفطار في دور دمشق ومساجدها',range:[1326,1326],refs:['ibnBattutaIftar726'],article:'damascus-iftar-house-and-mosque-ibn-battuta-726'},
+  {year:'١٩٣٧',label:'نشر كتاب الطباخة لابن المبرد في مجلة المشرق',range:[1937,1937],refs:['mibradTabakhaMashriq1937'],article:'ibn-mibrad-tabakha-damascus-book-and-edition'},
+  {year:'١٣ أيلول ١٩٥٤',label:'افتتاح متحف التقاليد الشعبية الذي ضم مشهد المقهى',range:[1954,1954],refs:['azmMuseumDisplayArabic'],article:'azm-museum-coffeehouse-hakawati-shadow-wonder-box'},
+  {year:'١ نيسان ١٩٨٨',label:'نشر شاكر مصطفى شهادته عن تقاليد رمضان الدمشقية',range:[1988,1988],refs:['shakirMustafaArabi353'],article:'damascus-musaharati-matafat-and-guild-memory'},
+  {year:'١١ نيسان ٢٠٢٢',label:'توثيق جولة من جولات المسحراتي في دمشق',range:[2022,2022],refs:['sharjahMusaharati2022'],article:'damascus-musaharati-rushu-rounds-2022'},
+  {year:'٧ كانون الثاني ٢٠٢٥',label:'إعلان استئناف استقبال الزوار في قصر العظم',range:[2025,2025],refs:['azmVisitorsJanuary2025'],article:'azm-museum-visitor-announcement-january-2025'},
+  {year:'١٠ تموز ٢٠٢٥',label:'نشر شهادة عاطف سكر عن مصنع قمر الدين وعودته المرتقبة إلى عربين',range:[2025,2025],refs:['sukkarArbin2025'],article:'atif-sukkar-arbin-qamar-workshop-return-plan-2025'},
+  {year:'٢١ أيار ٢٠٢٦',label:'تغطية بدء قطاف الوردة الدمشقية في المراح والنبك',range:[2026,2026],refs:['roseMrahHarvestMay2026'],article:'mrah-nabk-damask-rose-harvest-2026-rif-estimate'},
   {year:'١٩٣٧–١٩٣٨',label:'افتتاح مقهى الروضة بحسب تاريخَي الصحافة',range:[1937,1938],refs:['rawdaEnab2025','rawdaLeMonde2025'],article:'rawda-cafe-cinema-and-opening-dates'},
   {year:'١٩٦٤',label:'صدور طبعة كتاب الطبيخ وذيل المآكل الدمشقية',range:[1964,1964],refs:['barudiHindawi1964'],article:'baghdadi-cookbook-damascus-lexicon-edition-1964'},
   {year:'حوالي ١٩٩٠',label:'استعادة الحكواتي في النوفرة مع رشيد الحلاق',range:[1990,1990],refs:['hallaqAlBayan2008','hallaqAlBayan2012'],article:'rashid-hallaq-nawfara-revival-1990'},
