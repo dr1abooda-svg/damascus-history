@@ -15,6 +15,8 @@ const adnan = 'adnan-rida-said-ituni-ophthalmology';
 const hamawi = 'fatima-al-hamawi-midan-household';
 const maqsousa = 'maqsousa-midan-household';
 const textile = 'muhammad-abd-al-rahman-dhul-ghina-maqsousa';
+const mahmudBranches = 'mahmud-muhammad-dhul-ghina-midan-branches';
+const harraMarriage = 'asiriya-dhul-ghina-lakud-harra-marriages';
 const rasha = 'rasha-wafic-said-foundation';
 const shibl = 'al-shibl-ayesha-dhul-ghina-damascus';
 const badi = 'rabia-and-muhammad-badi-dhul-ghina-midan';
@@ -72,6 +74,8 @@ export const priorityFamilySources={
 
 export const priorityFamilyPlaces=[
   ...wattarPlaces,
+  {id:'al-harra-dhul-ghina-lakud',title:'الحارّة في حوران وصلات ذو الغنى ولكود',aliases:['الحارة','الحارّة','الحارة في درعا','Al-Hara','Harra'],description:'بلدة في شمال غربي محافظة درعا. ترد في رواية الصوّاف عن فرع ذي الغنى، وفي مدخل عصيرية بنت سليم في كتاب لكود القشعم. تعيّن الإحالة الجغرافية موضع البلدة، فيما تخص إحالة الكتاب الصلة العائلية.',refs:['harraDaraaTownMap','sawwafDhulGhinaBranches116','lakudAsiriyaMarriageHarra']},
+  {id:'housh-al-burj-dhul-ghina-midan',title:'حوش البرج في الميدان',aliases:['حوش البرج','بايكة محمود ذو الغنى'],description:'يضع الصوّاف في ص ١١٦–١١٧ مركز تجارة الحبوب لمحمود بن محمد ذو الغنى في حوش البرج بالميدان. وتذكر حاشيته انتقال الملك إلى آل الهايني في مطلع الأربعينيات. تعيّن البطاقة الحي والموضع كما وردا في النص.',refs:['sawwafDhulGhinaBranches116','sawwafDhulGhinaBranches117']},
   {id:'latakia-mamish-ituni-family-origin',title:'اللاذقية في سيرة خيرية ماميش',aliases:['اللاذقية','Latakia','خيرية ماميش'],description:'تنسب عروض سيرة رضا سعيد زوجته خيرية ماميش إلى اللاذقية. ومن أرشيف الأسرة صورتا وليمة سنة ١٩٢٦ وجنازة باسم خليل ماميش سنة ١٩٣٦.',refs:['saidQabbaniWatanNotice','mamishLatakiaAlbumJune1926','mamishKhalilFuneral1936']}
 ];
 
@@ -79,7 +83,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus',ayman]],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus',ayman]],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -154,11 +158,11 @@ export const priorityFamilyStudies=[
   ]),
   article('fatima-hamawi-dhul-ghina-1942-family-photo','فاطمة الحموي وبيت ذو الغنى في رواية الأسرة وصورة ١٩٤٢','modern','يربط زواجًا مذكورًا باسمي طرفيه بصورة أسرية مؤرخة عبر صاحب المجموعة.',[midan],[zul,hamawi],[
     ['تسمّي ترجمة محمد علي بن حسن ذو الغنى زوجته فاطمة الحموي، وتسمي أبناءهما في سياق سرد صاحب الترجمة لحياة جده. وتذكر أن حسيبة بنت أحمد ذو الغنى، المعروف بقشّاط، هي أم محمد علي.',['dhulGhinaAliFamilyBio']],
-    ['يؤرخ ناشر الصورة العائلية اللقطة في ٢٥ كانون الثاني ١٩٤٢ في الميدان. يسمي الجدَّ الظاهر وسط المجموعة، وهو الشخص نفسه الذي تعيّنه الترجمة، بينما تستند صلة فاطمة به إلى النص العائلي.',['dhulGhinaMidan1942Photo','dhulGhinaAliFamilyBio']],
+    ['يؤرخ ناشر الصورة اللقطة في ٢٥ كانون الثاني ١٩٤٢ في الميدان. وتسمّي الطبعة المطبوعة محمد علي بن حسن في صف الجلوس. تستند صلة فاطمة به إلى ترجمة الحفيد.',['dhulGhinaMidan1942Photo','sawwafDhulGhinaMidanPhoto108','dhulGhinaAliFamilyBio']],
     ['تتعلق بطاقة الحموي بفاطمة المذكورة تحديدًا، ويظل ضبط اسم والدها وتعيين بيتها وأي صلة ببيوت أخرى تحمل الاسم بحاجة إلى شاهد أسري مستقل أو قيد يعيّنها. تفيد الإحالة إلى الصورة في توثيق زمن المشهد ومكانه العام.',['dhulGhinaAliFamilyBio','dhulGhinaMidan1942Photo']]
   ]),
-  article('maqsousa-dhul-ghina-midan-textile-marriage','مصاهرة مقصوصة وذو الغنى من الميدان إلى حرفة التريكو','modern','يوثق المصاهرة بقدر تسمية المصدر، ويتتبع انتقال الحرفة بين دمشق والعراق.',[midan,city],[zul,textile,maqsousa],[
-    ['تنسب ترجمة محمد بن عبد الرحمن ذو الغنى إحدى زوجاته إلى آل مقصوصة في الميدان. تعتمد البطاقة على نسبة الأسرة التي صرح بها كاتب الترجمة، وتبقي اسم الزوجة الشخصي في انتظار وثيقة تسميه.',['dhulGhinaTextileFamilyBio']],
+  article('maqsousa-dhul-ghina-midan-textile-marriage','مصاهرة أبي الوليد ذو الغنى بين روايتي مقصوصة والقصقص','modern','يقارن رسم لقب زوجة أبي الوليد في مصدرين، ويتتبع انتقال حرفة التريكو بين دمشق والعراق.',[midan,city],[zul,textile,maqsousa],[
+    ['تنسب الترجمة المنشورة سنة ٢٠١٢ زوجة محمد بن عبد الرحمن ذو الغنى إلى آل مقصوصة في الميدان. وتضع طبعة الصوّاف لعام ٢٠١٠ في ص ١١٨ لقب القصقص في الموضع المقابل من سيرته. بقي اسم الزوجة ورسم لقبها قيد البحث.',['dhulGhinaTextileFamilyBio','sawwafDhulGhinaTextile118']],
     ['يذكر سعيد حوّى كمال الدين مقصوصة من حي الميدان في روايته عن فترة خدمته في السجلات العسكرية. يضيف ذلك شاهدًا مستقلًا على استعمال اسم الأسرة في الحي، وتبقى صلة بيت كمال الدين بزوجة أبي الوليد قيد البحث.',['kamalMaqsousaHawwaMemoir','dhulGhinaTextileFamilyBio']],
     ['تقول الترجمة إنه تعلم صنع التريكو في دمشق ثم سافر إلى العراق سنة ١٩٦٨ واستمر هناك في العمل بالصناعات النسيجية. تلتقي أخبار المصاهرة والحرفة في سيرة واحدة، ويخص كل منها شاهدًا ومكانًا وزمنًا.',['dhulGhinaTextileFamilyBio']],
     ['يرد في افتتاح الترجمة تسلسل محمد بن عبد الرحمن بن أحمد بن محمود بن محمد ذو الغنى. وتفرد فقرة تالية لعبد الرحمن بن أحمد، والد أبي الوليد، وتصف نشاطه في تجارة الحبوب في خربة غزالة. تُنسب الصلات الأقدم إلى صيغة النسب التي أوردها الكاتب.',['dhulGhinaTextileFamilyBio']],
@@ -274,10 +278,11 @@ export const priorityFamilyProfiles=[
     ]},
   {id:zul,title:'آل ذو الغنى في الميدان الدمشقي',aliases:['ذو الغنى','ذوالغنى','ذي الغنى','ذو الغنا','آل ذو الغنى','Zoulghina','Dhū al-Ghanī','محمد علي ذو الغنى','محمد بن سليمان ذو الغنى','أمينة ذو الغنى','عائشة ذو الغنى','قشاط'],
     summary:'دليل لبيوت من الأسرة في الميدان، يربط تجارة الحبوب وحرفة التريكو والتعليم بروايات الأسرة ووثائقها المصورة.',
-    places:[midan,jazmatiyya,'damascus-tawjih-islamic-institute','abu-ayyub-mosque-zahira','al-asruniyeh','busra-dhul-ghina-grain-market','musayfira-dhul-ghina-grain-shop','khirbet-ghazaleh-dhul-ghina-market'],
+    places:[midan,jazmatiyya,'housh-al-burj-dhul-ghina-midan','al-harra-dhul-ghina-lakud','damascus-tawjih-islamic-institute','abu-ayyub-mosque-zahira','al-asruniyeh','busra-dhul-ghina-grain-market','musayfira-dhul-ghina-grain-shop','khirbet-ghazaleh-dhul-ghina-market'],
     articles:[...priorityFamilyStudies.filter(study=>study.families.includes(zul)).map(study=>study.id),'dhul-ghina-busra-and-musayfira-two-grain-shops','dhul-ghina-khirbet-ghazaleh-grain-corridor','dhul-ghina-tawjih-institute-parttime-and-membership','ashrafiyya-association-signatories-rankusi-dhul-ghina-1953','amina-dhul-ghina-abu-ayyub-zahira-learning-circle','al-shibl-dhul-ghina-damascus-early-television-work','ayman-ahmad-dhul-ghina-damascus-oral-to-editorial-record','ayman-dhul-ghina-arnawut-damascus-amman-editorial-network'],claims:[
       ['رواية عائلية بأسماء الأطراف','تذكر التراجم محمد علي بن حسن، ومحمد بن عبد الرحمن، ومحمد بن سليمان، وتعين أدوارهم في التجارة والحرفة والتعليم.',['dhulGhinaAliFamilyBio','dhulGhinaTextileFamilyBio','dhulGhinaSulaymanBio']],
-      ['صورة مؤرخة بحسب صاحب المجموعة','ترجع بطاقة الصورة إلى ٢٥ كانون الثاني ١٩٤٢، ويسمي صاحبها محمد علي بن حسن في وسط المجموعة.',['dhulGhinaMidan1942Photo','dhulGhinaAliFamilyBio']],
+      ['الصورة العائلية وتعليقها المطبوع','تؤرَّخ الصورة في ٢٥ كانون الثاني ١٩٤٢. ويسمّي التعليق المطبوع محمد علي بن حسن وعبد الرحمن بن أحمد في صف الجلوس، ومحمد بن عبد الرحمن ومحمد بديع بن عبد الهادي بين الواقفين.',['dhulGhinaMidan1942Photo','sawwafDhulGhinaMidanPhoto108']],
+      ['فرعا الميدان والحارّة','تضع المادة الرواة المتقدمين لبيت محمود بن محمد في الميدان، وتحيل إلى كتاب لكود القشعم في مصاهرات الحارّة بحوران.',['sawwafDhulGhinaBranches116','sawwafDhulGhinaBranches117','lakudAsiriyaMarriageHarra']],
       ['قرابة وردت في ترجمة عائلية','يذكر الحفيد حسيبة بنت أحمد ذو الغنى قشّاط أمًّا لمحمد علي، وتذكره الترجمة زوجًا لفاطمة الحموي. ويعين نص آخر أمينة ابنته زوجةً لمحمد بن سليمان.',['dhulGhinaAliFamilyBio','dhulGhinaSulaymanBio']]
     ]},
   {id:hamawi,title:'بيت فاطمة الحموي في شواهد آل ذو الغنى',aliases:['فاطمة الحموي','الحموي','آل الحموي','Fatima al-Hamawi'],
@@ -286,21 +291,21 @@ export const priorityFamilyProfiles=[
       ['مسمّاة في شهادة حفيد','يذكر الحفيد فاطمة الحموي زوجةً لمحمد علي بن حسن ذو الغنى، وأمًّا لأبنائه المذكورين في الترجمة.',['dhulGhinaAliFamilyBio']],
       ['تعيين محدود للفرع','تتوفر صلة فاطمة ببيت زوجها في الرواية المنشورة. ويحتاج تعيين والدها ونطاق قرابتها في بيوت الحموي إلى قيد مستقل.',['dhulGhinaAliFamilyBio']]
     ]},
-  {id:textile,title:'محمد بن عبد الرحمن ذو الغنى ومصاهرة آل مقصوصة',
+  {id:textile,title:'محمد بن عبد الرحمن ذو الغنى ومصاهرة الميدان',
     aliases:['محمد بن عبد الرحمن ذو الغنى','أبو الوليد ذو الغنى','الحاج المعمّر محمد ذو الغنى','عبد الرحمن بن أحمد ذو الغنى','أبو عمر ذو الغنى','محمود ذو الغنى'],
     summary:'تفهرس البطاقة النسب الوارد في سيرة أبي الوليد، وتربط بيت الميدان بتجارة الحبوب في حوران وحرفة التريكو.',
     places:[midan,'khirbet-ghazaleh-dhul-ghina-market'],
     articles:['maqsousa-dhul-ghina-midan-textile-marriage'],
     claims:[
       ['ثقة متوسطة في أبوّة عبد الرحمن','تسمي ترجمة أيمن أبا الوليد محمد بن عبد الرحمن، وتعيّن والده تاجر الحبوب عبد الرحمن بن أحمد أبا عمر.',['dhulGhinaTextileFamilyBio']],
-      ['ثقة محدودة في تسلسل الأجيال الأقدم','يضع النص أحمد بن محمود بن محمد بعد عبد الرحمن في سلسلة النسب. وتظهر مسودة المشجّر المنسوبة إلى أبي الوليد في لقطة مؤرشفة. تحتاج قراءة مواضع التسلسل على الأغصان إلى نسخة أوضح.',['dhulGhinaTextileFamilyBio','dhulGhinaTextileTreeSnapshot2013']],
-      ['ثقة محدودة في مصاهرة آل مقصوصة','تذكر الترجمة عائلة الزوجة الدمشقية ومحلّها في الميدان. ويظل اسمها الشخصي وتاريخ الزواج قيد البحث.',['dhulGhinaTextileFamilyBio']]
+      ['ثقة متوسطة في تسلسل الأجيال الأقدم','تقابل الرواية المطبوعة تسلسل عبد الرحمن بن أحمد بن محمود بن محمد في ترجمة أبي الوليد. وتظهر مسودة مشجّره في نسخة رقمية باهتة في بعض مواضع الأغصان.',['dhulGhinaTextileFamilyBio','sawwafDhulGhinaBranches117','sawwafDhulGhinaBranches116','dhulGhinaTextileTreeSnapshot2013']],
+      ['اسم أسرة الزوجة غير محسوم','ترد مقصوصة في ترجمة أيمن لعام ٢٠١٢، والقصقص في الصفحة ١١٨ من طبعة الصوّاف لعام ٢٠١٠. ويحتاج تعيين الزوجة واسم أسرتها إلى وثيقة مستقلة.',['dhulGhinaTextileFamilyBio','sawwafDhulGhinaTextile118']]
     ]},
-  {id:maqsousa,title:'آل مقصوصة في الميدان ومصاهرة آل ذو الغنى',aliases:['مقصوصة','مقصوصه','آل مقصوصة','بيت مقصوصة','كمال الدين مقصوصة','كمال مقصوصة','Maqsousa'],
-    summary:'مدخل للمصاهرة التي تسمي آل مقصوصة في سيرة محمد بن عبد الرحمن ذو الغنى في الميدان.',
+  {id:maqsousa,title:'مقصوصة والقصقص في روايتَي مصاهرة آل ذو الغنى',aliases:['مقصوصة','مقصوصه','آل مقصوصة','القصقص','آل القصقص','كمال الدين مقصوصة','كمال مقصوصة','Maqsousa'],
+    summary:'يقابل المدخل رسم اسم أسرة زوجة محمد بن عبد الرحمن ذو الغنى في ترجمة أيمن وطبعة الصوّاف.',
     places:[midan],articles:['maqsousa-dhul-ghina-midan-textile-marriage'],claims:[
-      ['رواية عائلية باسم الأسرة','تنسب السيرة زوجة محمد بن عبد الرحمن ذو الغنى الدمشقية إلى مقصوصة في الميدان.',['dhulGhinaTextileFamilyBio']],
-      ['تعيين اسم في رواية مستقلة','يذكر سعيد حوّى كمال الدين مقصوصة ويصفه بأنه من حي الميدان. وتظل صلته ببيت الزوجة واسمها الكامل قيد التحقق.',['kamalMaqsousaHawwaMemoir','dhulGhinaTextileFamilyBio']]
+      ['تعيين بيت الزوجة غير محسوم','تسمي ترجمة عام ٢٠١٢ آل مقصوصة، وتسمي طبعة موسوعة الصوّاف لعام ٢٠١٠ آل القصقص. يُحفظ الرسم كما ورد في كل وثيقة إلى أن يظهر عقد أو قيد يعيّن الزوجة.',['dhulGhinaTextileFamilyBio','sawwafDhulGhinaTextile118']],
+      ['اسم مقصوصة في رواية مستقلة عن الميدان','يذكر سعيد حوّى كمال الدين مقصوصة ويصفه بأنه من حي الميدان. وتبقى صلته ببيت الزوجة قيد التحقق.',['kamalMaqsousaHawwaMemoir']]
     ]},
   {id:shibl,title:'فرع الشبل في الميدان وصلته بعائشة ذو الغنى',aliases:['ماجد الشبل','محمد عبد الله محمد الشبل','آل الشبل','بيت الشبل','عاطف الشبل','غالب الشبل','بشار الشبل','رحاب الشبل','صياح المصري','هدى التقي','ماجدة الشبل','شكران الشبل','سليمان بن عبد الله بن عبد المحسن الشبل','Al-Shibl'],
     summary:'يجمع شواهد صلة عائشة ذو الغنى وأولادها بالميدان، ويقابل مصاهرات فرع الشبل بحديث ماجد وصورة عائلية.',
@@ -336,7 +341,7 @@ export const priorityFamilyEvents=[
   {year:'١٩٣٦م',label:'جنازة خليل ماميش في اللاذقية بحسب تعليق الصورة العائلية',range:[1936,1936],refs:['mamishKhalilFuneral1936'],article:'khayriya-mamish-rida-said-marriage-1925'},
   {year:'٢٢ شباط ١٩٨٩',label:'إهداء نزار الداودي بخطّه إلى ابن أخته أيمن ذو الغنى',range:[1989,1989],refs:['nizarDaoudiDedication1989'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
   {year:'١٩٣٨–١٩٣٩م',label:'إدراج عدنان بن رضا سعيد الأيتوني في قائمة خريجي الطب',range:[1938,1939],refs:['saidAdnanMedicalGraduates1939'],article:'adnan-rida-said-ituni-medical-graduates-1939'},
-  {year:'٢٥ كانون الثاني ١٩٤٢',label:'صورة آل ذو الغنى في الميدان بحسب بطاقة المجموعة العائلية',range:[1942,1942],refs:['dhulGhinaMidan1942Photo','dhulGhinaAliFamilyBio'],article:'fatima-hamawi-dhul-ghina-1942-family-photo'},
+  {year:'٢٥ كانون الثاني ١٩٤٢',label:'صورة آل ذو الغنى في الميدان بحسب بطاقة المجموعة العائلية',range:[1942,1942],refs:['dhulGhinaMidan1942Photo','sawwafDhulGhinaMidanPhoto108','dhulGhinaAliFamilyBio'],article:'fatima-hamawi-dhul-ghina-1942-family-photo'},
   {year:'١٩٥٣م',label:'مشاركة محمد بن سليمان ذو الغنى في تأسيس جمعية ومدرسة في العصرونية بحسب ترجمته',range:[1953,1953],refs:['dhulGhinaSulaymanBio'],article:'aminah-and-muhammad-sulayman-dhul-ghina-two-branches'},
   {year:'ربع حزيران ١٩٦٩',label:'مدخلا وفيق سعيد وآن ر. تومبسون في فهرس زواج وستمنستر',range:[1969,1969],refs:['waficSaidGROMarriage1969','annThompsonGROMarriage1969'],article:'said-ituni-education-family-foundation-1982'},
   {year:'١ تموز ١٩٧٢',label:'نتائج البكالوريا الجزائرية في قصاصة ناديا الداودي',range:[1972,1972],refs:['ahmadDhulGhinaNadiaLetter1972'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
