@@ -266,20 +266,24 @@
     const controls=evidence.querySelector('[data-name-evidence-controls]');
     const select=controls.querySelector('select');
     const stage=controls.querySelector('[name="building-stage"]');
+    const evidenceSearch=controls.querySelector('[data-evidence-search]');
     const status=controls.querySelector('[data-name-evidence-count]');
     const rows=evidence.querySelectorAll('[data-name-evidence-kind]');
     const count=new Intl.NumberFormat('ar-SY');
     function applyNameEvidence(){
+      const query=normalize(evidenceSearch?.value ?? '');
       let visible=0;
       for(const row of rows){
         row.hidden=Boolean((select.value && row.dataset.nameEvidenceKind!==select.value) ||
-          (stage?.value && row.dataset.buildingStage!==stage.value));
+          (stage?.value && row.dataset.buildingStage!==stage.value) ||
+          (query && !normalize(row.textContent).includes(query)));
         if(!row.hidden)visible++;
       }
       status.textContent='الشواهد المعروضة '+count.format(visible);
     }
     select.addEventListener('change',applyNameEvidence);
     stage?.addEventListener('change',applyNameEvidence);
+    evidenceSearch?.addEventListener('input',applyNameEvidence);
     controls.hidden=false;
     applyNameEvidence();
   }

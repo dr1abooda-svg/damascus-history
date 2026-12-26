@@ -39,6 +39,9 @@ import { rifaiyaCirculationStudies } from '../content/sixteenth-batch-rifaiya-ci
 import { commerceCourtPlaces, commerceCourtStudies } from '../content/seventeenth-batch-commercial-court.mjs';
 import { municipalityCouncilPlaces, municipalityCouncilStudies } from '../content/seventeenth-batch-municipal-council.mjs';
 import { civicJurisdictionPlaces, civicJurisdictionStudies } from '../content/seventeenth-batch-civic-jurisdiction.mjs';
+import { judicialRecoveryPlaces, judicialRecoveryStudies } from '../content/seventeenth-batch-judicial-recovery.mjs';
+import { damascusSulhPlaces, damascusSulhStudies } from '../content/seventeenth-batch-sulh-and-waqf.mjs';
+import { mandateCadastrePlaces, mandateCadastreStudies } from '../content/seventeenth-batch-mandate-cadastre.mjs';
 import { municipalCourtKinds, municipalCourtRows } from '../content/seventeenth-batch-municipal-court-register.mjs';
 import { manuscriptProvenanceKinds, manuscriptProvenanceRows } from '../content/sixteenth-batch-manuscript-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
@@ -135,7 +138,8 @@ const layerMembership = {
   'craft-supply':[...aghabaniStudies,...silkSupplyStudies,...metalworkStudies,...glassWoodStudies,...craftWorkshopStudies].map(study=>study.id),
   'mills-gardens':[...millStudies,...orchardStudies,...millSiteStudies,...ghoutaEstateStudies].map(study=>study.id),
   'building-history':[...buildingUseStudies,...bathHistoryStudies,...bathRestorationStudies,...conservationStudies].map(study=>study.id),
-  'municipal-justice':[...commerceCourtStudies,...municipalityCouncilStudies,...civicJurisdictionStudies].map(study=>study.id),
+  'municipal-justice':[...commerceCourtStudies,...municipalityCouncilStudies,...civicJurisdictionStudies,
+    ...judicialRecoveryStudies,...damascusSulhStudies,...mandateCadastreStudies].map(study=>study.id),
   courts:[...courtNameStudies,...register56Studies].map(study=>study.id),
   hillside:['salihiyya-photo-view','rukniyya-salihiyya','muhajirin-rumelia-and-crete-settlement-dates','muhajirin-yazid-water-tank-and-housing','nazim-pasha-house-and-western-muhajirin-settlement'],
   population:['parish-city','yarmouk-population-baselines','sham-city-versus-sanjak-population-1316','syria-vilayet-births-fiscal-year-1313'],
@@ -369,7 +373,8 @@ const libraryHistoryAtlas = '<details class="section" id="library-history-places
 const municipalAtlasLink = id => 'atlas.html?place='+encodeURIComponent(id)+'&layer=municipal-justice#place-'+id;
 const municipalPlaces = [
   ...commerceCourtPlaces,...municipalityCouncilPlaces,...civicJurisdictionPlaces,
-  ...['damascus-ottoman-municipality','sahat-al-marjeh','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','al-midan','bab-tuma','suq-suf','qaymariyya','suq-midhat'].map(id=>by(places,id))
+  ...judicialRecoveryPlaces,...damascusSulhPlaces,...mandateCadastrePlaces,
+  ...['damascus-ottoman-municipality','sahat-al-marjeh','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','al-midan','bab-tuma','suq-suf','qaymariyya','suq-midhat','bab-court-nuriyya-damascus','souk-sarouja-damascus'].map(id=>by(places,id))
 ];
 const municipalAtlas = '<details class="section" id="municipal-justice-places"><summary>مواضع البلدية والقضاء</summary>'+
   '<p>تربط البطاقات مقر الجهة ومحل المعاملة وموضع حفظ سجلها بحسب ما يعيّنه كل شاهد.</p><ul>'+
@@ -706,8 +711,9 @@ const manuscriptProvenanceShelf = '<section class="section" id="manuscript-prove
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=library-history#library-history-places','مواضع المكتبات وتداول الكتب في الأطلس')+'</p></section>';
 const municipalColumns = ['القيد والدراسة','رقم السجل أو التاريخ','ما يثبته الشاهد','المصدر'];
 const municipalShelf = '<section class="section" id="municipal-court-registers" data-name-evidence><h2>دليل القيود البلدية والقضائية</h2>'+
-  '<p>ابدأ بنوع القيد. وتتبّع رقم المجلد والسنة عند المقارنة بين الاستدعاء والجلسة وورقة الحكم.</p>'+
+  '<p>يمكن البحث بالاسم أو برقم القيد. وتبيّن الصفوف ما يثبته كل مصدر من وقائع الإجراء أو الصلح أو افتتاح الخدمة.</p>'+
   '<div class="toolbar" data-name-evidence-controls hidden>'+selection('municipal-court-kind','نوع السجل',municipalCourtKinds)+
+  '<label>رقم القيد أو كلمة منه <input type="search" data-evidence-search autocomplete="off"></label>'+
   '<span data-name-evidence-count role="status"></span></div>'+
   '<div class="table-scroll" role="region" aria-label="جدول القيود البلدية والقضائية"><table role="table"><thead role="rowgroup"><tr role="row">'+
   municipalColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+

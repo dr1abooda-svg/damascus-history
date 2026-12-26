@@ -77,6 +77,9 @@ import { rifaiyaCirculationSources, rifaiyaCirculationFamilies, rifaiyaCirculati
 import { commerceCourtSources, commerceCourtPlaces, commerceCourtStudies } from './seventeenth-batch-commercial-court.mjs';
 import { municipalityCouncilSources, municipalityCouncilPlaces, municipalityCouncilFamilies, municipalityCouncilStudies } from './seventeenth-batch-municipal-council.mjs';
 import { civicJurisdictionSources, civicJurisdictionPlaces, civicJurisdictionFamilies, civicJurisdictionStudies } from './seventeenth-batch-civic-jurisdiction.mjs';
+import { judicialRecoverySources, judicialRecoveryPlaces, judicialRecoveryFamilies, judicialRecoveryStudies } from './seventeenth-batch-judicial-recovery.mjs';
+import { damascusSulhSources, damascusSulhPlaces, damascusSulhFamilies, damascusSulhStudies } from './seventeenth-batch-sulh-and-waqf.mjs';
+import { mandateCadastreSources, mandateCadastrePlaces, mandateCadastreStudies } from './seventeenth-batch-mandate-cadastre.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -116,6 +119,9 @@ export const sources = {
   ...commerceCourtSources,
   ...municipalityCouncilSources,
   ...civicJurisdictionSources,
+  ...judicialRecoverySources,
+  ...damascusSulhSources,
+  ...mandateCadastreSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -249,6 +255,9 @@ export const places = [
   ...commerceCourtPlaces,
   ...municipalityCouncilPlaces,
   ...civicJurisdictionPlaces,
+  ...judicialRecoveryPlaces,
+  ...damascusSulhPlaces,
+  ...mandateCadastrePlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -281,6 +290,8 @@ export const families = [
   ...rifaiyaCirculationFamilies,
   ...municipalityCouncilFamilies,
   ...civicJurisdictionFamilies,
+  ...judicialRecoveryFamilies,
+  ...damascusSulhFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -304,7 +315,7 @@ export const families = [
   ...olderHouseFamilies,
   ...courtyardHouseFamilies,
   ...hejazStationFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture'],claims:[
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture','ismail-al-azm-waqf-agricultural-leases-market-rent'],claims:[
     ['موثّق في وصف معماري','يضع مشروع عنقاء بيع جناح الحرملك في ١٩٢٢، وشراء الحكومة السورية باقي القصر في ١٩٥١. ويفرد ملف الترميم بدء أعمال السلاملك في الستينيات.',['azmAnqaResearch','azmMitConservation']],
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
     ['موثّق في مسح أثري','تسمي بطاقة البيت في ساروجة محمد فوزي باشا والد خالد العظم، وتصف مراحل توسعة الدار واتصالها بسوق ساروجة.', ['saroujaAzmHouseSurvey']],
@@ -467,7 +478,10 @@ export const articles = [
   ...rifaiyaCirculationStudies,
   ...commerceCourtStudies,
   ...municipalityCouncilStudies,
-  ...civicJurisdictionStudies
+  ...civicJurisdictionStudies,
+  ...judicialRecoveryStudies,
+  ...damascusSulhStudies,
+  ...mandateCadastreStudies
 ];
 
 export const events = [
@@ -552,5 +566,10 @@ export const events = [
   {year:'١٢٨٥هـ / ١٨٦٨–١٨٦٩م',label:'ظهور مجلس بلدية دمشق في أول سالنامة للولاية',range:[1868,1869],refs:['weberMunicipalFoundation'],article:'damascus-municipal-council-first-salname-1285'},
   {year:'٧ تموز ١٨٧٨',label:'المطالبة باستعمال مقبرة الميدان في جنازة مخائيل الصباغ',range:[1878,1878],refs:['grallertSabbaghCemetery1878'],article:'damascus-midan-sabbagh-cemetery-jurisdiction-1878'},
   {year:'٢٤ كانون الأول ١٨٩٦',label:'نشر صورة دار بلدية دمشق في ثروت فنون',range:[1896,1896],refs:['servetMunicipalPhoto1896'],article:'damascus-marjeh-city-hall-1896-servet-picture'},
-  {year:'٦ أيار ١٩٢٣',label:'توقيع اتفاق المسح مع دولة دمشق بحسب صندوق دورافور',range:[1923,1923],refs:['duraDamascusCadastreConvention'],article:'damascus-cadastre-convention-may-1923-1929-addendum'}
+  {year:'٦ أيار ١٩٢٣',label:'توقيع اتفاق المسح مع دولة دمشق بحسب صندوق دورافور',range:[1923,1923],refs:['duraDamascusCadastreConvention'],article:'damascus-cadastre-convention-may-1923-1929-addendum'},
+  {year:'١٩ صفر ١١٤٨هـ',label:'قيد صلح حسن ومحمد بشه في أراضي حرستا القنطرة',range:[1735,1735],refs:['marinoHarastaQantaraSulh'],article:'harasta-qantara-74-42-83-beshe-brothers-sulh'},
+  {year:'٣١ كانون الأول ١٩٤٢',label:'جرد قوائم القرى والمخططات والصور الجوية للسجل العقاري',range:[1942,1942],refs:['duraCadastreInventory448451'],article:'syrian-cadastre-inventories-448-451-villages-plans-and-aerial-photos'},
+  {year:'٧ تشرين الأول ٢٠٢٥',label:'إعادة افتتاح المجمع القضائي في دوما',range:[2025,2025],refs:['doumaCourtOpeningOctober2025'],article:'douma-court-2025-works-opening-and-appeal-plan'},
+  {year:'٩ تموز ٢٠٢٦',label:'توسيع خدمة القيد العقاري الإلكتروني لتشمل ريف دمشق',range:[2026,2026],refs:['rifElectronicExtractJuly2026'],article:'damascus-rif-electronic-land-extract-july-2026'},
+  {year:'٢٨ أيلول ٢٠٢٦',label:'افتتاح المجمع القضائي في عدرا البلد بعد التأهيل',range:[2026,2026],refs:['adraCourtOpeningSeptember2026'],article:'adra-al-balad-court-services-transfer-2026'}
 ].sort((a,b)=>a.range[0]-b.range[0]);
