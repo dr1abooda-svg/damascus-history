@@ -26,6 +26,8 @@ const rabia = 'rabia-sulayman-talib-dhul-ghina-midan';
 const fakahani = 'abdallah-dhul-ghina-nahid-al-fakahani';
 const rabiaMidan = 'ruqaq-al-asa-mastabat-saad-al-din';
 const baytar = 'muhammad-bahja-al-baytar-midan';
+const bahaBaytar = 'muhammad-baha-al-din-abd-al-ghani-al-baytar';
+const aliya = 'aliya-rafiq-said-and-ahmad-kamal';
 const labani = 'salim-and-muhammad-al-labani-midan';
 const marcel = 'marcel-and-rida-said-ituni';
 const dalati = 'bahira-and-said-al-dalati-damascus';
@@ -132,8 +134,8 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
@@ -141,6 +143,9 @@ export const priorityFamilyRelations=[
   ...araqsoosiFamilyRelations,
   ...wattarFamilyRelations,
   ...hallaqFamilyRelations,
+  [baytar,bahaBaytar,'يصرح محمد بهجة باسم أبيه محمد بهاء الدين في ترجمته الذاتية.',['bahjaBaytarOwnLine','bahaBaytarHilyaNephew']],
+  [bahija,bahaBaytar,'تسمّي ترجمة عبد الله بهيجة بنت محمد بهاء الدين، وتعينها شقيقة لمحمد بهجة.',['abdallahDhulGhinaFamilyBiography','bahjaBaytarOwnLine']],
+  [aliya,'omar-rafiq-said-ahram-notice','يصف نعي الأسرة عمر بأنه شقيق علياء رفيق سعيد.',['saidFamilyAhramNotice2022']],
   [zul,aliDhulGhina,'ترد صيغة زلغنه في قائمة وفد الميدان، ويسمّي الحفيد محمد علي بن حسن في الترجمة وتعقيب دفتر الحسابات.',['dhulGhinaAliMidanDelegation1934','dhulGhinaAliLedger1941','dhulGhinaAliFamilyBio']],
   [aliDhulGhina,hamawi,'يعيّن الحفيد فاطمة الحموي زوجةً لمحمد علي بن حسن وأمًّا لأولاده الخمسة.',['dhulGhinaAliFamilyBio']],
   [aliDhulGhina,ayman,'يسمّي أيمن جدّه محمد علي في التعقيب الموقّع على ورقة الحسابات.',['dhulGhinaAliLedger1941']],
@@ -184,10 +189,10 @@ export const priorityFamilyStudies=[
     ['تسمي ص ١١ من ترجمة أيمن ربيعة بنت سليمان بن حسين بن محمود بن طالب بن محمد. وتورد ص ٢ محمود بن طالب بن محمد أيضًا في نسب عبد الله من جهة أبيه. وتقابل الطبعة المطبوعة في رواية أخرى اسم محمود بن محمد، وتبقى مطابقة الرجلين قيد البحث.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahPaternalLinePdf2','sawwafDhulGhinaBranches116']],
     ['تضع الترجمة ولادة عبد الله في رقاق العصا بمحلة مصطبة سعد الدين، وتعزو تاريخها إلى تدوين والده. وتروي زواجه من ناهد بنت محمد الفاكهاني مطلع عام ٢٠٠٤، وتسمّي خليل الميس في خبر العقد.',['dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaRabiaMaternalLinePdf11']]
   ]),
-  article('muhammad-badi-dhul-ghina-bahja-al-baytar-maternal-link','محمد بديع ذو الغنى وخاله محمد بهجة البيطار','modern','يعزل صلة الخؤولة كما سمتها الرواية ويقابل هوية الخال بسجل المجمع العلمي.',[midan,city],[zul,badi,baytar,bahija],[
+  article('muhammad-badi-dhul-ghina-bahja-al-baytar-maternal-link','محمد بديع ذو الغنى وخاله محمد بهجة البيطار','modern','يفحص صلة الخؤولة ويسند نسب محمد بهجة في بيت البيطار بترجمته الذاتية وكتابة جدّه.',[midan,city],[zul,badi,baytar,bahija,bahaBaytar],[
     ['يسمّي أيمن ذو الغنى محمد بهجة البيطار خالًا لمحمد بديع، ثم يذكر في قسم الأسرة زواج عبد الهادي ذي الغنى من بهيجة بنت محمد بهاء الدين البيطار، شقيقة محمد بهجة. يعيّن الموضعان معًا واسطة الخؤولة في الشهادة العائلية.',['abdallahDhulGhinaFamilyBiography']],
     ['يعيّن سجل مجمع اللغة العربية والموسوعة العربية محمد بهجة باسمه ومساره العلمي. يخبر سجل المجمع أنه تولى الخطابة في جامع القاعة ثم الدقاق، وعمل في مدرسة الميدان الابتدائية منذ ١٩٢١.',['baytarDamascusAcademyCentenary','baytarArabicEncyclopediaFamily']],
-    ['تثبت ترجمة المجمع هوية البيطار وعمله في الميدان، وتسند الترجمة العائلية صلة الخؤولة. وُضعت الإحالتان بجانب الخبرين كي يصل الباحث إلى الشاهد الذي يقول كلًّا منهما.',['baytarDamascusAcademyCentenary','abdallahDhulGhinaFamilyBiography']]
+    ['في ترجمته الذاتية يسمي محمد بهجة أباه محمد بهاء الدين وجدّه عبد الغني. وفي حلية البشر يصف عبد الرزاق بهاء الدين بأنه ابن أخيه عبد الغني. تثبت هذه المقابلة عمود الأب عند محمد بهجة، وتظل تسمية بهيجة في هذا العمود مستندة إلى الشهادة العائلية.',['bahjaBaytarOwnLine','bahaBaytarHilyaNephew','abdallahDhulGhinaFamilyBiography']]
   ]),
   article('abdallah-dhul-ghina-muhammad-al-labani-affinity','صلة عبد الله ذو الغنى ببيت اللبني في الميدان','modern','يفحص خبر زواج خالة عبد الله من محمد بن سليم اللبني، ويعيّن والده ومكتب الخانكية في الجزماتية.',[midan,khankiyya],[zul,badi,labani],[
     ['يسمي أيمن ذو الغنى محمدًا ابن مقرئ الميدان سليم اللبني، ويعرّفه في ترجمة عبد الله بن محمد بديع بأنه زوج خالته. تبقى تسمية الخالة وتاريخ العقد قيد البحث؛ القدر المروي صراحة هو نوع القرابة واسم الزوج.',['abdallahDhulGhinaFamilyBiography']],
@@ -318,6 +323,7 @@ export const priorityFamilyProfiles=[
     summary:'مدخل للبيطار في سجل المجمع والميدان، ولصلة الخؤولة التي تعيّنها ترجمة أسرة ذو الغنى.',
     places:[midan,city],articles:priorityFamilyStudies.filter(study=>study.families.includes(baytar)).map(study=>study.id),claims:[
       ['هوية ونشاط مسندان في سجل مؤسسي','يثبت سجل المجمع اسم البيطار وخطابته وتدريسه في حي الميدان وعضويته في المجمع.',['baytarDamascusAcademyCentenary','baytarArabicEncyclopediaFamily']],
+      ['تعيين الأب والجدّين','يسمي في ترجمته الذاتية محمد بهاء الدين والده، ويعين في مقدمة حلية البشر عبد الغني جدّه لأبيه وعبد الرزاق جدّه. ويصرّح أدهم الجندي بأن عبد الرزاق جدّه لأمه.',['bahjaBaytarOwnLine','bahjaBaytarHilyaGrandfather','bahjaBaytarGrandfather1910s']],
       ['ثقة متوسطة، شهادة عائلية','يذكر أيمن ذو الغنى أن البيطار خال محمد بديع، ويسمي في قسم الأسرة بهيجة البيطار شقيقة محمد بهجة وزوجة عبد الهادي ذو الغنى.',['abdallahDhulGhinaFamilyBiography']]
     ]},
   {id:labani,title:'بيت اللبني في الميدان ومصاهرته لآل ذو الغنى',
@@ -506,5 +512,6 @@ export const priorityFamilyEvents=[
   {year:'١٩٥٣م',label:'مشاركة محمد بن سليمان ذو الغنى في تأسيس جمعية ومدرسة في العصرونية بحسب ترجمته',range:[1953,1953],refs:['dhulGhinaSulaymanBio'],article:'aminah-and-muhammad-sulayman-dhul-ghina-two-branches'},
   {year:'ربع حزيران ١٩٦٩',label:'مدخلا وفيق سعيد وآن ر. تومبسون في فهرس زواج وستمنستر',range:[1969,1969],refs:['waficSaidGROMarriage1969','annThompsonGROMarriage1969'],article:'said-ituni-education-family-foundation-1982'},
   {year:'١ تموز ١٩٧٢',label:'نتائج البكالوريا الجزائرية في قصاصة ناديا الداودي',range:[1972,1972],refs:['ahmadDhulGhinaNadiaLetter1972'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
-  {year:'١٩٨٢م',label:'تأسيس مؤسسة كريم رضا سعيد بحسب سجلها المؤسسي',range:[1982,1982],refs:['saidFoundation1982History'],article:'said-ituni-education-family-foundation-1982'}
+  {year:'١٩٨٢م',label:'تأسيس مؤسسة كريم رضا سعيد بحسب سجلها المؤسسي',range:[1982,1982],refs:['saidFoundation1982History'],article:'said-ituni-education-family-foundation-1982'},
+  {year:'١٩ تشرين الأول ٢٠١٣',label:'إلقاء وفيق رضا سعيد كلمة التعليم العالي في مؤتمر جسور بلندن',range:[2013,2013],refs:['jusoorProgrammeWaficSaid2013','waficSaidJusoorKeynote2013'],article:'wafic-said-oxford-business-school-damascus-education-links'}
 ];

@@ -2,10 +2,12 @@ const city='damascus';
 const midan='al-midan';
 const medical='damascus-arab-medical-institute-ghuraba-1919';
 const baytar='muhammad-bahja-al-baytar-midan';
+const bahaBaytar='muhammad-baha-al-din-abd-al-ghani-al-baytar';
 const asem='asem-muhammad-bahja-al-baytar';
 const said='rida-said-damascus-medical-institute';
 const marcel='marcel-and-rida-said-ituni';
 const rafiq='rafiq-rida-said-ituni';
+const aliya='aliya-rafiq-said-and-ahmad-kamal';
 const wafic='wafic-rida-said-education-damascus-oxford';
 const family='العائلات والأعلام';
 
@@ -37,8 +39,9 @@ export const familyFollowupStudies=[
       ['توضح بيانات الطبعتين انتقال العمل العلمي داخل البيت. وتُقيّد مساهمة كل منهما ببطاقة الطبعة التي تسميه، مع حفظ التعريف الأسري في شواهده الخاصة.',['baytarTwoAsrarEditions','baytarDamascusAcademyCentenary','asemBaytarOwnAccount']]
     ]),
   study('abd-al-razzaq-al-baytar-grandson-and-hilya-edition-1961-1963','عبد الرزاق البيطار وسبطه محمد بهجة في طبعة حلية البشر',
-    'يوثق صلة عبد الرزاق بسبطه محمد بهجة ويحدد أجزاء الكتاب وسنوات نشرها.',[midan,city],[baytar],[
-      ['تسمي ترجمة أدهم الجندي عبد الرزاق البيطار جدّ محمد بهجة لأمه، وتذكر دراسته عليه. ويعيد عاصم تعيين الصلة عندما ينقل عن أبيه خبر جدّيه من جهتي الأم والأب.',['bahjaBaytarGrandfather1910s','asemBaytarOwnAccount']],
+    'يوثق صلة عبد الرزاق بسبطه محمد بهجة ويحدد أجزاء الكتاب وسنوات نشرها.',[midan,city],[baytar,bahaBaytar],[
+      ['يذكر محمد بهجة صلته بجدّه عبد الرزاق في مقدمة حلية البشر، ويعيّن عبد الغني أخًا له وجدًّا من جهة الأب. وتسمّي ترجمة أدهم الجندي عبد الرزاق جدّه لأمه، وتذكر دراسته عليه.',['bahjaBaytarHilyaGrandfather','bahjaBaytarGrandfather1910s']],
+      ['تصف ترجمة بهاء الدين في الجزء الأول، ص ٣٨٠، صاحبها بأنه ابن أخي المؤلف عبد الغني. ويذكر المعجم الجامع زواج بهاء الدين من ابنة عمّه عبد الرزاق، وهو شاهد المصاهرة الذي يصرّح بجهة الزوجة من البيت. بقي اسمها وتاريخ زواجها قيد التحقيق.',['bahaBaytarHilyaNephew','bahaBaytarMarriageBiographicalDictionary']],
       ['يقيد سجل المجمع بدء طباعة «حلية البشر في تاريخ القرن الثالث عشر» بالجزء الأول عام ١٩٦١. ويؤرخ الجزأين الثاني والثالث إلى ١٩٦٣، مع تعيين محمد بهجة في التحقيق.',['baytarDamascusAcademyCentenary']],
       ['يوثق سجل الأسرة هنا جَدًّا لأم محمد بهجة وأثرًا حققه الحفيد. ويقرأ تاريخ النشر على مستوى الجزء، مع تمييز عمل المؤلف عن عمل محقق الطبعة.',['bahjaBaytarGrandfather1910s','baytarDamascusAcademyCentenary']]
     ]),
@@ -61,15 +64,18 @@ export const familyFollowupStudies=[
       ['يسجل المسار سفرًا للتخصص وعودة للعمل في دمشق قبل إدارة المعهد الطبي العربي. وتُعزى صيغة الرتبة وتاريخ الإيفاد إلى الترجمة إلى أن تُتاح شهادة الإيفاد أو وثيقة المشفى.',['ridaSaidParisMedicalTraining','ridaSaidArabEncyclopedia']]
     ]),
   study('rafiq-rida-said-ituni-chemical-engineering-family-record','رفيق بن رضا سعيد بين رواية الأسرة والعمل في الأصبغة',
-    'يجمع شاهدي التعريف برفيق، مع ضبط حدود المعلومات المنشورة عن دراسته وعمله.',[city],[said,marcel,rafiq],[
+    'يجمع شواهد التعريف برفيق وأسرته، مع ضبط حدود المعلومات المنشورة عن دراسته وعمله.',[city],[said,marcel,rafiq,aliya],[
       ['تسمي مراجعة الأسبوع الأدبي رفيقًا من ولدي رضا سعيد ومارسيل. وتذكر مادة الإيتوني في موسوعة الصواف رفيقًا باسم رفيق بن رضا سعيد بين أولاد رضا.',['saidQabbaniFamilyReview','saidItuniFamilyDirectory']],
+      ['يسمي نعي الأسرة عمر ابنًا لرفيق ونعمت الأيوبي، ويذكر علياء رفيق سعيد شقيقةً لعمر وزوجةً لأحمد كمال. تصريح النعي يثبت الأخوّة، وتبقى تسمية والدة علياء وتاريخ المصاهرة قيد التحقق.',['saidFamilyAhramNotice2022']],
       ['تنسب مادة الأسرة إلى رفيق دراسة الهندسة الكيميائية في ميونخ وفرانكفورت والعمل في شركات الأصبغة. كما تذكر له صلة إدارية بالشركة المتحدة للتبادل الاقتصادي.',['saidItuniAwqaf','saidItuniFamilyDirectory']],
+      ['ذكر خبر القدس العربي رفيقًا بصفته المتحدث في مؤتمر جسور سنة ٢٠١٣. ويعيّن برنامج المؤتمر وفيق رضا سعيد متحدثًا رئيسيًا، وتوافقه إفادة وفيق عن كلمته. تنسب المشاركة إلى وفيق في الأرشيف.',['alQudsJusoorRafiqName2013','jusoorProgrammeWaficSaid2013','waficSaidJusoorKeynote2013']],
       ['حُفظت معلومات العمل والدراسة منسوبة إلى موسوعة الأسرة، ويظل تاريخ التخرج ودور كل شركة بحاجة إلى سجل دراسي أو تجاري مطبوع. تسمية الأم مستندة إلى مراجعة سيرة رضا.',['saidQabbaniFamilyReview','saidItuniFamilyDirectory']]
     ]),
   study('wafic-said-oxford-business-school-damascus-education-links','وفيق سعيد في سجل تأسيس كلية سعيد بأكسفورد',
     'يقابل شهادة وفيق عن والده بالتواريخ التي تنشرها المؤسسة الأكاديمية.',[city,medical],[said,wafic],[
       ['يذكر وفيق سعيد أثر مسيرة والده رضا في التعليم الجامعي بدمشق. وتثبت هذه الإفادة، المنشورة بصيغة المتكلم، تعيين الأب في سياق اهتمام الابن بالتعليم.',['saidFoundationWaficFather']],
       ['تؤرخ كلية سعيد لإدارة الأعمال بداية عملها وأول دفعة ماجستير لإدارة الأعمال في أكسفورد إلى ١٩٩٦، وتربط تأسيسها بدعم وفيق سعيد. وتضع انتقالها إلى مبناها في بارك إند ستريت سنة ٢٠٠١، وافتتاحه الرسمي في ٢٩ نيسان ٢٠٠٢.',['waficSaidOxfordSchoolHistory']],
+      ['في ١٩ تشرين الأول ٢٠١٣ يعيّن برنامج مؤتمر جسور في لندن وفيق رضا سعيد متحدثًا رئيسيًا بصفته رئيس مؤسسة سعيد، وتذكر إفادته أن موضوع كلمته كان التعليم العالي السوري.',['jusoorProgrammeWaficSaid2013','waficSaidJusoorKeynote2013']],
       ['يضع الأرشيف سجل أكسفورد ضمن أعمال وفيق في الخارج، مع إحالة إلى مؤسسة كريم رضا سعيد وبرنامجها للمنح. يتميّز كل تاريخ باسم الجهة وحدثه الموثق لديها.',['waficSaidOxfordSchoolHistory','saidFoundation1982History']]
     ])
 ];
@@ -87,6 +93,8 @@ export const familyFollowupProfiles=[
     summary:'ملف لرفيق كما يسميه عرض سيرة رضا ومادة الصواف، مع خبر عمله في الصناعات الكيميائية.',
     places:[city],articles:['rafiq-rida-said-ituni-chemical-engineering-family-record'],claims:[
       ['أبوّة في نعي الأسرة وموسوعة الصواف','يسمي النعي رفيقًا والد عمر، ويذكر رضا سعيد جدَّه. وتصرّح مادة الصواف بأن رفيقًا ابن رضا.',['saidFamilyAhramNotice2022','saidItuniFamilyDirectory']],
+      ['علياء ومصاهرة كمال','يسمّي نعي عمر شقيقته علياء رفيق سعيد ويذكر زوجها أحمد كمال.',['saidFamilyAhramNotice2022']],
+      ['تصويب الاسم في خبر مؤتمر ٢٠١٣','نسب خبر القدس العربي كلمة رئيس مؤسسة سعيد إلى رفيق. ويعيّن برنامج المؤتمر وإفادة المتحدث وفيق رضا سعيد في الواقعة نفسها.',['alQudsJusoorRafiqName2013','jusoorProgrammeWaficSaid2013','waficSaidJusoorKeynote2013']],
       ['أمومة منقولة عن عرض سيرة','يسمّي عرض كتاب صباح قباني مارسيل أمًّا لرفيق.',['saidQabbaniFamilyReview']],
       ['مسار عمل منقول عن موسوعة الأسرة','تنسب إليه مادة الإيتوني دراسة الهندسة الكيميائية والعمل في الأصبغة.',['saidItuniAwqaf','saidItuniFamilyDirectory']]
     ]},
