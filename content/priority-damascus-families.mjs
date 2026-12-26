@@ -2,7 +2,7 @@ import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } 
 
 import { kinshipSources, kinshipProfiles } from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
-import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarEvents } from './wattar-damascus-family.mjs';
+import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarFamilyRelations, wattarEvents } from './wattar-damascus-family.mjs';
 import { hallaqSources, hallaqProfiles, hallaqFamilyGroup, hallaqFamilyRelations, hallaqEvents } from './hallaq-damascus-family.mjs';
 
 const zul = 'dhul-ghina-midan-family';
@@ -92,6 +92,7 @@ export const priorityFamilyGroups=[
 
 export const priorityFamilyRelations=[
   ...araqsoosiFamilyRelations,
+  ...wattarFamilyRelations,
   ...hallaqFamilyRelations,
   [shibl,'majed-al-shibl-siblings-midan-riyadh','تتوافق قائمة إخوة ماجد وأخواته في شهادة الشبيلي وحاشية الصوّاف.',['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan']],
   [shibl,'samar-shibl-and-jawharji-family','يصرّح ماجد الشبل باسم ابنته سمر، ويعيّن الشبيلي أبناءها من الجوهرجي.',['shiblOkazDaughterAndGrandson','shiblShubayliFamily2015']],
