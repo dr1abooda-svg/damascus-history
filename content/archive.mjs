@@ -89,7 +89,12 @@ import { exhibitSources, exhibitPlaces, exhibitFamilies, exhibitStudies } from '
 import { householdFoodSources, householdFoodPlaces, householdFoodFamilies, householdFoodStudies } from './eighteenth-batch-household-food.mjs';
 import { seasonSources, seasonPlaces, seasonFamilies, seasonStudies } from './eighteenth-batch-ramadan-season.mjs';
 
+import { tramEvidenceSources, tramEvidencePlaces, tramEvidenceStudies } from './nineteenth-batch-tram-records.mjs';
+import { medicalSchoolSources, medicalSchoolPlaces, medicalSchoolFamilies, medicalSchoolStudies } from './nineteenth-batch-medical-school.mjs';
+
 export const sources = {
+  ...tramEvidenceSources,
+  ...medicalSchoolSources,
   ...exhibitSources,
   ...householdFoodSources,
   ...seasonSources,
@@ -206,6 +211,8 @@ export const places = [
   ...exhibitPlaces,
   ...householdFoodPlaces,
   ...seasonPlaces,
+  ...tramEvidencePlaces,
+  ...medicalSchoolPlaces,
   ...additionalPlaces,
   ...completionPlaces,
   ...secondPlaces,
@@ -294,6 +301,7 @@ export const families = [
   ...exhibitFamilies,
   ...householdFoodFamilies,
   ...seasonFamilies,
+  ...medicalSchoolFamilies,
   ...neighborhoodMigrationFamilies,
   ...salihiyyaQuarterFamilies,
   ...outerDistrictFamilies,
@@ -512,10 +520,21 @@ export const articles = [
   ...foodStudies,
   ...exhibitStudies,
   ...householdFoodStudies,
-  ...seasonStudies
+  ...seasonStudies,
+  ...tramEvidenceStudies,
+  ...medicalSchoolStudies
 ];
 
 export const events = [
+  {year:'١٨٩٩',label:'تأريخ صورة المشفى الحميدي أو مشفى الغرباء في دمشق',range:[1899,1899],refs:['hamidiHospitalPhoto7384'],article:'hamidi-ghuraba-hospital-1899-photo-identification'},
+  {year:'٣١ آب–٥ تشرين الأول ١٩٠٣',label:'حفل المدرسة الطبية وبدء التعليم بحسب دراسة طوبجو وكاتش',range:[1903,1903],refs:['topcuDamascusOpening1903','ghurabaBuramkehWeber'],article:'ziver-pasha-mansion-medical-school-1903-opening-and-lessons'},
+  {year:'١٦ كانون الأول ١٩٠٤',label:'تأسيس الشركة العثمانية للترام والإنارة',range:[1904,1904],refs:['ottomanTramCharter1904'],article:'damascus-tram-firman-and-ottoman-company-1904'},
+  {year:'١٩٠٦',label:'تخرّج أول دفعة من صيادلة المدرسة الطبية',range:[1906,1906],refs:['topcuPharmacyDiploma1906'],article:'damascus-pharmacy-first-graduates-1906-diplomas'},
+  {year:'٢١ آذار ١٩١٤',label:'بدء التدريس في مبنى المدرسة الطبية الجديد عند المشفى الحميدي',range:[1914,1914],refs:['kaadanMedicalOpening','medicalSchool1914CeremonyPhoto'],article:'baramkeh-medical-school-1914-building-and-teaching-floors'},
+  {year:'٢٣ كانون الثاني ١٩١٩',label:'افتتاح المدرسة الطبية العربية في ساحة الحميدي',range:[1919,1919],refs:['arabInstitute1919Kaadan'],article:'damascus-arab-medical-school-inauguration-23-january-1919'},
+  {year:'شباط ١٩٣١',label:'خبر افتتاح ترام المرجة–باب توما والقصاع',range:[1931,1931],refs:['tramFebruary1931Notice'],article:'marjeh-bab-tuma-qassaa-tram-inauguration-1931'},
+  {year:'٢٧ آذار ١٩٣٣',label:'صدور المرسوم ١٠٧٥ لاستثمار مقطع حرستا على خط ترام دوما',range:[1933,1933],refs:['harastaTramDecree1075'],article:'harasta-tram-acceptance-281-1233-and-decree-1075'},
+  {year:'١٩٥١',label:'تأميم شركة ترام وكهرباء دمشق',range:[1951,1951],refs:['tram1951Nationalization'],article:'damascus-tram-electricity-nationalization-1951-1953'},
   {year:'رمضان ٧٢٦هـ / ١٣٢٦م',label:'وصف ابن بطوطة الإفطار في دور دمشق ومساجدها',range:[1326,1326],refs:['ibnBattutaIftar726'],article:'damascus-iftar-house-and-mosque-ibn-battuta-726'},
   {year:'١٩٣٧',label:'نشر كتاب الطباخة لابن المبرد في مجلة المشرق',range:[1937,1937],refs:['mibradTabakhaMashriq1937'],article:'ibn-mibrad-tabakha-damascus-book-and-edition'},
   {year:'١٣ أيلول ١٩٥٤',label:'افتتاح متحف التقاليد الشعبية الذي ضم مشهد المقهى',range:[1954,1954],refs:['azmMuseumDisplayArabic'],article:'azm-museum-coffeehouse-hakawati-shadow-wonder-box'},

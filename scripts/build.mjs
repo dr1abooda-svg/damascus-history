@@ -50,6 +50,9 @@ import { foodPlaces, foodStudies } from '../content/eighteenth-batch-pantry.mjs'
 import { exhibitPlaces, exhibitStudies } from '../content/eighteenth-batch-food-and-museum.mjs';
 import { householdFoodPlaces, householdFoodStudies, householdFoodCoordinates } from '../content/eighteenth-batch-household-food.mjs';
 import { seasonPlaces, seasonStudies } from '../content/eighteenth-batch-ramadan-season.mjs';
+import { tramEvidenceStudies } from '../content/nineteenth-batch-tram-records.mjs';
+import { medicalSchoolStudies } from '../content/nineteenth-batch-medical-school.mjs';
+import { tramMedicalKinds, tramMedicalRows, tramMedicalAtlasGroups } from '../content/nineteenth-batch-evidence-register.mjs';
 import { foodAndPerformanceKinds, foodAndPerformanceRows } from '../content/eighteenth-batch-evidence-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
@@ -138,10 +141,12 @@ const mapLayers = [
   ['hillside','الأحياء خارج السور','الأحياء والعمران'],
   ['courts','المحاكم والسجلات','الحكم والإدارة والسياسة'],
   ['municipal-justice','البلدية والقضاء','الحكم والإدارة والسياسة'],
+  ['tram-medicine','الترام والطبابة','النقل والخدمات والصحة'],
   ['food-performance','الصوت والمطبخ والمشهد','السكان والهجرات والذاكرة'],
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
+  'tram-medicine':[...tramEvidenceStudies,...medicalSchoolStudies].map(study=>study.id),
   'library-history':[...ashrafiyyaBookStudies,...libraryInstitutionStudies,...qubbaCirculationStudies,...mibradCirculationStudies,...rifaiyaCirculationStudies].map(study=>study.id),
   'craft-supply':[...aghabaniStudies,...silkSupplyStudies,...metalworkStudies,...glassWoodStudies,...craftWorkshopStudies].map(study=>study.id),
   'mills-gardens':[...millStudies,...orchardStudies,...millSiteStudies,...ghoutaEstateStudies].map(study=>study.id),
@@ -403,7 +408,14 @@ const foodPerformanceAtlas = '<details class="section" id="food-performance-plac
   '<p>تربط البطاقات مكان العرض أو المطبخ أو نطاق التوريد بمصدره. يعرض زر التكبير علامتَي النوفرة عند باب جيرون وسوق التنابل في الشعلان.</p><ul>'+
   foodPerformancePlaces.map(({id,title})=>'<li>'+link(foodPerformanceAtlasLink(id),title)+'</li>').join('')+
   '</ul><p>'+link('library.html#food-performance-register','افتح دليل الشواهد')+'</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const tramMedicalAtlasLink = id => 'atlas.html?place='+encodeURIComponent(id)+'&layer=tram-medicine#place-'+id;
+const tramMedicalAtlas = '<details class="section" id="tram-medicine-places"><summary>مواضع الترام والمدرسة الطبية</summary>'+
+  '<p>تعرض القائمة الأحياء والمواضع التي تسميها الوثائق. تعيّن كل بطاقة نوع الشاهد ومدى دقة الموضع.</p>'+
+  tramMedicalAtlasGroups.map(([label,ids])=>'<h3>'+safe(label)+'</h3><ul>'+
+    ids.map(id=>'<li>'+link(tramMedicalAtlasLink(id),by(places,id).title)+'</li>').join('')+'</ul>'
+  ).join('')+'<p>'+link('atlas.html#damascus-historic-plans','قارن خريطتي ١٩٣٩ و١٩٤٢')+
+  ' · '+link('library.html#tram-medicine-register','افتح سجل الترام والطبابة')+'</p></details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -759,7 +771,20 @@ const foodPerformanceShelf = '<section class="section" id="food-performance-regi
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(foodPerformanceColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=food-performance#food-performance-places','مواضع الشواهد في الأطلس')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const tramMedicalColumns = ['الدراسة','رقم الوثيقة أو التاريخ','ما يثبته الشاهد','المصادر'];
+const tramMedicalShelf = '<section class="section" id="tram-medicine-register" data-name-evidence><h2>سجل الترام والطبابة</h2>'+
+  '<p>اختر نوع الشاهد لتتبع مرحلة بعينها، أو ابحث باسم المكان أو تاريخ السجل أو رقم المرسوم.</p>'+
+  '<div class="toolbar" data-name-evidence-controls hidden>'+selection('tram-medicine-kind','نوع الشاهد',tramMedicalKinds)+
+  '<label>اسم أو تاريخ أو رقم <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
+  '<div class="table-scroll" role="region" aria-label="جدول شواهد الترام والطبابة"><table role="table"><thead role="rowgroup"><tr role="row">'+
+  tramMedicalColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
+  tramMedicalRows.map(([kind,article,locator,detail,place,refs])=>
+    '<tr role="row" data-name-evidence-kind="'+kind+'"><th scope="row" role="rowheader">'+link(pArticle(article),by(articles,article).title)+'</th>'+
+    ['<bdi>'+safe(locator)+'</bdi>',safe(detail)+' '+link(tramMedicalAtlasLink(place),'الموضع في الأطلس'),refLinks(refs)].map((value,index)=>
+      '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(tramMedicalColumns[index+1])+'</span>'+value+'</td>'
+    ).join('')+'</tr>'
+  ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=tram-medicine#tram-medicine-places','مواضع الترام والطبابة في الأطلس')+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -795,7 +820,8 @@ function batchRow(batch){
     15:[['library.html#craft-supply-register','تتبّع مراحل العمل والتوريد'],['atlas.html?layer=craft-supply#craft-supply-places','مواضع الحرف والورش']],
     16:[['library.html#manuscript-provenance-register','سجل تداول المخطوطات'],['atlas.html?layer=library-history#library-history-places','مواضع المكتبات والقراءة']],
     17:[['library.html#municipal-court-registers','دليل القيود البلدية والقضائية'],['atlas.html?layer=municipal-justice#municipal-justice-places','مواضع البلدية والقضاء']],
-    18:[['library.html#food-performance-register','دليل المقاهي والعروض والمطابخ والمؤونة'],['atlas.html?layer=food-performance#food-performance-places','مواضع الدفعة في الأطلس']]
+    18:[['library.html#food-performance-register','دليل المقاهي والعروض والمطابخ والمؤونة'],['atlas.html?layer=food-performance#food-performance-places','مواضع الدفعة في الأطلس']],
+    19:[['library.html#tram-medicine-register','سجل الترام والطبابة'],['atlas.html?layer=tram-medicine#tram-medicine-places','مواضع الترام والطبابة']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -870,6 +896,12 @@ assert(foodAndPerformanceRows.every(([kind,article,locator,detail,place,refs])=>
     study?.batch===18 && study.places.includes(place) && refsOk(refs) &&
     refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
 }), 'Invalid food or performance register entry');
+assert(tramMedicalRows.every(([kind,article,locator,detail,place,refs])=>{
+  const study=by(articles,article);
+  return tramMedicalKinds.some(([key])=>key===kind) && locator && detail &&
+    study?.batch===19 && study.places.includes(place) && refsOk(refs) &&
+    refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
+}), 'Invalid tram or medical evidence');
 assert(new Set(register56Cases.map(([number])=>number)).size===register56Cases.length &&
   register56Cases.every(([number,kind,localities,id,refs])=>
     Number.isInteger(number) && number>=839 && number<=1208 && kind && localities &&
