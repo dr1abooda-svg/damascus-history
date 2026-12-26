@@ -271,6 +271,32 @@
     controls.hidden=false;
     applyNameEvidence();
   }
+  const courtCases=document.querySelector('[data-court-case-index]');
+  if(courtCases){
+    const form=courtCases.querySelector('form');
+    const input=form.elements.namedItem('case');
+    const status=courtCases.querySelector('[data-case-status]');
+    const rows=courtCases.querySelectorAll('[data-case-number]');
+    const count=new Intl.NumberFormat('ar-SY');
+    function applyCourtCaseFilter(){
+      const query=numbers(input.value.trim());
+      let visible=0;
+      for(const row of rows){
+        row.hidden=Boolean(query && !row.dataset.caseNumber.startsWith(query));
+        if(!row.hidden)visible++;
+      }
+      status.textContent=visible ? 'القضايا المعروضة '+count.format(visible) : 'لم يظهر رقم مطابق في هذه العينة.';
+    }
+    input.addEventListener('input',applyCourtCaseFilter);
+    form.addEventListener('reset',()=>requestAnimationFrame(applyCourtCaseFilter));
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      applyCourtCaseFilter();
+    });
+    form.hidden=false;
+    status.hidden=false;
+    applyCourtCaseFilter();
+  }
   for(const sheet of document.querySelectorAll('[data-sheet]')){
     const frame=sheet.querySelector('.historic-sheet-frame');
     const paper=sheet.querySelector('[data-sheet-paper]');

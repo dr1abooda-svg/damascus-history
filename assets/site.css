@@ -112,12 +112,12 @@ th,td{text-align:start;padding:.52rem .62rem;border-block-end:1px solid var(--fa
 th{background:#ebe6d5}
 .table-scroll{overflow-x:auto}
 @media(max-width:620px){
-  [data-name-evidence] table,[data-name-evidence] tbody,[data-name-evidence] th,[data-name-evidence] td{display:block}
-  [data-name-evidence] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  [data-name-evidence] tbody tr{display:block;border:1px solid var(--faint);margin-block-end:.75rem}
-  [data-name-evidence] td{border:0;padding:.26rem .72rem}
-  [data-name-evidence] td:first-of-type{color:var(--ink);font-size:.88rem;padding-block-start:.55rem}
-  [data-name-evidence] td:last-child{padding-block-end:.6rem}
+  :is([data-name-evidence],[data-court-case-index]) :is(table,tbody,th,td){display:block}
+  :is([data-name-evidence],[data-court-case-index]) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :is([data-name-evidence],[data-court-case-index]) tbody tr{display:block;border:1px solid var(--faint);margin-block-end:.75rem}
+  :is([data-name-evidence],[data-court-case-index]) td{border:0;padding:.26rem .72rem}
+  :is([data-name-evidence],[data-court-case-index]) td:first-of-type{color:var(--ink);font-size:.88rem;padding-block-start:.55rem}
+  :is([data-name-evidence],[data-court-case-index]) td:last-child{padding-block-end:.6rem}
   [data-name-evidence] bdi{white-space:nowrap}
 }
 .inline-number{white-space:nowrap}

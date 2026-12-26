@@ -54,6 +54,8 @@ import { salihiyyaQuarterSources, salihiyyaQuarterPlaces, salihiyyaQuarterFamili
 import { outerDistrictSources, outerDistrictPlaces, outerDistrictFamilies, outerDistrictStudies, outerDistrictEvents } from './eleventh-batch-outer-districts.mjs';
 import { courtNameSources, courtNamePlaces, courtNameFamilies, courtNameStudies } from './twelfth-batch-court-names.mjs';
 import { biographicalNameSources, biographicalNamePlaces, biographicalNameFamilies, biographicalNameStudies, nameEvidenceEvents } from './twelfth-batch-biographical-names.mjs';
+import { register56Sources, register56Places, register56Families, register56Studies, register56Events } from './twelfth-batch-register-56.mjs';
+import { branchSources, branchPlaces, branchFamilies, branchStudies } from './twelfth-batch-family-branches.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -70,6 +72,8 @@ export const sources = {
   ...outerDistrictSources,
   ...courtNameSources,
   ...biographicalNameSources,
+  ...register56Sources,
+  ...branchSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -181,6 +185,8 @@ export const places = [
   ...outerDistrictPlaces,
   ...courtNamePlaces,
   ...biographicalNamePlaces,
+  ...register56Places,
+  ...branchPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -197,6 +203,8 @@ export const families = [
   ...outerDistrictFamilies,
   ...courtNameFamilies,
   ...biographicalNameFamilies,
+  ...register56Families,
+  ...branchFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -359,7 +367,9 @@ export const articles = [
   ...salihiyyaQuarterStudies,
   ...outerDistrictStudies,
   ...courtNameStudies,
-  ...biographicalNameStudies
+  ...biographicalNameStudies,
+  ...register56Studies,
+  ...branchStudies
 ];
 
 export const events = [
@@ -413,5 +423,6 @@ export const events = [
   ...hillsideViewEvents,
   ...salihiyyaQuarterEvents,
   ...outerDistrictEvents,
-  ...nameEvidenceEvents
+  ...nameEvidenceEvents,
+  ...register56Events
 ].sort((a,b)=>a.range[0]-b.range[0]);
