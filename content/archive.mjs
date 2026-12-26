@@ -69,6 +69,8 @@ import { silkSupplySources, silkSupplyPlaces, silkSupplyStudies } from './fiftee
 import { metalworkSources, metalworkPlaces, metalworkFamilies, metalworkStudies } from './fifteenth-batch-metalwork.mjs';
 import { glassWoodSources, glassWoodPlaces, glassWoodFamilies, glassWoodStudies } from './fifteenth-batch-glass-and-wood.mjs';
 import { craftWorkshopSources, craftWorkshopPlaces, craftWorkshopFamilies, craftWorkshopStudies } from './fifteenth-batch-craft-workshops.mjs';
+import { ashrafiyyaBookSources, ashrafiyyaBookPlaces, ashrafiyyaBookFamilies, ashrafiyyaBookStudies } from './sixteenth-batch-ashrafiyya.mjs';
+import { libraryInstitutionSources, libraryInstitutionPlaces, libraryInstitutionStudies } from './sixteenth-batch-library-institutions.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -100,6 +102,8 @@ export const sources = {
   ...metalworkSources,
   ...glassWoodSources,
   ...craftWorkshopSources,
+  ...ashrafiyyaBookSources,
+  ...libraryInstitutionSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -226,6 +230,8 @@ export const places = [
   ...metalworkPlaces,
   ...glassWoodPlaces,
   ...craftWorkshopPlaces,
+  ...ashrafiyyaBookPlaces,
+  ...libraryInstitutionPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -254,6 +260,7 @@ export const families = [
   ...metalworkFamilies,
   ...glassWoodFamilies,
   ...craftWorkshopFamilies,
+  ...ashrafiyyaBookFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -432,7 +439,9 @@ export const articles = [
   ...silkSupplyStudies,
   ...metalworkStudies,
   ...glassWoodStudies,
-  ...craftWorkshopStudies
+  ...craftWorkshopStudies,
+  ...ashrafiyyaBookStudies,
+  ...libraryInstitutionStudies
 ];
 
 export const events = [
@@ -507,5 +516,8 @@ export const events = [
   {year:'١٩٢٧م',label:'ظهور صنّاع الأنوال الدمشقيين في جرد مهن لويس ماسينيون',range:[1927,1927],refs:['craftLoomMakers1927'],article:'damascus-loom-makers-and-spinners-massignon-1927'},
   {year:'١٩٣٨م',label:'توثيق نقل جرار زجاجية إلى السوق في يوميات جون وايتنغ المصورة',range:[1938,1938],refs:['glassCraftsDamascus','glassMatsonJars'],article:'damascus-glass-jars-to-market-matson-1938'},
   {year:'٢٠ تشرين الأول ٢٠٢٦',label:'بداية المدة المعلنة لمشروع صون مهارات نفخ الزجاج في دمشق',range:[2026,2026],refs:['glassProjectUnesco'],article:'damascus-glass-unesco-training-project-02475'},
-  {year:'١٢ كانون الأول ٢٠٢٦',label:'نشر شهادة أحمد الحلّاق عن معامل الزجاج في الشاغور',range:[2026,2026],refs:['glassHallaqShaghur2026'],article:'shaghur-glass-factories-hallaq-memory-2026'}
+  {year:'١٢ كانون الأول ٢٠٢٦',label:'نشر شهادة أحمد الحلّاق عن معامل الزجاج في الشاغور',range:[2026,2026],refs:['glassHallaqShaghur2026'],article:'shaghur-glass-factories-hallaq-memory-2026'},
+  {year:'٦٩٩هـ',label:'بيع كتب بالمزاد قبالة تربة الأشرف في الكلّاسة',range:[1299,1300],refs:['ashBooksKallasaTrading'],article:'kallasa-ashrafiyya-book-auction-699'},
+  {year:'حزيران ١٩١٧',label:'عمل فريق حصر الكتب للمكتبة المقترحة في دمشق',range:[1917,1917],refs:['eilatLibraryMandate'],article:'oriental-library-damascus-june-1917-selection-mandate'},
+  {year:'١٧ كانون الأول ٢٠٢٦',label:'عرض مخطوط ألف باء في المكتبة الوطنية السورية',range:[2026,2026],refs:['nationalArabicManuscriptExhibit2026'],article:'damascus-alf-baa-al-balawi-manuscript-exhibit-2026'}
 ].sort((a,b)=>a.range[0]-b.range[0]);
