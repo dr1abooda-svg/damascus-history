@@ -49,6 +49,8 @@ import { censusSources, censusPlacesIndex, censusStudies, censusEvents } from '.
 import { populationMobilitySources, populationMobilityPlaces, populationMobilityStudies, populationMobilityEvents } from './tenth-batch-mobility.mjs';
 import { neighborhoodMigrationSources, neighborhoodMigrationPlaces, neighborhoodMigrationFamilies, neighborhoodMigrationStudies, neighborhoodMigrationEvents } from './tenth-batch-neighborhood-migration.mjs';
 import { settlementRecordSources, settlementRecordPlaces, settlementRecordStudies, settlementRecordEvents } from './tenth-batch-settlement-records.mjs';
+import { hillsideViewSources, hillsideViewPlaces, hillsideViewStudies, hillsideViewEvents } from './eleventh-batch-hillside-views.mjs';
+import { salihiyyaQuarterSources, salihiyyaQuarterPlaces, salihiyyaQuarterFamilies, salihiyyaQuarterStudies, salihiyyaQuarterEvents } from './eleventh-batch-salihiyya-quarter.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -60,6 +62,8 @@ export const sources = {
   ...populationMobilitySources,
   ...neighborhoodMigrationSources,
   ...settlementRecordSources,
+  ...hillsideViewSources,
+  ...salihiyyaQuarterSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -166,6 +170,8 @@ export const places = [
   ...populationMobilityPlaces,
   ...neighborhoodMigrationPlaces,
   ...settlementRecordPlaces,
+  ...hillsideViewPlaces,
+  ...salihiyyaQuarterPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -178,6 +184,7 @@ export const places = [
 
 export const families = [
   ...neighborhoodMigrationFamilies,
+  ...salihiyyaQuarterFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -334,7 +341,9 @@ export const articles = [
   ...censusStudies,
   ...populationMobilityStudies,
   ...neighborhoodMigrationStudies,
-  ...settlementRecordStudies
+  ...settlementRecordStudies,
+  ...hillsideViewStudies,
+  ...salihiyyaQuarterStudies
 ];
 
 export const events = [
@@ -384,5 +393,7 @@ export const events = [
   ...censusEvents,
   ...populationMobilityEvents,
   ...neighborhoodMigrationEvents,
-  ...settlementRecordEvents
+  ...settlementRecordEvents,
+  ...hillsideViewEvents,
+  ...salihiyyaQuarterEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);

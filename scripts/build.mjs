@@ -14,6 +14,7 @@ import { railRecoveryRows } from '../content/ninth-batch-rail-recovery.mjs';
 import { censusComparisons } from '../content/tenth-batch-census.mjs';
 import { mobilityComparisons } from '../content/tenth-batch-mobility.mjs';
 import { settlementRegister } from '../content/tenth-batch-settlement-records.mjs';
+import { hillsideViewPlates, hillsideViewControls, hillsideRegistration } from '../content/eleventh-batch-hillside-views.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
@@ -94,9 +95,11 @@ const mapLayers = [
   ['archaeology','الآثار','الآثار والعمارة'],
   ['change','التحولات التاريخية','الحكم والإدارة والسياسة'],
   ['population','السكان والهجرة','السكان والهجرات والذاكرة'],
+  ['hillside','الصالحية والسفح','الأحياء والعمران'],
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
+  hillside:['salihiyya-photo-view','rukniyya-salihiyya','muhajirin-rumelia-and-crete-settlement-dates','muhajirin-yazid-water-tank-and-housing','nazim-pasha-house-and-western-muhajirin-settlement'],
   population:['parish-city','yarmouk-population-baselines','sham-city-versus-sanjak-population-1316','syria-vilayet-births-fiscal-year-1313'],
   homes:['azm-palace','damascus-room','anbar-house','roman-walls-farhi','farhi-family-damascus','quwatli-house-phases','sibai-repair-after-earthquake','nizam-house-adaptation','aqqad-conservation-work','aqqad-roman-theatre','azm-palace-reused-materials'],
   walls:['east-gate','damascus-citadel','salam-gate-matson','st-paul-wall-memory','damascus-wall-material-evidence','northwall-between-two-walls','tuma-gate-building','damascus-jabiya-axis','kisan-chapel-material','faradis-inner-gate','faraj-citadel-neighbour','saghir-gate-cemetery','wall-farayyin-2019','citadel-gates-building-stages','watzinger-wulzinger-survey','unesco-map-editions-1979-2011','old-quarters-gate-connectivity','sharqi-1998-viewpoint','burton-gate-itinerary','damascus-aman-baladhuri','muazzam-isa-sharqi-inscription','nurid-wall-inscriptions','jabiya-pilgrimage-market','wall-neighbourhood-conservation-survey'],
@@ -116,7 +119,7 @@ const waterPlaceIds = new Set([
 const layersFor = a => mapLayers.filter(([key,,axis]) =>
   layerMembership[key]?.includes(a.id) || (!Object.hasOwn(layerMembership,key) && axis===a.axis) ||
   (key==='families' && a.families?.length) || (key==='water' && a.batch===4 && a.places.some(id=>waterPlaceIds.has(id))) ||
-  (key==='trade' && a.batch===5) || (key==='learning' && a.batch===6) || (key==='homes' && a.batch===8) || (key==='transport' && a.batch===9) || (key==='population' && a.batch===10)
+  (key==='trade' && a.batch===5) || (key==='learning' && a.batch===6) || (key==='homes' && a.batch===8) || (key==='transport' && a.batch===9) || (key==='population' && a.batch===10) || (key==='hillside' && a.batch===11)
 ).map(([key])=>key);
 const atlasFilters = '<form class="toolbar" data-filter="atlas">'+selection('place','الموضع',places.map(p=>[p.id,p.title]))+selection('era','الحقبة',eras)+selection('layer','الطبقة',mapLayers.map(([k,n])=>[k,n]))+'<button class="action" type="reset">إعادة الضبط</button></form>';
 const picture = galleryPicture('damascus-map-1903.png','مخطط مطبوع لمحيط دمشق من عام ١٩٠٣','مخطط دمشق ومحيطها، نُشر عام ١٩٠٣.','map');
@@ -202,10 +205,23 @@ const homeGuide = '<details class="section" id="damascene-homes"><summary>دور
   [...Object.keys(domesticHouseCoordinates),'bayt-quwatli','bayt-al-kawa','bayt-al-ajlani','bayt-al-tawil','bayt-al-hakim','haret-al-yahud-damascus','bayt-farhi','bayt-farhi-dahdah','bayt-lisbona','bayt-nabulusi-ajami','qaboun-damascus'].map(id=>
     '<li>'+link('atlas.html?place='+id+'&layer=homes#place-'+id,by(places,id).title)+'</li>'
   ).join('')+'</ul><p>'+link('library.html#damascus-rooms','سجلات القاعات المحفوظة في المتاحف وصورها')+' · '+link('library.html#house-records','مخططات الدور وقيود المتاع')+'</p></details>';
+const hillsideMapMarks = {
+  1939:[
+    ['المهاجرون',22.4,33.0,'tcherkassiye-and-muhajirin-map-labels'],
+    ['الشركسية',33.6,27.2,'tcherkassiye-and-muhajirin-map-labels'],
+    ['عرنوس',39.6,35.7,'arnous-and-jisr-mandate-map-neighbors']
+  ],
+  1942:[
+    ['المهاجرون',32.6,27.4,'tcherkassiye-and-muhajirin-map-labels'],
+    ['الشركسية',40.2,23.2,'tcherkassiye-and-muhajirin-map-labels'],
+    ['عرنوس',44.8,33.0,'arnous-and-jisr-mandate-map-neighbors'],
+    ['الجسر',45.6,28.4,'arnous-and-jisr-mandate-map-neighbors']
+  ]
+};
 const historicMapGuide = '<section class="section" id="damascus-historic-plans" aria-labelledby="historic-plans-title">'+
   '<h2 id="historic-plans-title">قارن خريطتي دمشق في ١٩٣٩ و١٩٤٢</h2>'+
   '<p>الورقتان بمقياس ١:١٠٬٠٠٠. اختر علامة مرقمة لقراءة دراستها، أو كبّر الورقة وحرّكها داخل الإطار. تتبع العلامات مواضع الرسم في كل ورقة.</p>'+
-  '<div class="historic-sheets">'+mandateMapSheets.map(sheet=>
+  '<div class="historic-sheets">'+mandateMapSheets.map(sheet=>({...sheet,marks:[...sheet.marks,...hillsideMapMarks[sheet.id]]})).map(sheet=>
     '<figure class="historic-sheet" data-sheet><figcaption id="historic-sheet-'+sheet.id+'">'+safe(sheet.label)+'</figcaption>'+
     '<div class="atlas-actions" data-sheet-controls hidden><button class="action" type="button" data-sheet-step="1" aria-controls="historic-frame-'+sheet.id+'" aria-label="تكبير خريطة '+safe(sheet.label)+'">تكبير</button>'+
     '<button class="action" type="button" data-sheet-step="-1" aria-controls="historic-frame-'+sheet.id+'" aria-label="تصغير خريطة '+safe(sheet.label)+'">تصغير</button>'+
@@ -235,7 +251,16 @@ const populationAtlasGuide = '<details class="section" id="population-places"><s
   '<ul>'+populationAtlasPlaces.map(id=>'<li>'+
     link('atlas.html?place='+id+'&layer=population#place-'+id,by(places,id).title)+'</li>').join('')+'</ul>'+
   '<p>'+link('library.html#population-index','قارن الأرقام وفق نطاقها ومصدرها')+' · '+link('library.html#damascus-settlement-register','سجلات المخيمات')+'</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const hillsidePlaceLinks = [
+  'salihiyya-historic-view','qasiyun-slopes-damascus','muhajirin-tram-district','salihiyya-tcherkassiye-grid','salihiyya-jisr-mandate-map','arnous-damascus','afif-road-salihiyya','suq-al-jumaa-salihiyya',
+  'bir-al-sharkasiyya-salihiyya','bir-ashrafiyya-barraniyya','isirdiyya-white-bridge','jdid-mosque-salihiyya','ismat-khatun-tomb-salihiyya',
+  'bazna-mosque-abu-jarsh','takritiyya-tomb-salihiyya','asadiyya-tomb-salihiyya','muqaddamiyya-barraniyya-salihiyya','al-sharafayn-damascus'
+];
+const hillsideAtlasGuide = '<details class="section" id="salihiyya-hillside"><summary>الصالحية وقاسيون والأحياء خارج السور</summary>'+
+  '<p>'+link('library.html#hillside-panorama','قارن لوحَي ماتسون')+' · '+link('atlas.html#damascus-historic-plans','اقرأ أسماء السفح في خريطتي ١٩٣٩ و١٩٤٢')+'</p><ul>'+
+  hillsidePlaceLinks.map(id=>'<li>'+link('atlas.html?place='+id+'&layer=hillside#place-'+id,by(places,id).title)+'</li>').join('')+
+  '</ul></details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -399,7 +424,31 @@ const settlementShelf = '<section class="section" id="damascus-settlement-regist
     ' '+refLinks([ref])+'</td></tr>').join('')+'</tbody></table></div>'+
   '<p>'+link(pArticle('husseiniyeh-return-and-school-access-2015'),'العودة إلى الحسينية واستئناف التعليم')+' · '+
   link(pArticle('mics-2006-and-damascus-mezzeh-fieldwork-2026'),'المسوح العنقودية لسكان سورية')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const comparePlates = hillsideViewPlates.slice(0,2);
+const paintedPlate = hillsideViewPlates[2];
+const hillsideImg = ({file,width,height,alt})=>'<img src="assets/'+safe(file)+'" width="'+width+'" height="'+height+'" loading="lazy" alt="'+safe(alt)+'">';
+const hillsideNumber = (x,y)=>ar(x)+'، '+ar(y);
+const hillsidePhotoShelf = '<section class="section" id="hillside-panorama" data-hillside-comparison><h2>الصالحية في لوحَي ماتسون ولوحة تيرويت</h2>'+
+  '<p>يتطابق المشهد في لوحَي ماتسون. قيس الفارق في العرض عند سبع علامات على الصورة، والطرف الظاهر من كل نسخة يتغير باستعمال المزلاق.</p>'+
+  '<div class="hillside-controls" data-hillside-controls hidden><label for="hillside-reveal">إظهار اللوح الثاني</label>'+
+  '<input id="hillside-reveal" type="range" dir="ltr" min="0" max="100" value="50" aria-controls="hillside-photo-view">'+
+  '<output for="hillside-reveal" data-hillside-level></output></div>'+
+  '<div class="hillside-photo-view" id="hillside-photo-view" dir="ltr" data-hillside-view>'+
+    hillsideImg(comparePlates[0])+'<div class="hillside-photo-second" style="--plate-registration:'+safe(hillsideRegistration.transform)+'">'+hillsideImg(comparePlates[1])+'</div>'+
+  '</div><ul class="hillside-credits">'+comparePlates.map(photo=>'<li>'+safe(photo.copy)+' <bdi dir="ltr">'+safe(photo.id)+'</bdi> '+refLinks([photo.ref])+'</li>').join('')+'</ul>'+
+  '<details><summary>علامات المطابقة السبع</summary>'+
+    '<p>الإحداثيان الأفقي والرأسي بالبكسل من طرف كل صورة بعد توحيد مساحة القياس إلى '+ar(hillsideRegistration.width)+' × '+ar(hillsideRegistration.height)+
+    '. أكبر فارق متبقٍ عند هذه العلامات نحو ٠٫٨ بكسل. تصف الأرقام محاذاة الصورتين في العرض.</p>'+
+    '<div class="table-scroll" tabindex="0" role="region" aria-label="قياسات مطابقة اللوحين"><table><thead><tr><th scope="col">العلامة</th>'+
+    '<th scope="col">اللوح ٠٧٠٤١</th><th scope="col">اللوح ٠٧٠٤٢</th></tr></thead><tbody>'+
+    hillsideViewControls.map(([label,x,y,u,v])=>'<tr><th scope="row">'+safe(label)+'</th><td class="inline-number">'+hillsideNumber(x,y)+
+      '</td><td class="inline-number">'+hillsideNumber(u,v)+'</td></tr>').join('')+
+    '</tbody></table></div></details>'+
+  '<figure class="hillside-watercolor">'+hillsideImg(paintedPlate)+'<figcaption>'+safe(paintedPlate.copy)+'، '+safe(paintedPlate.artist)+
+    ' <bdi dir="ltr">'+safe(paintedPlate.id)+'</bdi> '+link(paintedPlate.license,'CC BY-SA 2.5')+' '+refLinks([paintedPlate.ref])+'</figcaption></figure>'+
+  '<p>'+link(pArticle('salihiyya-matson-plates-reading-the-versions'),'دراسة مطابقة اللوحين')+' · '+link(pArticle('salihiyya-tyrwhitt-1907-painted-city-and-orchards'),'قراءة لوحة تيرويت')+
+    ' · '+link('atlas.html?layer=hillside#salihiyya-hillside','مواضع السفح في الأطلس')+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -427,7 +476,8 @@ function batchRow(batch){
     7:[['atlas.html?layer=change#vilayet-distances','مسافات الولاية بالساعات'],['library.html#provincial-yearbook','دليل صفحات السالنامة'],['library.html#numismatics','المسكوكات ودار الضرب'],['library.html#capital-documents','وثائق الحكم والمجلس']],
     8:[['atlas.html?layer=homes#damascene-homes','مواضع الدور في الأطلس'],['library.html#damascus-rooms','سجلات القاعات وصورها'],['library.html#house-records','مخططات الدور وقيود المتاع']],
     9:[['atlas.html?layer=transport#railway-stations','محطات دمشق في الأطلس'],['atlas.html#damascus-historic-plans','قارن خريطتي ١٩٣٩ و١٩٤٢'],['library.html#transport-documents','صور السكة ووثائق النقل'],['library.html#damascus-rail-status','حالة الأعمال والتجارب']],
-    10:[['library.html#population-index','مقارنة أرقام السكان'],['atlas.html?layer=population#population-places','مواضع التعداد في الأطلس'],['library.html#damascus-settlement-register','سجلات مخيمات ريف دمشق'],['library.html#migration-households','شواهد إقامة العائلات']]
+    10:[['library.html#population-index','مقارنة أرقام السكان'],['atlas.html?layer=population#population-places','مواضع التعداد في الأطلس'],['library.html#damascus-settlement-register','سجلات مخيمات ريف دمشق'],['library.html#migration-households','شواهد إقامة العائلات']],
+    11:[['library.html#hillside-panorama','قارن صور الصالحية التاريخية'],['atlas.html?layer=hillside#salihiyya-hillside','مواضع الصالحية والسفح']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -470,6 +520,7 @@ for (const [layer, listed] of Object.entries(layerMembership)) {
  assert(listed.every(id=>by(articles,id)),layer+' has an unknown study');
 }
 const refsOk=rs=>rs.length>0 && rs.every(id=>Object.hasOwn(sources,id));
+assert(hillsideViewPlates.length===3 && hillsideViewPlates.every(photo=>refsOk([photo.ref])) && hillsideViewControls.length===7 && hillsideViewControls.every(([,x,y,u,v])=>[x,u].every(c=>Number.isInteger(c)&&c>=0&&c<hillsideRegistration.width) && [y,v].every(c=>Number.isInteger(c)&&c>=0&&c<hillsideRegistration.height)),'Invalid records in the hillside photo comparison');
 assert(new Set(settlementRegister.map(({place})=>place)).size===settlementRegister.length && settlementRegister.every(({place,number,study,ref})=>by(places,place)?.refs.includes(ref) && Number.isInteger(number) && number>0 && by(articles,study)?.places.includes(place) && refsOk([ref])),'Invalid entry in the settlement register');
 assert(populationComparisons.every(({study,unit,values})=>by(articles,study)?.batch===10 && unit && values.length>=2 && values.every(([year,n,ref])=>Number.isInteger(year) && Number.isInteger(n) && n>0 && refsOk([ref]))),'Invalid entry in the population index');
 for(const a of articles) {

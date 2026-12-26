@@ -30,6 +30,8 @@ npm test
 
 - يعرض الأطلس خريطتي آذار ١٩٣٩ وأيار ١٩٤٢ بمقياس ١:١٠٬٠٠٠. أصول معهد الشرق الأدنى الفرنسي بين نسخ المكتبة الوطنية الفرنسية، وقد صنفت ويكيميديا كومنز الورقتين ضمن الملك العام في فرنسا. تقع العلامات على النسختين المطبوعتين. [نسخة ١٩٣٩](https://commons.wikimedia.org/wiki/File:Damas_-_Dress%C3%A9%2C_dessin%C3%A9_et_publi%C3%A9_par_le_Service_G%C3%A9ographique_des_FFLL%2C_mars_1939_-_bpt6k1290543m_%281_of_2%29.jpg) · [نسخة ١٩٤٢](https://commons.wikimedia.org/wiki/File:Damas_-_Dress%C3%A9%2C_dessin%C3%A9_et_publi%C3%A9_par_le_Service_G%C3%A9ographique_des_FFLL_d'apr%C3%A8s_r%C3%A9duction_des_plans_cadastraux._Edition_de_mai_1942_-_bpt6k12905441_%281_of_2%29.jpg)
 
+- يعرض قسم الصالحية لوحي المستعمرة الأميركية في القدس من مجموعة ماتسون بأرقام LC-DIG-matpc-07041 وLC-DIG-matpc-07042. حفظت الصورتان كما وردتا من ويكيميديا كومنز. تقتصر المحاذاة على العرض، وتُبيّن المقارنة العلامات المرجعية وأكبر فرق عندها. لوحة والتر تيرويت من TIMEA ‏(10209) وفق CC BY-SA 2.5. [بطاقة مكتبة الكونغرس](https://www.loc.gov/pictures/item/2019698766/) · [بطاقة اللوح الثاني](https://commons.wikimedia.org/wiki/File:Damascus_%28Esh-Sham%29._View_of_Damascus_from_Es-Salahiyeh_LOC_matpc.07042.jpg) · [ترخيص لوحة تيرويت](https://creativecommons.org/licenses/by-sa/2.5/)
+
 ## النشر والقياس
 
 يبني المحرر الموقع محليًا، ثم ينشر فرع main في GitHub Pages من جذر المستودع. تبقى أصول العمل الخاصة والنسخ الاحتياطية خارج المستودع العام.

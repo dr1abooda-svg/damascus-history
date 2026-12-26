@@ -138,6 +138,8 @@
     if(railInfo && (params.get('layer')==='transport'||location.hash==='#railway-stations'))railInfo.open=true;
     const homeInfo=document.getElementById('damascene-homes');
     if(homeInfo && (params.get('layer')==='homes'||location.hash==='#damascene-homes'))homeInfo.open=true;
+    const hillsideInfo=document.getElementById('salihiyya-hillside');
+    if(hillsideInfo && (params.get('layer')==='hillside'||location.hash==='#salihiyya-hillside'))hillsideInfo.open=true;
     const populationInfo=document.getElementById('population-places');
     if(populationInfo && (params.get('layer')==='population'||location.hash==='#population-places'))populationInfo.open=true;
     const schoolInfo=document.getElementById('salihiyya-schools');
@@ -215,6 +217,23 @@
     filter.addEventListener('reset',()=>setTimeout(sync,0));
     filter.addEventListener('submit',e=>{e.preventDefault();sync()});
     apply();
+  }
+  const hillsideComparison=document.querySelector('[data-hillside-comparison]');
+  if(hillsideComparison){
+    const controls=hillsideComparison.querySelector('[data-hillside-controls]');
+    const slider=controls.querySelector('input');
+    const value=controls.querySelector('output');
+    const view=hillsideComparison.querySelector('[data-hillside-view]');
+    const percent=new Intl.NumberFormat('ar-SY',{style:'percent'});
+    function showHillsidePlate(){
+      view.style.setProperty('--plate-extent',slider.value+'%');
+      value.value=percent.format(Number(slider.value)/100);
+      slider.setAttribute('aria-valuetext',value.value);
+    }
+    slider.addEventListener('input',showHillsidePlate);
+    showHillsidePlate();
+    view.dataset.photoReady='';
+    controls.hidden=false;
   }
   const populationIndex=document.querySelector('[data-population-index]');
   if(populationIndex){
