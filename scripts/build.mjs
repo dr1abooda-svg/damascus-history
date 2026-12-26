@@ -188,7 +188,7 @@ const familyGuideGroups=[...priorityFamilyGroups,['الهجرة وتداول ا�
   ['أسماء في سجلات المدارس ودور العبادة',['hasan-sadiq-habannaka-midan','mahmud-al-rankusi-ashrafiyya','yousef-muhanna-haddad-asia','isaac-aboulafia-and-damascus-education','shlomo-sukkari-damascus-school-review','rachel-hasson-damascus-aiu-file']],
   ['أسماء في أوقاف دمشق وريفها',['bakri-abd-al-majid-tarabishi','ali-al-muradi-saydnaya-1762','marta-hajji-saad-saydnaya','pelagia-sayyaf-maaloula-convent']]];
 const priorityFamilyGuide = '<section class="section" id="damascus-family-profiles"><h2>ملفات الأسر الدمشقية</h2>'+
-  '<p>ابدأ بملفَي آل ذو الغنى وآل سعيد الإيتوني. تصل كل بطاقة إلى الدراسات والمصادر، وتبين طبيعة الصلة بالأسر الأخرى حين يسميها الشاهد.</p>'+
+  '<p>تضم الملفات الموسعة آل ذو الغنى، وآل سعيد الإيتوني، وآل العرقسوسي في الشاغور وساروجا. تصل كل بطاقة إلى الدراسات والمصادر، وتبين طبيعة الصلة بالأسر الأخرى حين يسميها الشاهد.</p>'+
   '<div class="channels">'+familyGuideGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
     '<li>'+link(pFamily(id),by(families,id).title)+'</li>').join('')+'</ul></section>').join('')+'</div></section>';
 const kinshipGrade = new Map(kinshipGrades.map(([key,label])=>[key,label]));
@@ -820,7 +820,7 @@ page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خر
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
 
-page('timeline.html','الخط الزمني','<p class="lead">محطات مؤرّخة في الشواهد المفحوصة، مع إبقاء التاريخ الهجري أو المدى كما ورد عندما يتاح. يمكن إدخال سنوات قبل الميلاد بإشارة السالب.</p><form data-filter="timeline" class="toolbar"><label>من سنة<input name="from" inputmode="text" size="9"></label><label>إلى سنة<input name="to" inputmode="text" size="9"></label><button type="reset" class="action">مسح الفترة</button></form><p data-filter-status aria-live="polite"></p><div class="table-scroll"><table><thead><tr><th>التاريخ</th><th>الشاهد أو الحدث</th><th>المصدر</th></tr></thead><tbody data-results>'+events.map(e=>'<tr data-start="'+e.range[0]+'" data-end="'+e.range[1]+'"><td class="inline-number">'+safe(e.year+(e.calendar?' '+e.calendar:''))+'</td><td>'+link(pArticle(e.article),e.label)+'</td><td>'+refLinks(e.refs)+'</td></tr>').join('')+'</tbody></table></div>');
+page('timeline.html','الخط الزمني','<p class="lead">محطات مؤرّخة في الشواهد المفحوصة، مع إبقاء التاريخ الهجري أو المدى كما ورد عندما يتاح. يمكن إدخال سنوات قبل الميلاد بإشارة السالب.</p><form data-filter="timeline" class="toolbar"><label>من سنة<input name="from" inputmode="text" size="9"></label><label>إلى سنة<input name="to" inputmode="text" size="9"></label><button type="reset" class="action">مسح الفترة</button></form><p data-filter-status aria-live="polite"></p><div class="table-scroll"><table><thead><tr><th>التاريخ</th><th>الشاهد أو الحدث</th><th>المصدر</th></tr></thead><tbody data-results>'+events.map(e=>'<tr data-start="'+e.range[0]+'" data-end="'+e.range[1]+'"><td class="inline-number">'+safe(e.year+(e.calendar?' '+e.calendar:''))+'</td><td>'+link(e.family?pFamily(e.family):pArticle(e.article),e.label)+'</td><td>'+refLinks(e.refs)+'</td></tr>').join('')+'</tbody></table></div>');
 
 const manuscriptIndex = [
   ['damascus-psalm-greek-letter-arabic','برلين، مجموعة Sim. 6','damascusPsalmFragment'],
@@ -1768,7 +1768,7 @@ for(const f of families) {
  assert(f.claims.every(([,t,rs])=>t && refsOk(rs)) && f.articles.every(id=>by(articles,id)?.families?.includes(f.id)) && f.places.every(id=>by(places,id)),f.id);
 }
 for(const p of places) assert(refsOk(p.refs),p.id);
-for(const e of events) assert(refsOk(e.refs) && by(articles,e.article) && e.range[1]>=e.range[0],e.label);
+for(const e of events) assert(refsOk(e.refs) && (e.family ? !e.article && by(families,e.family) : by(articles,e.article)) && e.range[1]>=e.range[0],e.label);
 for(const [,url] of Object.values(sources)) assert(new URL(url).protocol==='https:',url);
 if(config.ga4) assert(/^G-[A-Z0-9]+$/.test(config.ga4),'Invalid public GA4 measurement ID');
 if(config.cloudflare) assert(/^[a-f\d]{32}$/i.test(config.cloudflare),'Invalid public Cloudflare beacon ID');

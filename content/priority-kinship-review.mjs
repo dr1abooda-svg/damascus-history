@@ -1,3 +1,5 @@
+import { araqsoosiTrack, araqsoosiReview } from './araqsoosi-damascus-family.mjs';
+
 const dhulGhina = 'dhul-ghina-midan-family';
 const badi = 'rabia-and-muhammad-badi-dhul-ghina-midan';
 const baytar = 'muhammad-bahja-al-baytar-midan';
@@ -205,7 +207,8 @@ export const kinshipSources = {
 
 export const kinshipTracks = [
   ['dhul-ghina', 'آل ذو الغنى والأسر المرتبطة بهم', dhulGhina],
-  ['said', 'آل سعيد الإيتوني والأسر المرتبطة بهم', said]
+  ['said', 'آل سعيد الإيتوني والأسر المرتبطة بهم', said],
+  araqsoosiTrack
 ];
 
 export const kinshipGrades = [
@@ -219,6 +222,7 @@ const review = (id, track, title, type, grade, profiles, evidence, reading, miss
   ({id, track, title, type, grade, profiles, evidence, reading, missing});
 
 export const kinshipReview = [
+  ...araqsoosiReview,
   review('abd-al-hadi-bahija', 'dhul-ghina', 'عبد الهادي ذو الغنى وبهيجة البيطار', 'زواج', 'medium', [bahija, badi, baytar],
     [[abdallahBio, 'التصريح بالزواج في قسم «أسرته»']],
     'يسمّي أيمن ذو الغنى عبد الهادي بن أحمد زوجًا لبهيجة بنت محمد بهاء الدين البيطار، في ترجمته لحفيدهما عبد الله.',
