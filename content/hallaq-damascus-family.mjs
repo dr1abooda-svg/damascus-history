@@ -1,3 +1,5 @@
+import { damascusCourtBook } from './fourteenth-batch-watermills.mjs';
+
 const hub = 'hallaq-damascus-family';
 const qasim = 'qasim-salih-hallaq-qasimi';
 const mustafa = 'mustafa-ali-qasim-hallaq-damascus';
@@ -26,6 +28,10 @@ const merchants = 'muhammad-hallaq-daqqaqin-merchants';
 const industry = 'abd-al-qadir-hallaq-sons-bayt-sahm';
 const akram = 'muhammad-akram-hallaq-mishkat-trade';
 const tawfiq = 'tawfiq-hallaq-deir-atiyah-bab-tuma';
+const khidr = 'khidr-yahya-ishaq-hallaq-damascus';
+const jewishQuarter = 'haret-al-yahud-damascus';
+const hallaqCourtyard = 'hawsh-al-hallaq-jewish-quarter';
+const fridayMarket = 'friday-market-hallaq-jewish-quarter';
 const deirAtiyah = 'deir-atiyah-nabk-1317';
 const daqqaqin = 'suq-al-daqqaqin-damascus';
 const baytSahm = 'bayt-sahm-hallaq-industry';
@@ -137,8 +143,46 @@ const tawfiqMemory = 'hallaqTawfiqSyrianMemory2187';
 const tawfiqMove = 'hallaqTawfiqOralMoveToDamascus2024';
 const tawfiqHouse = 'hallaqTawfiqOralHouseInDamascus2024';
 const glassSana2026 = 'hallaqAhmadSanaDecember2026';
+const khidrLease = 'hallaqKhidrLease1017';
+const ishaqCourt = 'hallaqIshaqGoldsmith973';
+const yahyaAgency = 'hallaqYahyaAgency1287';
+const hasanCourtyard = 'hallaqHasanCourtyard250';
+const sulaymanCloth = 'hallaqSulaymanCloth300';
+const abdAlQadirExpert = 'hallaqAbdAlQadirExpert1309';
+const courtyardCalendar = 'hallaqCourtRajab1227Calendar';
+const orwaPress = 'hallaqOrwaEnab239';
+const tawfiqPublisher = 'hallaqTawfiqRaminaProfile';
+
+const courtEdition = 'أكرم حسن العلبي، يهود الشام في العصر العثماني، ';
 
 export const hallaqSources = {
+  [khidrLease]: [courtEdition+'القيد ٢٤٦، ص ٢٧٦',
+    damascusCourtBook+'#page=277',
+    'نشر القيد المؤرخ في ٢١ جمادى الأولى ١٣١١ هـ، السجل ١٠١٧، الورقة ٣١. يسمّي خضر بن يحيى بن إسحاق الحلاق مستأجر أرض دارين بسوق الجمعة في محلة اليهود، من وقف الشيخ محمد القطان.'],
+  [ishaqCourt]: [courtEdition+'القيد ٢٤٥، ص ٢٧٥',
+    damascusCourtBook+'#page=276',
+    'نشر القيد المؤرخ في ١٢ ربيع الثاني ١٣١١ هـ، بالإحالة ٩٧٣ – ٢٩٢. يسمّي إسحاق بن خضر بن يحيى الحلاق، ويذكر عمله صائغًا وتعريفه بأطراف وكالة.'],
+  [yahyaAgency]: [courtEdition+'القيد ٢٥٧، ص ٢٨٨',
+    damascusCourtBook+'#page=289',
+    'نشر قيد محكمة البزورية الكبرى المؤرخ في ٣ ذي الحجة ١٣١٩ هـ، السجل ١٢٨٧، الورقة ١٣. وكّل خضر بن يحيى بن إسحاق الحلاق نسيم بن مراد بن سليمان في قبض مبلغ مرصود لولده يحيى على وقف القطان.'],
+  [hasanCourtyard]: [courtEdition+'القيد ١٤٤، ص ١٦٧',
+    damascusCourtBook+'#page=168',
+    'يسمّي القيد حوش الحلاق، ويذكر دار حسن الحلاق على الحد الجنوبي للعقار المبيع، مع الإحالة ٢٥٠ – ٢١٦ – ٣٦٦. خاتمة القيد ٥ رجب ١٢٢٧ هـ، فيما يضع العنوان المطبوع سنة ١٨٠٢م.'],
+  [sulaymanCloth]: [courtEdition+'القيد ١٥٩، ص ١٨٢–١٨٣',
+    damascusCourtBook+'#page=183',
+    'يسمّي نشر الاتفاق سليمان بن روفائيل الحلاق بين جماعة غسالي الأقمشة. وتذكر الصفحة التالية تاريخ ١٨ محرم ١٢٣٨ هـ والإحالة ٣٠٠ – ١٠٦ – ٢٧١.'],
+  [abdAlQadirExpert]: [courtEdition+'القيد ٢٦٦، ص ٣٠٠–٣٠١',
+    damascusCourtBook+'#page=302',
+    'يسمّي نشر قسمة الدار عبد القادر بن محمد بن حسين الحلاق من أهل الخبرة الحاضرين. تاريخ القيد ٢٩ جمادى الأولى ١٣٢٦ هـ في السجل ١٣٠٩، الورقة ١٤٨.'],
+  [courtyardCalendar]: ['تقويم رجب ١٢٢٧ هـ، مقابلة السنة الميلادية',
+    'https://calendarhijri.com/en/1227/rajab/letters/',
+    'يقع رجب ١٢٢٧ هـ في سنة ١٨١٢م، وهو شاهد للتحويل التقويمي عند مقابلة عنوان القيد ١٤٤ بخاتمته.'],
+  [orwaPress]: ['عنب بلدي، العدد ٢٣٩، ص ٢٠، خبر مشاركة عروة الحلاق في مهرجان واشنطن',
+    'https://cdn.enabbaladi.net/arabic/wp-content/uploads/2016/09/Enab_Baladi-issue_239-18_09_2016.pdf#page=20',
+    '١٨ أيلول ٢٠١٦. يسمّي التقرير المخرج عروة الحلاق ابنًا للإعلامي توفيق الحلاق.'],
+  [tawfiqPublisher]: ['منشورات رامينا، بطاقة المؤلف توفيق الحلاق',
+    'https://raminabooks.com/ar/author/tofyk-alhlak/view',
+    'يذكر الناشر أن لتوفيق ابنتين وابنًا، ويعرض سلسلة دارنا العربية ضمن أعماله.'],
   [tawfiqInterview]: ['حرية برس، حديث توفيق الحلاق عن دارنا العربية، ٢٥ أيلول ٢٠١٩',
     'https://horrya.net/archives/113961',
     'يروي الحلاق طفولته في دير عطية ثم دمشق، ويعيّن الدار التي سكنها في حي باب توما في دمشق القديمة. ويقول إن سرد الكتاب يبدأ من ١٩٥٥، وهي بداية نطاق السرد في تصريحه.'],
@@ -396,6 +440,12 @@ export const hallaqSources = {
 };
 
 export const hallaqPlaces = [
+  {id:hallaqCourtyard,title:'حوش الحلاق في محلة اليهود',aliases:['حوش الحلاق','دار حسن الحلاق'],
+    description:'تحيل معاملة بيع في ٥ رجب ١٢٢٧ هـ إلى حوش الحلاق، وتضع دار حسن الحلاق على الحد القبلي للعقار المباع. تعيين الموضع على مستوى المحلة، ويحتاج ضبط موقعه الحالي إلى مقابلة حدود العقار مع خريطة تاريخية.',
+    refs:[hasanCourtyard,courtyardCalendar,'farhiQuarterSurvey']},
+  {id:fridayMarket,title:'سوق الجمعة في محلة اليهود في قيد خضر الحلاق',aliases:['سوق الجمعة في محلة اليهود','سوق الجمعة بدمشق القديمة','وقف محمد القطان'],
+    description:'يسمّي عقد ١٨٩٣ سوق الجمعة في محلة اليهود، ويذكر دارين متلاصقتين برقمَي ٤٣ و٤٥ في القيد. تعود الأرقام إلى وصف القيد التاريخي. ويمكن تتبّع موضع الوقف عبر أوصاف الجوار قبل تعيينه على خريطة حديثة.',
+    refs:[khidrLease,yahyaAgency,'farhiQuarterSurvey']},
   {id:anaba,title:'جامع العنابة في باب السريجة',aliases:['جامع العنابي','جامع العنابة','جامع العنابي في القنوات'],
     description:'تذكر مذكرات جمال الدين القاسمي أن مصطفى الحلاق حضر اجتماعًا في حجرته بجامع العنابة في باب السريجة. يدرج دليل الأوقاف جامع العنابي في الباب نفسه، ويضعه تقرير الترميم في طريق الحجر وسط السوق.',
     refs:[mustafaMeeting,anabaAwqaf,anabaStreet]},
@@ -412,9 +462,9 @@ const profile = (id, title, summary, aliases, places, articles, claims) =>
 
 export const hallaqProfiles = [
   profile(hub, 'أسرة الحلاق في دمشق وبيوت الاسم',
-    'دليل لبيوت الحلاق في دمشق ومحيطها، من القاسمي والدسوقي إلى الزجّاجين والحكواتية، وتجارة الدقّاقين وصناعة بيت سحم، ودار توفيق الحلاق في باب توما.',
+    'دليل لبيوت الحلاق في دمشق ومحيطها، من القاسمي والدسوقي وبيت خضر في سجلات المحاكم إلى الزجّاجين والحكواتية وتجارة الدقّاقين وصناعة بيت سحم ودار توفيق الحلاق في باب توما.',
     ['آل الحلاق','الحلاق','الحلّاق','الحلاّق','Hallaq','Hallak','al-Hallaq','الحلاق القاسمي','الحلاق الزجاج'],
-    ['damascus', sinaniyya, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm, 'bab-tuma', deirAtiyah], [], [
+    ['damascus', sinaniyya, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm, 'bab-tuma', deirAtiyah, jewishQuarter, hallaqCourtyard, fridayMarket], [], [
       ['بيت الحلاق القاسمي', 'يسمي جمال الدين في شرف الأسباط جدّه قاسمًا، وزوجة جدّه عائشة من بيت الدسوقي، ويعيّن ابنهما محمد سعيد أبًا له. يطابق الزركلي اسم قاسم بن صالح بن إسماعيل الحلاق وموضعه من الأسرة.', [asbatAisha, asbatSaid, qasimAlam]],
       ['بيت مصطفى بن علي الحلاق', 'تذكر ترجمة معاصرة عمل الجدّ في الحلاقة والحمّام، وتجارة أبيه بالتبغ، وتدريس مصطفى في القنوات وعمله في وكالة الدعاوى. يثبت القاسمي صحبته ويذكر مجلس العنابة، وتظل درجة القرابة بينهما قيد التحقق.', [mustafaTabaqat,mustafaTeaching,mustafaMeeting,mustafaCousinReport]],
       ['رواية بيت المبيض', 'يروي سامي مبيض أن هذا الاسم أطلق على فرع من الحلاق بعد انتقاله إلى تبييض الأواني. وتبقى أسماء المعنيين والفرع الأصلي قيد البحث.', [moubayedAccount]],
@@ -425,7 +475,19 @@ export const hallaqProfiles = [
       ['تجار الدقاقين وصنّاع بيت سحم', 'يروي محمد الحلاق عمل أربعة أجيال في التجارة وافتتاح معمل صابون النجاح. وتسمّي الدلائل المهنية منشأة عبد القادر الحلاق وأولاده في بيت سحم باسم الشركة المتحدة. تظل القرابة بين البيتين قيد التحقق.', [merchantsInterview,merchantsPrint,industryDirectory,industryMedical]],
       ['محمد أكرم الحلاق والمشكاة', 'يصف محمد أكرم بدايته في تجارة المواد الغذائية في البزورية. ويعيّن سجل المنتجات مؤسسته التجارية باسم المشكاة، وتذكر نشرة العلامات الأردنية انتقال ملكية علامة لكستر إلى مؤسسته بوثيقة تنازل مؤرخة في ٢٠٢٢.', [akramInterview,akramGs1,lexterApplication,lexterAssignment]],
       ['دار توفيق الحلاق في باب توما', 'يروي توفيق طفولته في دير عطية ثم دمشق، ويعيّن دار أسرته في باب توما. وترد دير عطية أيضًا في رواية الصوّاف عن أسلاف القاسميين. يبقى تعيين الصلة بين البيتين مفتوحًا.', [tawfiqInterview,tawfiqCv,qasimScan]],
+      ['بيت خضر الحلاق في محلّة اليهود', 'تسمّي ثلاثة قيود إسحاق ثم ابنه يحيى ثم حفيده خضرًا، وتعيّن إسحاق ويحيى ولدين لخضر. ويذكر عقد الإيجار سوق الجمعة، كما تسجّل وكالة سنة ١٩٠٢ مبلغًا لابنه يحيى على وقف القطان.', [khidrLease,ishaqCourt,yahyaAgency]],
+      ['أسماء متفرقة في القيود', 'ترد دار حسن الحلاق في حدود عقار، وسليمان بن روفائيل الحلاق في اتفاق لغسّالي القماش، وعبد القادر بن محمد بن حسين الحلاق بين أهل الخبرة في قسمة دار. تبقى صلات هؤلاء ببيت خضر وبالبيوت المعروفة قيد البحث.', [hasanCourtyard,sulaymanCloth,abdAlQadirExpert]],
       ['مشترك اللقب', 'تظهر الحلاقة مهنةً في ترجمة المؤرخ أحمد البديري. وتظهر صيغة الحلاق في بيت قاسم وأبنائه، وفي بيوت صنعت الزجاج وأدت الحكواتي. يبقى ربط هذه البيوت أو ربطها بآل ذو الغنى وسعيد الإيتوني والعرقسوسي والوتار رهن وثيقة تسمّي أطراف الصلة.', [budayriBio, qasimAlam, maternalGlass, rashidAP, merchantsInterview, industryDirectory]]
+    ]),
+  profile(khidr, 'بيت خضر الحلاق في سجلات محلة اليهود بدمشق',
+    'تسمي قيود دمشق في ١٨٩٣ و١٩٠٢ أربعة أجيال من بيت الحلاق في محلة اليهود، وتحدد عمل إسحاق في الصياغة، ومعاملتين لخضر على وقف القطان.',
+    ['خضر بن يحيى بن إسحاق الحلاق','خضر الحلاق','يحيى بن إسحاق الحلاق','إسحاق بن خضر بن يحيى الحلاق','يحيى بن خضر الحلاق','الحلاق الصائغ','الحلاق في محلة اليهود'],
+    [jewishQuarter,fridayMarket], [], [
+      ['أربعة أجيال | ثقة عالية', 'يسمّي عقد سنة ١٨٩٣ المستأجر خضر بن يحيى بن إسحاق الحلاق. وفي العام نفسه يرد ابنه إسحاق بن خضر بن يحيى في قيد وكالة آخر. وتسمّي وكالة ١٩٠٢ يحيى ابنًا لخضر. يتكرر اسما إسحاق ويحيى بين جيل الأجداد وجيل الأبناء.', [khidrLease,ishaqCourt,yahyaAgency]],
+      ['إسحاق الصائغ | ثقة عالية في صفة القيد', 'ورد إسحاق بن خضر بن يحيى الحلاق ضمن المعرّفين بأطراف وكالة سارة بنت يوسف شايك، وسمّاه القيد صائغًا. تعطي الوثيقة مثالًا على استعمال الحلاق في الاسم مع التصريح بحرفة أخرى.', [ishaqCourt]],
+      ['عقد سوق الجمعة | ثقة عالية في الموضع النصي', 'في ٢١ جمادى الأولى ١٣١١ هـ استأجر خضر أرض دارين متلاصقتين من ناظر وقف محمد القطان. يذكر النص أرقام الدارين وحدودهما، وأجرة سنوية قدرها ٧٥ غرشًا لثلاث مدد من ثلاث سنين.', [khidrLease]],
+      ['وكالة البزورية | ثقة عالية', 'في ٣ ذي الحجة ١٣١٩ هـ وكّل خضر نسيم بن مراد بن سليمان في قبض ١٥٬٠٠٠ غرش مرصودة لولده يحيى على وقف القطان. يحتاج تعيين ما إذا كانت الدار في هذه الوكالة إحدى الدارين في عقد ١٨٩٣ إلى مطابقة الحدود والوثائق.', [yahyaAgency,khidrLease]],
+      ['حدود صلة البيوت | مفتوح', 'يسبق قيد حوش الحلاق وقيد سليمان بن روفائيل معاملات خضر بعقود. تتطلب صلة هذه الأسماء ببيت خضر تركة أو وقفًا أو قيدًا يذكر جيلًا وسيطًا. الإحالات في هذه الصفحة إلى نشر القيود سنة ٢٠١١.', [hasanCourtyard,sulaymanCloth,khidrLease,abdAlQadirExpert]]
     ]),
   profile(tawfiq, 'أسرة توفيق الحلاق من دير عطية إلى باب توما',
     'ذاكرة أسرة انتقلت من القلمون إلى دمشق، واتخذت من دار في باب توما مسكنًا وموردًا من الإيجار، بحسب سيرة الكاتب والإعلامي توفيق الحلاق.',
@@ -435,6 +497,7 @@ export const hallaqProfiles = [
       ['الدار وموضعها | ثقة عالية للحي', 'عيّن الحلاق الدار بحي باب توما في المدينة القديمة. وخصّ الانتقال والبيت بحلقتين من شهادته الشفوية المنشورة في ٢٠٢٤. يتحدد المكان على مستوى الحي، ورقم العقار وتاريخ الانتقال الدقيق قيد البحث.', [tawfiqInterview,tawfiqMove,tawfiqHouse]],
       ['الأسرة والإيجار | ثقة متوسطة', 'بحسب قراءة أحمد العربي للجزأين الأول والثاني، انتقل البيت حين كان توفيق في التعليم الابتدائي، وخصصت الأسرة غرفًا من الدار للسكن وأجّرت غرفًا للأسر الوافدة إلى دمشق. وينسب الكاتب إلى الأم إدارة شؤون البيت بمساعدة دخل الإيجار، وإلى الأب العمل في النقل بالشاحنة إلى الكويت. تبقى أسماء الوالدين وقيد شراء الدار قيد البحث.', [tawfiqRead,tawfiqInterview]],
       ['كتاب الذاكرة العائلية', 'صدر الجزء الأول من دارنا العربية بصيغة الرواية. تفيد شهادة المؤلف في تعيين مسار الأسرة والحي، ويضبط فهرس مكتبة قطر الوطنية بيانات الجزء الأول تحت الرقم ٢٧٣٣٦٧٢. يبدأ النطاق الزمني للسرد في تصريح المؤلف من ١٩٥٥، وتحتاج سنة الانتقال إلى شاهد يذكرها صراحةً.', [tawfiqCatalog,tawfiqInterview]],
+      ['عروة ابن توفيق | ثقة متوسطة', 'يسمّي خبر منشور عن المخرج عروة الحلاق توفيقًا أبًا له. وتذكر بطاقة الناشر أن لتوفيق ابنًا، وترد تسمية عروة في الخبر الصحفي.', [orwaPress,tawfiqPublisher]],
       ['احتمال القرابة مع بيت القاسمي | مفتوح', 'يلتقي مسار توفيق الحلاق ورواية الصوّاف عن أسلاف بيت قاسم الحلاق في اسم دير عطية. تحتاج مطابقة البيتين إلى سلسلة أسماء بين أجيال دير عطية وقيد قرابة أو مصاهرة يسمّي طرفي الصلة.', [tawfiqCv,tawfiqInterview,qasimScan]]
     ]),
   profile(qasim, 'قاسم بن صالح الحلاق وبداية اسم القاسمي',
@@ -638,7 +701,7 @@ export const hallaqProfiles = [
 
 export const hallaqFamilyGroup = ['آل الحلاق في دمشق والبيوت المرتبطة بهم',
   [hub, qasim, mustafa, aliMustafa, aisha, hasan, saidiyya, qasimChildren, said, saidChildren, jamal, khayr, salah, zafir,
-    jamalChildren, fatimaAbuQura, munira, ghabbra, budayri, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq]];
+    jamalChildren, fatimaAbuQura, munira, ghabbra, budayri, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, khidr]];
 export const hallaqTrack = ['hallaq','آل الحلاق في دمشق والبيوت المرتبطة بهم',hub];
 
 export const hallaqFamilyRelations = [
@@ -651,6 +714,7 @@ export const hallaqFamilyRelations = [
   [hub,industry,'منشأة عبد القادر الحلاق وأولاده في بيت سحم في دليلين مهنيين.',[industryDirectory,industryMedical]],
   [hub,akram,'شهادة محمد أكرم عن البزورية وقيد مؤسسته التجارية في دليل المنتجات ونشرة العلامات.',[akramInterview,akramGs1,lexterAssignment]],
   [hub,tawfiq,'يوثّق الملف بيت توفيق الحلاق وإقامته بين دير عطية وباب توما بحسب روايته المنشورة.',[tawfiqInterview,tawfiqCv]],
+  [hub,khidr,'تسمّي ثلاثة قيود من محاكم دمشق أربعة أجيال في بيت خضر الحلاق بمحلة اليهود.',[khidrLease,ishaqCourt,yahyaAgency]],
   [industry,akram,'التعريف المهني يسمّيه ابن عبد القادر ويذكر صلته بالشركة المتحدة.',[industryAkram,industryDirectory]],
   [hub,saidiyya,'يخصّ جمال الدين اسم القاسمية السعيدية بذرّية والده محمد سعيد.',[asbatBranches,asbatSaid]],
   [aisha,hasan,'يذكر جمال الدين أن حسنًا زوّج شقيقته عائشة للشيخ قاسم الحلاق.',[asbatSaid,asbatHasan]],
@@ -677,6 +741,26 @@ const review = (id, title, type, grade, profiles, evidence, reading, missing = '
   ({id, track:hallaqTrack[0], title, type, grade, profiles, evidence, reading, missing});
 
 export const hallaqReview = [
+  review('hallaq-ishaq-yahya-elder','إسحاق الحلاق وابنه يحيى جدّ الصائغ','أبوّة','high',[khidr],
+    [[khidrLease,'يسمي المستأجر خضر بن يحيى بن إسحاق الحلاق'],[yahyaAgency,'تتكرر سلسلة الاسم في وكالة بمحكمة البزورية الكبرى']],
+    'يتفق عقد الإجارة والوكالة على تسمية إسحاق أبا يحيى وجدّ خضر.'),
+  review('hallaq-yahya-khidr','يحيى بن إسحاق الحلاق وابنه خضر','أبوّة','high',[khidr],
+    [[khidrLease,'يسمي خضرًا ابن يحيى بن إسحاق'],[yahyaAgency,'يكرر اسم أبي خضر في وكالة سنة ١٩٠٢'],[ishaqCourt,'يسمي يحيى والد خضر في سلسلة اسم الصائغ']],
+    'تلتقي صيغة الاسم في ثلاثة قيود على أن يحيى والد خضر، وتعيّن معاملتان اسم أبيه إسحاق.'),
+  review('hallaq-khidr-ishaq-goldsmith','خضر الحلاق وابنه إسحاق الصائغ','أبوّة','high',[khidr],
+    [[ishaqCourt,'يسمي إسحاق بن خضر بن يحيى ويذكر الصياغة'],[khidrLease,'يوافق قيد من السنة نفسها على اسم خضر وأبيه يحيى في دمشق']],
+    'يصرح قيد الوكالة بأبوّة خضر لإسحاق الصائغ، ويدعم تطابق اسم خضر وأبيه والمدينة تعيينه في عقد الإيجار.'),
+  review('hallaq-khidr-yahya-younger','خضر الحلاق وابنه يحيى','أبوّة','high',[khidr],
+    [[yahyaAgency,'ينص القيد على مبلغ مرصود لولده يحيى ويسمي في صدره أبا خضر باسم يحيى أيضًا']],
+    'يميّز القيد بين يحيى والد خضر ويحيى ابنه، ويعيّن الابن طرفًا مستفيدًا في الوكالة.'),
+  review('hallaq-khidr-older-name-appearances','صلة بيت خضر بالحلاق في قيود الحوش وغسّالي القماش وقسمة الدار','تعيين فرع','open',[hub,khidr],
+    [[hasanCourtyard,'يذكر حسن الحلاق في تحديد جار للعقار'],[sulaymanCloth,'يسمي سليمان بن روفائيل الحلاق في اتفاق ١٨٢٢'],[abdAlQadirExpert,'يسمي عبد القادر بن محمد بن حسين الحلاق في قسمة ١٩٠٨'],[khidrLease,'يسمي خضر بسلسلة تبدأ بيحيى وإسحاق']],
+    'تثبت المعاملات ظهور هذه الأسماء في دمشق وتعرّف أصحابها بأدوار مختلفة. وتبقى المطابقة بينها وبين بيت خضر مفتوحة.',
+    'تركة أو حجة وقف أو زواج تذكر صلة صريحة وتسمّي الأطراف بأسماء آبائهم.'),
+  review('hallaq-tawfiq-orwa','توفيق الحلاق وابنه عروة','أبوّة','medium',[tawfiq],
+    [[orwaPress,'يسمي التقرير المخرج عروة ابنًا لتوفيق'],[tawfiqPublisher,'يذكر الناشر أن لتوفيق ابنًا']],
+    'تستند تسمية عروة إلى خبر صحفي صريح، وتؤيد بطاقة الناشر وجود ابن لتوفيق.',
+    'شهادة مباشرة من أحد الطرفين أو سجل مستقل يذكر الاسمين وعلاقتهما.'),
   review('hallaq-tawfiq-qasimi-deir-atiyah','صلة بيت توفيق الحلاق ببيت الحلاق القاسمي في دير عطية','تعيين فرع','open',[hub,tawfiq,qasim],
     [[tawfiqInterview,'يسمّي توفيق دير عطية في ذكريات طفولته وباب توما في دمشق'],[tawfiqCv,'تحدد سيرته دير عطية مسقطًا لرأسه'],[qasimScan,'يروي الصوّاف وصول أسلاف بيت القاسمي إلى دير عطية']],
     'تثبت الشهادات حضور البلدة في روايتي البيتين، ويبقى رابط النسب بينهما قيد التحقق.',
@@ -878,6 +962,11 @@ export const hallaqReview = [
 ];
 
 export const hallaqEvents = [
+  {year:'٥ رجب ١٢٢٧ هـ', label:'ذكر حوش الحلاق ودار حسن الحلاق في عقد بيع داخل محلة اليهود', range:[1812,1812], refs:[hasanCourtyard,courtyardCalendar], family:hub},
+  {year:'١٨ محرم ١٢٣٨ هـ', label:'ورود سليمان بن روفائيل الحلاق في اتفاق غسّالي القماش بدمشق', range:[1822,1822], refs:[sulaymanCloth], family:hub},
+  {year:'١٨٩٣م', label:'ورود إسحاق الحلاق الصائغ وإجارة خضر دارين في قيدين بدمشق', range:[1893,1893], refs:[ishaqCourt,khidrLease], family:khidr},
+  {year:'١٩٠٢م', label:'تسجيل وكالة خضر الحلاق على مبلغ مرصود لابنه يحيى', range:[1902,1902], refs:[yahyaAgency], family:khidr},
+  {year:'١٩٠٨م', label:'ذكر عبد القادر الحلاق ضمن أهل الخبرة في قسمة دار بدمشق', range:[1908,1908], refs:[abdAlQadirExpert], family:hub},
   {year:'١٢٥٨ هـ', label:'زواج قاسم الحلاق من عائشة بنت فاطمة الدسوقية بحسب شهادة حفيدهما', range:[1842,1843], refs:[asbatAisha,asbatSaid], family:aisha},
   {year:'١٢٧٩ هـ', label:'تولّي قاسم الحلاق إمامة السنانية وانتقال حسن جبينة إلى جامع حسان بحسب شرف الأسباط', range:[1862,1863], refs:[asbatHasan], family:hasan},
   {year:'١٣٠٧ هـ', label:'زواج جمال الدين القاسمي من فاطمة بنت محمد أبو قورة كما أرّخه ظافر', range:[1890,1890], refs:[zafirFatima], family:fatimaAbuQura},
