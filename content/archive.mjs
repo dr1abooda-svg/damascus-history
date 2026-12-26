@@ -71,6 +71,9 @@ import { glassWoodSources, glassWoodPlaces, glassWoodFamilies, glassWoodStudies 
 import { craftWorkshopSources, craftWorkshopPlaces, craftWorkshopFamilies, craftWorkshopStudies } from './fifteenth-batch-craft-workshops.mjs';
 import { ashrafiyyaBookSources, ashrafiyyaBookPlaces, ashrafiyyaBookFamilies, ashrafiyyaBookStudies } from './sixteenth-batch-ashrafiyya.mjs';
 import { libraryInstitutionSources, libraryInstitutionPlaces, libraryInstitutionStudies } from './sixteenth-batch-library-institutions.mjs';
+import { qubbaCirculationSources, qubbaCirculationPlaces, qubbaCirculationStudies } from './sixteenth-batch-qubba-circulation.mjs';
+import { mibradCirculationSources, mibradCirculationPlaces, mibradCirculationStudies } from './sixteenth-batch-mibrad-circulation.mjs';
+import { rifaiyaCirculationSources, rifaiyaCirculationFamilies, rifaiyaCirculationStudies } from './sixteenth-batch-rifaiya-circulation.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -104,6 +107,9 @@ export const sources = {
   ...craftWorkshopSources,
   ...ashrafiyyaBookSources,
   ...libraryInstitutionSources,
+  ...qubbaCirculationSources,
+  ...mibradCirculationSources,
+  ...rifaiyaCirculationSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -232,6 +238,8 @@ export const places = [
   ...craftWorkshopPlaces,
   ...ashrafiyyaBookPlaces,
   ...libraryInstitutionPlaces,
+  ...qubbaCirculationPlaces,
+  ...mibradCirculationPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -261,6 +269,7 @@ export const families = [
   ...glassWoodFamilies,
   ...craftWorkshopFamilies,
   ...ashrafiyyaBookFamilies,
+  ...rifaiyaCirculationFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -441,7 +450,10 @@ export const articles = [
   ...glassWoodStudies,
   ...craftWorkshopStudies,
   ...ashrafiyyaBookStudies,
-  ...libraryInstitutionStudies
+  ...libraryInstitutionStudies,
+  ...qubbaCirculationStudies,
+  ...mibradCirculationStudies,
+  ...rifaiyaCirculationStudies
 ];
 
 export const events = [
@@ -519,5 +531,8 @@ export const events = [
   {year:'١٢ كانون الأول ٢٠٢٦',label:'نشر شهادة أحمد الحلّاق عن معامل الزجاج في الشاغور',range:[2026,2026],refs:['glassHallaqShaghur2026'],article:'shaghur-glass-factories-hallaq-memory-2026'},
   {year:'٦٩٩هـ',label:'بيع كتب بالمزاد قبالة تربة الأشرف في الكلّاسة',range:[1299,1300],refs:['ashBooksKallasaTrading'],article:'kallasa-ashrafiyya-book-auction-699'},
   {year:'حزيران ١٩١٧',label:'عمل فريق حصر الكتب للمكتبة المقترحة في دمشق',range:[1917,1917],refs:['eilatLibraryMandate'],article:'oriental-library-damascus-june-1917-selection-mandate'},
-  {year:'١٧ كانون الأول ٢٠٢٦',label:'عرض مخطوط ألف باء في المكتبة الوطنية السورية',range:[2026,2026],refs:['nationalArabicManuscriptExhibit2026'],article:'damascus-alf-baa-al-balawi-manuscript-exhibit-2026'}
+  {year:'١٧ كانون الأول ٢٠٢٦',label:'عرض مخطوط ألف باء في المكتبة الوطنية السورية',range:[2026,2026],refs:['nationalArabicManuscriptExhibit2026'],article:'damascus-alf-baa-al-balawi-manuscript-exhibit-2026'},
+  {year:'٦٢١هـ / ١٢٢٤م',label:'تأريخ وثيقة الخلع التي استعملت غلافًا للجزء 3822/1',range:[1224,1224],refs:['qubbaDivorceBooklet'],article:'divorce-parchment-621-diya-booklet-3822'},
+  {year:'نحو ٨٩٧هـ / ١٤٩٢م',label:'التأريخ المرجّح لكتابة فهرس ابن المبرد 3190',range:[1492,1492],refs:['mibradAutograph3190'],article:'ibn-mibrad-ms-3190-autograph-ink-foliation'},
+  {year:'١١٤٥هـ / ١٧٣٢–١٧٣٣م',label:'إضافة الفلاقنسي قائمة المحتويات إلى Vollers 458',range:[1732,1733],refs:['rifaiyaFalaqinsi458'],article:'rifaiya-vollers-458-falaqinsi-commission-and-index'}
 ].sort((a,b)=>a.range[0]-b.range[0]);

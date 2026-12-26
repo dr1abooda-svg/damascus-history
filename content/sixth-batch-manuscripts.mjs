@@ -29,9 +29,10 @@ export const manuscriptPlaces = [
 ];
 
 export const manuscriptFamilies = [
-  {id:'ibn-al-mibrad-salihiyya-house',title:'بيت ابن المبرد في الصالحية',aliases:['يوسف بن عبد الهادي','ابن عبد الهادي','ابن المبرد','ابن المبرّد','Ibn al-Mibrad'],summary:'يتتبع الملف يوسف بن عبد الهادي من قيود السماع وإفراد كتبه بالوقف، ويصل أسرته بالمصادر التي سمّت أفرادها.',places:['salihiyya','umariyya-madrasa','asad-national-library'],articles:['ibn-al-mibrad-private-library-endowment','ibn-al-mibrad-house-samaa-897'],claims:[
+  {id:'ibn-al-mibrad-salihiyya-house',title:'بيت ابن المبرد في الصالحية',aliases:['يوسف بن عبد الهادي','ابن عبد الهادي','ابن المبرد','ابن المبرّد','Ibn al-Mibrad'],summary:'يتتبع الملف يوسف بن عبد الهادي من قيود السماع وإفراد كتبه بالوقف، ويصل أسرته بالمصادر التي سمّت أفرادها.',places:['salihiyya','umariyya-madrasa','asad-national-library'],articles:['ibn-al-mibrad-private-library-endowment','ibn-al-mibrad-house-samaa-897','fatima-harastaniyya-licence-ms-3823-8-63a','hasan-ibn-mibrad-reading-licence-and-umariyya-feast'],claims:[
     ['موثّق بطريق الفهرس','ينسب هيرشلر فهرس الكتب إلى يوسف بن عبد الهادي، ويصل ما أورده فيه بمجلدات تُعرّفها أرقام حفظها اليوم.', ['ibnMibradFihrist','majmu3817Binding']],
-    ['موثّق بطريق قيود السماع','يورد جدول الأسرة أمثلة تسمّي الحسن وأحمد وأمهما بلبل في سماع سنة ٨٩٧هـ. يُستعمل كل قيد لإثبات الصلة التي يذكرها.', ['ibnMibradHouseSama']]
+    ['موثّق بطريق قيود السماع','يورد جدول الأسرة أمثلة تسمّي الحسن وأحمد وأمهما بلبل في سماع سنة ٨٩٧هـ. يُستعمل كل قيد لإثبات الصلة التي يذكرها.', ['ibnMibradHouseSama']],
+    ['موثّق بطريق لوحة من المخطوط','تظهر أسماء عبد الله والحسن وبلبل في الورقة 63أ من 3823/8، وتسبقها إجازة فاطمة الحرستانية لابن عبد الهادي.', ['mibradTransmission63a']]
   ]},
   {id:'tahir-al-jazairi-public-library',title:'بيت طاهر الجزائري في مسار دار الكتب الظاهرية',aliases:['طاهر الجزائري','الشيخ طاهر الجزائري','آل الجزائري','السمعوني','Tahir al-Jazairi'],summary:'يعتمد هذا الملف على ترجمة تسمّي والده وعلى أخبار عمله مع العلماء والمؤسسات في جمع كتب الأوقاف.',places:['damascus','zahiriyya-library'],articles:['zahiriyya-public-opening-and-staffing','tahir-jazairi-collecting-awqaf-books'],claims:[
     ['موثّق في ترجمة منشورة','تذكر ترجمة أحمد تيمور والد طاهر، الشيخ صالح، وتذكر انتقاله من الجزائر إلى دمشق. يحتاج تأريخ الانتقال بالتقويمين إلى مقابلته بالوثائق.', ['tahirJazairiBiography']],

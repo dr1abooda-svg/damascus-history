@@ -33,6 +33,9 @@ import { craftWorkshopPlaces, craftWorkshopStudies } from '../content/fifteenth-
 import { craftSupplyKinds, craftSupplyRows } from '../content/fifteenth-batch-craft-register.mjs';
 import { ashrafiyyaBookPlaces, ashrafiyyaBookStudies } from '../content/sixteenth-batch-ashrafiyya.mjs';
 import { libraryInstitutionPlaces, libraryInstitutionStudies } from '../content/sixteenth-batch-library-institutions.mjs';
+import { qubbaCirculationPlaces, qubbaCirculationStudies } from '../content/sixteenth-batch-qubba-circulation.mjs';
+import { mibradCirculationPlaces, mibradCirculationStudies } from '../content/sixteenth-batch-mibrad-circulation.mjs';
+import { rifaiyaCirculationStudies } from '../content/sixteenth-batch-rifaiya-circulation.mjs';
 import { manuscriptProvenanceKinds, manuscriptProvenanceRows } from '../content/sixteenth-batch-manuscript-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
@@ -123,7 +126,7 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  'library-history':[...ashrafiyyaBookStudies,...libraryInstitutionStudies].map(study=>study.id),
+  'library-history':[...ashrafiyyaBookStudies,...libraryInstitutionStudies,...qubbaCirculationStudies,...mibradCirculationStudies,...rifaiyaCirculationStudies].map(study=>study.id),
   'craft-supply':[...aghabaniStudies,...silkSupplyStudies,...metalworkStudies,...glassWoodStudies,...craftWorkshopStudies].map(study=>study.id),
   'mills-gardens':[...millStudies,...orchardStudies,...millSiteStudies,...ghoutaEstateStudies].map(study=>study.id),
   'building-history':[...buildingUseStudies,...bathHistoryStudies,...bathRestorationStudies,...conservationStudies].map(study=>study.id),
@@ -349,9 +352,12 @@ const craftSupplyAtlas = '<details class="section" id="craft-supply-places"><sum
     '<h3>'+safe(title)+'</h3><ul>'+items.map(({id,title})=>'<li>'+link(craftAtlasLink(id),title)+'</li>').join('')+'</ul>'
   ).join('')+'<p>'+link('library.html#craft-supply-register','تتبّع مراحل الخامة والعمل والتداول')+'</p></details>';
 const libraryAtlasLink = id => 'atlas.html?place='+encodeURIComponent(id)+'&layer=library-history#place-'+id;
-const libraryPlaces = [...ashrafiyyaBookPlaces,...libraryInstitutionPlaces,...['ummayad-mosque','zahiriyya-library','asad-national-library'].map(id=>by(places,id))];
+const libraryPlaces = [
+  ...ashrafiyyaBookPlaces,...libraryInstitutionPlaces,...qubbaCirculationPlaces,...mibradCirculationPlaces,
+  ...['ummayad-mosque','zahiriyya-library','asad-national-library','qubbat-al-khazna','umariyya-madrasa','rifaiya-damascus-library','leipzig-university-library-rifaiya'].map(id=>by(places,id))
+];
 const libraryHistoryAtlas = '<details class="section" id="library-history-places"><summary>مواضع المكتبات وتداول الكتب</summary>'+
-  '<p>تعيّن البطاقات موضع الخزانة أو القراءة أو العرض بحسب الشاهد. وتذكر السليمانية بصفتها موضع الحفظ الحالي للمخطوطات المشار إليها.</p><ul>'+
+  '<p>تعيّن البطاقات موضع الخزانة أو القراءة أو العرض بحسب الشاهد. وترتبط بطاقات الحفظ بالسليمانية ولايبزيغ وباريس وصور مختارات القبة في برلين.</p><ul>'+
   libraryPlaces.map(({id,title})=>'<li>'+link(libraryAtlasLink(id),title)+'</li>').join('')+
   '</ul><p>'+link('library.html#manuscript-provenance-register','اقرأ سجل تداول المخطوطات')+'</p></details>';
 page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
@@ -669,7 +675,8 @@ const craftSupplyShelf = '<section class="section" id="craft-supply-register" da
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(craftRegisterColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=craft-supply#craft-supply-places','مواضع الحرف وسلاسل التوريد في الأطلس')+'</p></section>';
-const provenanceColumns = ['المخطوط أو المجموعة','رقم الحفظ أو موضع القيد','الواقعة والموضع','الشواهد'];
+const provenanceColumns = ['المخطوط أو المجموعة','نوع القيد','رقم الحفظ أو موضع القيد','الواقعة والموضع','الشواهد'];
+const provenanceKindLabels = new Map(manuscriptProvenanceKinds);
 const manuscriptProvenanceShelf = '<section class="section" id="manuscript-provenance-register" data-name-evidence><h2>سجل تداول المخطوطات</h2>'+
   '<p>تظهر النسخة في أكثر من صف حين تدل شواهدها على وقائع متباينة. اختر نوع القيد لتتبع صنع النسخة أو القراءة أو الحفظ أو المطابقة.</p>'+
   '<div class="toolbar" data-name-evidence-controls hidden>'+selection('provenance-kind','نوع القيد',manuscriptProvenanceKinds)+
@@ -678,7 +685,7 @@ const manuscriptProvenanceShelf = '<section class="section" id="manuscript-prove
   provenanceColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
   manuscriptProvenanceRows.map(({kind,article,title,locator,detail,place,refs})=>
     '<tr role="row" data-name-evidence-kind="'+kind+'"><th scope="row" role="rowheader">'+link(pArticle(article),title)+'</th>'+
-    ['<bdi>'+safe(locator)+'</bdi>',safe(detail)+(place ? ' '+link(libraryAtlasLink(place),'الموضع في الأطلس') : ''),refLinks(refs)].map((value,index)=>
+    [safe(provenanceKindLabels.get(kind)),'<bdi>'+safe(locator)+'</bdi>',safe(detail)+(place ? ' '+link(libraryAtlasLink(place),'الموضع في الأطلس') : ''),refLinks(refs)].map((value,index)=>
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(provenanceColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=library-history#library-history-places','مواضع المكتبات وتداول الكتب في الأطلس')+'</p></section>';
