@@ -142,6 +142,8 @@
     if(hillsideInfo && (params.get('layer')==='hillside'||location.hash==='#salihiyya-hillside'))hillsideInfo.open=true;
     const outsideWallsInfo=document.getElementById('outside-walls-places');
     if(outsideWallsInfo && location.hash==='#outside-walls-places')outsideWallsInfo.open=true;
+    const courtInfo=document.getElementById('court-register-places');
+    if(courtInfo && (params.get('layer')==='courts'||location.hash==='#court-register-places'))courtInfo.open=true;
     const populationInfo=document.getElementById('population-places');
     if(populationInfo && (params.get('layer')==='population'||location.hash==='#population-places'))populationInfo.open=true;
     const schoolInfo=document.getElementById('salihiyya-schools');
@@ -249,6 +251,25 @@
       }
     });
     controls.hidden=false;
+  }
+  const nameEvidence=document.querySelector('[data-name-evidence]');
+  if(nameEvidence){
+    const controls=nameEvidence.querySelector('[data-name-evidence-controls]');
+    const select=controls.querySelector('select');
+    const status=controls.querySelector('[data-name-evidence-count]');
+    const rows=nameEvidence.querySelectorAll('[data-name-evidence-kind]');
+    const count=new Intl.NumberFormat('ar-SY');
+    function applyNameEvidence(){
+      let visible=0;
+      for(const row of rows){
+        row.hidden=Boolean(select.value && row.dataset.nameEvidenceKind!==select.value);
+        if(!row.hidden)visible++;
+      }
+      status.textContent='الشواهد المعروضة '+count.format(visible);
+    }
+    select.addEventListener('change',applyNameEvidence);
+    controls.hidden=false;
+    applyNameEvidence();
   }
   for(const sheet of document.querySelectorAll('[data-sheet]')){
     const frame=sheet.querySelector('.historic-sheet-frame');

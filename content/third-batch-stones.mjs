@@ -22,7 +22,7 @@ export const stonesPlaces = [
   {id:'bab-al-barid',title:'باب البريد',description:'اسم يُستعمل لمدخل الجامع الأموي الغربي وللسوق في جواره. تسجل خرائط المواضع الآثار الرومانية القريبة بصورة مستقلة.',refs:['herzfeldBronzeDoor','jaqmaqKhan','westApproach']},
   {id:'jupiter-west-approach',title:'المدخل الغربي القديم لمعبد جوبيتر',description:'بقايا معمارية أمام المدخل الغربي للجامع، تدخل في قراءة محيط المعبد الروماني القديم.',refs:['westApproach','westApproachPhoto']},
   {id:'khan-jaqmaq',title:'خان جقمق',description:'يقع عند التقاء سوق مدحت باشا وسوق باب البريد في وصف آرك نت. يرجع إلى أوائل القرن الخامس عشر.',refs:['jaqmaqKhan']},
-  {id:'maqbarat-bab-saghir',title:'مقبرة باب الصغير',description:'موضع الشواهد الجنائزية المنسوبة إلى المقبرة في أدلة المتاحف وفهارس النقوش.',refs:['saghirFatima','saghirBadr','damascusEpitaphCorpus']},
+  {id:'maqbarat-bab-saghir',title:'مقبرة باب الصغير',description:'موضع الشواهد الجنائزية المنسوبة إلى المقبرة في أدلة المتاحف وفهارس النقوش.',refs:['saghirFatima','fatimaMulderInscription','saghirBadr','damascusEpitaphCorpus']},
   {id:'sayyida-zaynab',title:'السيدة زينب في ريف دمشق',description:'موضع في ريف دمشق ترتبط به مسارات زيارات تذكرها دراسة ميدانية من تسعينيات القرن العشرين.',refs:['westPilgrimage']},
   {id:'moujtahid',title:'جهة المشفى المجتهد',description:'معلم مرجعي يستعمله تقرير أثري لتحديد ناحية اكتشاف حجرة قديمة تحت الأرض.',refs:['damascusHypogeum']}
 ];
@@ -46,8 +46,8 @@ export const stonesStudies = [
     ['يدخل الزائر من جهة السوق عبر بوابة في واجهته الجنوبية، ثم يصل إلى فناء مكشوف تحيط به محال. تتيح هذه العلاقة تتبع حركة الدخول والعمل في بنية كانت معدّة للتجارة.', ['jaqmaqKhan','khans']],
     ['يذكر الوصف المعماري انتقال بعض أجزاء الخان إلى نشاط صغير يتصل بالحرير والثياب في مرحلة لاحقة. تُقيّد هذه الملاحظة بزمن التوثيق، وتبقى المدرسة الجقمقية القريبة سجلًا مستقلًا بوظيفة مختلفة.', ['jaqmaqKhan','jaqmaq']]
   ]),
-  study('fatima-al-sibti-epitaph','اسم فاطمة بنت أحمد السبطي في مقبرة باب الصغير','medieval','العائلات والأعلام','يقارن نقش مؤرخ في المقبرة بالتسمية المتداولة للشخص المنسوب إليه المقام.',['maqbarat-bab-saghir','bab-saghir'],[
-    ['يفهرس متحف بلا حدود غطاءً حجريًا ترد فيه كتابة باسم فاطمة بنت أحمد السبطي. ويقرن قراءة الاسم بتاريخ رجب ٤٣٩هـ، الموافق في البطاقة لمطلع سنة ١٠٤٨م.', ['saghirFatima']],
+  study('fatima-al-sibti-epitaph','شاهد فاطمة بنت أحمد في مقبرة باب الصغير','medieval','العائلات والأعلام','يقارن نقشًا مؤرخًا في المقبرة بالتسمية المتداولة للمقام، ويعرض اختلاف قراءة النسبة.',['maqbarat-bab-saghir','bab-saghir','fatima-inscribed-cenotaph-bab-saghir'],[
+    ['يقرأ متحف بلا حدود النسبة السبطيّ، وتطرح مولدر قراءة السبكيّ مع ذكر اختلاف العلماء في الحرف. يتفق المصدران على تاريخ رجب ٤٣٩هـ، الموافق لمطلع سنة ١٠٤٨م.', ['saghirFatima','fatimaMulderInscription']],
     ['يتناول بحث من سنة ١٩٢١ تقليدًا محليًا يربط الموضع بفاطمة الصغرى. عند تحقيق هوية صاحبة الشاهد يقارن الأرشيف تاريخ الوفاة والاسم المنقوش بسيرة الشخصية التي تنسب الرواية المقام إليها.', ['saghirCenotaphs1921','saghirFatima']],
     ['تجمع البطاقة بين شاهد حجري أقدم ومبنى مقام عثماني أعلى منه. يُعطى كل عنصر زمنه حتى يمكن تتبع تاريخ المكان إلى جانب تاريخ الاسم الذي يرد على الحجر.', ['saghirFatima','damascusEpitaphCorpus']]
   ]),
@@ -89,7 +89,7 @@ export const stonesStudies = [
 ];
 
 export const stonesEvents = [
-  {year:'رجب ٤٣٩هـ / ١٠٤٨م',label:'تأريخ وفاة فاطمة بنت أحمد السبطي على الشاهد',range:[1048,1048],refs:['saghirFatima'],article:'fatima-al-sibti-epitaph'},
+  {year:'رجب ٤٣٩هـ / ١٠٤٨م',label:'تأريخ وفاة فاطمة بنت أحمد على شاهد يختلف الباحثون في قراءة نسبتها',range:[1048,1048],refs:['saghirFatima','fatimaMulderInscription'],article:'fatima-sibti-subki-competing-epitaph-readings'},
   {year:'ذو القعدة ٥١٤هـ / ١١٢١م',label:'تاريخ وفاة بدر الشرفي في قراءة الشاهد',range:[1121,1121],refs:['saghirBadr'],article:'badr-al-sharafi-surviving-drawing'},
   {year:'١٤١٩–١٤٢٠م',label:'إنشاء خان جقمق في السجل المعماري',range:[1419,1420],refs:['jaqmaqKhan'],article:'khan-jaqmaq-market-corner'}
 ];

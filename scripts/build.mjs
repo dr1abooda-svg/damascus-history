@@ -15,6 +15,7 @@ import { censusComparisons } from '../content/tenth-batch-census.mjs';
 import { mobilityComparisons } from '../content/tenth-batch-mobility.mjs';
 import { settlementRegister } from '../content/tenth-batch-settlement-records.mjs';
 import { hillsideViewPlates, hillsideViewControls, hillsideRegistration } from '../content/eleventh-batch-hillside-views.mjs';
+import { courtNamePlaces, courtNameStudies } from '../content/twelfth-batch-court-names.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
@@ -73,7 +74,7 @@ for (const a of articles) {
   page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
 }
 
-page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
+page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p><p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
 
 for(const f of families) {
   page(pFamily(f.id),f.title,'<div class="study"><p class="lead">'+safe(f.summary)+'</p><p class="meta">صيغ الاسم '+safe(f.aliases.join('، '))+'</p>'+recordingActions(f.title)+'<section><h2>ما تقوله الشواهد</h2>'+f.claims.map(([confidence,t,refs])=>'<div><strong>'+safe(confidence)+'</strong><p>'+safe(t)+' '+refLinks(refs,'../')+'</p></div>').join('')+'</section><section><h2>الدراسات والأماكن</h2><ul>'+f.articles.map(id=>'<li>'+link('../'+pArticle(id),by(articles,id).title)+'</li>').join('')+f.places.map(id=>'<li>'+link('../atlas.html?place='+id+'#place-'+id,by(places,id).title)+'</li>').join('')+'</ul></section></div>',{description:f.summary});
@@ -96,9 +97,11 @@ const mapLayers = [
   ['change','التحولات التاريخية','الحكم والإدارة والسياسة'],
   ['population','السكان والهجرة','السكان والهجرات والذاكرة'],
   ['hillside','الأحياء خارج السور','الأحياء والعمران'],
+  ['courts','المحاكم والسجلات','الحكم والإدارة والسياسة'],
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
+  courts:courtNameStudies.map(study=>study.id),
   hillside:['salihiyya-photo-view','rukniyya-salihiyya','muhajirin-rumelia-and-crete-settlement-dates','muhajirin-yazid-water-tank-and-housing','nazim-pasha-house-and-western-muhajirin-settlement'],
   population:['parish-city','yarmouk-population-baselines','sham-city-versus-sanjak-population-1316','syria-vilayet-births-fiscal-year-1313'],
   homes:['azm-palace','damascus-room','anbar-house','roman-walls-farhi','farhi-family-damascus','quwatli-house-phases','sibai-repair-after-earthquake','nizam-house-adaptation','aqqad-conservation-work','aqqad-roman-theatre','azm-palace-reused-materials'],
@@ -284,7 +287,11 @@ const outerDistrictGuide = '<details class="section" id="outside-walls-places"><
   outerDistrictRoutes.map(([title,ids])=>'<section><h3>'+safe(title)+'</h3><ul>'+ids.map(id=>
     '<li>'+link('atlas.html?place='+id+'&layer=hillside#place-'+id,by(places,id).title)+'</li>'
   ).join('')+'</ul></section>').join('')+'</details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const courtPlaceGuide = '<details class="section" id="court-register-places"><summary>مواضع المحاكم والعقارات في السجلات</summary>'+
+  '<p>تتبع الأسماء وصف المحكمة أو العقار في الوثيقة. تعرض البطاقات مواضع الجوار حين تعذّر تحديد نقطة على الخريطة.</p><ul>'+
+  courtNamePlaces.map(({id,title})=>'<li>'+link('atlas.html?place='+id+'&layer=courts#place-'+id,title)+'</li>').join('')+
+  '</ul><p>'+link('library.html#name-evidence','قارن الأسماء وأرقام القيود')+' · '+refLinks(['damascusCourtCatalogRecord','damascusCourtCatalogBuildings'])+'</p></details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -489,7 +496,35 @@ const outerDistrictShelf = '<section class="section" id="outside-walls-documents
   outerDistrictDocuments.map(([title,scope,id,refs])=>'<tr><th scope="row">'+link(pArticle(id),title)+
     '</th><td>'+safe(scope)+'</td><td>'+refLinks(refs)+'</td></tr>').join('')+
   '</tbody></table></div><p>'+link('atlas.html?layer=hillside#outside-walls-places','اعرض مواضع الأحياء في الأطلس')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const nameEvidenceKinds = [['fatima','فاطمة بنت محمد في السجل الأول'],['nisba','قراءات الاسم والنسبة'],['books','أسماء المؤلفين'],['courts','أصحاب الوظائف والمهن']];
+const nameEvidenceRows = [
+  ['fatima','فاطمة بنت محمد الشدّاد','رمضان ٩٩٢هـ، قيد D-1-74-2','وكيلة عن إخوتها في المطالبة بدين التاجر المتوفى، أبيها.','fatima-shaddad-1584-siblings-agency',['fatimaShaddadD1742']],
+  ['fatima','فاطمة بنت محمد المعروفة ببنت العجمي','شوال ٩٩١هـ، قيد D-1-32-3','مطالبة بدين على رجل عُرف بالقارئ. ما زال أول اسمه غير مقروء.','fatima-bint-al-ajami-1583-loan',['fatimaAjamiD1323']],
+  ['fatima','فاطمة بنت محمد الخيضري','رمضان ٩٩٢هـ، قيد D-1-67','طالبت عن طريق وكيل بكسوة ومتاع وحصة من مواشٍ.','fatima-khaydari-1584-property-and-deputy',['fatimaKhaydariD167']],
+  ['nisba','فاطمة بنت أحمد، السبطي أو السبكي','شاهد باب الصغير، رجب ٤٣٩هـ','متحف بلا حدود يقرأ السبطي. ترى مولدر السبكي وتذكر وجه الاختلاف.','fatima-sibti-subki-competing-epitaph-readings',['saghirFatima','fatimaMulderInscription']],
+  ['nisba','الحسن الصفّوري البوريني الدمشقي','القرنان العاشر والحادي عشر الهجريان','صفّورية جهة المولد والأم، وبورين نسبة الأب، ودمشق مكان التعلم والوفاة.','burini-saffuri-and-burini-damascus-nisbas',['buriniBiography','buriniDamascusEdition']],
+  ['nisba','تقي الدين أبو بكر الحصني ومحمد أديب الحصني','زاوية مملوكية وترجمة انتهت بالوفاة في ١٩٤٠','أبو بكر واقف الزاوية. أديب صاحب منتخبات التواريخ.','two-taqi-al-din-al-husni-damascus',['husniZawiyaEndowment','adibHusniDamascusBiography']],
+  ['books','محمد أمين وعلاء الدين ابن عابدين','رد المحتار وتكملته، بولاق ١٢٩٩هـ','الأب صاحب الردّ، والابن صاحب قرة عيون الأخيار.','ibn-abidin-father-son-radd-takmila',['abidinFatherTextBibliography','abidinSonBulaq1299']],
+  ['books','نجم الدين وكمال الدين الغزّي','تراجم القرن العاشر وفهرس النعت الأكمل','يفصل اسم الأب واللقب وزمن التأليف بين صاحبَي العملين.','najm-and-kamal-ghazzi-separate-works',['najmGhazziThreeMuhammads','kamalGhazziCatalogue']],
+  ['books','علي والقاسم ابن عساكر','فهرس مخطوط تاريخ دمشق وترجمة القاسم','علي مؤلف التاريخ وأبو القاسم كنيته. القاسم ابنه الراوي وصاحب الذيل.','ali-qasim-ibn-asakir-authorship-hearing',['ibnAsakirManuscriptEntry964','qasimIbnAsakirKahhala']],
+  ['books','زكي الدين وعلم الدين البرزالي','خط قطعة سنة ٦١٤هـ والمقتفي','الناسخ في سلسلة زكي الدين؛ مولد علم الدين في ٦٦٥هـ.','birzali-scribe-614-and-alam-aldin-historian',['ibnAsakirManuscriptEntry964','birzaliFamilyChronicle']],
+  ['courts','محمد راغب المكي','سجل الصالحية ٦٩١، ١٢٩٤هـ','قاضٍ في الصالحية. يميّزه الجدول عن أحمد والمكي الشريف.','makki-three-judges-and-salihiyya-register-691',['damascusJudgesCircuits','damascusJudgesTableMakki']],
+  ['courts','سليم النحلاوي الطيبي','متن دراسة القضاة وجدولها','تختلف زيادة محمد والنحلاوي بين الموضعين. المطابقة مرجّحة.','nahlawi-tibi-judge-and-title-variant',['damascusJudgesCircuits','damascusJudgesTableMakki']],
+  ['courts','محيي الدين الإدلبي وحمدي الإدلبي','١٨٦١ و١٩٢٩','الأول قاضٍ في القرن التاسع عشر، والثاني طبيب تذكره شواهد المهاجرين.','idlibi-muhyi-al-din-and-hamdi-explicit-dates',['damascusJudgesTableIdlibi','idlibiPublicReading']],
+  ['courts','عبد المحسن الأسطواني','ترجمة سجل العدلية ١٩٣٣–١٩٣٤','ترد صيغة عبد الحسن في مطلع ترجمة صاحب السجل، ويثبت الفهرس والمعجم عبد المحسن بن عبد القادر.','abd-muhsin-ustuwani-and-abd-qadir-book-owner',['abdMuhsinUstuwaniMarmara','abdMuhsinUstuwaniDictionary']]
+];
+const nameEvidenceShelf = '<section class="section" id="name-evidence" data-name-evidence><h2>مقارنة الأسماء المتشابهة</h2>'+
+  '<p>ابدأ برقم القيد أو اسم الأب أو دور الشخص في الشاهد. يبيّن كل صف درجة المطابقة عندما تختلف القراءات.</p>'+
+  '<div class="toolbar" data-name-evidence-controls hidden>'+selection('name-evidence-kind','اعرض',nameEvidenceKinds)+
+  '<span data-name-evidence-count role="status"></span></div>'+
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="جدول الأسماء وشواهدها"><table role="table"><thead role="rowgroup"><tr role="row">'+
+  '<th scope="col" role="columnheader">الاسم كما ورد</th><th scope="col" role="columnheader">الزمن أو رقم القيد</th>'+
+  '<th scope="col" role="columnheader">قرينة التعيين</th><th scope="col" role="columnheader">الشواهد</th></tr></thead><tbody role="rowgroup">'+
+  nameEvidenceRows.map(([kind,who,locator,detail,id,refs])=>'<tr role="row" data-name-evidence-kind="'+kind+'"><th scope="row" role="rowheader">'+
+    link(pArticle(id),who)+'</th><td role="cell">'+safe(locator).replace(/D-1-\d+(?:-\d+)?/g,'<bdi dir="ltr">$&</bdi>')+
+    '</td><td role="cell">'+safe(detail)+'</td><td role="cell">'+refLinks(refs)+'</td></tr>'
+  ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=courts#court-register-places','افتح دليل مواضع المحاكم')+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -518,7 +553,8 @@ function batchRow(batch){
     8:[['atlas.html?layer=homes#damascene-homes','مواضع الدور في الأطلس'],['library.html#damascus-rooms','سجلات القاعات وصورها'],['library.html#house-records','مخططات الدور وقيود المتاع']],
     9:[['atlas.html?layer=transport#railway-stations','محطات دمشق في الأطلس'],['atlas.html#damascus-historic-plans','قارن خريطتي ١٩٣٩ و١٩٤٢'],['library.html#transport-documents','صور السكة ووثائق النقل'],['library.html#damascus-rail-status','حالة الأعمال والتجارب']],
     10:[['library.html#population-index','مقارنة أرقام السكان'],['atlas.html?layer=population#population-places','مواضع التعداد في الأطلس'],['library.html#damascus-settlement-register','سجلات مخيمات ريف دمشق'],['library.html#migration-households','شواهد إقامة العائلات']],
-    11:[['library.html#hillside-panorama','قارن صور الصالحية التاريخية'],['atlas.html?layer=hillside#salihiyya-hillside','مواضع الصالحية والسفح'],['atlas.html?layer=hillside#outside-walls-places','مواضع الأحياء خارج السور'],['library.html#outside-walls-documents','سجلات الدور والطرق']]
+    11:[['library.html#hillside-panorama','قارن صور الصالحية التاريخية'],['atlas.html?layer=hillside#salihiyya-hillside','مواضع الصالحية والسفح'],['atlas.html?layer=hillside#outside-walls-places','مواضع الأحياء خارج السور'],['library.html#outside-walls-documents','سجلات الدور والطرق']],
+    12:[['library.html#name-evidence','قارن الأسماء والشواهد'],['atlas.html?layer=courts#court-register-places','مواضع المحاكم والعقارات']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
