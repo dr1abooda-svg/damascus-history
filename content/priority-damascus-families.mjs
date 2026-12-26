@@ -2,6 +2,7 @@ import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } 
 
 import { kinshipSources, kinshipProfiles } from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
+import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarEvents } from './wattar-damascus-family.mjs';
 
 const zul = 'dhul-ghina-midan-family';
 const bahija = 'bahija-al-baytar-and-abd-al-hadi-dhul-ghina';
@@ -29,6 +30,7 @@ export const priorityFamilySources={
   ...familyFollowupSources,
   ...kinshipSources,
   ...araqsoosiSources,
+  ...wattarSources,
   abdallahDhulGhinaFamilyBiography:['أيمن ذو الغنى، ترجمة عبد الله بن محمد بديع ذو الغنى','https://www.alukah.net/culture/0/162259/العالم-الصالح-والشيخ-الناصح-عبد-الله-بن-محمد-بديع-ذو-الغنى-pdf/','قسما النسب والأسرة. تذكر الترجمة زواج عبد الهادي من بهيجة البيطار وشقيقها محمد بهجة، وبيتي ربيعة واللبني.'],
   ahmadDhulGhinaScienceBiography:['أيمن ذو الغنى، سيرة المدرّس أحمد ذو الغنى، شبكة الألوكة','https://api.alukah.net/web/personal_pages/15/160762/مربِّي-الأجيال-الأسـتاذ-الفيزيائي-أحمـد-ذو-الغـنى/','ترجمة الابن عن دراسة والده وعمله وتأليفه، وتصريح باسم زوجته ناديا الداودي وتأريخ زواجهما سنة ١٩٦٥.'],
   baytarDamascusAcademyCentenary:['مجمع اللغة العربية بدمشق، أعلام المجمع في مئة عام','https://arabacademy-sy.org/uploads/academy_publication/books/a3lamalmajma3.pdf#page=108','ص ١٠٧–١٠٩، ترجمة محمد بهجة البيطار وخطابته في الميدان وعضويته في المجمع ومطبوعاته.'],
@@ -63,11 +65,13 @@ export const priorityFamilySources={
 };
 
 export const priorityFamilyPlaces=[
+  ...wattarPlaces,
   {id:'latakia-mamish-ituni-family-origin',title:'اللاذقية في سيرة خيرية ماميش',aliases:['اللاذقية','Latakia','خيرية ماميش'],description:'تنسب عروض سيرة رضا سعيد زوجته خيرية ماميش إلى اللاذقية. ومن أرشيف الأسرة صورتا وليمة سنة ١٩٢٦ وجنازة باسم خليل ماميش سنة ١٩٣٦.',refs:['saidQabbaniWatanNotice','mamishLatakiaAlbumJune1926','mamishKhalilFuneral1936']}
 ];
 
 export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
+  wattarFamilyGroup,
   ['آل ذو الغنى والأسر المرتبطة بهم',[zul,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus',ayman]],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation','rasha-wafic-said-foundation','naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
@@ -190,6 +194,7 @@ export const priorityFamilyProfiles=[
   ...familyFollowupProfiles,
   ...kinshipProfiles,
   ...araqsoosiProfiles,
+  ...wattarProfiles,
   {id:badi,title:'بيت ربيعة ومحمد بديع ذو الغنى في الميدان',
     aliases:['ربيعة بنت سليمان','ربيعة ذو الغنى','أم نصوح','محمد بديع ذو الغنى','أبو نصوح','عبد الله ذو الغنى'],
     summary:'ملف لأفراد بيت سمّتهم ترجمة عائلية، مع إحالات إلى فرع سليمان وصلتي البيطار واللبني.',
@@ -282,6 +287,7 @@ export const priorityFamilyProfiles=[
 
 export const priorityFamilyEvents=[
   ...araqsoosiEvents,
+  ...wattarEvents,
   {year:'١٩١١م',label:'عودة رضا سعيد إلى دمشق بعد تخصصه في طب العيون بحسب ترجمته',range:[1911,1911],refs:['ridaSaidParisMedicalTraining','saidMarriageBobesReading'],article:'rida-said-paris-hotel-dieu-and-damascus-return-1911'},
   {year:'١٩٢٤م',label:'ورود رضا سعيد في سجل نقابة ملاكي مياه الفيجة',range:[1924,1924],refs:['fijehWaterOwnersFirstBoardRida'],article:'rida-said-water-owners-fijeh-board-1924'},
   {year:'١٠ كانون الأول ١٩٢٤',label:'ورود رضا سعيد وزيرًا للمعارف في جدول تشكيل الحكومة',range:[1924,1924],refs:['ridaSaidPublicEducationCabinet1924'],article:'rida-said-education-ministry-cabinet-december-1924'},

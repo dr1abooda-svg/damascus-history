@@ -188,7 +188,7 @@ const familyGuideGroups=[...priorityFamilyGroups,['الهجرة وتداول ا�
   ['أسماء في سجلات المدارس ودور العبادة',['hasan-sadiq-habannaka-midan','mahmud-al-rankusi-ashrafiyya','yousef-muhanna-haddad-asia','isaac-aboulafia-and-damascus-education','shlomo-sukkari-damascus-school-review','rachel-hasson-damascus-aiu-file']],
   ['أسماء في أوقاف دمشق وريفها',['bakri-abd-al-majid-tarabishi','ali-al-muradi-saydnaya-1762','marta-hajji-saad-saydnaya','pelagia-sayyaf-maaloula-convent']]];
 const priorityFamilyGuide = '<section class="section" id="damascus-family-profiles"><h2>ملفات الأسر الدمشقية</h2>'+
-  '<p>تضم الملفات الموسعة آل ذو الغنى، وآل سعيد الإيتوني، وآل العرقسوسي في الشاغور وساروجا. تصل كل بطاقة إلى الدراسات والمصادر، وتبين طبيعة الصلة بالأسر الأخرى حين يسميها الشاهد.</p>'+
+  '<p>تضم الملفات الموسعة آل ذو الغنى، وآل سعيد الإيتوني، وآل العرقسوسي في الشاغور وساروجا، وآل الوتار في دمشق وريفها. تصل كل بطاقة إلى الدراسات والمصادر، وتبين طبيعة الصلة بالأسر الأخرى حين يسميها الشاهد.</p>'+
   '<div class="channels">'+familyGuideGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
     '<li>'+link(pFamily(id),by(families,id).title)+'</li>').join('')+'</ul></section>').join('')+'</div></section>';
 const kinshipGrade = new Map(kinshipGrades.map(([key,label])=>[key,label]));
