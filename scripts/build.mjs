@@ -22,7 +22,9 @@ import { bathHistoryCoordinates, bathHistoryPlaces, bathHistoryStudies } from '.
 import { bathRestorationPlaces, bathRestorationStudies } from '../content/thirteenth-batch-bath-restoration.mjs';
 import { conservationCoordinates, conservationStudies } from '../content/thirteenth-batch-conservation.mjs';
 import { millPlaces, millStudies } from '../content/fourteenth-batch-watermills.mjs';
-import { orchardPlaces, orchardStudies, waterEstateRows } from '../content/fourteenth-batch-orchards.mjs';
+import { orchardPlaces, orchardStudies, waterEstateRows as damascusEstateRows } from '../content/fourteenth-batch-orchards.mjs';
+import { millSitePlaces, millSiteStudies } from '../content/fourteenth-batch-mill-sites.mjs';
+import { ghoutaEstatePlaces, ghoutaEstateStudies, ghoutaEstateRows } from '../content/fourteenth-batch-ghouta-estates.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
@@ -110,7 +112,7 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  'mills-gardens':[...millStudies,...orchardStudies].map(study=>study.id),
+  'mills-gardens':[...millStudies,...orchardStudies,...millSiteStudies,...ghoutaEstateStudies].map(study=>study.id),
   'building-history':[...buildingUseStudies,...bathHistoryStudies,...bathRestorationStudies,...conservationStudies].map(study=>study.id),
   courts:[...courtNameStudies,...register56Studies].map(study=>study.id),
   hillside:['salihiyya-photo-view','rukniyya-salihiyya','muhajirin-rumelia-and-crete-settlement-dates','muhajirin-yazid-water-tank-and-housing','nazim-pasha-house-and-western-muhajirin-settlement'],
@@ -318,7 +320,7 @@ const buildingPhaseAtlas = '<details class="section" id="building-history-places
   ).join('')+'</ul>').join('')+'<p>'+link('library.html#building-phases','قارن تواريخ الإنشاء والترميم والاستعمال')+'</p></details>';
 const waterEstateAtlas = '<details class="section" id="mills-gardens-places"><summary>دليل البساتين والطواحين</summary>'+
   '<p>اضغط على اسم الموضع لقراءة وصفه وشواهده. وتظهر المعالم المرجعية المعيّنة في الخريطة الحديثة.</p>'+
-  [['الطواحين',millPlaces],['البساتين والأراضي',orchardPlaces]].map(([label,items])=>'<h3>'+safe(label)+'</h3><ul>'+
+  [['الطواحين',[...millPlaces,...millSitePlaces]],['البساتين والأراضي',[...orchardPlaces,...ghoutaEstatePlaces]]].map(([label,items])=>'<h3>'+safe(label)+'</h3><ul>'+
     items.map(({id,title})=>'<li>'+link('atlas.html?place='+id+'&layer=mills-gardens#place-'+id,title)+'</li>').join('')+'</ul>'
   ).join('')+'<p>'+link('library.html#mill-and-orchard-registers','قارن قيود الإيراد ووحدات الحساب')+'</p></details>';
 page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
@@ -610,6 +612,7 @@ const buildingPhaseShelf = '<section class="section" id="building-phases" data-b
   ).join('')+'</tbody></table></div></section>';
 const waterEstateColumns = ['الموضع والدراسة','البند','العدد والتعرفة','المبلغ المدوّن','الحاصل الحسابي','الشاهد'];
 const waterEstateKinds = [['mill','الطواحين'],['orchard','البساتين والأراضي']];
+const waterEstateRows = [...damascusEstateRows,...ghoutaEstateRows].sort((a,b)=>a[1].localeCompare(b[1],'ar',{numeric:true}));
 const waterEstateShelf = '<section class="section" id="mill-and-orchard-registers" data-water-estates><h2>إيراد البساتين والطواحين في دفتر سنة ٩٧٧هـ</h2>'+
   '<p>التعرفة والمبالغ بالآقجة. الحاصل الحسابي يطبّق التعرفة المذكورة على الوحدات كما وردت في كل بند. ويتطلب تعيين المقبوض الفعلي سندًا ماليًا إضافيًا.</p>'+
   '<div class="toolbar" data-name-evidence-controls hidden>'+selection('water-estate-kind','نوع القيد',waterEstateKinds)+

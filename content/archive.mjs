@@ -62,6 +62,8 @@ import { bathRestorationSources, bathRestorationPlaces, bathRestorationFamilies,
 import { conservationSources, conservationPlaces, conservationFamilies, conservationStudies, conservationEvents } from './thirteenth-batch-conservation.mjs';
 import { millSources, millPlaces, millFamilies, millStudies } from './fourteenth-batch-watermills.mjs';
 import { orchardSources, orchardPlaces, orchardFamilies, orchardStudies } from './fourteenth-batch-orchards.mjs';
+import { millSiteSources, millSitePlaces, millSiteFamilies, millSiteStudies } from './fourteenth-batch-mill-sites.mjs';
+import { ghoutaEstateSources, ghoutaEstatePlaces, ghoutaEstateStudies } from './fourteenth-batch-ghouta-estates.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -86,6 +88,8 @@ export const sources = {
   ...conservationSources,
   ...millSources,
   ...orchardSources,
+  ...millSiteSources,
+  ...ghoutaEstateSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -205,6 +209,8 @@ export const places = [
   ...conservationPlaces,
   ...millPlaces,
   ...orchardPlaces,
+  ...millSitePlaces,
+  ...ghoutaEstatePlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -228,6 +234,7 @@ export const families = [
   ...conservationFamilies,
   ...millFamilies,
   ...orchardFamilies,
+  ...millSiteFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -399,7 +406,9 @@ export const articles = [
   ...bathRestorationStudies,
   ...conservationStudies,
   ...millStudies,
-  ...orchardStudies
+  ...orchardStudies,
+  ...millSiteStudies,
+  ...ghoutaEstateStudies
 ];
 
 export const events = [
@@ -460,5 +469,10 @@ export const events = [
   ...bathRestorationEvents,
   ...conservationEvents,
   {year:'٩٧٧هـ / ١٥٦٩م',label:'قيد مقاطعتي طواحين دمشق والصالحية في دفتر طابو ٤٧٤',range:[1569,1569],refs:['mills1569Damascus','mills1569Salihiyya'],article:'damascus-tax-mills-1569-one-hundred-and-fifteen'},
-  {year:'٩٩١هـ / ١٥٨٣م',label:'بدء إجارة بستان صدقة قرب الأحد عشرية',range:[1583,1583],refs:['orchardsSadaqaLease'],article:'sadaqa-orchard-aqraba-lease-991'}
+  {year:'٩٩١هـ / ١٥٨٣م',label:'بدء إجارة بستان صدقة قرب الأحد عشرية',range:[1583,1583],refs:['orchardsSadaqaLease'],article:'sadaqa-orchard-aqraba-lease-991'},
+  {year:'١٩٣٣م',label:'نشر وصف ريشار تومَن لبساتين وكروم طريق عدرا',range:[1933,1933],refs:['ghoutaAdraThoumin'],article:'ghouta-douma-misraba-vineyards-road-adra-1933'},
+  {year:'١٩٣٩م',label:'إيداع دراسة أنماط الزراعة في الغوطة بالجامعة الأميركية في بيروت',range:[1939,1939],refs:['ghoutaDalati1939'],article:'ghouta-mixed-orchard-and-ground-crops-1939'},
+  {year:'٣٠ تشرين الأول ٢٠١٠',label:'نشر خبر اكتشاف طاحونة دير العصافير',range:[2010,2010],refs:['dayrAsafirMillSana'],article:'dayr-asafir-haroush-mill-discovery-2010'},
+  {year:'٢٧ تشرين الثاني ٢٠٢٥',label:'افتتاح محطة زبدين ضمن مشروع تحسين مياه الري',range:[2025,2025],refs:['ghoutaZabdinPlant2025'],article:'zabdin-wastewater-irrigation-network-2025-2026'},
+  {year:'١٢ تشرين الثاني ٢٠٢٦',label:'إعلان إنجاز مشروع الغوطة الشرقية وذكر تأهيل مشتل خرابو',range:[2026,2026],refs:['ghoutaNurseryCompletion2026'],article:'kharabo-nursery-fruit-tree-recovery-ghouta-2026'}
 ].sort((a,b)=>a.range[0]-b.range[0]);
