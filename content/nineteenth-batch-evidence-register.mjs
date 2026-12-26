@@ -3,7 +3,8 @@ export const tramMedicalKinds = [
   ['permit','امتياز أو إذن استثمار'],
   ['operation','خدمة أو تشغيل موثّق'],
   ['education','تدريس أو تعيين أو تخرّج'],
-  ['change','إدارة منشأة أو انتقال']
+  ['change','إدارة منشأة أو انتقال'],
+  ['document','شاهد أرشيفي أو رواية منشورة']
 ];
 
 export const tramMedicalRows = [
@@ -28,11 +29,37 @@ export const tramMedicalRows = [
   ['change','damascus-medical-school-wartime-beirut-1915-1918','١٩١٥–١٩١٨','يميز قرار النقل إلى بيروت ومواعيد تعليق الدروس واستئنافها.','beirut-french-medical-school-ottoman-relocation',['topcuDamascusToBeirut1916','kaadanMedicalOpening']],
   ['education','damascus-arab-medical-school-inauguration-23-january-1919','٢٣ كانون الثاني ١٩١٩','أُقيم حفل افتتاح المدرسة العربية في ساحة مستشفى الحميدي.','damascus-arab-medical-institute-ghuraba-1919',['arabInstitute1919Kaadan']],
   ['change','rida-said-medical-institute-to-university-1920-1923','١٩٢٠ و١٩٢١ و١٩٢٣','يربط إدارة المعهد بإنشاء قسم الأسنان ورئاسة الجامعة السورية.','damascus-arab-medical-institute-ghuraba-1919',['ridaSaidArabEncyclopedia']],
-  ['plan','damascus-medical-school-building-revival-announcement-2025','٥ كانون الثاني ٢٠٢٥','يوثق إعلان مبادرة لإحياء المبنى وتوقعات فتح التعليم فيه.','damascus-medical-school-1914-baramkeh',['medicalSchoolRevivalAA2025']]
+  ['plan','damascus-medical-school-building-revival-announcement-2025','٥ كانون الثاني ٢٠٢٥','يوثق إعلان مبادرة لإحياء المبنى وتوقعات فتح التعليم فيه.','damascus-medical-school-1914-baramkeh',['medicalSchoolRevivalAA2025']],
+  ['document','damascus-tram-1907-ceremony-photo-and-route-openings','بطاقة 3033 · شباط ١٩٠٧','تُقرأ بطاقة التدشين إلى جانب تواريخ فتح خطّي الصالحية والميدان.','damascus',['tramCeremonyPhoto3033','damascusTramLines1907']],
+  ['document','midan-tram-era-tyrwhitt-and-matson-street-views','لوحة ١٩٠٧ · بطاقة 11766','يقابل منظران مختلفان الشارع العمراني في الميدان.','al-midan',['tramTyrwhittMidan1907','tramMidanMatson11766']],
+  ['document','marjeh-tram-clock-1950-and-square-1952','4842 و9161 · ١٩٥٠ و١٩٥٢','تظهر العربات في منظرين لساحة المرجة خلال سنتين مختلفتين.','sahat-al-marjeh',['tramMarjehClockPhoto4842','tramMarjehPhoto9161']],
+  ['document','victoria-bridge-hayek-building-tram-photo-1955','بطاقة 4913 · ١٩٥٥','تعرّف البطاقة بناية الحايك ومشهد مرور الترام في جوار جسر فيكتوريا.','damascus-wheel-coach-terminal',['tramVictoriaPhoto4913']],
+  ['document','damascus-parliament-tram-photo-9306-fifties','بطاقة 9306 · الخمسينيات','تجمع الصورة العربة وواجهة المجلس النيابي في مشهد واحد.','syrian-parliament-damascus',['tramParliamentPhoto9306']],
+  ['document','tram-ghouta-stops-memory-and-douma-length-variants','خبر حزيران ١٩٣١ · رواية لاحقة','يقارن تقدير طول المشروع بوصف لاحق لبلدات المسار.','tram-ghouta-villages-oral-route',['tramJune1931Works','tramGhoutaStopsMemory']],
+  ['document','damascus-tram-paper-ticket-archive-2786','الأثر الورقي 2786','تفهرس التذكرة شاهدًا على خدمة الركاب، وتاريخ استخدامها غير محدد في البطاقة.','damascus',['tramTicketPhoto2786']],
+  ['change','damascus-tram-withdrawal-1962-1967-staged-closure','١٩٦٢–١٩٦٧ بحسب روايتين','تورد رواية بداية السحب سنة ١٩٦٢، وتؤرخ أخرى إلغاء خط القصاع بسنة ١٩٦٧.','qassaa-1931-tram-quarter',['tramWithdrawalSequence','tramQassaaLastLine1967']],
+  ['document','qaboun-tram-depot-archive-1sl-500-298','1SL/500/298','يعين فهرس الأرشيف رقم الملف الذي يذكر الربط عند مستودع القابون.','qaboun-tram-depot-archive',['tramKabounInventory298']],
+  ['document','saint-louis-qassaa-hospital-1902-1904-foundation-inscription','فيبر، ١٧٠ · ١٩٠٢–١٩٠٤','ينقل الفهرس تاريخي البناء من النقش الذي وصفه في القصاع.','saint-louis-french-hospital-qassaa',['weberSaintLouis170']],
+  ['document','saint-louis-qassaa-central-hall-and-donor-tablet','وصف المبنى · لوح المانحين','يربط الوصف بين القاعة المحورية ونقش البناء واللوح التذكاري.','saint-louis-french-hospital-qassaa',['weberSaintLouis170','frenchHospitalLocalGuide']],
+  ['permit','victoria-zahrawi-hospital-1889-permit-and-1896-opening','إذن ١٨٨٩ · افتتاح ١٨٩٦','يفصل الفهرس بين الإذن وافتتاح مستشفى فيكتوريا، الذي عُرف لاحقًا بالزهراوي.','victoria-zahrawi-hospital-damascus',['weberVictoria173']],
+  ['document','hamidi-hospital-dar-shifa-salname-1318-yildiz-attribution','سالنامة ١٣١٨هـ · XXIV/4-824','يثبت الفهرس ذكر المنشأة ويصنّف تعيين مبناها في الصورة على أنه ترجيح.','dar-al-shifa-hamidi-hospital-annex',['weberDarShifa171']],
+  ['document','shura-hospital-damascus-aerial-1918-weber-172','XXIV/4-1020 · ١٩١٨','يعين رقم الشاهد الجوي في فهرس مستشفى الشورى.','shura-hospital-weber-1918',['weberShura172']],
+  ['change','damascus-mujtahid-hospital-foundation-stone-1947','١٠ نيسان ١٩٤٧','تحدد القبس يوم حجر الأساس وموقعه في شارع المجتهد.','al-mujtahid-damascus-hospital',['mujFoundationQabas1947']],
+  ['document','damascus-mujtahid-hospital-staff-photo-1957','بطاقة طاقم المشفى · ١٩٥٧','تؤرخ البطاقة لقطة من خدمة المستشفى في خمسينيات القرن العشرين.','al-mujtahid-damascus-hospital',['mujStaff1957Photo']],
+  ['change','mouwasat-association-founders-and-building-1943-1946','١٩٤٣ و١٩٤٦','يقابل سجل تأسيس الجمعية بتاريخ وضع حجر أساس مشروع المستشفى.','al-mouwasat-university-hospital',['mouwasatAssociation1943','mouwasatDevelopmentRafeq']],
+  ['permit','mouwasat-university-hospital-law-251-1956','القانون ٢٥١ · ٩ أيار ١٩٥٦','تحدد مواد القانون صفة المؤسسة ووظائفها السريرية والتعليمية وآلية نقل الموجودات.','al-mouwasat-university-hospital',['mouwasatLaw2511956']],
+  ['education','husni-subh-medical-teaching-and-mouwasat-association','ترجمة مجمع اللغة · سجل الجمعية','توثق الترجمة دوره في تعليم الطب وتضعه قائمة المؤسسين في مشروع المواساة.','al-mouwasat-university-hospital',['husniSubhCairoAcademy','mouwasatAssociation1943']],
+  ['operation','mujtahid-emergency-reopened-march-2026','٣ آذار ٢٠٢٦','يحدد الخبر عودة قسم الإسعاف إلى الخدمة بعد التأهيل.','al-mujtahid-damascus-hospital',['mujEmergencyMarch2026']],
+  ['operation','mujtahid-may-2026-endoscopy-residence-and-bridge','٦ أيار ٢٠٢٦','يؤرخ الافتتاح لأعمال التأهيل الجديدة، ومنها وحدات وجسر داخلي.','al-mujtahid-damascus-hospital',['mujServicesMay2026']],
+  ['operation','mujtahid-damascus-hospital-first-half-2026-service-counts','كانون الثاني–حزيران ٢٠٢٦','يفصل البيان الحصيلة الإجمالية للخدمات عن مؤشرات الإسعاف والعيادات والعمليات.','al-mujtahid-damascus-hospital',['mujActivityFirstHalf2026']],
+  ['operation','mouwasat-december-2026-visits-and-medical-training','٢٣ كانون الأول ٢٠٢٦','يعرض البيان جملة الزيارات ومؤشرات التدريب السريري وتوسعة المشفى.','al-mouwasat-university-hospital',['mouwasatDecember2026Activity']],
+  ['operation','douma-national-hospital-reopens-3-august-2026','٣ آب ٢٠٢٦','يوثق بيان منظمة الصحة العالمية إعادة الافتتاح بعد التأهيل.','douma-national-hospital-rehabilitation',['doumaHospitalReopenAugust2026','doumaHospitalArabicAugust2026']],
+  ['operation','douma-national-hospital-august-september-2026-service-followup','تقرير ١ تشرين الأول ٢٠٢٦','يميز التقرير بين حصيلتي آب وأيلول ويتابع توسع الأقسام.','douma-national-hospital-rehabilitation',['doumaHospitalOctober2026Activity']]
 ];
 
 export const tramMedicalAtlasGroups = [
-  ['المرجة والأسوار الشرقية', ['sahat-al-marjeh','bab-tuma','qassaa-1931-tram-quarter','bab-sharqi','bab-sharqi-tram-proposal','hamidiyya-1912-tram-proposal']],
-  ['الغوطة وخط دوما', ['damascus','ghouta','harasta','harasta-homs-road-tram-section-1933','douma','douma-tram-terminal-locality','al-takiyah-wadi']],
-  ['مقار الطب في دمشق وبيروت', ['salihiyya','ziver-pasha-mansion-medical-school-salihiyya','hamidi-ghuraba-hospital-baramkeh','damascus-medical-school-1914-baramkeh','damascus-arab-medical-institute-ghuraba-1919','beirut-french-medical-school-ottoman-relocation']]
+  ['المرجة والأسوار الشرقية', ['sahat-al-marjeh','bab-tuma','qassaa-1931-tram-quarter','bab-sharqi','bab-sharqi-tram-proposal','hamidiyya-1912-tram-proposal','syrian-parliament-damascus','damascus-wheel-coach-terminal','al-midan']],
+  ['الغوطة وخط دوما', ['damascus','ghouta','harasta','harasta-homs-road-tram-section-1933','douma','douma-tram-terminal-locality','al-takiyah-wadi','tram-ghouta-villages-oral-route','arbin-zamalka-rural','misraba','qaboun-tram-depot-archive']],
+  ['مقار الطب في دمشق وبيروت', ['salihiyya','ziver-pasha-mansion-medical-school-salihiyya','hamidi-ghuraba-hospital-baramkeh','damascus-medical-school-1914-baramkeh','damascus-arab-medical-institute-ghuraba-1919','beirut-french-medical-school-ottoman-relocation']],
+  ['مستشفيات دمشق والغوطة', ['saint-louis-french-hospital-qassaa','victoria-zahrawi-hospital-damascus','shura-hospital-weber-1918','dar-al-shifa-hamidi-hospital-annex','al-mujtahid-damascus-hospital','al-mouwasat-university-hospital','douma-national-hospital-rehabilitation']]
 ];

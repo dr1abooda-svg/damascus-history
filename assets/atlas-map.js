@@ -26,12 +26,13 @@
     learning:pins.filter(pin=>pin.dataset.detailLayer==='learning').map(pinPoint),
     homes:pins.filter(pin=>pin.dataset.detailLayer==='homes').map(pinPoint),
     transport:pins.filter(pin=>pin.dataset.detailLayer==='transport').map(pinPoint),
+    'tram-medicine':pins.filter(pin=>pin.dataset.detailLayer==='tram-medicine').map(pinPoint),
     'food-performance':pins.filter(pin=>pin.dataset.detailLayer==='food-performance').map(pinPoint),
     'building-history':pins.filter(pin=>pin.dataset.detailLayer==='building-history').map(pinPoint)
   };
   const maxZoom = 24;
   const detailZoom = 8;
-  const detailZoomFor = group=>group==='transport'?2:detailZoom;
+  const detailZoomFor = group=>['transport','tram-medicine'].includes(group)?2:detailZoom;
   const memory = 'damascus-map-camera-v1';
   const coordScale = Math.cos(33.55 * Math.PI / 180);
   const root = document.body.dataset.root;
@@ -157,7 +158,7 @@
       ctx.lineCap='butt';
     }
     const detailed=camera.zoom>=detailZoom;
-    const showGeneral=!Object.hasOwn(clusterPoints,layer.value);
+    const showGeneral=layer.value==='tram-medicine'||!Object.hasOwn(clusterPoints,layer.value);
     for(const pin of pins){
       const ox=x(Number(pin.dataset.lon)),oy=y(Number(pin.dataset.lat));
       const selected=pin.dataset.place===place.value;
@@ -232,7 +233,7 @@
     else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
     else if(ready&&button?.dataset.focusLayer){
       const group=button.dataset.focusLayer;
-      if(group==='building-history'||group==='food-performance'){
+      if(['building-history','food-performance','tram-medicine'].includes(group)){
         place.value='';
         layer.form.elements.era.value='';
         place.dispatchEvent(new Event('change'));

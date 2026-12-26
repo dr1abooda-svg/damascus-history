@@ -92,7 +92,14 @@ import { seasonSources, seasonPlaces, seasonFamilies, seasonStudies } from './ei
 import { tramEvidenceSources, tramEvidencePlaces, tramEvidenceStudies } from './nineteenth-batch-tram-records.mjs';
 import { medicalSchoolSources, medicalSchoolPlaces, medicalSchoolFamilies, medicalSchoolStudies } from './nineteenth-batch-medical-school.mjs';
 
+import { tramTraceSources, tramTracePlaces, tramTraceStudies } from './nineteenth-batch-tram-traces.mjs';
+import { hospitalHistorySources, hospitalHistoryPlaces, hospitalHistoryFamilies, hospitalHistoryStudies } from './nineteenth-batch-hospital-history.mjs';
+import { hospitalServiceSources, hospitalServicePlaces, hospitalServiceStudies } from './nineteenth-batch-hospital-services.mjs';
+
 export const sources = {
+  ...tramTraceSources,
+  ...hospitalHistorySources,
+  ...hospitalServiceSources,
   ...tramEvidenceSources,
   ...medicalSchoolSources,
   ...exhibitSources,
@@ -213,6 +220,9 @@ export const places = [
   ...seasonPlaces,
   ...tramEvidencePlaces,
   ...medicalSchoolPlaces,
+  ...tramTracePlaces,
+  ...hospitalHistoryPlaces,
+  ...hospitalServicePlaces,
   ...additionalPlaces,
   ...completionPlaces,
   ...secondPlaces,
@@ -302,6 +312,7 @@ export const families = [
   ...householdFoodFamilies,
   ...seasonFamilies,
   ...medicalSchoolFamilies,
+  ...hospitalHistoryFamilies,
   ...neighborhoodMigrationFamilies,
   ...salihiyyaQuarterFamilies,
   ...outerDistrictFamilies,
@@ -522,10 +533,22 @@ export const articles = [
   ...householdFoodStudies,
   ...seasonStudies,
   ...tramEvidenceStudies,
-  ...medicalSchoolStudies
+  ...medicalSchoolStudies,
+  ...tramTraceStudies,
+  ...hospitalHistoryStudies,
+  ...hospitalServiceStudies
 ];
 
 export const events = [
+  {year:'١٨٩٦',label:'افتتاح مشفى فيكتوريا بحسب فهرس فيبر',range:[1896,1896],refs:['weberVictoria173'],article:'victoria-zahrawi-hospital-1889-permit-and-1896-opening'},
+  {year:'١٩٠٢–١٩٠٤',label:'إنشاء مستشفى القديس لويس كما يؤرخه نقش البناء',range:[1902,1904],refs:['weberSaintLouis170'],article:'saint-louis-qassaa-hospital-1902-1904-foundation-inscription'},
+  {year:'٧ شباط ١٩٠٧',label:'مراسم تدشين الترام بحسب تعريف الصورة 3033',range:[1907,1907],refs:['tramCeremonyPhoto3033'],article:'damascus-tram-1907-ceremony-photo-and-route-openings'},
+  {year:'١٠ نيسان ١٩٤٧',label:'وضع حجر أساس مستشفى دمشق في شارع المجتهد',range:[1947,1947],refs:['mujFoundationQabas1947'],article:'damascus-mujtahid-hospital-foundation-stone-1947'},
+  {year:'٩ أيار ١٩٥٦',label:'صدور القانون ٢٥١ لإحداث مؤسسة المواساة',range:[1956,1956],refs:['mouwasatLaw2511956'],article:'mouwasat-university-hospital-law-251-1956'},
+  {year:'١٩٦٢–١٩٦٧',label:'السحب التدريجي للترام حتى إلغاء خط القصاع بحسب الروايات المنشورة',range:[1962,1967],refs:['tramWithdrawalSequence','tramQassaaLastLine1967'],article:'damascus-tram-withdrawal-1962-1967-staged-closure'},
+  {year:'٣ آذار ٢٠٢٦',label:'إعلان عودة قسم إسعاف المجتهد إلى الخدمة بعد التأهيل',range:[2026,2026],refs:['mujEmergencyMarch2026'],article:'mujtahid-emergency-reopened-march-2026'},
+  {year:'٣ آب ٢٠٢٦',label:'إعادة افتتاح مشفى دوما الوطني بعد التأهيل',range:[2026,2026],refs:['doumaHospitalReopenAugust2026'],article:'douma-national-hospital-reopens-3-august-2026'},
+  {year:'٢٣ كانون الأول ٢٠٢٦',label:'نشر حصيلة مشفى المواساة عن الزيارات والتدريب',range:[2026,2026],refs:['mouwasatDecember2026Activity'],article:'mouwasat-december-2026-visits-and-medical-training'},
   {year:'١٨٩٩',label:'تأريخ صورة المشفى الحميدي أو مشفى الغرباء في دمشق',range:[1899,1899],refs:['hamidiHospitalPhoto7384'],article:'hamidi-ghuraba-hospital-1899-photo-identification'},
   {year:'٣١ آب–٥ تشرين الأول ١٩٠٣',label:'حفل المدرسة الطبية وبدء التعليم بحسب دراسة طوبجو وكاتش',range:[1903,1903],refs:['topcuDamascusOpening1903','ghurabaBuramkehWeber'],article:'ziver-pasha-mansion-medical-school-1903-opening-and-lessons'},
   {year:'١٦ كانون الأول ١٩٠٤',label:'تأسيس الشركة العثمانية للترام والإنارة',range:[1904,1904],refs:['ottomanTramCharter1904'],article:'damascus-tram-firman-and-ottoman-company-1904'},
