@@ -4,6 +4,8 @@ const baytar = 'muhammad-bahja-al-baytar-midan';
 const asem = 'asem-muhammad-bahja-al-baytar';
 const bahija = 'bahija-al-baytar-and-abd-al-hadi-dhul-ghina';
 const ayman = 'ayman-ahmad-and-muhammad-ali-dhul-ghina';
+const ahmadNadia = 'ahmad-dhul-ghina-and-nadia-daoudi';
+const amina = 'amina-dhul-ghina-midan-and-zahira';
 const hamawi = 'fatima-al-hamawi-midan-household';
 const labani = 'salim-and-muhammad-al-labani-midan';
 const maqsousa = 'maqsousa-midan-household';
@@ -13,6 +15,8 @@ const marcel = 'marcel-and-rida-said-ituni';
 const adnan = 'adnan-rida-said-ituni-ophthalmology';
 const rafiq = 'rafiq-rida-said-ituni';
 const wafic = 'wafic-rida-said-education-damascus-oxford';
+const rosemary = 'rosemary-thompson-said';
+const karim = 'karim-rida-wafic-said';
 const mamish = 'khayriya-mamish-said-ituni';
 const naamat = 'naamat-ata-al-ayyubi-and-rafiq-said';
 const omar = 'omar-rafiq-said-ahram-notice';
@@ -24,6 +28,36 @@ const aq = 'saidFamilyAhramNotice2022';
 const bookReview = 'saidQabbaniFamilyReview';
 
 export const kinshipSources = {
+  ahmadDhulGhinaNadiaLetter1972: [
+    'أحمد ذو الغنى، رسالة ونتيجة البكالوريا الجزائرية لناجحة تدعى ناديا',
+    'https://commons.wikimedia.org/wiki/File:رسالة_من_أحمد_ذو_الغنى_يخبر_فيها_بنجاح_زوجته_بالشهادة_الثانوية.jpg',
+    'نشر أيمن ذو الغنى صورة الرسالة من محفوظات الأسرة. يذكر النص ناديا، وتظهر الصيغة Daoudi Nadya في قصاصة المجاهد الفرنسية، ص ٨ من عدد ١ تموز ١٩٧٢، ضمن نتائج شعبة العلوم، خيار العربية، مركز الجزائر L.'
+  ],
+  waficSaidGROMarriage1969: [
+    'الفهرس العام للأحوال المدنية في إنجلترا وويلز، مدخل Wafic SAID',
+    'https://www.freebmd.org.uk/cgi/information.pl?cite=K6VeYRkcEWodg8gWL6NeMQ&scan=1',
+    'نقل FreeBMD لفهرس الزواج. ربع حزيران ١٩٦٩، دائرة Westminster، المجلد 5e، الصفحة 1847. اسم الزوجة المقابل في مدخل وفيق هو THOMPSON.'
+  ],
+  annThompsonGROMarriage1969: [
+    'الفهرس العام للأحوال المدنية في إنجلترا وويلز، مدخل Ann R. THOMPSON',
+    'https://www.freebmd.org.uk/cgi/information.pl?cite=ZL%2BD3GRCtPNR15fahpIXpw&scan=1',
+    'نقل FreeBMD لفهرس الزواج المقابل. ربع حزيران ١٩٦٩، دائرة Westminster، المجلد 5e، الصفحة 1847. يورد المدخل لقب الزوج SAID.'
+  ],
+  waficSaidAnnualReview2019Family: [
+    'وفيق سعيد، كلمة رئيس المؤسسة في التقرير السنوي لسنة ٢٠١٩',
+    'https://saidfoundation.org/wp-content/uploads/Said-Foundation-Annual-Review-2019.pdf#page=3',
+    'ص ٣ من الملف. يتحدث وفيق بصيغة المتكلم، ويسمي روزماري زوجته وكريم ابنهما، ويربط تأسيس المؤسسة بإحياء ذكراه في ١٩٨٢.'
+  ],
+  ataAyyubiFrenchEmbassyInventory: [
+    'الأرشيف الدبلوماسي الفرنسي، دليل ملفات سفارة بيروت السياسية',
+    'https://archivesdiplomatiques.diplomatie.gouv.fr/media/b0e00bc6-40c1-4abd-8bcb-7f947193f053.pdf#page=25',
+    'ص ٢٥ من الملف، سلسلة 91PO/B، الكرتون ١٠، الملف ١٦٤، عطا بك الأيوبي، ١٩٤١–١٩٤٦. الفهرس يعيّن موضع الملف للبحث في أصله.'
+  ],
+  mamishLatakiaAlbumJune1926: [
+    'مقتنيات عمر ماميش، صورة وليمة جيمس بالف في اللاذقية',
+    'https://syrmh.com/2019/05/01/25432/',
+    '٢٨ حزيران ١٩٢٦، منزل مجد الدين أزهري. تذكر القائمة المنسوبة إلى الصورة خليل ماميش في الموضع ٢٥ وتذكر أسماء أخرى من الأسرة في الحضور.'
+  ],
   saidFamilyAhramNotice2022: [
     'الأهرام، النعي العائلي لعمر رفيق سعيد، العدد ٤٩٤٦٦',
     'https://gate.ahram.org.eg/daily/Wafyat/853651/انتقل-إلى-رحمة-الله-تعالى-عمر-رفيق-سعيد.aspx',
@@ -95,7 +129,7 @@ export const kinshipReview = [
     [[abdallahBio, 'وصف الأخوّة غير الشقيقة وتسمية الأب'], [sulaymanBio, 'تعيين محمد بن سليمان في ترجمته']],
     'تسمّي ترجمة عبد الله ربيعة أختًا غير شقيقة لمحمد بن سليمان. وصيغة الاسم في الترجمتين تعيّن الأب المشترك.',
     'قيد يثبت الأب المشترك ويعين والدة كل منهما.'),
-  review('amina-muhammad-sulayman', 'dhul-ghina', 'أمينة بنت محمد علي ومحمد بن سليمان ذو الغنى', 'زواج', 'medium', [badi, ayman],
+  review('amina-muhammad-sulayman', 'dhul-ghina', 'أمينة بنت محمد علي ومحمد بن سليمان ذو الغنى', 'زواج', 'medium', [amina, badi, ayman],
     [[sulaymanBio, 'تسمية الزوجة في ترجمة كتبها ابن أخيها'], [aliBio, 'تعيين أمينة ضمن بيت الكاتب']],
     'تعيّن ترجمة محمد بن سليمان أمينة بنت محمد علي بن حسن زوجةً له. والنصان منشوران بقلم أيمن ذو الغنى.',
     'عقد يعيّن تاريخ الزواج أو صورة من وثائق البيت تحمل الاسمين.'),
@@ -103,6 +137,30 @@ export const kinshipReview = [
     [[aliBio, 'الحفيد يسمي الزوجة'], ['dhulGhinaMidan1942Photo', 'قرينة على المجموعة وتاريخ الصورة وفق إسناد الناشر']],
     'يسمي الحفيد جدته فاطمة الحموي زوجةً لمحمد علي بن حسن. تُقرأ الصورة العائلية مع شرح صاحبها.',
     'قيد الزواج واسم والد فاطمة لتعيين فرع الحموي.'),
+  review('fatima-ayesha', 'dhul-ghina', 'فاطمة الحموي وابنتها عائشة', 'أمومة', 'medium', [hamawi, shibl],
+    [[aliBio, 'عائشة ضمن بنات فاطمة في ترجمة الحفيد'], ['shiblFirstPersonDamascus', 'إفادة ماجد بأصل والدته الدمشقي']],
+    'يعدّ أيمن ذو الغنى عائشة أم ماجد الشبل بين أولاد الجد محمد علي وفاطمة الحموي. وتقف إفادة ماجد عند الأصل الدمشقي لأمه.',
+    'قيد ولادة أو حجة تركة تعيّن فاطمة أمًّا لعائشة.'),
+  review('fatima-amina', 'dhul-ghina', 'فاطمة الحموي وابنتها أمينة', 'أمومة', 'medium', [hamawi, amina],
+    [[aliBio, 'أمينة ضمن بنات فاطمة في ترجمة الحفيد'], [sulaymanBio, 'تعيين أمينة بالاسم واسم الأب والزوج']],
+    'تظهر أمينة بين أولاد محمد علي وفاطمة الحموي في ترجمة الحفيد. وتعيّن ترجمة زوجها محمد بن سليمان اسم أبيها وتصل بيتَي الأسرة.',
+    'قيد يسمّي فاطمة أمًّا لأمينة.'),
+  review('ali-ahmad', 'dhul-ghina', 'محمد علي ذو الغنى وابنه أحمد', 'أبوّة', 'medium', [ahmadNadia, ayman],
+    [[aliBio, 'تسمية أحمد ابنًا لمحمد علي وفاطمة الحموي'], ['ahmadDhulGhinaScienceBiography', 'تعيين أحمد في ترجمة ابنه']],
+    'يسمي أيمن ذو الغنى أباه أحمد بين أبناء محمد علي بن حسن وفاطمة الحموي. وتذكر سيرة أحمد اسم الأب وأعمال ابنه التعليمية.',
+    'قيد عائلي أو سجل يذكر الأب والابن بالاسم الكامل.'),
+  review('ahmad-ayman', 'dhul-ghina', 'أحمد ذو الغنى وابنه أيمن', 'أبوّة', 'high', [ahmadNadia, ayman],
+    [['aymanDhulGhinaLiteraryInterview', 'شهادة الابن بصيغة المتكلم'], [aliBio, 'تعيين أحمد في رواية الحفيد عن جده']],
+    'يُعرّف أيمن والده أحمد ذو الغنى في حواره مع مجلة الأدب الإسلامي، ويصف كيف علّمه الأدب إلى جانب عمله في تدريس الفيزياء.',
+    ''),
+  review('ali-ayman-grandfather', 'dhul-ghina', 'محمد علي ذو الغنى وحفيده أيمن', 'جدّ لأب', 'high', [ahmadNadia, ayman],
+    [[aliBio, 'الحفيد يعيّن جدّه وأباه في شهادته'], ['aymanDhulGhinaLiteraryInterview', 'تعيين أحمد أبًا لأيمن']],
+    'يصف أيمن محمد علي بأنه جدّه، ويسمي والده أحمد في عداد أبناء محمد علي. وترد بنوة أيمن لأحمد أيضًا في حواره المنشور.',
+    ''),
+  review('ahmad-nadia-daoudi', 'dhul-ghina', 'أحمد ذو الغنى وناديا الداودي', 'زواج', 'medium', [ahmadNadia],
+    [['ahmadDhulGhinaScienceBiography', 'تسمية الزوجة وسنة ١٩٦٥ في ترجمة الابن'], ['ahmadDhulGhinaNadiaLetter1972', 'رسالة النجاح مع اسم ناديا في قصاصة المجاهد']],
+    'يسمي أيمن ناديا بنت ياسين بن شكيب الداودي زوجة لأحمد، ويؤرّخ الزواج سنة ١٩٦٥. وتقرن الوثيقة العائلية رسالة أحمد عن نجاح ناديا باسم Daoudi Nadya في النتائج المنشورة سنة ١٩٧٢.',
+    'عقد الزواج لتعيين يومه ومكان تسجيله.'),
   review('ali-hasiba-qashshat', 'dhul-ghina', 'حسيبة ذو الغنى ومحمد علي بن حسن', 'أمومة', 'medium', [ayman],
     [[aliBio, 'تسمية الأم ووالدها في النص']],
     'ينسب أيمن ذو الغنى جدّه لأبيه محمد علي إلى حسيبة بنت أحمد ذو الغنى المعروف بقشّاط من جهة الأم.',
@@ -140,9 +198,13 @@ export const kinshipReview = [
     'يذكر عرض كتاب صباح قباني رفيقًا ضمن أبناء مارسيل. يفيد النعي في تعيين رفيق من جهة ابنه.',
     'قيد ولادة رفيق أو شاهد عائلي مباشر على اسم الأم.'),
   review('rida-khayriya', 'said', 'رضا سعيد وخيرية ماميش', 'زواج', 'limited', [said, mamish],
-    [['saidQabbaniWatanNotice', 'عرض السيرة يذكر اسم الزوجة وسنة ١٩٢٥'], [bookReview, 'قراءة مطبوعة برسم مختلف للاسم']],
-    'تسمي قراءة خيرية ماميش وتؤرخ الزواج في ١٩٢٥، بينما يطبع العرض الآخر اسم خيرية خليل مايشت. تُحفظ الصيغتان كلٌّ مع مصدرها.',
+    [['saidQabbaniWatanNotice', 'عرض السيرة يذكر اسم الزوجة وسنة ١٩٢٥'], [bookReview, 'قراءة الاسم كاملًا في الصفحة المطبوعة']],
+    'تؤرخ الوطن زواج خيرية ماميش سنة ١٩٢٥ في عرضها للسيرة. وصيغة الاسم في الصفحة المطبوعة من الأسبوع الأدبي هي خيرية خليل ماميش.',
     'قيد العقد والاسم الكامل للزوجة ورقم القيد.'),
+  review('khayriya-khalil-mamish', 'said', 'خيرية ماميش وخليل ماميش في صورة اللاذقية', 'تعيين الأب', 'open', [mamish],
+    [[bookReview, 'اسم خيرية خليل ماميش في عرض السيرة'], ['mamishLatakiaAlbumJune1926', 'تسمية خليل ماميش في قائمة الصورة رقم ٢٥']],
+    'تظهر صيغة خيرية خليل ماميش في الأسبوع الأدبي، وتسمّي قائمة صورة اللاذقية رجلًا باسم خليل ماميش سنة ١٩٢٦. يوفر اجتماع الاسم والمدينة مسارًا للتحقق من الهوية.',
+    'وثيقة تسمّي والد خيرية وتعيّن صاحب الاسم في الصورة، كعقد الزواج أو سجل الأسرة أو التركة.'),
   review('rida-adnan', 'said', 'رضا سعيد وابنه عدنان', 'أبوّة', 'high', [said, adnan],
     [['saidAdnanMedicalGraduates1939', 'اسم عدنان بن رضا سعيد الأيتوني'], [aq, 'يعيّن الجد وعمّ صاحب النعي']],
     'تصرح قائمة الخريجين باسم الأب. ويسمي نعي عمر رفيق سعيد عدنانَ عمًّا ورضا جدًّا.',
@@ -154,6 +216,18 @@ export const kinshipReview = [
   review('rida-wafic', 'said', 'رضا سعيد وابنه وفيق', 'أبوّة', 'high', [said, wafic],
     [['saidFoundationWaficFather', 'تصريح وفيق بهوية والده'], [aq, 'ذكر وفيق عمًّا لصاحب النعي']],
     'يصف وفيق رضا سعيد بأنه والده في الإفادة التي تنشرها المؤسسة. ويذكر النعي وفيقًا بين أعمام عمر.',
+    ''),
+  review('wafic-rosemary-thompson', 'said', 'وفيق سعيد وروزماري تومبسون', 'زواج', 'high', [wafic, rosemary],
+    [['waficSaidGROMarriage1969', 'مدخل وفيق مقابل لقب تومبسون'], ['annThompsonGROMarriage1969', 'مدخل آن ر. تومبسون مقابل لقب سعيد'], ['waficSaidAnnualReview2019Family', 'يسمّي وفيق زوجته روزماري']],
+    'يتطابق مدخلا وفيق سعيد وآن ر. تومبسون في فهرس ربع حزيران ١٩٦٩ من حيث الدائرة وستمنستر والمجلد 5e والصفحة 1847. ويعرّف وفيق زوجته باسم روزماري في تقرير المؤسسة.',
+    'نسخة عقد الزواج للتحقق من اليوم المحدد والاسم الأوسط كاملًا.'),
+  review('wafic-karim', 'said', 'وفيق سعيد وابنه كريم', 'أبوّة', 'high', [wafic, karim],
+    [['waficSaidAnnualReview2019Family', 'تصريح الأب باسم ابنه'], ['saidFoundationWaficFather', 'إفادة أخرى للأب في صفحة المؤسسة']],
+    'يذكر وفيق أن كريم ابنه وأن تأسيس المؤسسة جرى إحياء لذكراه. وترد هذه الإفادة في التقرير السنوي وفي صفحة رئيس المؤسسة.',
+    ''),
+  review('rosemary-karim', 'said', 'روزماري سعيد وابنها كريم', 'أمومة', 'high', [rosemary, karim],
+    [['waficSaidAnnualReview2019Family', 'وفيق يصرح بأن كريم ابنهما'], ['saidFoundation1982History', 'التاريخ المؤسسي يسمّي الوالدين المؤسسين']],
+    'يذكر وفيق روزماري زوجته وكريم ابنهما في كلمة عام ٢٠١٩، وتعيد المؤسسة تعيين الوالدين في وصف تأسيسها سنة ١٩٨٢.',
     ''),
   review('rafiq-omar', 'said', 'رفيق رضا سعيد وابنه عمر', 'أبوّة', 'high', [rafiq, omar],
     [[aq, 'النعي العائلي يصرح باسم الأب']],
@@ -168,12 +242,59 @@ export const kinshipReview = [
     'يجمع النعي الاسمين في ذكر والدَي عمر، ويربطهما بالفرعين. جاءت العلاقة هنا بصفة الوالدين.',
     'عقد الزواج أو خبر صريح يؤرخ المصاهرة ومكانها.'),
   review('naamat-ata-identity', 'said', 'نعمت الأيوبي وتعيين عطا بك الوارد في اسمها', 'تعيين الأب', 'open', [naamat],
-    [[aq, 'صيغة اسم الأم وأسماء قسم من أهلها'], ['ataAyyubiDohaBiography', 'ترجمة رجل الدولة للمقارنة']],
+    [[aq, 'صيغة اسم الأم وأسماء قسم من أهلها'], ['ataAyyubiDohaBiography', 'ترجمة رجل الدولة للمقارنة'], ['ataAyyubiFrenchEmbassyInventory', 'دليل الملف الدبلوماسي رقم ١٦٤']],
     'يحمل اسم نعمت في النعي اسم عطا بك الأيوبي. وتوفر ترجمة رجل الدولة سياقًا للمقارنة بين الاسمين.',
     'سجل يعيّن والد نعمت صراحة ويميزه بين حَمَلة الاسم.')
 ];
 
 export const kinshipProfiles = [
+  {
+    id:ahmadNadia,
+    title:'أحمد ذو الغنى وناديا الداودي في رسالة البكالوريا',
+    aliases:['أحمد بن محمد علي ذو الغنى','ناديا الداودي','ناديا داودي','نادية الداودي','ناديا بنت ياسين بن شكيب الداودي','Daoudi Nadya'],
+    summary:'بطاقة للمصاهرة التي تسميها ترجمة الابن، مع قراءة رسالة أحمد وقصاصة نتائج البكالوريا الجزائرية سنة ١٩٧٢.',
+    places:['al-midan','damascus'],
+    articles:['ahmad-dhul-ghina-science-classroom-and-textbooks'],
+    claims:[
+      ['ثقة متوسطة في المصاهرة وتأريخها','يسمي أيمن زوجة والده ناديا بنت ياسين بن شكيب الداودي، ويؤرخ الزواج سنة ١٩٦٥.',['ahmadDhulGhinaScienceBiography']],
+      ['ورقة عائلية ونتيجة معاصرة','يفيد أحمد بنجاح ناديا في البكالوريا. ويحمل اسمها الكامل في قصاصة المجاهد الرسم الفرنسي Daoudi Nadya من عدد ١ تموز ١٩٧٢.',['ahmadDhulGhinaNadiaLetter1972']]
+    ]
+  },
+  {
+    id:amina,
+    title:'أمينة بنت محمد علي ذو الغنى بين بيتَي الميدان',
+    aliases:['أمينة ذو الغنى','أمينة بنت محمد علي ذو الغنى','أم عدنان ذو الغنى','أمينة زوج محمد بن سليمان'],
+    summary:'تجمع البطاقة ما ورد عن أبوي أمينة وزواجها بمحمد بن سليمان ومجالسها العلمية في الزاهرة.',
+    places:['al-midan','abu-ayyub-mosque-zahira'],
+    articles:['amina-dhul-ghina-abu-ayyub-zahira-learning-circle'],
+    claims:[
+      ['ثقة متوسطة في تعيين الوالدين','تضع ترجمة محمد علي أمينة بين أولاده من فاطمة الحموي. وتؤيد ترجمة محمد بن سليمان اسم الأب.',['dhulGhinaAliFamilyBio','dhulGhinaSulaymanBio']],
+      ['ثقة متوسطة في المصاهرة','يسمي أيمن ذو الغنى عمته أمينة زوجة لمحمد بن سليمان في ترجمته له.',['dhulGhinaSulaymanBio']]
+    ]
+  },
+  {
+    id:rosemary,
+    title:'روزماري تومبسون ووفيق سعيد في فهرس الزواج',
+    aliases:['روزماري سعيد','روزماري تومبسون','آن ر. تومبسون','Rosemary Said','Rosemary Saïd','Ann R. Thompson'],
+    summary:'تقابل البطاقة مدخلي زواج متطابقين في فهرس وستمنستر، مع شهادة وفيق عن روزماري وتأسيس المؤسسة.',
+    places:[],
+    articles:['said-ituni-education-family-foundation-1982'],
+    claims:[
+      ['ثقة عالية في الزواج','يظهر وفيق سعيد وآن ر. تومبسون في مدخلين يطابق أحدهما الآخر في الربع والدائرة والمجلد والصفحة. وفي تقرير المؤسسة يسمي وفيق زوجته روزماري.',['waficSaidGROMarriage1969','annThompsonGROMarriage1969','waficSaidAnnualReview2019Family']],
+      ['ثقة عالية في أمومة كريم','يسمي وفيق كريمًا ابنه من روزماري في كلمة رئيس المؤسسة، ويضعهما تأريخ المؤسسة في سياق تأسيسها سنة ١٩٨٢.',['waficSaidAnnualReview2019Family','saidFoundation1982History']]
+    ]
+  },
+  {
+    id:karim,
+    title:'كريم رضا سعيد وإطلاق المؤسسة باسمه',
+    aliases:['كريم سعيد','كريم رضا سعيد','Karim Said','Karim Rida Saïd'],
+    summary:'بطاقة لابن وفيق وروزماري سعيد، تستند إلى إفادة والده وتاريخ المؤسسة المسمّاة باسمه أولًا.',
+    places:[],
+    articles:['said-ituni-education-family-foundation-1982'],
+    claims:[
+      ['ثقة عالية، تصريح الأب وتاريخ المؤسسة','يعيّن وفيق روزماري وكريمًا في شهادة عن أسرته، ويسجل تاريخ المؤسسة اسم كريم رضا سعيد في تسميتها الأولى.',['waficSaidAnnualReview2019Family','saidFoundation1982History']]
+    ]
+  },
   {
     id:bahija,
     title:'بهيجة بنت محمد بهاء الدين البيطار وبيت عبد الهادي ذو الغنى',

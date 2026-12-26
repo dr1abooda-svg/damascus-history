@@ -89,7 +89,7 @@ import { civicCompletionStudies, civicCompletionEvidence, civicCompletionAtlasGr
 
 import { mediaCultureStudies, mediaCultureEvidence, mediaCultureKinds, mediaCultureAtlasGroups, mediaCultureCoordinates, mediaCultureFamilyRelations } from '../content/twenty-eighth-batch-media-culture.mjs';
 
-import { cultureCompletionStudies, cultureCompletionEvidence, cultureCompletionAtlasGroups, cultureCompletionCoordinates, cultureCompletionFamilyRelations, cultureCompletionPhotos } from '../content/twenty-eighth-batch-cultural-circulation.mjs';
+import { cultureCompletionStudies, cultureCompletionEvidence, cultureCompletionAtlasGroups, cultureCompletionCoordinates, cultureCompletionPhotos } from '../content/twenty-eighth-batch-cultural-circulation.mjs';
 
 import { streetServiceStudies, streetServiceEvidence, streetServiceKinds, streetServiceStages, streetServiceAtlasGroups, streetServiceCoordinates, streetServiceAliases, streetServiceRoutes, streetServicePhotos } from '../content/twenty-ninth-batch-street-services.mjs';
 
@@ -106,7 +106,7 @@ const allWorshipAtlasGroups=[...worshipSchoolAtlasGroups,...worshipRestorationAt
 const fullOutsideTradeEvidence=[...outsideTradeEvidence,...tradeCompletionEvidence];
 import { returnStudies, returnEvidence, returnKinds, returnCoordinates, returnAtlasGroups } from '../content/thirtieth-batch-return-and-diaspora.mjs';
 
-const archiveFamilyRelations=[...priorityFamilyRelations,...outsideTradeFamilyLinks,...civicFamilyRelations,...mediaCultureFamilyRelations,...cultureCompletionFamilyRelations];
+const archiveFamilyRelations=[...priorityFamilyRelations,...outsideTradeFamilyLinks,...civicFamilyRelations,...mediaCultureFamilyRelations];
 const fullWaterChangeEvidence = [...waterChangeEvidence,...surfaceWaterEvidence];
 const changedLandmarkEvidence = [...vanishedLandmarkEvidence,...landmarkTransferEvidence];
 const changedLandmarkCoordinates = {...vanishedLandmarkCoordinates,...landmarkTransferCoordinates};

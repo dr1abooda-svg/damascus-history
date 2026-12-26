@@ -35,7 +35,7 @@ export const cultureCompletionSources={
   hamraNostalgiaProgramme2026:['سانا، موعد نوستالجيا في مفكرة ٢ تشرين الأول',sana('culture-and-arts/2595400/'),'مفكرة الفعاليات التي تسمي العرض على مسرح الحمراء الجمعة ٢ تشرين الأول ٢٠٢٦.'],
   hamraNostalgiaCast2026:['بوسطة، عرض نوستالجيا وأسماء المشاركين في الحمراء','https://www.bostah.com/2026/10/01/%D9%86%D9%88%D8%B3%D8%AA%D8%A7%D9%84%D8%AC%D9%8A%D8%A7-%D8%B0%D8%A7%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%81%D9%86-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A-%D9%8A%D8%B9%D9%8A%D8%AF-%D8%B4%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D8%A5%D9%84%D9%89-%D9%85%D8%B3%D8%B1%D8%AD-%D8%A7%D9%84%D8%AD%D9%85%D8%B1%D8%A7%D8%A1-%D8%A8%D8%AF%D9%85%D8%B4%D9%82','تغطية عرض ١ تشرين الأول ٢٠٢٦، وتسمية محمد أيتوني في عداد الممثلين.'],
   damascusMuhammadAytoniFilmography:['السينما.كوم، بطاقة الأعمال الفنية لمحمد أيتوني','https://elcinema.com/person/2126867/filmography','فهرس أدوار منشورة باسم محمد أيتوني وصيغته باللاتينية.'],
-  aymanDhulGhinaLiteraryInterview:['مجلة الأدب الإسلامي، حوار أيمن بن أحمد ذو الغنى', 'https://www.alukah.net/culture/8/166790/','حوار منشور في ٢٧ كانون الأول ٢٠٢٣ يذكر الأب أحمد ذو الغنى ويصف أثره في القراءة والنشر.'],
+  aymanDhulGhinaLiteraryInterview:['مجلة الأدب الإسلامي، حوار أيمن بن أحمد ذو الغنى', 'https://api.alukah.net/sharia/11348/166790/الكاتب-الأديب-أيمن-ذو-الغنى-في-رحلته-الأدبية-والعلمية-والعملية-pdf/','حوار العدد ١٤١ بتاريخ ١٨ تشرين الأول ٢٠٢٣، أُعيد نشره في الألوكة في ٢٧ كانون الأول. يذكر أيمن والده أحمد ويصف أثره في القراءة والنشر.'],
   aymanDhulGhinaEditorialInventory:['الألوكة، صفحة لقاءات أيمن بن أحمد ذو الغنى','https://www.alukah.net/web/zoulghina/11732','فهرس أعمال ودراسات حوارية يظهر الاسم كاملاً وتواريخ المواد المنشورة.'],
   ridaSaidConferenceHealthFeb2025:['سانا، ورشة نظم المعلومات الصحية في مركز رضا سعيد',sana('governorates/damascus/2187048/'),'يعيّن التقرير مركز المؤتمرات مقرًا لورشة في ٢ شباط ٢٠٢٥.'],
   ridaSaidConferenceUniversitiesMay2025:['سانا، ندوة جامعتي دمشق وغازي عينتاب في مركز رضا سعيد',sana('governorates/damascus/2226005/'),'يحدد المركز مكانًا لندوة علمية في ٢٩ أيار ٢٠٢٥.'],
@@ -72,7 +72,7 @@ export const cultureCompletionSources={
 };
 
 const records=[
-  ['ayman-ahmad-dhul-ghina-damascus-oral-to-editorial-record','أيمن بن أحمد ذو الغنى من مكتبة الأسرة إلى تحرير التراجم','current',family,'press','٢٧ كانون الأول ٢٠٢٣ · حوار وفهرس مؤلف',
+  ['ayman-ahmad-dhul-ghina-damascus-oral-to-editorial-record','أيمن بن أحمد ذو الغنى من مكتبة الأسرة إلى تحرير التراجم','current',family,'press','٢٧ كانون الأول ٢٠٢٣ · إعادة نشر حوار وفهرس مؤلف',
     'تعيّن الدراسة صلة أيمن بأبيه أحمد وتقابل شهادته بمواد التراجم التي نشرها.',[city],[ayman,dhulGhina],[
       ['في حوار مجلة الأدب الإسلامي يعرّف أيمن ذو الغنى والده باسم أحمد، ويصف عمله في تدريس الفيزياء وإعداد المقررات، ويربط أثره في البيت بحفظ الشعر والنثر والمطالعة. هذا شاهد من الابن على الاسم والأنشطة التي عاصرها.',['aymanDhulGhinaLiteraryInterview']],
       ['يظهر في دليل أعمال أيمن الاسم بصيغة أيمن بن أحمد ذو الغنى. ويتيح الدليل تتبع مقابلاته وتاريخ نشرها، ومنها مواد عن أعلام اللغة والتاريخ، فتجتمع رواية الممارسة وفهرسها العام.',['aymanDhulGhinaEditorialInventory','aymanDhulGhinaLiteraryInterview']],
@@ -300,9 +300,6 @@ export const cultureCompletionFamilies=[
     ]}
 ];
 
-export const cultureCompletionFamilyRelations=[
-  [ayman,dhulGhina,'يسمي أيمن أباه أحمد في المقابلة ويورد محمد علي في شهادة عن جده وميراثه العائلي.',['dhulGhinaAliFamilyBio','aymanDhulGhinaLiteraryInterview']]
-];
 export const cultureCompletionAtlasGroups=[
   ['المؤسسات الثقافية ومسارح دمشق',[conference,opera,flowerTheater,abuRummaneh]],
   ['ملاعب وأندية في سجلات الصحافة',[marj,ghoutaClub]]
@@ -320,7 +317,7 @@ const events=[
   ['damascus-cinema-festivity-may-1949-and-faris-khoury','أيار ١٩٤٩',1949,'احتفال في دار سينما دمشق يرد فيه اسم فارس الخوري'],
   ['al-ghouta-damascus-and-homenetmen-lebanon-photo-1953','١٩٥٣',1953,'ذكر الغوطة والهومنتمن في بطاقة رياضية'],
   ['damascus-al-wahda-youth-team-1972-clubs-merger-photo','١٩٧٢',1972,'صورة أشبال الوحدة بعد قرار الدمج وفق الفهرس'],
-  ['ayman-ahmad-dhul-ghina-damascus-oral-to-editorial-record','٢٧ كانون الأول ٢٠٢٣',2023,'نشر حوار أيمن بن أحمد ذو الغنى عن عمله الأدبي وأسرته'],
+  ['ayman-ahmad-dhul-ghina-damascus-oral-to-editorial-record','٢٧ كانون الأول ٢٠٢٣',2023,'إعادة نشر حوار أيمن بن أحمد ذو الغنى عن عمله الأدبي وأسرته'],
   ['rida-said-namesake-conference-centre-damascus-2025','٢ شباط ٢٠٢٥',2025,'ورشة نظم المعلومات في مركز رضا سعيد للمؤتمرات'],
   ['fayhaa-women-basketball-finals-wahda-barada-june-2025','٢٠ و٢٩ حزيران ٢٠٢٥',2025,'مباراتا الوحدة وبردى في سلسلة نهائي السلة للسيدات'],
   ['barada-and-al-thawra-women-basketball-season-opening-december-2025','١٤ كانون الأول ٢٠٢٥',2025,'افتتاح دوري سلة السيدات وفق خبر النتائج'],
