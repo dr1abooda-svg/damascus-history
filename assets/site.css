@@ -66,6 +66,9 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .clips figure{margin:0}
 .clips img{width:100%;height:auto}
 .clips figcaption{font-size:.87rem}
+.landmark-photos figure{padding:.7rem;border:1px solid var(--faint)}
+.landmark-photos img{display:block;width:100%;height:clamp(190px,31vw,350px);object-fit:contain;background:#e5dfcb}
+.landmark-photos figcaption{margin-block-start:.5rem}
 .atlas{position:relative;isolation:isolate}
 .atlas img{width:100%}
 .atlas-modern{aspect-ratio:768/481;background:#e9e8db;overflow:hidden}

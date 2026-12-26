@@ -113,7 +113,10 @@ import { householdWaqfSources, householdWaqfPlaces, householdWaqfFamilies, house
 
 import { craftFamilySources, craftFamilyPlaces, craftFamilyFamilies, craftFamilyStudies, craftFamilyEvents } from './twenty-second-batch-craft-families.mjs';
 
+import { vanishedLandmarkSources, vanishedLandmarkPlaces, vanishedLandmarkStudies, vanishedLandmarkEvents } from './twenty-third-batch-vanished-landmarks.mjs';
+
 export const sources = {
+  ...vanishedLandmarkSources,
   ...craftFamilySources,
   ...householdWaqfSources,
   ...planningEdgeSources,
@@ -238,6 +241,7 @@ export const eras = [
 ];
 
 export const places = [
+  ...vanishedLandmarkPlaces,
   ...householdWaqfPlaces,
   ...craftFamilyPlaces,
   ...coffeePlaces,
@@ -589,10 +593,12 @@ export const articles = [
   ...edgeNeighborhoodStudies,
   ...edgeCompletingStudies,
   ...householdWaqfStudies,
-  ...craftFamilyStudies
+  ...craftFamilyStudies,
+  ...vanishedLandmarkStudies
 ];
 
 export const events = [
+  ...vanishedLandmarkEvents,
   ...householdWaqfEvents,
   ...craftFamilyEvents,
   ...familyPhotographyEvents,
