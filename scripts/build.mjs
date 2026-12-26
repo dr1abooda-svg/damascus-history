@@ -11,6 +11,8 @@ import { hejazStationCoordinates } from '../content/ninth-batch-hejaz-stations.m
 import { westernRailPhotos } from '../content/ninth-batch-western-rail.mjs';
 import { mandateMapSheets } from '../content/ninth-batch-mandate-maps.mjs';
 import { railRecoveryRows } from '../content/ninth-batch-rail-recovery.mjs';
+import { censusComparisons } from '../content/tenth-batch-census.mjs';
+import { mobilityComparisons } from '../content/tenth-batch-mobility.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
@@ -90,9 +92,11 @@ const mapLayers = [
   ['transport','النقل والمواصلات','النقل والخدمات والصحة'],
   ['archaeology','الآثار','الآثار والعمارة'],
   ['change','التحولات التاريخية','الحكم والإدارة والسياسة'],
+  ['population','السكان والهجرة','السكان والهجرات والذاكرة'],
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
+  population:['parish-city','yarmouk-population-baselines','sham-city-versus-sanjak-population-1316','syria-vilayet-births-fiscal-year-1313'],
   homes:['azm-palace','damascus-room','anbar-house','roman-walls-farhi','farhi-family-damascus','quwatli-house-phases','sibai-repair-after-earthquake','nizam-house-adaptation','aqqad-conservation-work','aqqad-roman-theatre','azm-palace-reused-materials'],
   walls:['east-gate','damascus-citadel','salam-gate-matson','st-paul-wall-memory','damascus-wall-material-evidence','northwall-between-two-walls','tuma-gate-building','damascus-jabiya-axis','kisan-chapel-material','faradis-inner-gate','faraj-citadel-neighbour','saghir-gate-cemetery','wall-farayyin-2019','citadel-gates-building-stages','watzinger-wulzinger-survey','unesco-map-editions-1979-2011','old-quarters-gate-connectivity','sharqi-1998-viewpoint','burton-gate-itinerary','damascus-aman-baladhuri','muazzam-isa-sharqi-inscription','nurid-wall-inscriptions','jabiya-pilgrimage-market','wall-neighbourhood-conservation-survey'],
   archaeology:['east-gate','ramad-excavations','aswad-fieldwork','old-city-boundary','roman-walls-farhi','aqqad-roman-theatre','hadad-orthostat-urban-layer','damascus-wall-material-evidence','1929-mosaic-uncovering','western-temple-approach','fatima-al-sibti-epitaph','badr-al-sharafi-surviving-drawing','saghir-epitaph-catalogue-plan','damascus-southwest-hypogeum','damascus-severus-city-legend','damascus-philip-coin-berlin'],
@@ -111,7 +115,7 @@ const waterPlaceIds = new Set([
 const layersFor = a => mapLayers.filter(([key,,axis]) =>
   layerMembership[key]?.includes(a.id) || (!Object.hasOwn(layerMembership,key) && axis===a.axis) ||
   (key==='families' && a.families?.length) || (key==='water' && a.batch===4 && a.places.some(id=>waterPlaceIds.has(id))) ||
-  (key==='trade' && a.batch===5) || (key==='learning' && a.batch===6) || (key==='homes' && a.batch===8) || (key==='transport' && a.batch===9)
+  (key==='trade' && a.batch===5) || (key==='learning' && a.batch===6) || (key==='homes' && a.batch===8) || (key==='transport' && a.batch===9) || (key==='population' && a.batch===10)
 ).map(([key])=>key);
 const atlasFilters = '<form class="toolbar" data-filter="atlas">'+selection('place','الموضع',places.map(p=>[p.id,p.title]))+selection('era','الحقبة',eras)+selection('layer','الطبقة',mapLayers.map(([k,n])=>[k,n]))+'<button class="action" type="reset">إعادة الضبط</button></form>';
 const picture = galleryPicture('damascus-map-1903.png','مخطط مطبوع لمحيط دمشق من عام ١٩٠٣','مخطط دمشق ومحيطها، نُشر عام ١٩٠٣.','map');
@@ -218,7 +222,17 @@ const railwayGuide = '<details class="section" id="railway-stations"><summary>م
     'baramke-historic-rail-station','qadam-historic-rail-depot','qadam-hejaz-railway-museum','beirut-damascus-road-corridor','suq-wadi-barada-rail-tunnel','rayak-railway-junction','muzayrib-rail-endpoint','sarghaya-rail-picnic-terminus'].map(id=>
     '<li>'+link('atlas.html?place='+id+'&layer=transport#place-'+id,by(places,id).title)+'</li>'
   ).join('')+'</ul><p>'+link('library.html#transport-documents','صور خط بيروت ودمشق وجداول السكك والترام')+'</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+provincialDistanceGuide+localDistanceGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const populationAtlasPlaces = [
+  'damascus-governorate-population','rural-damascus-governorate-population','yarmouk','old-city',
+  'barzeh-damascus','jobar-damascus','arbin-zamalka-rural','tabbaleh-damascus','qasiyun-slopes-damascus',
+  'dummar','qudsaya-suburban-rail-proposal','darayya','douma-modern-census-district','jaramana-rural','sayyida-zaynab-rural'
+];
+const populationAtlasGuide = '<details class="section" id="population-places"><summary>أسماء المواضع ووحدات عدّ السكان</summary>'+
+  '<p>تصل البطاقات إلى دراسات المنطقة أو الحي كما سمّاه المصدر. ترد الحدود التي يتعذر رسمها من التعداد في الدليل النصي.</p>'+
+  '<ul>'+populationAtlasPlaces.map(id=>'<li>'+
+    link('atlas.html?place='+id+'&layer=population#place-'+id,by(places,id).title)+'</li>').join('')+'</ul>'+
+  '<p>'+link('library.html#population-index','قارن الأرقام وفق نطاقها ومصدرها')+'</p></details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -345,7 +359,23 @@ const railRecoveryShelf = '<section class="section" id="damascus-rail-status"><h
   railRecoveryRows.map(([label,date,status,id,ref])=>'<tr><th scope="row">'+safe(label)+'</th><td>'+safe(date)+'</td><td>'+safe(status)+'</td>'+
     '<td>'+link(pArticle(id),by(articles,id).title)+' '+refLinks([ref])+'</td></tr>').join('')+
   '</tbody></table></div><p>'+link('atlas.html#damascus-historic-plans','خرائط المحطات التاريخية')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const populationComparisons = [...censusComparisons,...mobilityComparisons];
+const populationNumber = new Intl.NumberFormat('ar-SY');
+const populationShelf = '<section class="section" id="population-index" data-population-index><h2>أعداد السكان ووحدات العد</h2>'+
+  '<p>يُظهر كل جدول اسم الوحدة والتاريخ والمصدر. تتجاور تقديرات الجهات عند تعددها.</p>'+
+  '<div class="toolbar" data-population-controls hidden>'+
+  selection('population-series','اختر المقارنة',populationComparisons.map(({label},i)=>[String(i),label]))+
+  '</div>'+populationComparisons.map(({label,note,unit,study,values},i)=>{
+    const id='population-series-'+i;
+    return '<section data-population-series="'+i+'" aria-labelledby="'+id+'"><h3 id="'+id+'">'+safe(label)+'</h3>'+
+      '<p>'+safe(note)+' '+link(pArticle(study),'الدراسة')+'</p>'+
+      '<div class="table-scroll" tabindex="0" role="region" aria-labelledby="'+id+'"><table><thead><tr>'+
+      '<th scope="col">البيان</th><th scope="col">السنة</th><th scope="col">السكان</th><th scope="col">المصدر</th></tr></thead><tbody>'+
+      values.map(([year,total,ref,term])=>'<tr><th scope="row">'+safe(term??unit)+'</th><td class="inline-number">'+ar(year)+
+        '</td><td class="inline-number">'+populationNumber.format(total)+'</td><td>'+refLinks([ref])+'</td></tr>').join('')+
+      '</tbody></table></div></section>';
+  }).join('')+'<p>'+link('atlas.html?layer=population#population-places','مواضع التعداد في الأطلس')+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -372,7 +402,8 @@ function batchRow(batch){
     6:[['atlas.html?layer=learning#school-endowments','خريطة المدارس والأوقاف'],['library.html#manuscripts','فهرس المخطوطات وقيودها']],
     7:[['atlas.html?layer=change#vilayet-distances','مسافات الولاية بالساعات'],['library.html#provincial-yearbook','دليل صفحات السالنامة'],['library.html#numismatics','المسكوكات ودار الضرب'],['library.html#capital-documents','وثائق الحكم والمجلس']],
     8:[['atlas.html?layer=homes#damascene-homes','مواضع الدور في الأطلس'],['library.html#damascus-rooms','سجلات القاعات وصورها'],['library.html#house-records','مخططات الدور وقيود المتاع']],
-    9:[['atlas.html?layer=transport#railway-stations','محطات دمشق في الأطلس'],['atlas.html#damascus-historic-plans','قارن خريطتي ١٩٣٩ و١٩٤٢'],['library.html#transport-documents','صور السكة ووثائق النقل'],['library.html#damascus-rail-status','حالة الأعمال والتجارب']]
+    9:[['atlas.html?layer=transport#railway-stations','محطات دمشق في الأطلس'],['atlas.html#damascus-historic-plans','قارن خريطتي ١٩٣٩ و١٩٤٢'],['library.html#transport-documents','صور السكة ووثائق النقل'],['library.html#damascus-rail-status','حالة الأعمال والتجارب']],
+    10:[['library.html#population-index','مقارنة أرقام السكان'],['atlas.html?layer=population#population-places','مواضع التعداد في الأطلس']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -415,6 +446,7 @@ for (const [layer, listed] of Object.entries(layerMembership)) {
  assert(listed.every(id=>by(articles,id)),layer+' has an unknown study');
 }
 const refsOk=rs=>rs.length>0 && rs.every(id=>Object.hasOwn(sources,id));
+assert(populationComparisons.every(({study,unit,values})=>by(articles,study)?.batch===10 && unit && values.length>=2 && values.every(([year,n,ref])=>Number.isInteger(year) && Number.isInteger(n) && n>0 && refsOk([ref]))),'Invalid entry in the population index');
 for(const a of articles) {
  assert(a.summary && a.paragraphs.length>=3 && a.paragraphs.every(([t,rs])=>t && refsOk(rs)),a.id+' lacks evidence or a summary');
  assert(known.has(a.era) && plan.subjects.some(([s])=>s===a.axis) && plan.batches.some(b=>b.id===a.batch),a.id+' has invalid classification');

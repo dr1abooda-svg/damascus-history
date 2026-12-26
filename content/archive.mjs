@@ -45,6 +45,8 @@ import { westernRailSources, westernRailPlaces, westernRailStudies, westernRailE
 import { transportServiceSources, transportServicePlaces, transportServiceStudies, transportServiceEvents } from './ninth-batch-transport-services.mjs';
 import { mandateMapSources, mandateMapPlaces, mandateMapStudies, mandateMapEvents } from './ninth-batch-mandate-maps.mjs';
 import { railRecoverySources, railRecoveryPlaces, railRecoveryStudies, railRecoveryEvents } from './ninth-batch-rail-recovery.mjs';
+import { censusSources, censusPlacesIndex, censusStudies, censusEvents } from './tenth-batch-census.mjs';
+import { populationMobilitySources, populationMobilityPlaces, populationMobilityStudies, populationMobilityEvents } from './tenth-batch-mobility.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -52,6 +54,8 @@ export const sources = {
   ...transportServiceSources,
   ...mandateMapSources,
   ...railRecoverySources,
+  ...censusSources,
+  ...populationMobilitySources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -112,7 +116,7 @@ export const sources = {
 export const eras = [
   ['ancient','العصور القديمة والكلاسيكية'], ['early','العصور الإسلامية الأولى'],
   ['medieval','العصور الوسطى'], ['ottoman','العهد العثماني'],
-  ['modern','القرن العشرون'], ['current','من ٢٠١١ حتى اليوم']
+  ['modern','القرن العشرون ومطلع الحادي والعشرين'], ['current','من ٢٠١١ حتى اليوم']
 ];
 
 export const places = [
@@ -154,6 +158,8 @@ export const places = [
   ...transportServicePlaces,
   ...mandateMapPlaces,
   ...railRecoveryPlaces,
+  ...censusPlacesIndex,
+  ...populationMobilityPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -317,7 +323,9 @@ export const articles = [
   ...westernRailStudies,
   ...transportServiceStudies,
   ...mandateMapStudies,
-  ...railRecoveryStudies
+  ...railRecoveryStudies,
+  ...censusStudies,
+  ...populationMobilityStudies
 ];
 
 export const events = [
@@ -363,5 +371,7 @@ export const events = [
   ...westernRailEvents,
   ...transportServiceEvents,
   ...mandateMapEvents,
-  ...railRecoveryEvents
+  ...railRecoveryEvents,
+  ...censusEvents,
+  ...populationMobilityEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);

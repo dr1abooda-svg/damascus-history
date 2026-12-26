@@ -138,6 +138,8 @@
     if(railInfo && (params.get('layer')==='transport'||location.hash==='#railway-stations'))railInfo.open=true;
     const homeInfo=document.getElementById('damascene-homes');
     if(homeInfo && (params.get('layer')==='homes'||location.hash==='#damascene-homes'))homeInfo.open=true;
+    const populationInfo=document.getElementById('population-places');
+    if(populationInfo && (params.get('layer')==='population'||location.hash==='#population-places'))populationInfo.open=true;
     const schoolInfo=document.getElementById('salihiyya-schools');
     if(schoolInfo && (params.get('layer')==='learning'||location.hash==='#salihiyya-schools'))schoolInfo.open=true;
     const endowmentInfo=document.getElementById('school-endowments');
@@ -213,6 +215,19 @@
     filter.addEventListener('reset',()=>setTimeout(sync,0));
     filter.addEventListener('submit',e=>{e.preventDefault();sync()});
     apply();
+  }
+  const populationIndex=document.querySelector('[data-population-index]');
+  if(populationIndex){
+    const controls=populationIndex.querySelector('[data-population-controls]');
+    const seriesControl=controls.querySelector('select');
+    const series=populationIndex.querySelectorAll('[data-population-series]');
+    seriesControl.value='';
+    seriesControl.addEventListener('change',()=>{
+      for(const section of series){
+        section.hidden=seriesControl.value!=='' && section.dataset.populationSeries!==seriesControl.value;
+      }
+    });
+    controls.hidden=false;
   }
   for(const sheet of document.querySelectorAll('[data-sheet]')){
     const frame=sheet.querySelector('.historic-sheet-frame');
