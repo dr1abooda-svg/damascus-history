@@ -1,6 +1,9 @@
-import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles, familyFollowupRelations } from './thirtieth-batch-priority-family-followup.mjs';
+import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } from './thirtieth-batch-priority-family-followup.mjs';
+
+import { kinshipSources, kinshipProfiles } from './priority-kinship-review.mjs';
 
 const zul = 'dhul-ghina-midan-family';
+const bahija = 'bahija-al-baytar-and-abd-al-hadi-dhul-ghina';
 const said = 'rida-said-damascus-medical-institute';
 const mamish = 'khayriya-mamish-said-ituni';
 const adnan = 'adnan-rida-said-ituni-ophthalmology';
@@ -23,7 +26,8 @@ const city = 'damascus';
 
 export const priorityFamilySources={
   ...familyFollowupSources,
-  abdallahDhulGhinaFamilyBiography:['أيمن ذو الغنى، ترجمة عبد الله بن محمد بديع ذو الغنى','https://www.alukah.net/spotlight/11348/162259/العالم-الصالح-والشيخ-الناصح-عبد-الله-بن-محمد-بديع-ذو-الغنى-pdf/','أقسام النسب والوالدين والتعليم. تسمي الترجمة ربيعة ووالدها ومحمدًا أخاها لأبيها، وتصرح بصلتي البيطار واللبني.'],
+  ...kinshipSources,
+  abdallahDhulGhinaFamilyBiography:['أيمن ذو الغنى، ترجمة عبد الله بن محمد بديع ذو الغنى','https://www.alukah.net/culture/0/162259/العالم-الصالح-والشيخ-الناصح-عبد-الله-بن-محمد-بديع-ذو-الغنى-pdf/','قسما النسب والأسرة. تذكر الترجمة زواج عبد الهادي من بهيجة البيطار وشقيقها محمد بهجة، وبيتي ربيعة واللبني.'],
   ahmadDhulGhinaScienceBiography:['أيمن ذو الغنى، سيرة المدرّس أحمد ذو الغنى، رابطة العلماء السوريين','https://islamsyria.com/biographies/مربي-الأجيال-الأستاذ-الفيزيائي-أحمد-ذو-الغنى','شهادة الابن عن دراسة أبيه في كلية العلوم، والمدارس التي درّس فيها، والكتب التي ألّفها مع مدرسين آخرين.'],
   baytarDamascusAcademyCentenary:['مجمع اللغة العربية بدمشق، أعلام المجمع في مئة عام','https://arabacademy-sy.org/uploads/academy_publication/books/a3lamalmajma3.pdf#page=108','ص ١٠٧–١٠٩، ترجمة محمد بهجة البيطار وخطابته في الميدان وعضويته في المجمع ومطبوعاته.'],
   baytarArabicEncyclopediaFamily:['الموسوعة العربية، محمد بهجة البيطار','https://arab-ency.com.sy/details/14090','ترجمة موسوعية تسمي محمد بهجة ووالده وتذكر تعليمه وأعماله في دمشق وخارجها.'],
@@ -61,25 +65,14 @@ export const priorityFamilyPlaces=[
 ];
 
 export const priorityFamilyGroups=[
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,hamawi,maqsousa,shibl,badi,baytar,'asem-muhammad-bahja-al-baytar',labani,ayman]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,mamish,adnan,marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford']],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,labani,maqsousa,shibl,ayman]],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,mamish,adnan,marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','naamat-ata-al-ayyubi-and-rafiq-said','omar-rafiq-said-ahram-notice']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
 export const priorityFamilyRelations=[
-  ...familyFollowupRelations,
-  [zul,badi,'قرابة داخل الأسرة بحسب ترجمة عائلية تسمي ربيعة بنت سليمان زوجة محمد بديع وأم عبد الله.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']],
-  [zul,baytar,'قرابة من جهة الأم بحسب ترجمة عبد الله ذو الغنى؛ فيها أن محمد بهجة البيطار خال أبيه محمد بديع.',['abdallahDhulGhinaFamilyBiography']],
-  [zul,labani,'مصاهرة بحسب ترجمة عائلية؛ محمد بن سليم اللبني زوج خالة عبد الله بن محمد بديع ذو الغنى.',['abdallahDhulGhinaFamilyBiography']],
-  [said,marcel,'يذكر عرض كتاب صباح قباني زواج رضا من مارسيل، ويعينها أمًّا لرفيق وعدنان.',['saidQabbaniFamilyReview','saidMarriageBobesReading']],
-  [marcel,adnan,'الأمومة مذكورة في عرض سيرة رضا. وتصرح قائمة خريجي الطب باسم والد عدنان.',['saidQabbaniFamilyReview','saidAdnanMedicalGraduates1939']],
   [quwatli,dalati,'زواج شكري القوتلي من بهيرة بنت سعيد الدالاتي في مصر، بحسب ترجمتها التي تحيل إلى خبر صحفي من سنة ١٩٢٧.',['bahiraDalatiBiography','saidDalatiMidanBiography','quwatliDalatiBeirutPhoto1966']],
-  [abid,bayhum,'زواج نازك العابد من محمد جميل بيهم سنة ١٩٢٩ بحسب الترجمة والدراسة المنشورتين.',['nazikBayhumDamascusBeirut','nazikBayhumAssociationStudy']],
-  [said,mamish,'زواج رضا سعيد الإيتوني من خيرية ماميش بحسب العروض المنشورة لسيرته.',['saidQabbaniWatanNotice','saidMarriageBobesReading']],
-  [said,adnan,'تصرح قائمة الخريجين بأن عدنان ابن رضا سعيد الأيتوني.',['saidAdnanMedicalGraduates1939','saidItuniAwqaf']],
-  [zul,hamawi,'زواج محمد علي بن حسن ذو الغنى من فاطمة الحموي بحسب رواية حفيدهما.',['dhulGhinaAliFamilyBio']],
-  [zul,maqsousa,'مصاهرة محمد بن عبد الرحمن ذو الغنى لآل مقصوصة في الميدان، بحسب ترجمة عائلية.',['dhulGhinaTextileFamilyBio']],
-  [zul,shibl,'عائشة ذو الغنى والدة ماجد الشبل بحسب رواية الأسرة، وتؤيد مقابلته صلة والدته بدمشق.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus','shiblMidanUneyzahBiography']]
+  [abid,bayhum,'زواج نازك العابد من محمد جميل بيهم سنة ١٩٢٩ بحسب الترجمة والدراسة المنشورتين.',['nazikBayhumDamascusBeirut','nazikBayhumAssociationStudy']]
 ];
 
 const family='العائلات والأعلام';
@@ -92,8 +85,8 @@ export const priorityFamilyStudies=[
     ['تصرح الترجمة بأن ربيعة ومحمدًا بن سليمان أخوان لأب. وتُسمّي ترجمة محمد زوجته أمينة بنت محمد علي بن حسن. يتيح الاسمان الكاملان تمييز بيت ربيعة ومحمد بديع من بيت أمينة ومحمد بن سليمان.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']],
     ['كتب الروايتين أيمن ذو الغنى. يرفع تعيين الأسماء قيمة الإحالة للبحث الأسري. وتبقى تواريخ العقود وتسلسل الأجيال الأقدم بحاجة إلى سجلات مستقلة.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']]
   ]),
-  article('muhammad-badi-dhul-ghina-bahja-al-baytar-maternal-link','محمد بديع ذو الغنى وخاله محمد بهجة البيطار','modern','يعزل صلة الخؤولة كما سمتها الرواية ويقابل هوية الخال بسجل المجمع العلمي.',[midan,city],[zul,badi,baytar],[
-    ['في قسم النسب من ترجمة عبد الله ذو الغنى، يسمّي أيمن ذو الغنى محمد بهجة البيطار خالًا لمحمد بديع، والد عبد الله. وتحدد العبارة أن الصلة تمر بأم محمد بديع. يظل اسمها في هذه الصلة بحاجة إلى شاهد يعيّنه.',['abdallahDhulGhinaFamilyBiography']],
+  article('muhammad-badi-dhul-ghina-bahja-al-baytar-maternal-link','محمد بديع ذو الغنى وخاله محمد بهجة البيطار','modern','يعزل صلة الخؤولة كما سمتها الرواية ويقابل هوية الخال بسجل المجمع العلمي.',[midan,city],[zul,badi,baytar,bahija],[
+    ['يسمّي أيمن ذو الغنى محمد بهجة البيطار خالًا لمحمد بديع، ثم يذكر في قسم الأسرة زواج عبد الهادي ذي الغنى من بهيجة بنت محمد بهاء الدين البيطار، شقيقة محمد بهجة. يعيّن الموضعان معًا واسطة الخؤولة في الشهادة العائلية.',['abdallahDhulGhinaFamilyBiography']],
     ['يعيّن سجل مجمع اللغة العربية والموسوعة العربية محمد بهجة باسمه ومساره العلمي. يخبر سجل المجمع أنه تولى الخطابة في جامع القاعة ثم الدقاق، وعمل في مدرسة الميدان الابتدائية منذ ١٩٢١.',['baytarDamascusAcademyCentenary','baytarArabicEncyclopediaFamily']],
     ['تثبت ترجمة المجمع هوية البيطار وعمله في الميدان، وتسند الترجمة العائلية صلة الخؤولة. وُضعت الإحالتان بجانب الخبرين كي يصل الباحث إلى الشاهد الذي يقول كلًّا منهما.',['baytarDamascusAcademyCentenary','abdallahDhulGhinaFamilyBiography']]
   ]),
@@ -183,6 +176,7 @@ export const priorityFamilyStudies=[
 
 export const priorityFamilyProfiles=[
   ...familyFollowupProfiles,
+  ...kinshipProfiles,
   {id:badi,title:'بيت ربيعة ومحمد بديع ذو الغنى في الميدان',
     aliases:['ربيعة بنت سليمان','ربيعة ذو الغنى','أم نصوح','محمد بديع ذو الغنى','أبو نصوح','عبد الله ذو الغنى'],
     summary:'ملف لأفراد بيت سمّتهم ترجمة عائلية، مع إحالات إلى فرع سليمان وصلتي البيطار واللبني.',
@@ -195,7 +189,7 @@ export const priorityFamilyProfiles=[
     summary:'مدخل للبيطار في سجل المجمع والميدان، ولصلة الخؤولة التي تعيّنها ترجمة أسرة ذو الغنى.',
     places:[midan,city],articles:priorityFamilyStudies.filter(study=>study.families.includes(baytar)).map(study=>study.id),claims:[
       ['هوية ونشاط مسندان في سجل مؤسسي','يثبت سجل المجمع اسم البيطار وخطابته وتدريسه في حي الميدان وعضويته في المجمع.',['baytarDamascusAcademyCentenary','baytarArabicEncyclopediaFamily']],
-      ['قرابة منقولة عن شاهد عائلي','يذكر أيمن ذو الغنى أن البيطار خال محمد بديع، والد عبد الله. اسم أم محمد بديع في هذه الصلة قيد التحقق.',['abdallahDhulGhinaFamilyBiography']]
+      ['ثقة متوسطة، شهادة عائلية','يذكر أيمن ذو الغنى أن البيطار خال محمد بديع، ويسمي في قسم الأسرة بهيجة البيطار شقيقة محمد بهجة وزوجة عبد الهادي ذو الغنى.',['abdallahDhulGhinaFamilyBiography']]
     ]},
   {id:labani,title:'بيت اللبني في الميدان ومصاهرته لآل ذو الغنى',
     aliases:['آل اللبني','اللبني','محمد سليم اللبني','سليم اللبني','محمد بن سليم اللبني','Al-Labani'],

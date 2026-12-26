@@ -72,6 +72,7 @@ import { landmarkTransferStudies, landmarkTransferEvidence, landmarkTransferCoor
 import { waterChangeStudies, waterChangeEvidence, waterChangeKinds, waterChangeScopes, waterChangeCoordinates, waterChangeAtlasGroups, waterChangePhotos, modelRecharge } from '../content/twenty-fourth-batch-water-change.mjs';
 
 import { priorityFamilyGroups, priorityFamilyRelations } from '../content/priority-damascus-families.mjs';
+import { kinshipTracks, kinshipGrades, kinshipReview } from '../content/priority-kinship-review.mjs';
 import { surfaceWaterStudies, surfaceWaterEvidence, surfaceWaterLayers, surfaceWaterWindows, surfaceAtlas } from '../content/twenty-fourth-batch-surface-water.mjs';
 
 import { outsideTradeStudies, outsideTradeEvidence, outsideTradeKinds, outsideTradeScopes, outsideTradePaths, outsideTradeGrain1910, outsideTradeFamilyLinks } from '../content/twenty-fifth-batch-outside-trade.mjs';
@@ -190,7 +191,25 @@ const priorityFamilyGuide = '<section class="section" id="damascus-family-profil
   '<p>ابدأ بملفَي آل ذو الغنى وآل سعيد الإيتوني. تصل كل بطاقة إلى الدراسات والمصادر، وتبين طبيعة الصلة بالأسر الأخرى حين يسميها الشاهد.</p>'+
   '<div class="channels">'+familyGuideGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
     '<li>'+link(pFamily(id),by(families,id).title)+'</li>').join('')+'</ul></section>').join('')+'</div></section>';
-page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p>'+priorityFamilyGuide+'<p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+' · '+link('library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
+const kinshipGrade = new Map(kinshipGrades.map(([key,label])=>[key,label]));
+const kinshipAnchor = id=>'kinship-'+id;
+const kinshipRegister = '<section class="section" id="kinship-review" data-name-evidence><h2>سجل مراجعة النسب والمصاهرة</h2>'+
+  '<p>تخص درجة الثقة الصلة المسماة. تبيّن كل بطاقة ما يقوله الشاهد وما يلزم للتحقق مما بقي مفتوحًا.</p>'+
+  '<details><summary>معنى درجات الثقة</summary><dl>'+kinshipGrades.map(([,label,description])=>
+    '<dt><strong>'+safe(label)+'</strong></dt><dd>'+safe(description)+'</dd>').join('')+'</dl></details>'+
+  '<div class="toolbar" data-name-evidence-controls hidden>'+selection('kinship-family','الأسرة',kinshipTracks)+
+  selection('evidence-confidence','درجة الثقة',kinshipGrades)+
+  '<label>الاسم أو نوع الصلة<input type="search" data-evidence-search></label><span data-name-evidence-count role="status"></span></div>'+
+  '<div class="listings">'+kinshipReview.map(record=>
+    '<article class="listing" id="'+safe(kinshipAnchor(record.id))+'" data-name-evidence-kind="'+safe(record.track)+
+    '" data-evidence-confidence="'+safe(record.grade)+'"><h3>'+safe(record.title)+'</h3><p class="meta">'+
+    safe(record.type)+' · <strong>'+safe(kinshipGrade.get(record.grade))+'</strong></p>'+paragraph(record.reading)+
+    '<ul>'+record.evidence.map(([ref,role])=>'<li>'+safe(role)+' '+refLinks([ref])+'</li>').join('')+'</ul>'+
+    (record.missing?'<p><strong>ما يحتاج إلى شاهد</strong> '+safe(record.missing)+'</p>':'')+
+    '<p>'+record.profiles.map(id=>link(pFamily(id),by(families,id).title)).join(' · ')+'</p></article>'
+  ).join('')+'</div></section>';
+
+page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p>'+priorityFamilyGuide+'<p>'+link('#kinship-review','راجع صلات النسب والمصاهرة ودرجات الثقة')+' · '+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+' · '+link('library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>'+kinshipRegister);
 
 for(const f of families) {
   const relations=archiveFamilyRelations.filter(([first,second])=>first===f.id||second===f.id);
@@ -198,7 +217,19 @@ for(const f of families) {
     const related=by(families,first===f.id?second:first);
     return '<li>'+link('../'+pFamily(related.id),related.title)+paragraph(detail)+'<p>'+refLinks(refs,'../')+'</p></li>';
   }).join('')+'</ul></section>':'';
-  page(pFamily(f.id),f.title,'<div class="study"><p class="lead">'+safe(f.summary)+'</p><p class="meta">صيغ الاسم '+safe(f.aliases.join('، '))+'</p>'+recordingActions(f.title)+'<section><h2>ما تقوله الشواهد</h2>'+f.claims.map(([confidence,t,refs])=>'<div><strong>'+safe(confidence)+'</strong><p>'+safe(t)+' '+refLinks(refs,'../')+'</p></div>').join('')+'</section>'+relationSection+'<section><h2>الدراسات والأماكن</h2><ul>'+f.articles.map(id=>'<li>'+link('../'+pArticle(id),by(articles,id).title)+'</li>').join('')+f.places.map(id=>'<li>'+link('../atlas.html?place='+id+'#place-'+id,by(places,id).title)+'</li>').join('')+'</ul></section></div>',{description:f.summary});
+  const reviews=kinshipReview.filter(record=>record.profiles.includes(f.id) ||
+    kinshipTracks.some(([track,,hub])=>record.track===track && hub===f.id));
+  const relatedProfiles=[...new Set(reviews.flatMap(record=>record.profiles))].filter(id=>id!==f.id);
+  const kinshipSection=reviews.length?'<section id="kinship-evidence"><h2>صلات النسب والمصاهرة</h2><ul>'+
+    reviews.map(record=>'<li>'+link('../families.html#'+kinshipAnchor(record.id),record.title)+
+      ' · <strong>'+safe(kinshipGrade.get(record.grade))+'</strong></li>').join('')+'</ul>'+
+    (relatedProfiles.length?'<h3>ملفات للمتابعة</h3><ul>'+relatedProfiles.map(id=>
+      '<li>'+link('../'+pFamily(id),by(families,id).title)+'</li>').join('')+'</ul>':'')+'</section>':'';
+  const familyMaterials=f.articles.length||f.places.length?'<section><h2>الدراسات والأماكن</h2><ul>'+
+    f.articles.map(id=>'<li>'+link('../'+pArticle(id),by(articles,id).title)+'</li>').join('')+
+    f.places.map(id=>'<li>'+link('../atlas.html?place='+id+'#place-'+id,by(places,id).title)+'</li>').join('')+
+    '</ul></section>':'';
+  page(pFamily(f.id),f.title,'<div class="study"><p class="lead">'+safe(f.summary)+'</p><p class="meta">صيغ الاسم '+safe(f.aliases.join('، '))+'</p>'+recordingActions(f.title)+'<section><h2>ما تقوله الشواهد</h2>'+f.claims.map(([confidence,t,refs])=>'<div><strong>'+safe(confidence)+'</strong><p>'+safe(t)+' '+refLinks(refs,'../')+'</p></div>').join('')+'</section>'+relationSection+kinshipSection+familyMaterials+'</div>',{description:f.summary});
 }
 
 page('sources.html','دليل المصادر','<p class="lead">تُعرّف كل بطاقة بالشاهد الذي استُخدم، وتذكر نطاقه وطريقة الرجوع إليه. فهرس الوثيقة يعين موضعها ويظل منفصلًا عن قراءة نصها.</p><ol class="refs">'+Object.entries(sources).map(([id,[t,url,loc]])=>'<li id="'+id+'"><strong>'+link(url,t)+'</strong>'+paragraph(loc)+'</li>').join('')+'</ol>');
@@ -1720,6 +1751,13 @@ assert(settlementYears.years.length===31 && settlementYears.years.every((year,i)
   ),'Invalid settlement grid values');
 assert(new Set(settlementRegister.map(({place})=>place)).size===settlementRegister.length && settlementRegister.every(({place,number,study,ref})=>by(places,place)?.refs.includes(ref) && Number.isInteger(number) && number>0 && by(articles,study)?.places.includes(place) && refsOk([ref])),'Invalid entry in the settlement register');
 assert(populationComparisons.every(({study,unit,values})=>by(articles,study)?.batch===10 && unit && values.length>=2 && values.every(([year,n,ref])=>Number.isInteger(year) && Number.isInteger(n) && n>0 && refsOk([ref]))),'Invalid entry in the population index');
+assert(new Set(kinshipReview.map(record=>record.id)).size===kinshipReview.length &&
+  kinshipReview.every(record=>/^[a-z0-9-]+$/.test(record.id) && record.title && record.type && record.reading &&
+    kinshipTracks.some(([track])=>track===record.track) && kinshipGrade.has(record.grade) &&
+    (record.grade==='high' || record.missing) &&
+    record.profiles.length>0 && record.profiles.every(id=>by(families,id)) &&
+    record.evidence.every(([,role])=>role) && refsOk(record.evidence.map(([ref])=>ref))),
+  'Invalid reviewed kinship claim');
 assert(archiveFamilyRelations.every(([first,second,detail,refs])=>first!==second && by(families,first) && by(families,second) && detail && refsOk(refs)),'Invalid family relationship');
 for(const a of articles) {
  assert(a.summary && a.paragraphs.length>=3 && a.paragraphs.every(([t,rs])=>t && refsOk(rs)),a.id+' lacks evidence or a summary');

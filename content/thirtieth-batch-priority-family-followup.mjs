@@ -86,7 +86,8 @@ export const familyFollowupProfiles=[
     aliases:['رفيق سعيد','رفيق رضا سعيد','رفيق سعيد الإيتوني','رفيق سعيد الأيتوني','Rafiq Rida Said'],
     summary:'ملف لرفيق كما يسميه عرض سيرة رضا ومادة الصواف، مع خبر عمله في الصناعات الكيميائية.',
     places:[city],articles:['rafiq-rida-said-ituni-chemical-engineering-family-record'],claims:[
-      ['مسمّى في عرض سيرة وموسوعة أسرة','يذكر العرض رفيقًا ابن رضا ومارسيل، وتورد مادة الصواف اسم الأب صراحة.',['saidQabbaniFamilyReview','saidItuniFamilyDirectory']],
+      ['أبوّة في نعي الأسرة وموسوعة الصواف','يسمي النعي رفيقًا والد عمر، ويذكر رضا سعيد جدَّه. وتصرّح مادة الصواف بأن رفيقًا ابن رضا.',['saidFamilyAhramNotice2022','saidItuniFamilyDirectory']],
+      ['أمومة منقولة عن عرض سيرة','يسمّي عرض كتاب صباح قباني مارسيل أمًّا لرفيق.',['saidQabbaniFamilyReview']],
       ['مسار عمل منقول عن موسوعة الأسرة','تنسب إليه مادة الإيتوني دراسة الهندسة الكيميائية والعمل في الأصبغة.',['saidItuniAwqaf','saidItuniFamilyDirectory']]
     ]},
   {id:wafic,title:'وفيق بن رضا سعيد في سجلات التعليم والمؤسسات',
@@ -96,11 +97,4 @@ export const familyFollowupProfiles=[
       ['بنوة مصرّح بها في شهادة منشورة','يصف وفيق رضا سعيد بأنه والده ويعرض أثر تجربته في اختياره دعم التعليم.',['saidFoundationWaficFather']],
       ['دور موثّق في سجل مؤسسي','تربط جامعة أكسفورد دعم وفيق ببدء عمل كلية سعيد لإدارة الأعمال وتطور مبناها.',['waficSaidOxfordSchoolHistory']]
     ]}
-];
-
-export const familyFollowupRelations=[
-  [baytar,asem,'أبوّة يصرح بها عاصم في سيرته ويؤيدها سجل مجمع اللغة العربية.',['asemBaytarOwnAccount','asemBaytarAcademyLife']],
-  [said,rafiq,'يسمي الصواف رفيقًا ابن رضا، وتعين مراجعة كتاب صباح قباني مارسيل أمًّا له.',['saidItuniFamilyDirectory','saidQabbaniFamilyReview']],
-  [marcel,rafiq,'يعين عرض رياض طبارة مارسيل أمًّا لرفيق وعدنان.',['saidQabbaniFamilyReview']],
-  [said,wafic,'بنوة مصرّح بها في حديث وفيق عن أثر والده رضا سعيد.',['saidFoundationWaficFather']]
 ];
