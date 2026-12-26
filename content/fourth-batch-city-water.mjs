@@ -25,7 +25,7 @@ export const cityWaterPlaces = [
   {id:'sabil-khazna',title:'سبيل الخزنة',aliases:['سبيل الخزنة','Sabil Khazneh','Sabîl Khazne'],description:'سبيل قرب باب الجابية في سوق مدحت باشا، يحمل نقش تجديد مملوكي مؤرخ برجب ٨٠٧هـ.',refs:['khaznaRenewalInscription','damascusSabilCatalog']},
   {id:'sabil-nuriyya-bimaristan',title:'سبيل البيمارستان النوري',description:'منهل بجوار مدخل البيمارستان النوري، له وصف مستقل في دليل المنشآت المائية.',refs:['hospital','damascusSabilCatalog']},
   {id:'saba-tawali',title:'السبع طوالع',aliases:['سبع طوالع','al-Sabi Tawali','Saba Tawali'],description:'اسم موضع قرب العادلية تفسره بطاقة الطوالع باستمداد الحي ماءه من سبعة طوالع.',refs:['damascusTali','adiliyya']},
-  {id:'sahat-al-marjeh',title:'ساحة المرجة',aliases:['ساحة الشهداء','المرجة','Marjeh Square','Place du Saray'],description:'ساحة بين معالم وسط دمشق رسمت الخرائط قربها مجرى من بردى ومسار ترام. تشير العلامة إلى الساحة في المرجع الحديث.',refs:['marjehPlan1918','marjehTelegraphMonument','marjehCoordinate']},
+  {id:'sahat-al-marjeh',title:'ساحة المرجة',aliases:['ساحة الشهداء','المرجة','الميدان الكبير','Marjeh Square','Place du Saray'],description:'ساحة بين معالم وسط دمشق رسمت الخرائط قربها مجرى من بردى ومسار ترام. تشير العلامة إلى الساحة في المرجع الحديث.',refs:['marjehPlan1918','marjehTelegraphMonument','marjehCoordinate']},
   {id:'jisr-abyad-square',title:'ساحة الجسر الأبيض في الصالحية',aliases:['الجسر الأبيض','Jisr al Abyad'],description:'الساحة الدمشقية علامة حديثة عند موضع حمل اسم جسر على تورا في الرواية المحلية.',refs:['damascusHistoricBridges','turaTram','jisrAbyadCoordinate']}
 ];
 

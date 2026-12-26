@@ -136,7 +136,10 @@ import { mediaCultureSources, mediaCulturePlaces, mediaCultureFamilies, mediaCul
 
 import { cultureCompletionSources, cultureCompletionPlaces, cultureCompletionFamilies, cultureCompletionStudies, cultureCompletionEvents } from './twenty-eighth-batch-cultural-circulation.mjs';
 
+import { streetServiceSources, streetServicePlaces, streetServiceFamilies, streetServiceStudies, streetServiceEvents } from './twenty-ninth-batch-street-services.mjs';
+
 export const sources = {
+  ...streetServiceSources,
   ...cultureCompletionSources,
   ...mediaCultureSources,
   ...civicCompletionSources,
@@ -284,6 +287,7 @@ export const places = [
   ...worshipRestorationPlaces,
   ...politicalTransitionPlaces,
   ...mediaCulturePlaces,
+  ...streetServicePlaces,
   ...cultureCompletionPlaces,
   ...civicCompletionPlaces,
   ...priorityFamilyPlaces,
@@ -397,6 +401,7 @@ export const families = [
   ...worshipRestorationFamilies,
   ...politicalTransitionFamilies,
   ...mediaCultureFamilies,
+  ...streetServiceFamilies,
   ...cultureCompletionFamilies,
   ...civicCompletionFamilies,
   ...landmarkTransferFamilies,
@@ -659,6 +664,7 @@ export const articles = [
   ...worshipRestorationStudies,
   ...politicalTransitionStudies,
   ...mediaCultureStudies,
+  ...streetServiceStudies,
   ...cultureCompletionStudies,
   ...civicCompletionStudies,
   ...priorityFamilyStudies
@@ -675,6 +681,7 @@ export const events = [
   ...worshipRestorationEvents,
   ...politicalTransitionEvents,
   ...mediaCultureEvents,
+  ...streetServiceEvents,
   ...cultureCompletionEvents,
   ...civicCompletionEvents,
   ...priorityFamilyEvents,
