@@ -64,6 +64,7 @@ import { planningEdgeStudies, planningEdgeCoordinates, settlementYears } from '.
 import { edgeNeighborhoodStudies } from '../content/twenty-first-batch-neighborhoods.mjs';
 import { urbanEdgeKinds, urbanEdgeRows } from '../content/twenty-first-batch-evidence-register.mjs';
 import { edgeCompletingStudies, edgeCompletingEvidence } from '../content/twenty-first-batch-edge-completion.mjs';
+import { householdWaqfStudies, householdWaqfEvidence, householdWaqfKinds, householdWaqfStatuses } from '../content/twenty-second-batch-household-waqf.mjs';
 import { photoEvidenceKinds, photoEvidenceRows, photoEvidenceAtlasGroups } from '../content/twentieth-batch-evidence-register.mjs';
 import { foodAndPerformanceKinds, foodAndPerformanceRows } from '../content/eighteenth-batch-evidence-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
@@ -125,7 +126,7 @@ for (const a of articles) {
   page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'')+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
 }
 
-page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p><p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
+page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p><p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+' · '+link('library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
 
 for(const f of families) {
   page(pFamily(f.id),f.title,'<div class="study"><p class="lead">'+safe(f.summary)+'</p><p class="meta">صيغ الاسم '+safe(f.aliases.join('، '))+'</p>'+recordingActions(f.title)+'<section><h2>ما تقوله الشواهد</h2>'+f.claims.map(([confidence,t,refs])=>'<div><strong>'+safe(confidence)+'</strong><p>'+safe(t)+' '+refLinks(refs,'../')+'</p></div>').join('')+'</section><section><h2>الدراسات والأماكن</h2><ul>'+f.articles.map(id=>'<li>'+link('../'+pArticle(id),by(articles,id).title)+'</li>').join('')+f.places.map(id=>'<li>'+link('../atlas.html?place='+id+'#place-'+id,by(places,id).title)+'</li>').join('')+'</ul></section></div>',{description:f.summary});
@@ -157,10 +158,12 @@ const mapLayers = [
   ['tram-medicine','الترام والطبابة','النقل والخدمات والصحة'],
   ['food-performance','الصوت والمطبخ والمشهد','السكان والهجرات والذاكرة'],
   ['family-photography','الصور العائلية والاستوديوهات','السكان والهجرات والذاكرة'],
+  ['household-waqf','أوقاف النساء وعقود الحرف','العائلات والأعلام'],
   ['urban-growth','امتداد العمران بحسب لاندسات','الأحياء والعمران'],
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
+  'household-waqf':householdWaqfStudies.map(study=>study.id),
   'urban-growth':[...planningEdgeStudies,...edgeNeighborhoodStudies,...edgeCompletingStudies].map(study=>study.id),
   'family-photography':[...familyPhotographyStudies,...migrationAlbumStudies,...photoAndOralStudies,...photoClosingStudies].map(study=>study.id),
   'tram-medicine':[...tramEvidenceStudies,...medicalSchoolStudies,...tramTraceStudies,...hospitalHistoryStudies,...hospitalServiceStudies].map(study=>study.id),
@@ -376,6 +379,17 @@ const courtPlaceGuide = '<details class="section" id="court-register-places"><su
   [...courtNamePlaces,...register56Places].map(({id,title})=>'<li>'+link('atlas.html?place='+id+'&layer=courts#place-'+id,title)+'</li>').join('')+
   '</ul><p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة')+' · '+link('library.html#register-250-56','ابحث عن رقم القضية في سجل العدلية')+
   '</p><p>'+refLinks(['damascusCourtCatalogRecord','damascusCourtCatalogBuildings','register56Marmara'])+'</p></details>';
+const householdWaqfAtlasLink = id=>'atlas.html?layer=household-waqf&place='+id+'#place-'+id;
+const householdWaqfAtlasGroups = [
+  ['المزة والقنوات والأسواق',['nafisa-azm-mezzeh-waqf-orchards','mezzeh','ummayad-mosque','hafiza-murahli-qanawat-household','hafiza-murahli-damascus-waqf-shops','suq-suf','qanawat']],
+  ['العقيبة والقيمرية وساروجة',['uqayba-oil-khan-weaving-neighbors','al-uqayba-damascus','qaymariyya','sarouja-house-khadija-himsi-1828','souk-sarouja-damascus']],
+  ['باب توما والغوطة ومحكمة الباب',['kharij-bab-tuma-ibn-al-qamar-orchard','bab-tuma','ghouta','bab-court-nuriyya-damascus']]
+];
+const householdWaqfAtlas = '<details class="section" id="household-waqf-places"><summary>مواضع أوقاف النساء وعقود الحرف</summary>'+
+  '<p>اتبع مواضع الأعيان في المزة والأسواق، ثم مواضع الصرف أو الإدارة التي تذكرها الحجج. بطاقات الدليل تبيّن دقة التعيين المتاحة لكل موضع.</p>'+
+  householdWaqfAtlasGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
+    '<li>'+link(householdWaqfAtlasLink(id),by(places,id).title)+'</li>'
+  ).join('')+'</ul></section>').join('')+'<p>'+link('library.html#household-waqf-register','ابحث في سجل الأوقاف والعقود')+'</p></details>';
 const buildingAtlasGroups = [
   ['القصور والدور',['azm-palace-damascus','ablaq-palace-sharaf-qibli','nazim-pasha-muhajirin-villa','damascus-palace-hotel-jawzat']],
   ['الخانات',['khan-asad-pasha','khan-sulayman-pasha-midhat','khan-muqaddam-bab-faradis','khan-jaqmaq','khan-dikkeh','khan-sidraniyya','safarjalani-khan-site','khan-al-tutun','khan-al-rizz',...buildingUsePlaces.map(({id})=>id)]],
@@ -460,7 +474,7 @@ const settlementGuide = '<details class="section" id="urban-settlement-growth"><
     (id?link(settlementAtlasLink(id),by(places,id).title):'دمشق وجزء من الغوطة')+'</th>'+
     [0,9,19,30].map(index=>'<td>'+settlementAreaFormat.format(area.km2[index])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
   '<p>نوافذ الأحياء مستطيلات متساوية بالأبعاد الزاوية حول العلامات المرجعية. تتداخل نافذتا برزة والقابون، لذلك تظل المساحات مستقلة ويخص كل رقم نافذة الرصد ذاتها. التصنيف تراكمي وقد استُرجعت سنواته استنادًا إلى بصمة ٢٠١٥. يتطلب توثيق الهدم أو التعافي اللاحق أو تعيين المقاسم شواهد مناسبة لتلك الوقائع.</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -863,7 +877,24 @@ const urbanEdgeShelf = '<section class="section" id="urban-edge-register" data-n
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(urbanEdgeColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=urban-growth#urban-settlement-growth','خريطة لاندسات وجدول مساحات الرصد')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+familyPhotoGallery+urbanEdgeShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const householdWaqfColumns = ['الدراسة','نوع القيد','درجة الإثبات','رقم القيد أو تاريخه','صفة الأطراف','ما يثبته الشاهد','المصادر'];
+const householdWaqfKindLabels = new Map(householdWaqfKinds);
+const householdWaqfStatusLabels = new Map(householdWaqfStatuses);
+const householdWaqfShelf = '<section class="section" id="household-waqf-register" data-name-evidence><h2>سجل النساء وأصحاب الحرف في الوقف والعقود</h2>'+
+  '<p>ابحث بالاسم أو رقم القضية، واختر نوع القيد أو درجة إثباته. تعرض الصفوف صفة الواقفة والناظرة والوارثة وصاحب الحرفة كما وردت في القراءة المنشورة.</p>'+
+  '<div class="toolbar" data-name-evidence-controls hidden>'+selection('household-waqf-kind','نوع القيد',householdWaqfKinds)+
+  selection('evidence-confidence','درجة الإثبات',householdWaqfStatuses)+
+  '<label>اسم أو رقم أو تاريخ <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
+  '<div class="table-scroll" role="region" aria-label="سجل النساء وأصحاب الحرف"><table role="table"><thead role="rowgroup"><tr role="row">'+
+  householdWaqfColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
+  householdWaqfEvidence.map(([kind,status,article,locator,role,detail,place,refs])=>
+    '<tr role="row" data-name-evidence-kind="'+kind+'" data-evidence-confidence="'+status+'"><th scope="row" role="rowheader">'+link(pArticle(article),by(articles,article).title)+'</th>'+
+    [safe(householdWaqfKindLabels.get(kind)),safe(householdWaqfStatusLabels.get(status)),'<bdi>'+safe(locator)+'</bdi>',safe(role),
+      safe(detail)+' '+link(householdWaqfAtlasLink(place),'الموضع في الأطلس'),refLinks(refs)].map((value,index)=>
+        '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(householdWaqfColumns[index+1])+'</span>'+value+'</td>'
+    ).join('')+'</tr>'
+  ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=household-waqf#household-waqf-places','مواضع الأوقاف والعقود')+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+familyPhotoGallery+urbanEdgeShelf+householdWaqfShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -902,7 +933,8 @@ function batchRow(batch){
     18:[['library.html#food-performance-register','دليل المقاهي والعروض والمطابخ والمؤونة'],['atlas.html?layer=food-performance#food-performance-places','مواضع الدفعة في الأطلس']],
     19:[['library.html#tram-medicine-register','سجل الترام والطبابة'],['atlas.html?layer=tram-medicine#tram-medicine-places','مواضع الترام والطبابة']],
     20:[['library.html#family-photo-evidence','سجل الذاكرة والصور العائلية'],['atlas.html?layer=family-photography#family-photo-places','مواضع الصور وإقامة الأسر'],['library.html#family-photo-gallery','مختارات من الصور والوثائق']],
-    21:[['atlas.html?layer=urban-growth#urban-settlement-growth','أطلس امتداد العمران ١٩٨٥–٢٠١٥'],['library.html#urban-edge-register','سجل مخططات الأحياء والأطراف وشواهدها']]
+    21:[['atlas.html?layer=urban-growth#urban-settlement-growth','أطلس امتداد العمران ١٩٨٥–٢٠١٥'],['library.html#urban-edge-register','سجل مخططات الأحياء والأطراف وشواهدها']],
+    22:[['library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود'],['atlas.html?layer=household-waqf#household-waqf-places','مواضع الأوقاف والعقود']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -1001,6 +1033,10 @@ assert(new Set(register56Cases.map(([number])=>number)).size===register56Cases.l
     Number.isInteger(number) && number>=839 && number<=1208 && kind && localities &&
     register56Studies.some(study=>study.id===id) && refsOk(refs)), 'Invalid case in the register 56 index');
 assert(hillsideViewPlates.length===3 && hillsideViewPlates.every(photo=>refsOk([photo.ref])) && hillsideViewControls.length===7 && hillsideViewControls.every(([,x,y,u,v])=>[x,u].every(c=>Number.isInteger(c)&&c>=0&&c<hillsideRegistration.width) && [y,v].every(c=>Number.isInteger(c)&&c>=0&&c<hillsideRegistration.height)),'Invalid records in the hillside photo comparison');
+assert(householdWaqfEvidence.length===layerMembership['household-waqf'].length && new Set(householdWaqfEvidence.map(([, ,id])=>id)).size===householdWaqfEvidence.length && householdWaqfEvidence.every(([kind,status,id,locator,role,detail,place,refs])=>{
+  const study=by(articles,id);
+  return householdWaqfKindLabels.has(kind) && householdWaqfStatusLabels.has(status) && study?.batch===22 && locator && role && detail && study.places.includes(place) && refsOk(refs) && refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
+}),'Invalid household waqf evidence');
 assert(allUrbanEdgeRows.length===layerMembership['urban-growth'].length && new Set(allUrbanEdgeRows.map(([,id])=>id)).size===allUrbanEdgeRows.length && allUrbanEdgeRows.every(([kind,id,locator,detail,place,refs])=>{
   const study=by(articles,id);
   return urbanEdgeKindLabels.has(kind) && study?.batch===21 && locator && detail && study.places.includes(place) && refsOk(refs) && refs.every(ref=>study.paragraphs.some(([,sources])=>sources.includes(ref)));

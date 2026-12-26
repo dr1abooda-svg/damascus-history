@@ -152,6 +152,8 @@
     if(tramMedicalInfo && (params.get('layer')==='tram-medicine'||location.hash==='#tram-medicine-places'))tramMedicalInfo.open=true;
     const photoEvidenceInfo=document.getElementById('family-photo-places');
     if(photoEvidenceInfo && (params.get('layer')==='family-photography'||location.hash==='#family-photo-places'))photoEvidenceInfo.open=true;
+    const householdWaqfInfo=document.getElementById('household-waqf-places');
+    if(householdWaqfInfo && (params.get('layer')==='household-waqf'||location.hash==='#household-waqf-places'))householdWaqfInfo.open=true;
     const settlementInfo=document.getElementById('urban-settlement-growth');
     if(settlementInfo && (params.get('layer')==='urban-growth'||location.hash==='#urban-settlement-growth'))settlementInfo.open=true;
     const buildingInfo=document.getElementById('building-history-places');
@@ -274,6 +276,7 @@
     const controls=evidence.querySelector('[data-name-evidence-controls]');
     const select=controls.querySelector('select');
     const stage=controls.querySelector('[name="building-stage"]');
+    const confidence=controls.querySelector('[name="evidence-confidence"]');
     const evidenceSearch=controls.querySelector('[data-evidence-search]');
     const status=controls.querySelector('[data-name-evidence-count]');
     const rows=evidence.querySelectorAll('[data-name-evidence-kind]');
@@ -284,6 +287,7 @@
       for(const row of rows){
         row.hidden=Boolean((select.value && row.dataset.nameEvidenceKind!==select.value) ||
           (stage?.value && row.dataset.buildingStage!==stage.value) ||
+          (confidence?.value && row.dataset.evidenceConfidence!==confidence.value) ||
           (query && !normalize(row.textContent).includes(query)));
         if(!row.hidden)visible++;
       }
@@ -291,6 +295,7 @@
     }
     select.addEventListener('change',applyNameEvidence);
     stage?.addEventListener('change',applyNameEvidence);
+    confidence?.addEventListener('change',applyNameEvidence);
     evidenceSearch?.addEventListener('input',applyNameEvidence);
     controls.hidden=false;
     applyNameEvidence();

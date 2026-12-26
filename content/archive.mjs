@@ -109,7 +109,10 @@ import { edgeNeighborhoodSources, edgeNeighborhoodPlaces, edgeNeighborhoodStudie
 
 import { edgeCompletingSources, edgeCompletingPlaces, edgeCompletingFamilies, edgeCompletingStudies, edgeCompletingEvents } from './twenty-first-batch-edge-completion.mjs';
 
+import { householdWaqfSources, householdWaqfPlaces, householdWaqfFamilies, householdWaqfStudies, householdWaqfEvents } from './twenty-second-batch-household-waqf.mjs';
+
 export const sources = {
+  ...householdWaqfSources,
   ...planningEdgeSources,
   ...edgeNeighborhoodSources,
   ...edgeCompletingSources,
@@ -232,6 +235,7 @@ export const eras = [
 ];
 
 export const places = [
+  ...householdWaqfPlaces,
   ...coffeePlaces,
   ...performancePlaces,
   ...foodPlaces,
@@ -333,6 +337,7 @@ export const places = [
 ];
 
 export const families = [
+  ...householdWaqfFamilies,
   ...edgeCompletingFamilies,
   ...performanceFamilies,
   ...foodFamilies,
@@ -391,7 +396,8 @@ export const families = [
   ...olderHouseFamilies,
   ...courtyardHouseFamilies,
   ...hejazStationFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture','ismail-al-azm-waqf-agricultural-leases-market-rent','azm-palace-two-kitchens-stores-and-guests','azm-museum-coffeehouse-hakawati-shadow-wonder-box','azm-museum-salamlik-copper-tableware-display','azm-museum-visitor-announcement-january-2025','azm-family-portraits-1919-and-1925-caption-comparison'],claims:[
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat','nafisa-azm-mezzeh-waqf-orchards'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture','ismail-al-azm-waqf-agricultural-leases-market-rent','azm-palace-two-kitchens-stores-and-guests','azm-museum-coffeehouse-hakawati-shadow-wonder-box','azm-museum-salamlik-copper-tableware-display','azm-museum-visitor-announcement-january-2025','azm-family-portraits-1919-and-1925-caption-comparison','nafisa-azm-founder-line-and-first-supervision','nafisa-azm-four-irrigated-mezzeh-parcels','nafisa-azm-umayyad-reciters-and-fallback-charity'],claims:[
+    ['مصرّح به في الحجة المنقولة','تسمي حجة ١١٩٠هـ نفيسة بنت سليمان العظم وتربطها ببساتين المزة، وتذكر تعيين ابنها خليل للنظر بعد وفاتها.',['deguilhemNafisa1776','deguilhemWaqfSuccessions']],
     ['منسوب في فهرس الصور','تعين بطاقتا ١٩١٩ و١٩٢٥ أسماء عدد من أفراد العائلة ضمن صورتين جماعيتين. يستند كل تعيين إلى ترتيب صفه في التعليق المنشور.', ['azmFamilyPhoto1919','azmFamilyPhoto1925']],
     ['موثّق في وصف معماري','يضع مشروع عنقاء بيع جناح الحرملك في ١٩٢٢، وشراء الحكومة السورية باقي القصر في ١٩٥١. ويفرد ملف الترميم بدء أعمال السلاملك في الستينيات.',['azmAnqaResearch','azmMitConservation']],
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
@@ -576,10 +582,12 @@ export const articles = [
   ...photoClosingStudies,
   ...planningEdgeStudies,
   ...edgeNeighborhoodStudies,
-  ...edgeCompletingStudies
+  ...edgeCompletingStudies,
+  ...householdWaqfStudies
 ];
 
 export const events = [
+  ...householdWaqfEvents,
   ...familyPhotographyEvents,
   ...migrationAlbumEvents,
   ...photoAndOralEvents,
