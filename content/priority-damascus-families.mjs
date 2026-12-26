@@ -5,12 +5,34 @@ const adnan = 'adnan-rida-said-ituni-ophthalmology';
 const hamawi = 'fatima-al-hamawi-midan-household';
 const maqsousa = 'maqsousa-midan-household';
 const shibl = 'al-shibl-ayesha-dhul-ghina-damascus';
+const badi = 'rabia-and-muhammad-badi-dhul-ghina-midan';
+const baytar = 'muhammad-bahja-al-baytar-midan';
+const labani = 'salim-and-muhammad-al-labani-midan';
+const marcel = 'marcel-and-rida-said-ituni';
+const dalati = 'bahira-and-said-al-dalati-damascus';
+const bayhum = 'nazik-al-abid-and-muhammad-jamil-bayhum';
+const quwatli = 'quwatli-household';
+const abid = 'abid';
+const ayman = 'ayman-ahmad-and-muhammad-ali-dhul-ghina';
 const midan = 'al-midan';
 const jazmatiyya = 'jazmatiyya-food-market-midan';
 const medical = 'damascus-arab-medical-institute-ghuraba-1919';
 const city = 'damascus';
 
 export const priorityFamilySources={
+  abdallahDhulGhinaFamilyBiography:['أيمن ذو الغنى، ترجمة عبد الله بن محمد بديع ذو الغنى','https://www.alukah.net/spotlight/11348/162259/العالم-الصالح-والشيخ-الناصح-عبد-الله-بن-محمد-بديع-ذو-الغنى-pdf/','أقسام النسب والوالدين والتعليم. تسمي الترجمة ربيعة ووالدها ومحمدًا أخاها لأبيها، وتصرح بصلتي البيطار واللبني.'],
+  ahmadDhulGhinaScienceBiography:['أيمن ذو الغنى، سيرة المدرّس أحمد ذو الغنى، رابطة العلماء السوريين','https://islamsyria.com/biographies/مربي-الأجيال-الأستاذ-الفيزيائي-أحمد-ذو-الغنى','شهادة الابن عن دراسة أبيه في كلية العلوم، والمدارس التي درّس فيها، والكتب التي ألّفها مع مدرسين آخرين.'],
+  baytarDamascusAcademyCentenary:['مجمع اللغة العربية بدمشق، أعلام المجمع في مئة عام','https://arabacademy-sy.org/uploads/academy_publication/books/a3lamalmajma3.pdf#page=108','ص ١٠٧–١٠٩، ترجمة محمد بهجة البيطار وخطابته في الميدان وعضويته في المجمع ومطبوعاته.'],
+  baytarArabicEncyclopediaFamily:['الموسوعة العربية، محمد بهجة البيطار','https://arab-ency.com.sy/details/14090','ترجمة موسوعية تسمي محمد بهجة ووالده وتذكر تعليمه وأعماله في دمشق وخارجها.'],
+  labaniMidanReciterFamilyBiography:['أيمن ذو الغنى، ترجمة محمد سليم اللبني، رابطة العلماء السوريين','https://islamsyria.com/biographies/مقرئ-حي-الميدان-بدمشق-فضيلة-الشيخ-المعمر-محمد-سليم-اللبني','ترجمة للمقرئ تشرح تعليمه في الميدان وإجازته في القراءة وحرفته وتصحيح تاريخ وفاته.'],
+  adnanSaidEyeBookUniversityCatalogue:['فهرس مطبوعات جامعة دمشق، الوجيز في أمراض العين','https://mc.dlib.nyu.edu/files/books/columbia_aco003100/columbia_aco003100_hi.pdf#page=19','ص ١١ المطبوعة، المدخل ١١٦. يثبت نسبة الجزء الثاني إلى عدنان رضا سعيد، ومساعدة جوزيف قنوح، وصدوره سنة ١٩٦١.'],
+  bahiraDalatiBiography:['التاريخ السوري المعاصر، بهيرة الدالاتي','https://syrmh.com/2017/08/15/بهيرة-الدالاتي/','ترجمة بهيرة مع إحالة خبر الزواج إلى صحيفة اليرموك، عدد ٢ كانون الأول ١٩٢٧.'],
+  saidDalatiMidanBiography:['التاريخ السوري المعاصر، سعيد الدالاتي','https://syrmh.com/2022/08/10/سعيد-الدالاتي/','يذكر ولادته في الميدان ويسمي بهيرة ابنته نقلًا عن موسوعة الصواف، ج ٢، ص ٨.'],
+  quwatliDalatiBeirutPhoto1966:['التاريخ السوري المعاصر، شكري القوتلي وأفراد عائلته','https://syrmh.com/2017/08/15/شكري-القوتلي-وأفراد-عائلته/','تعليق صورة منشورة يضع بهيرة وعددًا من أبنائها مع القوتلي في بيروت سنة ١٩٦٦.'],
+  bahiraDalatiJuneHospitals1945:['التاريخ السوري المعاصر، جولة بهيرة الدالاتي على المشافي بعد أيار ١٩٤٥','https://syrmh.com/2023/06/04/جولة-عقيلة-الرئيس-القوتلي-على-المشافي/','خبر تاريخي مع إحالة صحفية عن زيارة ٤ حزيران للمستشفى الوطني والمستشفى الإنكليزي ونشاط الهلال الأحمر النسائي.'],
+  nazikAbidArabicaBiography:['الموسوعة العربية للباحثين، نازك العابد','https://arabica.dohainstitute.org/Pages/nazik-alabid.aspx','ترجمة في موسوعة المركز العربي للأبحاث ودراسة السياسات تحيل إلى الصحافة المعاصرة ونشاط الجمعيات النسائية.'],
+  nazikBayhumDamascusBeirut:['تلفزيون سوريا، نازك العابد ونشاطها في دمشق وبيروت','https://www.syria.tv/نازك-العابد-نموذج-مشرق-لنساء-سوريا','يسمي زوجها محمد جميل بيهم ويؤرخ الزواج في ١٩٢٩ والانتقال إلى بيروت في ١٩٣٠.'],
+  nazikBayhumAssociationStudy:['آلاء عماد يوسف ومسعود إدريس، دراسة الحركة النسوية العربية','https://spu.sharjah.ac.ae/index.php/HSS/article/download/1479/1316/27429#page=12','ص ٥٨٢ وما يليها. تذكر زواج نازك من بيهم وتعاونهما في جمعية تأمين العمل للاجئين الفلسطينيين في بيروت.'],
   dhulGhinaAliFamilyBio:['أيمن ذو الغنى، سيرة محمد علي بن حسن ذو الغنى، رابطة العلماء السوريين','https://islamsyria.com/biographies/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%84%D9%8A-%D8%B0%D9%88-%D8%A7%D9%84%D8%BA%D9%86%D9%89','شهادة حفيد عن بيت الميدان وتجارة الجد وأمه وزواجه وأبنائه، مصحوبة بصورة أسرية ونموذج خط.'],
   dhulGhinaMidan1942Photo:['ويكيميديا كومنز، بطاقة صورة أسرة ذو الغنى في الميدان','https://commons.wikimedia.org/wiki/File%3A%D8%A3%D8%B3%D8%B1%D8%A9_%D8%B0%D9%88_%D8%A7%D9%84%D8%BA%D9%86%D9%89_%D8%A8%D8%AF%D9%85%D8%B4%D9%82_%D8%B3%D9%86%D8%A9_1942%D9%85.jpg','صورة من مجموعة العائلة، يؤرخها الناشر في ٢٥ كانون الثاني ١٩٤٢. تُقرأ مع شرح صاحب المجموعة في ترجمة الجد.'],
   dhulGhinaTextileFamilyBio:['أيمن ذو الغنى، سيرة محمد بن عبد الرحمن ذو الغنى، رابطة أدباء الشام','https://www.odabasham.net/%D8%AA%D8%B1%D8%A7%D8%AC%D9%85/26087-%D8%A7%D9%84%D8%AD%D8%A7%D8%AC-%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%91%D9%8E%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%B0%D9%88-%D8%A7%D9%84','يصف تجارة والده في حوران، وزواجه من آل مقصوصة، والعمل في التريكو في دمشق والعراق. وتظهر ضمن المادة صورة من مسودة الشجرة.'],
@@ -36,12 +58,19 @@ export const priorityFamilyPlaces=[
 ];
 
 export const priorityFamilyGroups=[
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,hamawi,maqsousa,shibl]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,mamish,adnan]],
-  ['ملفات من الأسر المعروفة في دمشق',['al-azm','quwatli-household','abid','jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,hamawi,maqsousa,shibl,badi,baytar,labani,ayman]],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,mamish,adnan,marcel]],
+  ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
 export const priorityFamilyRelations=[
+  [zul,badi,'قرابة داخل الأسرة بحسب ترجمة عائلية تسمي ربيعة بنت سليمان زوجة محمد بديع وأم عبد الله.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']],
+  [zul,baytar,'قرابة من جهة الأم بحسب ترجمة عبد الله ذو الغنى؛ فيها أن محمد بهجة البيطار خال أبيه محمد بديع.',['abdallahDhulGhinaFamilyBiography']],
+  [zul,labani,'مصاهرة بحسب ترجمة عائلية؛ محمد بن سليم اللبني زوج خالة عبد الله بن محمد بديع ذو الغنى.',['abdallahDhulGhinaFamilyBiography']],
+  [said,marcel,'يذكر عرض كتاب صباح قباني زواج رضا من مارسيل، ويعينها أمًّا لرفيق وعدنان.',['saidQabbaniFamilyReview','saidMarriageBobesReading']],
+  [marcel,adnan,'الأمومة مذكورة في عرض سيرة رضا. وتصرح قائمة خريجي الطب باسم والد عدنان.',['saidQabbaniFamilyReview','saidAdnanMedicalGraduates1939']],
+  [quwatli,dalati,'زواج شكري القوتلي من بهيرة بنت سعيد الدالاتي في مصر، بحسب ترجمتها التي تحيل إلى خبر صحفي من سنة ١٩٢٧.',['bahiraDalatiBiography','saidDalatiMidanBiography','quwatliDalatiBeirutPhoto1966']],
+  [abid,bayhum,'زواج نازك العابد من محمد جميل بيهم سنة ١٩٢٩ بحسب الترجمة والدراسة المنشورتين.',['nazikBayhumDamascusBeirut','nazikBayhumAssociationStudy']],
   [said,mamish,'زواج رضا سعيد الإيتوني من خيرية ماميش بحسب العروض المنشورة لسيرته.',['saidQabbaniWatanNotice','saidMarriageBobesReading']],
   [said,adnan,'تصرح قائمة الخريجين بأن عدنان ابن رضا سعيد الأيتوني.',['saidAdnanMedicalGraduates1939','saidItuniAwqaf']],
   [zul,hamawi,'زواج محمد علي بن حسن ذو الغنى من فاطمة الحموي بحسب رواية حفيدهما.',['dhulGhinaAliFamilyBio']],
@@ -53,6 +82,51 @@ const family='العائلات والأعلام';
 const article=(id,title,era,summary,places,families,paragraphs)=>({id,title,era,axis:family,summary,places,families,paragraphs,batch:30});
 
 export const priorityFamilyStudies=[
+  article('rabia-sulayman-and-muhammad-badi-dhul-ghina-midan','ربيعة بنت سليمان ومحمد بديع ذو الغنى في شواهد الميدان','modern','يربط ترجمتَي عبد الله ومحمد بن سليمان لتعيين فرع ربيعة والتمييز بين صلتي الأخوّة والزواج.',[midan],[zul,badi],[
+    ['تعيّن ترجمة عبد الله ذو الغنى أباه محمد بديع بن عبد الهادي، وأمّه ربيعة بنت سليمان بن حسين. وتضع ولادة الوالدين في الميدان، سنة ١٩١٩ للأب و١٩٢١ للأم بحسب ضبط الكاتب.',['abdallahDhulGhinaFamilyBiography']],
+    ['تصرح الترجمة بأن ربيعة ومحمدًا بن سليمان أخوان لأب. وتُسمّي ترجمة محمد زوجته أمينة بنت محمد علي بن حسن. يتيح الاسمان الكاملان تمييز بيت ربيعة ومحمد بديع من بيت أمينة ومحمد بن سليمان.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']],
+    ['كتب الروايتين أيمن ذو الغنى. يرفع تعيين الأسماء قيمة الإحالة للبحث الأسري. وتبقى تواريخ العقود وتسلسل الأجيال الأقدم بحاجة إلى سجلات مستقلة.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']]
+  ]),
+  article('muhammad-badi-dhul-ghina-bahja-al-baytar-maternal-link','محمد بديع ذو الغنى وخاله محمد بهجة البيطار','modern','يعزل صلة الخؤولة كما سمتها الرواية ويقابل هوية الخال بسجل المجمع العلمي.',[midan,city],[zul,badi,baytar],[
+    ['في قسم النسب من ترجمة عبد الله ذو الغنى، يسمّي أيمن ذو الغنى محمد بهجة البيطار خالًا لمحمد بديع، والد عبد الله. وتحدد العبارة أن الصلة تمر بأم محمد بديع. يظل اسمها في هذه الصلة بحاجة إلى شاهد يعيّنه.',['abdallahDhulGhinaFamilyBiography']],
+    ['يعيّن سجل مجمع اللغة العربية والموسوعة العربية محمد بهجة باسمه ومساره العلمي. يخبر سجل المجمع أنه تولى الخطابة في جامع القاعة ثم الدقاق، وعمل في مدرسة الميدان الابتدائية منذ ١٩٢١.',['baytarDamascusAcademyCentenary','baytarArabicEncyclopediaFamily']],
+    ['تثبت ترجمة المجمع هوية البيطار وعمله في الميدان، وتسند الترجمة العائلية صلة الخؤولة. وُضعت الإحالتان بجانب الخبرين كي يصل الباحث إلى الشاهد الذي يقول كلًّا منهما.',['baytarDamascusAcademyCentenary','abdallahDhulGhinaFamilyBiography']]
+  ]),
+  article('abdallah-dhul-ghina-muhammad-al-labani-affinity','صلة عبد الله ذو الغنى ببيت اللبني في الميدان','modern','يفحص خبر زواج خالة عبد الله من محمد بن سليم اللبني ويحدد موضعه في الترجمة.',[midan],[zul,badi,labani],[
+    ['يسمي أيمن ذو الغنى محمدًا ابن مقرئ الميدان سليم اللبني، ويعرّفه في ترجمة عبد الله بن محمد بديع بأنه زوج خالته. تبقى تسمية الخالة وتاريخ العقد قيد البحث؛ القدر المروي صراحة هو نوع القرابة واسم الزوج.',['abdallahDhulGhinaFamilyBiography']],
+    ['تستعمل ترجمة أخرى بقلم الكاتب نفسه اسم «محمد سليم اللبني» للمقرئ، وتذكر إجازته عن محمد سليم الحلواني وعمله في إقراء أهل الميدان وإصلاح الساعات. لذلك تعيّن البطاقة المقرئ باسمه الكامل، وتسمّي ابنه بصيغة «محمد بن سليم» حين تعرض المصاهرة.',['labaniMidanReciterFamilyBiography','abdallahDhulGhinaFamilyBiography']],
+    ['تفيد بيانات التعليم والإجازة في تعريف بيت اللبني. وتعود المصاهرة إلى العبارة المحددة في ترجمة عبد الله، وهي شاهد عائلي واحد على صلتها بآل ذو الغنى.',['labaniMidanReciterFamilyBiography','abdallahDhulGhinaFamilyBiography']]
+  ]),
+  article('ahmad-dhul-ghina-science-classroom-and-textbooks','أحمد بن محمد علي ذو الغنى من كلية العلوم إلى كتب الفيزياء','modern','يتتبع دراسة أحمد وعمله المدرسي وتأليف الكتب وما تسنده شهادة ابنه.',[midan,city],[zul,ayman],[
+    ['يؤرخ أيمن ذو الغنى دخول والده أحمد كلية العلوم في الجامعة السورية سنة ١٩٤٦ وتخرجه فيها سنة ١٩٥٠، ويذكر دراسته الفيزياء والكيمياء والرياضيات. فُهرس الخبر بصفته شهادة الابن المنشورة.',['ahmadDhulGhinaScienceBiography','aymanDhulGhinaLiteraryInterview']],
+    ['تسمّي الترجمة ثانوية الميدان المعروفة باسم عبد الرحمن الكواكبي وثانوية جودة الهاشمي ضمن المدارس التي درّس فيها، وتذكر تدريس الكيمياء في كلية الصيدلة. وتروي ترجمة عبد الله بن محمد بديع أنه تلقى الفيزياء والكيمياء على أحمد في ثانوية جودة الهاشمي.',['ahmadDhulGhinaScienceBiography','abdallahDhulGhinaFamilyBiography']],
+    ['يورد الكاتب مؤلفات مدرسية لأحمد، منها كتب ألّفها بالاشتراك مع مدرسين آخرين. يُفصل بين تدريس المادة ووضع الكتاب، ويظل ضبط بيانات كل طبعة مهمة فهرسة لصفحة عنوانها.',['ahmadDhulGhinaScienceBiography']]
+  ]),
+  article('marcel-rida-said-children-rafiq-adnan','مارسيل أمّ رفيق وعدنان في سيرة رضا سعيد الإيتوني','modern','يعين الطفلين الواردين في مراجعة السيرة ويقابل اسم عدنان في سجل الطب.',[city,medical],[said,adnan,marcel],[
+    ['يذكر رياض طبارة في عرضه لكتاب صباح قباني أن رضا سعيد تزوج مارسيل وأنجبا رفيقًا وعدنان. تسمي المراجعة الأم والابنين في موضع واحد، ويُعتمد الخبر هنا بوصفه نقلًا عن السيرة المنشورة.',['saidQabbaniFamilyReview']],
+    ['يظهر عدنان في قائمة خريجي الطب باسم عدنان بن رضا سعيد الأيتوني. وتدرج مادة الإيتوني في موسوعة الصواف رفيقًا وعدنان بين أبناء رضا. يعضد ذلك تعيين الأب والابنين، وتبقى تسمية الأم مستندة إلى عرض الكتاب.',['saidQabbaniFamilyReview','saidAdnanMedicalGraduates1939','saidItuniFamilyDirectory']],
+    ['يتداول العرض الآخر لسيرة رضا خبر وفاة مارسيل في حلب سنة ١٩١٨ بإحالة إلى أحمد بوبس. ويُسجّل تاريخ الوفاة بهذه الإحالة، فيما يبقى اسمها الكامل وموضع قيد الزواج أو الوفاة قيد التحقق.',['saidMarriageBobesReading','saidQabbaniFamilyReview']]
+  ]),
+  article('adnan-rida-said-ophthalmology-book-1961','عدنان رضا سعيد وجوزيف قنوح في فهرس أمراض العين سنة ١٩٦١','modern','يصل قيد التخرج بقيد كتاب جامعي ويحدد دور كل اسم في بطاقة النشر.',[medical,city],[said,adnan],[
+    ['يثبت المدخل ١١٦ من فهرس مطبوعات جامعة دمشق صدور الجزء الثاني من «الوجيز في أمراض العين» سنة ١٩٦١، ويسمي عدنان رضا سعيد مؤلفًا وجوزيف قنوح بصفة المساعدة.',['adnanSaidEyeBookUniversityCatalogue']],
+    ['يسمي سجل الخريجين للعام ١٩٣٨–١٩٣٩ المؤلف بصيغة أطول هي «عدنان بن رضا سعيد الأيتوني». وتذكر مادة الأسرة تدريسه لطب العيون. يجمع الأرشيف بين القيدين تحت الاسم الكامل ويبيّن نوع كل شاهد.',['saidAdnanMedicalGraduates1939','saidItuniFamilyDirectory','adnanSaidEyeBookUniversityCatalogue']],
+    ['يخص رقم المدخل والسنة هذا الجزء المذكور في الفهرس. ويفيد تعيين جوزيف قنوح في تتبع التعاون على التأليف الطبي داخل الجامعة.',['adnanSaidEyeBookUniversityCatalogue']]
+  ]),
+  article('bahira-dalati-shukri-quwatli-marriage-1927','بهيرة بنت سعيد الدالاتي وشكري القوتلي في خبر زواج ١٩٢٧','modern','يقرأ شاهد المصاهرة ويقارنه بتعيين الأب وتعليق صورة الأسرة.',[midan,'bayt-quwatli',city],[quwatli,dalati],[
+    ['تؤرخ ترجمة بهيرة الدالاتي زواجها من شكري القوتلي في أواخر تشرين الثاني ١٩٢٧ بمصر، وتحيل إلى عدد صحيفة اليرموك الصادر في ٢ كانون الأول. يختلف تاريخ الواقعة عن تاريخ الخبر الذي رجعت إليه الترجمة.',['bahiraDalatiBiography']],
+    ['تعرّف ترجمة سعيد الدالاتي، بإحالة إلى موسوعة الصواف، بهيرة بأنها ابنته. ويذكر تعليق صورة بيروت سنة ١٩٦٦ بهيرة والقوتلي وعددًا من أبنائهما في لقطة واحدة.',['saidDalatiMidanBiography','quwatliDalatiBeirutPhoto1966','bahiraDalatiBiography']],
+    ['تشرح الترجمة أسماء الأبناء، وتصف بطاقة الصورة الأسماء الموجودة داخل إطار اللقطة. تُستعمل الوثيقتان لتعيين أفراد البيت بحسب سياق كل منهما.',['bahiraDalatiBiography','quwatliDalatiBeirutPhoto1966']]
+  ]),
+  article('bahira-dalati-hospital-visits-june-1945','بهيرة الدالاتي وزيارة جرحى دمشق في حزيران ١٩٤٥','modern','يتتبع حضور بهيرة العام في سجل المشافي والهلال الأحمر النسائي عقب قصف أيار.',[city],[dalati,quwatli],[
+    ['يضع الخبر التاريخي زيارة بهيرة الدالاتي للمستشفى الوطني والمستشفى الإنكليزي في مساء ٤ حزيران ١٩٤٥. ويربطها بتفقد جرحى قصف دمشق في أواخر أيار.',['bahiraDalatiJuneHospitals1945']],
+    ['تذكر المادة مشاركة بهيرة في اجتماع للهلال الأحمر النسائي يوم الزيارة، وتورد قرار الشروع في جمع التبرعات. يميّز الفهرس بين زيارة المستشفيين وبين اجتماع الجمعية.',['bahiraDalatiJuneHospitals1945']],
+    ['تفيد الترجمة الأسرية في تعيين بهيرة بنت سعيد الدالاتي بصفتها صاحبة الزيارة. ويؤرخ الخبر نشاطها العام بمصدره الصحفي كما نقله الناشر.',['bahiraDalatiBiography','bahiraDalatiJuneHospitals1945']]
+  ]),
+  article('nazik-abid-jamil-bayhum-damascus-beirut','نازك العابد ومحمد جميل بيهم بين دمشق وبيروت','modern','يوثق المصاهرة ويتتبع العمل المدني في المدينتين من التراجم والدراسة التاريخية.',[city],[abid,bayhum],[
+    ['تؤرخ مصادر سيرة نازك العابد زواجها من محمد جميل بيهم بعام ١٩٢٩. وتضع الترجمة الصحفية انتقالها للإقامة في بيروت في السنة التالية. لكل تاريخ خبر محدد في مسارها.',['nazikBayhumDamascusBeirut','nazikBayhumAssociationStudy']],
+    ['تعرض ترجمة نازك في موسوعة المركز العربي نشاطها قبل الانتقال، ومنه البحث عن مقر للمنتدى النسائي في دمشق بالتعاون مع فاطمة مردم بيك، مع إحالة إلى مجلة العروس. وتذكر الدراسة التاريخية تعاون نازك وبيهم في العمل الأهلي في بيروت.',['nazikAbidArabicaBiography','nazikBayhumAssociationStudy']],
+    ['تربط بطاقة نازك بآل العابد من جهة أسرتها، وتربطها بملف بيهم عبر المصاهرة. وتوثّق الصلة بمردم بيك في هذه الواقعة بصفتها تعاونًا في جمعية نسائية.',['nazikAbidArabicaBiography','nazikBayhumDamascusBeirut']]
+  ]),
 
 
   article('dhul-ghina-midan-grain-trade-and-jazmatiyya','تجارة آل ذو الغنى من حوران إلى الجزماتية في الميدان','modern','يفصل خبر تجارة محمد علي عن مسار تاجر آخر من الأسرة ويعيّن مواضع العمل.',[midan,jazmatiyya],[zul],[
@@ -83,7 +157,7 @@ export const priorityFamilyStudies=[
   article('khayriya-mamish-rida-said-marriage-1925','خيرية ماميش ورضا سعيد الإيتوني في قراءات سيرتهما','modern','يقابل صيغ اسم خيرية وتاريخ المصاهرة كما ورد في عرض سيرة رضا سعيد.',[city,'latakia-mamish-ituni-family-origin'],[said,mamish],[
     ['تسمّي جريدة الوطن، في عرضها لكتاب صباح قباني، خيرية خانم ماميش من اللاذقية، وتؤرخ زواجها من رضا سعيد في ١٩٢٥. ويورد عرض في الأسبوع الأدبي اسمها بصيغة «خيرية خليل مايشت».',['saidQabbaniWatanNotice','saidQabbaniFamilyReview']],
     ['يذكر عرض سناك سوري صيغتي الزواج من مارسيل ثم خيرية ماميش، وينسب إلى أحمد بوبس خبر وفاة مارسيل في حلب سنة ١٩١٨. يحتفظ الفهرس بخبر كل زواج بإحالته المنشورة.',['saidMarriageBobesReading','saidQabbaniWatanNotice']],
-    ['تعتمد البطاقة «ماميش» بصفتها الصيغة التي وردت في عدة عروض، وتحفظ «مايشت» كما ظهرت في مراجعة صحفية للكتاب نفسه. تبقى قراءة سجل العقد وتعيين فروع بيت ماميش وأسماء الأبناء من كل زواج مسائل تحتاج إلى شاهد إضافي.',['saidQabbaniFamilyReview','saidQabbaniWatanNotice','saidMarriageBobesReading']]
+    ['تعتمد البطاقة «ماميش» بصفتها الصيغة التي وردت في عدة عروض، وتحفظ «مايشت» كما ظهرت في مراجعة صحفية للكتاب نفسه. تبقى قراءة سجل العقد وتعيين فروع بيت ماميش ونسب أي أبناء إلى هذا الزواج مسائل تحتاج إلى شاهد يصرّح بها.',['saidQabbaniFamilyReview','saidQabbaniWatanNotice','saidMarriageBobesReading']]
   ]),
   article('adnan-rida-said-ituni-medical-graduates-1939','عدنان بن رضا سعيد الأيتوني في قائمة خريجي الطب ١٩٣٨–١٩٣٩','modern','ينقل السطر الذي يصرح باسم الأب ويقارنه بذكر الابن في مادة الأسرة.',[medical,city],[said,adnan],[
     ['تسمي قائمة خريجي المعهد الطبي في الجامعة السورية لعام ١٩٣٨–١٩٣٩ عدنان بن رضا سعيد الأيتوني في سطرها الثامن. وتضع ولادته في دمشق عام ١٩١٣.',['saidAdnanMedicalGraduates1939']],
@@ -103,6 +177,50 @@ export const priorityFamilyStudies=[
 ];
 
 export const priorityFamilyProfiles=[
+  {id:badi,title:'بيت ربيعة ومحمد بديع ذو الغنى في الميدان',
+    aliases:['ربيعة بنت سليمان','ربيعة ذو الغنى','أم نصوح','محمد بديع ذو الغنى','أبو نصوح','عبد الله ذو الغنى'],
+    summary:'ملف لأفراد بيت سمّتهم ترجمة عائلية، مع إحالات إلى فرع سليمان وصلتي البيطار واللبني.',
+    places:[midan],articles:priorityFamilyStudies.filter(study=>study.families.includes(badi)).map(study=>study.id),claims:[
+      ['رواية عائلية مسمّاة','تسمّي الترجمة ربيعة بنت سليمان أمًّا لعبد الله، ومحمد بديع بن عبد الهادي أبًا له.',['abdallahDhulGhinaFamilyBiography']],
+      ['قرابة داخل الأسرة','تذكر الترجمة أن ربيعة ومحمد بن سليمان أخوان لأب. وتذكر ترجمة محمد صلته بأمينة بنت محمد علي.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']]
+    ]},
+  {id:baytar,title:'محمد بهجة البيطار وصلته ببيت محمد بديع ذو الغنى',
+    aliases:['محمد بهجة البيطار','محمد بهجت البيطار','آل البيطار','البيطار','Bahja al-Baytar'],
+    summary:'مدخل للبيطار في سجل المجمع والميدان، ولصلة الخؤولة التي تعيّنها ترجمة أسرة ذو الغنى.',
+    places:[midan,city],articles:['muhammad-badi-dhul-ghina-bahja-al-baytar-maternal-link'],claims:[
+      ['هوية ونشاط مسندان في سجل مؤسسي','يثبت سجل المجمع اسم البيطار وخطابته وتدريسه في حي الميدان وعضويته في المجمع.',['baytarDamascusAcademyCentenary','baytarArabicEncyclopediaFamily']],
+      ['قرابة منقولة عن شاهد عائلي','يذكر أيمن ذو الغنى أن البيطار خال محمد بديع، والد عبد الله. اسم أم محمد بديع في هذه الصلة قيد التحقق.',['abdallahDhulGhinaFamilyBiography']]
+    ]},
+  {id:labani,title:'بيت اللبني في الميدان ومصاهرته لآل ذو الغنى',
+    aliases:['آل اللبني','اللبني','محمد سليم اللبني','سليم اللبني','محمد بن سليم اللبني','Al-Labani'],
+    summary:'ملف للمقرئ محمد سليم اللبني وابنه محمد، الذي تسمّيه الرواية زوج خالة عبد الله ذو الغنى.',
+    places:[midan],articles:['abdallah-dhul-ghina-muhammad-al-labani-affinity'],claims:[
+      ['مصاهرة مذكورة في رواية عائلية','يصف صاحب ترجمة عبد الله ذو الغنى محمد بن سليم اللبني بأنه زوج خالة عبد الله.',['abdallahDhulGhinaFamilyBiography']],
+      ['هوية صاحب الإجازة في ترجمة مهنية','تسمي ترجمة المقرئ محمد سليم اللبني وتشرح إجازته وتعليمه في الميدان.',['labaniMidanReciterFamilyBiography']]
+    ]},
+  {id:marcel,title:'مارسيل في بيت رضا سعيد الإيتوني',
+    aliases:['مارسيل','مارسيل زوجة رضا سعيد','مارسيل أم عدنان ورفيق','Marcel'],
+    summary:'بطاقة لمارسيل كما سمّاها عرض سيرة رضا سعيد، ولصلة الأمومة برفيق وعدنان.',
+    places:[city,medical],articles:['marcel-rida-said-children-rafiq-adnan'],claims:[
+      ['صلة أمومة مذكورة في عرض سيرة','يسمي رياض طبارة مارسيل زوجة رضا سعيد وأم رفيق وعدنان، في عرضه كتاب صباح قباني.',['saidQabbaniFamilyReview']],
+      ['بنوة الأب مذكورة في قيد تعليم','تسمي قائمة خريجي المعهد الطبي عدنان بن رضا سعيد الأيتوني.',['saidAdnanMedicalGraduates1939']],
+      ['خبر وفاة منقول','يسند العرض الصحفي خبر وفاتها في حلب عام ١٩١٨ إلى سيرة أحمد بوبس، ويظل الاسم الكامل وقيد الوفاة قيد البحث.',['saidMarriageBobesReading']]
+    ]},
+  {id:dalati,title:'بهيرة وسعيد الدالاتي وصلتهما بآل القوتلي',
+    aliases:['آل الدالاتي','بيت الدالاتي','الدالاتي','بهيرة الدالاتي','سعيد الدالاتي','Dalati'],
+    summary:'مدخل لبهيرة بنت سعيد الدالاتي، وزواجها من شكري القوتلي، وعملها العلني في دمشق.',
+    places:[midan,'bayt-quwatli',city],articles:priorityFamilyStudies.filter(study=>study.families.includes(dalati)).map(study=>study.id),claims:[
+      ['مصاهرة مسندة إلى خبر مؤرخ','تحيل الترجمة في خبر زواج بهيرة وشكري القوتلي إلى عدد صحيفة اليرموك المؤرخ في ٢ كانون الأول ١٩٢٧.',['bahiraDalatiBiography']],
+      ['اسم الأب في موسوعة الأسرة','تصرح ترجمة سعيد الدالاتي بأن بهيرة ابنته. ويمثل اسم سعيد هنا الاسم الشخصي للأب.',['saidDalatiMidanBiography']],
+      ['نشاط عام في سجل الصحافة','تفرد المادة التاريخية خبرًا لزيارة بهيرة المشافي والمشاركة في اجتماع الهلال الأحمر النسائي في حزيران ١٩٤٥.',['bahiraDalatiJuneHospitals1945']]
+    ]},
+  {id:bayhum,title:'بيت محمد جميل بيهم ومصاهرته لآل العابد',
+    aliases:['محمد جميل بيهم','آل بيهم','بيت بيهم','نازك العابد','Nazik al-Abid','Muhammad Jamil Bayhum'],
+    summary:'مدخل لمصاهرة بيهم والعابد وما ورد عن عمل نازك وزوجها المدني في بيروت.',
+    places:[city],articles:['nazik-abid-jamil-bayhum-damascus-beirut'],claims:[
+      ['زواج مسمّى في مصدرين','تذكر الترجمة والدراسة زواج نازك العابد ومحمد جميل بيهم في ١٩٢٩.',['nazikBayhumDamascusBeirut','nazikBayhumAssociationStudy']],
+      ['صلة مدنية موثقة بالمراجع','تتبع موسوعة المركز العربي نشاط نازك في دمشق بالإحالة إلى صحافة عصرها؛ وتعرض الدراسة تعاون الزوجين في بيروت.',['nazikAbidArabicaBiography','nazikBayhumAssociationStudy']]
+    ]},
   {id:mamish,title:'خيرية ماميش وصلتها بآل سعيد الإيتوني',
     aliases:['خيرية ماميش','خيرية خانم ماميش','خيرية خليل مايشت','آل ماميش','Khayriya Mamish'],
     summary:'مدخل لزوجة رضا سعيد في عروض سيرته، مع صيغتي اللقب ومصدر تاريخ المصاهرة.',
@@ -112,9 +230,11 @@ export const priorityFamilyProfiles=[
     ]},
   {id:adnan,title:'عدنان بن رضا سعيد الأيتوني في سجل خريجي الطب',
     aliases:['عدنان سعيد','عدنان رضا سعيد','عدنان سعيد الأيتوني','عدنان سعيد الإيتوني','Adnan Rida Said'],
-    summary:'بطاقة تسند اسم الأب ومكان الولادة إلى قائمة خريجي الطب وتنسب خبر التدريس إلى مادة الأسرة.',
-    places:[medical,city],articles:['adnan-rida-said-ituni-medical-graduates-1939'],claims:[
+    summary:'بطاقة تصل قائمة خريجي الطب بسيرة رضا سعيد وفهرس مطبوعات جامعة دمشق. وتعين نوع الشاهد لاسم كل من الوالدين ولمهنة عدنان.',
+    places:[medical,city],articles:priorityFamilyStudies.filter(study=>study.families.includes(adnan)).map(study=>study.id),claims:[
       ['اسم الأب في قائمة الخريجين','يسمي السطر الثامن عدنان بن رضا سعيد الأيتوني، من مواليد دمشق عام ١٩١٣.',['saidAdnanMedicalGraduates1939']],
+      ['الأم في عرض سيرة رضا','يسمي عرض كتاب صباح قباني مارسيل أمًّا لرفيق وعدنان.',['saidQabbaniFamilyReview']],
+      ['كتاب مثبت في فهرس الجامعة','ينسب الفهرس الجزء الثاني من الوجيز في أمراض العين إلى عدنان رضا سعيد، بمساعدة جوزيف قنوح، سنة ١٩٦١.',['adnanSaidEyeBookUniversityCatalogue']],
       ['اختصاص وتدريس منقولان عن الصواف','تذكر مادة بيت الإيتوني أن عدنان تخصص في الأمراض العينية ودرّس في كلية الطب.',['saidItuniAwqaf']]
     ]},
   {id:zul,title:'آل ذو الغنى في الميدان الدمشقي',aliases:['ذو الغنى','ذوالغنى','ذي الغنى','ذو الغنا','آل ذو الغنى','Zoulghina','Dhū al-Ghanī','محمد علي ذو الغنى','محمد بن سليمان ذو الغنى','أمينة ذو الغنى','عائشة ذو الغنى','قشاط'],
@@ -146,6 +266,11 @@ export const priorityFamilyProfiles=[
 ];
 
 export const priorityFamilyEvents=[
+  {year:'أواخر تشرين الثاني ١٩٢٧',label:'زواج بهيرة الدالاتي وشكري القوتلي بحسب خبر اليرموك المحال إليه',range:[1927,1927],refs:['bahiraDalatiBiography'],article:'bahira-dalati-shukri-quwatli-marriage-1927'},
+  {year:'١٩٢٩م',label:'زواج نازك العابد ومحمد جميل بيهم بحسب ترجمتها والدراسة التاريخية',range:[1929,1929],refs:['nazikBayhumDamascusBeirut','nazikBayhumAssociationStudy'],article:'nazik-abid-jamil-bayhum-damascus-beirut'},
+  {year:'٤ حزيران ١٩٤٥',label:'زيارة بهيرة الدالاتي جرحى قصف دمشق في مستشفيَين',range:[1945,1945],refs:['bahiraDalatiJuneHospitals1945'],article:'bahira-dalati-hospital-visits-june-1945'},
+  {year:'١٩٤٦–١٩٥٠م',label:'دراسة أحمد ذو الغنى في كلية العلوم بحسب ترجمة ابنه',range:[1946,1950],refs:['ahmadDhulGhinaScienceBiography'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
+  {year:'١٩٦١م',label:'صدور الجزء الثاني من الوجيز في أمراض العين لعدنان رضا سعيد في فهرس الجامعة',range:[1961,1961],refs:['adnanSaidEyeBookUniversityCatalogue'],article:'adnan-rida-said-ophthalmology-book-1961'},
   {year:'١٩٢٥م',label:'زواج رضا سعيد وخيرية ماميش بحسب عرض كتاب صباح قباني',range:[1925,1925],refs:['saidQabbaniWatanNotice','saidMarriageBobesReading'],article:'khayriya-mamish-rida-said-marriage-1925'},
   {year:'١٩٣٨–١٩٣٩م',label:'إدراج عدنان بن رضا سعيد الأيتوني في قائمة خريجي الطب',range:[1938,1939],refs:['saidAdnanMedicalGraduates1939'],article:'adnan-rida-said-ituni-medical-graduates-1939'},
   {year:'٢٥ كانون الثاني ١٩٤٢',label:'صورة آل ذو الغنى في الميدان بحسب بطاقة المجموعة العائلية',range:[1942,1942],refs:['dhulGhinaMidan1942Photo','dhulGhinaAliFamilyBio'],article:'fatima-hamawi-dhul-ghina-1942-family-photo'},
