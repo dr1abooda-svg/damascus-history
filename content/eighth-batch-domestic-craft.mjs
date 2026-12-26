@@ -13,7 +13,7 @@ export const domesticCraftSources = {
 };
 
 export const domesticCraftPlaces = [
-  {id:'azm-palace-damascus',title:'قصر العظم',aliases:['قصر أسعد باشا العظم','Azm Palace','Qasr al-Azm'],description:'دارة تاريخية قرب البزورية. توثق بطاقة الصون استعمالها متحفًا، وتحفظ صورة التراث السوري شاهدًا على عمل حرفي في زخرفتها.',refs:['azm','restoration','baydounAjamiPhoto','azmPalaceCoordinate']},
+  {id:'azm-palace-damascus',title:'قصر العظم',aliases:['قصر أسعد باشا العظم','Azm Palace','Qasr al-Azm'],description:'دارة تاريخية قرب البزورية. توثق بطاقة الصون استعمالها متحفًا، وتحفظ صورة التراث السوري شاهدًا على عمل حرفي في زخرفتها.',refs:['azm','restoration','baydounAjamiPhoto','azmPalaceCoordinate','azmCourtMuseum','azmMatsonDining']},
   {id:'bayt-nabulusi-ajami',title:'بيت النابلسي كما يرد في بطاقة العجمي',aliases:['بيت النابلسي','Bayt Nabulusi'],description:'موضع مسمّى في بطاقة صورة لزخرفة داخلية بدمشق. يبقى تحديد الدار على الخريطة والتحقق من انتسابها التاريخي مفتوحين.',refs:['nabulusiHouseAjami']},
   {id:'al-uqayba-damascus',title:'العقيبة في رواية التعلّم الحرفي',aliases:['العقيبة','حي العقيبة','Al-Uqayba'],description:'يرد اسم الحي في مقابلة محمد حاج قاب في سياق سيرته وتعلّمه تراث العجمي في دمشق.',refs:['hajQabAjamiInterview']}
 ];
@@ -21,7 +21,8 @@ export const domesticCraftPlaces = [
 export const domesticHouseCoordinates = {
   'azm-palace-damascus':[36.307,33.51019],
   'bayt-nizam':[36.30804,33.50777],
-  'bayt-aqqad':[36.305278,33.508333]
+  'bayt-aqqad':[36.305278,33.508333],
+  'bayt-sibai':[36.306944,33.508056]
 };
 
 export const domesticCraftFamilies = [

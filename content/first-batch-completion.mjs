@@ -20,13 +20,14 @@ export const completionPlaces = [
   {id:'saruja',title:'سوق ساروجا',description:'حي خارج السور شهد تحولات عمرانية توثقها مجموعة صور سنة ١٩٨٦.',refs:['sarujaSurvey','ifpoMobility']},
   {id:'qanawat',title:'القنوات',description:'ترد في عينة جرد التركات ضمن نطاق سكني تسميه الدراسة القنوات والتعديل.',refs:['ifpoMobility']},
   {id:'bab-salam',title:'باب السلام',description:'باب على الجبهة الشمالية يظهر في سجل تصوير مستقل ضمن مجموعة ماتسون.',refs:['salamPhoto','salamCoordinate','unesco']},
-  {id:'bayt-farhi',title:'بيت فرحي',description:'دار تاريخية في القطاع الجنوبي الشرقي من المدينة القديمة. نُشرت نتائج دراسة معمارية وأثرية لمراحلها.',refs:['farhiSurvey','farhiBook']},
+  {id:'bayt-farhi',title:'بيت فرحي',description:'دار تاريخية في القطاع الجنوبي الشرقي من المدينة القديمة. نُشرت نتائج دراسة معمارية وأثرية لمراحلها.',refs:['farhiSurvey','farhiBook','farhiCourtyardSurvey','farhiHouseBlessing']},
   {id:'salimiyya',title:'المدرسة السليمية',description:'مدرسة عثمانية جنوب شرقي مجمع التكية السليمانية، يظهر موضعها في سجلها المعماري.',refs:['salimiyya','takiyya']},
   {id:'bayt-hanania',title:'دار حنانيا',description:'اسم موضع في بطاقة شريحة من مجموعة ماتسون. يُعرض في الدليل النصي وفق الشاهد المصوّر.',refs:['ananiasPhoto']}
 ];
 
 export const completionFamilies = [
-  {id:'farhi',title:'آل فرحي',aliases:['فرحي','Farhi','بيت المعلّم فرحي'],summary:'يُوثّق البحث المعماري صلة آل فرحي بالدار المعروفة باسمهم داخل المدينة القديمة.',places:['bayt-farhi','old-city'],articles:['farhi-family-damascus'],claims:[
+  {id:'farhi',title:'آل فرحي',aliases:['فرحي','Farhi','بيت المعلّم فرحي'],summary:'يُوثّق البحث المعماري صلة آل فرحي بالدار المعروفة باسمهم داخل المدينة القديمة.',places:['bayt-farhi','old-city','haret-al-yahud-damascus'],articles:['farhi-family-damascus','farhi-house-hebrew-blessing-over-reception','leighton-damascus-1873-farhi-painting-record'],claims:[
+    ['موثّق بقراءة معمارية','تقرأ ماكولي لويس بركة عبرية منقوشة على مدخل قاعة الاستقبال في دار المعلّم فرحي، وتحفظ موضعها في الصحن البرّاني.', ['farhiHouseBlessing','farhiCourtyardSurvey']],
     ['موثّق في الدراسة','ينسب بحث ماكولي لويس وبيرنز ملكية الدار إلى آل فرحي من أواخر القرن الثامن عشر حتى بيعها في ٢٠٠٤. يختص هذا النطاق بملكية المبنى بحسب الدراسة.', ['farhiSurvey']],
     ['موثّق في فهرس الدراسة','يفيد العرض الجامعي بأن قراءة نقوش البيوت العبرية تضع آل فرحي بين الأسر السفاردية في سياق دمشق العثمانية.', ['farhiBook']],
     ['قيد التحقيق','تحتاج تواريخ الانتقال الدقيقة وتفاصيل صلات الفروع وملكية كل عقار إلى شواهد تخصها.', ['farhiSurvey','farhiBook']]

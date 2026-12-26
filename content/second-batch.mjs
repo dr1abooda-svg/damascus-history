@@ -20,9 +20,9 @@ export const secondSources = {
 export const secondPlaces = [
   {id:'bayt-shamiyya',title:'بيت الشامية',description:'دار تاريخية قرب باب توما، موثقة في سجل معماري ولقطة من أرشيف التراث السوري.',refs:['shamiyya','shamPhoto']},
   {id:'bayt-quwatli',title:'بيت القوتلي',description:'دار تاريخية في المدينة القديمة دخلت مع بيتَي السباعي ونظام ضمن ملف تأهيل مبانٍ قائمة.',refs:['sibaiWorks','nizamWorks']},
-  {id:'bayt-sibai',title:'بيت السباعي',description:'دار ذات فناء في دمشق القديمة، وفي ملف ترميمها تاريخ لإعادة البناء والملكية العامة.',refs:['sibaiWorks']},
+  {id:'bayt-sibai',title:'بيت السباعي',description:'دار ذات فناء في دمشق القديمة، وفي ملف ترميمها تاريخ لإعادة البناء والملكية العامة.',refs:['sibaiWorks','sibaiThreeCourtyards','sibaiHouseCoordinate']},
   {id:'bayt-nizam',title:'بيت نظام',description:'دار في المدينة القديمة، تتاح بطاقة موضعها ووصف مشروع تأهيلها.',refs:['nizamSite','nizamWorks','nizamHouseCoordinate']},
-  {id:'bayt-aqqad',title:'بيت العقاد',description:'دار تاريخية أعاد المعهد الدنماركي استخدامها، وورد فيها شاهد أثري مرجعه دراسة ترميم المبنى.',refs:['aqqad','aqqadInstitute','aqqadHouseCoordinate']},
+  {id:'bayt-aqqad',title:'بيت العقاد',description:'دار تاريخية أعاد المعهد الدنماركي استخدامها، وورد فيها شاهد أثري مرجعه دراسة ترميم المبنى.',refs:['aqqad','aqqadInstitute','aqqadHouseCoordinate','aqqadDavidDanish','aqqadDavidEnglish']},
   {id:'suq-midhat',title:'سوق مدحت باشا',description:'قسم من محور الشارع المستقيم ترد تسميته في وصف خان سليمان باشا. تعيّن العلامة نقطة في الممر الحديث.',refs:['khanSulayman','oldplan','midhatMarketCoordinate']},
   {id:'bab-faradis',title:'باب الفراديس',description:'تستعمل بطاقة المجاهدية اسم الباب عند تحديد موضع المدرسة في سوق الحرير. تشير العلامة إلى موضع البوابة الحديثة.',refs:['mujahid','faradisCoordinate']},
   {id:'madira',title:'مديرا',description:'موضع من الغوطة ورد في قيد بيع حصص وصفه باحث في سجلات محكمة دمشق.',refs:['rayyis']}
