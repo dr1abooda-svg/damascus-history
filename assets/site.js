@@ -134,6 +134,8 @@
     if(riverInfo && (params.get('layer')==='water'||location.hash==='#barada-network'))riverInfo.open=true;
     const marketInfo=document.getElementById('market-walkways');
     if(marketInfo && (params.get('layer')==='trade'||location.hash==='#market-walkways'))marketInfo.open=true;
+    const railInfo=document.getElementById('railway-stations');
+    if(railInfo && (params.get('layer')==='transport'||location.hash==='#railway-stations'))railInfo.open=true;
     const homeInfo=document.getElementById('damascene-homes');
     if(homeInfo && (params.get('layer')==='homes'||location.hash==='#damascene-homes'))homeInfo.open=true;
     const schoolInfo=document.getElementById('salihiyya-schools');

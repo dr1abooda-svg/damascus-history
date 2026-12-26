@@ -40,7 +40,14 @@ import { olderHouseSources, olderHousePlaces, olderHouseFamilies, olderHouseStud
 import { courtyardHouseSources, courtyardHouseFamilies, courtyardHouseStudies, courtyardHouseEvents } from './eighth-batch-courtyard-houses.mjs';
 import { houseRecordsSources, houseRecordsPlaces, houseRecordsStudies, houseRecordsEvents } from './eighth-batch-house-records.mjs';
 
+import { hejazStationSources, hejazStationPlaces, hejazStationStudies, hejazStationFamilies, hejazStationEvents } from './ninth-batch-hejaz-stations.mjs';
+import { westernRailSources, westernRailPlaces, westernRailStudies, westernRailEvents } from './ninth-batch-western-rail.mjs';
+import { transportServiceSources, transportServicePlaces, transportServiceStudies, transportServiceEvents } from './ninth-batch-transport-services.mjs';
+
 export const sources = {
+  ...hejazStationSources,
+  ...westernRailSources,
+  ...transportServiceSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -138,6 +145,9 @@ export const places = [
   ...domesticCraftPlaces,
   ...olderHousePlaces,
   ...houseRecordsPlaces,
+  ...hejazStationPlaces,
+  ...westernRailPlaces,
+  ...transportServicePlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -171,6 +181,7 @@ export const families = [
   ...domesticCraftFamilies,
   ...olderHouseFamilies,
   ...courtyardHouseFamilies,
+  ...hejazStationFamilies,
   {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316'],claims:[
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
@@ -295,7 +306,10 @@ export const articles = [
   ...domesticCraftStudies,
   ...olderHouseStudies,
   ...courtyardHouseStudies,
-  ...houseRecordsStudies
+  ...houseRecordsStudies,
+  ...hejazStationStudies,
+  ...westernRailStudies,
+  ...transportServiceStudies
 ];
 
 export const events = [
@@ -336,5 +350,8 @@ export const events = [
   ...domesticCraftEvents,
   ...olderHouseEvents,
   ...courtyardHouseEvents,
-  ...houseRecordsEvents
+  ...houseRecordsEvents,
+  ...hejazStationEvents,
+  ...westernRailEvents,
+  ...transportServiceEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);

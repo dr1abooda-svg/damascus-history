@@ -24,10 +24,12 @@
     water:pins.filter(pin=>pin.dataset.detailLayer==='water').map(pinPoint),
     trade:marketPoints,
     learning:pins.filter(pin=>pin.dataset.detailLayer==='learning').map(pinPoint),
-    homes:pins.filter(pin=>pin.dataset.detailLayer==='homes').map(pinPoint)
+    homes:pins.filter(pin=>pin.dataset.detailLayer==='homes').map(pinPoint),
+    transport:pins.filter(pin=>pin.dataset.detailLayer==='transport').map(pinPoint)
   };
   const maxZoom = 24;
   const detailZoom = 8;
+  const detailZoomFor = group=>group==='transport'?2:detailZoom;
   const memory = 'damascus-map-camera-v1';
   const coordScale = Math.cos(33.55 * Math.PI / 180);
   const root = document.body.dataset.root;
@@ -79,14 +81,14 @@
     const [west,south,east,north]=bounds;
     return Math.min(width/((east-west)*coordScale),height/(north-south));
   }
-  function zoomToPoints(points) {
+  function zoomToPoints(points,minimumZoom=detailZoom) {
     const {width,height}=viewport.getBoundingClientRect();
     const lons=points.map(([lon])=>lon);
     const lats=points.map(([,lat])=>lat);
     const west=Math.min(...lons),east=Math.max(...lons);
     const south=Math.min(...lats),north=Math.max(...lats);
     const scale=Math.min((width-76)/((east-west)*coordScale),(height-64)/(north-south));
-    return {lon:(east+west)/2,lat:(north+south)/2,zoom:clamp(scale/baseScale(width,height),detailZoom,maxZoom)};
+    return {lon:(east+west)/2,lat:(north+south)/2,zoom:clamp(scale/baseScale(width,height),minimumZoom,maxZoom)};
   }
   function zoomToPins(group) {
     return zoomToPoints(group.map(pinPoint));
@@ -95,10 +97,12 @@
     const {width,height}=viewport.getBoundingClientRect();
     const scale=baseScale(width,height)*camera.zoom;
     const lon=Number(pin.dataset.lon),lat=Number(pin.dataset.lat);
-    if(camera.zoom>=detailZoom&&
+    const group=pin.dataset.detailLayer;
+    const minimumZoom=detailZoomFor(group);
+    if(camera.zoom>=minimumZoom&&
       Math.abs(lon-camera.lon)*coordScale*scale<=width/2-15&&
       Math.abs(lat-camera.lat)*scale<=height/2-15)return;
-    const detail=zoomToPoints(clusterPoints[pin.dataset.detailLayer]);
+    const detail=zoomToPoints(clusterPoints[group],minimumZoom);
     camera={lon,lat,zoom:Math.max(camera.zoom,detail.zoom)};
   }
   function draw() {
@@ -157,7 +161,7 @@
       const selected=pin.dataset.place===place.value;
       const gate=pin.hasAttribute('data-gate');
       const group=pin.dataset.detailLayer;
-      const showPin=group?detailed&&(group===layer.value||selected):
+      const showPin=group?camera.zoom>=detailZoomFor(group)&&(group===layer.value||selected):
         gate?detailed&&(showGeneral||selected):!detailed||showGeneral||selected;
       const outside=ox<15||ox>width-15||oy<15||oy>height-15||!showPin;
       pin.style.left=ox+'px';
@@ -225,7 +229,8 @@
     else if(action==='down')zoom(1/1.4);
     else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
     else if(ready&&button?.dataset.focusLayer){
-      camera=zoomToPoints(clusterPoints[button.dataset.focusLayer]);
+      const group=button.dataset.focusLayer;
+      camera=zoomToPoints(clusterPoints[group],detailZoomFor(group));
       saveAndDraw();
     }
     else if(action==='reset'&&ready){camera=middle();saveAndDraw();}
