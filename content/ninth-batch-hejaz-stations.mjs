@@ -30,8 +30,9 @@ export const hejazStationCoordinates = {
 };
 
 export const hejazStationFamilies = [
-  {id:'al-malla-railway-household',title:'أسرة ملّا في شهادة عمال سكك القدم',aliases:['آل ملّا','الملا','مازن ملا','مازن ملّا','Mazen Malla'],summary:'تحفظ البطاقة رواية عامل قطار عن ثلاثة أجيال من أسرته اتصلت بمحطة القدم وورشها.',places:['qadam-railway-station','damascus'],articles:['malla-railway-apprenticeship-qadam'],claims:[
+  {id:'al-malla-railway-household',title:'أسرة ملّا في شهادة عمال سكك القدم',aliases:['آل ملّا','الملا','مازن ملا','مازن ملّا','Mazen Malla'],summary:'تحفظ البطاقة رواية عامل قطار عن ثلاثة أجيال من أسرته اتصلت بمحطة القدم وورشها.',places:['qadam-railway-station','damascus'],articles:['malla-railway-apprenticeship-qadam','malla-qadam-foundry-and-lathe-testimony'],claims:[
     ['رواية مباشرة منشورة','يسمي التقرير مازن ملّا سائق قطار، ويروي في مقابلته أن والده وأعمامه وجده اشتغلوا في أعمال السكك.', ['qadamRailwayLabor']],
+    ['رواية مباشرة منشورة','تسجل مقابلته مع سانا عمل جدّه ووالده وتصف معامل الصب والخراطة وتصنيع قطع الغيار في القدم.', ['sanaQadamMalla2025']],
     ['قيد التحقيق','تظل وظائف أفراد الجيلين السابقين وتواريخ عملهم بحاجة إلى سجلات ورش أو شهادات إضافية تعيّن كل وظيفة.', ['qadamRailwayLabor']]
   ]}
 ];

@@ -214,6 +214,36 @@
     filter.addEventListener('submit',e=>{e.preventDefault();sync()});
     apply();
   }
+  for(const sheet of document.querySelectorAll('[data-sheet]')){
+    const frame=sheet.querySelector('.historic-sheet-frame');
+    const paper=sheet.querySelector('[data-sheet-paper]');
+    const buttons=[...sheet.querySelectorAll('[data-sheet-step]')];
+    const status=sheet.querySelector('[data-sheet-level]');
+    const levels=[100,150,225,340];
+    let level=0;
+    function renderLevel(){
+      paper.style.width=levels[level]+'%';
+      status.value=new Intl.NumberFormat('ar-SY',{style:'percent'}).format(levels[level]/100);
+      for(const button of buttons){
+        button.disabled=!levels[level+Number(button.dataset.sheetStep)];
+      }
+    }
+    for(const button of buttons){
+      button.addEventListener('click',()=>{
+        const next=level+Number(button.dataset.sheetStep);
+        if(!levels[next]) return;
+        const x=(frame.scrollLeft+frame.clientWidth/2)/paper.offsetWidth;
+        const y=(frame.scrollTop+frame.clientHeight/2)/paper.offsetHeight;
+        level=next;
+        renderLevel();
+        frame.scrollLeft=x*paper.offsetWidth-frame.clientWidth/2;
+        frame.scrollTop=y*paper.offsetHeight-frame.clientHeight/2;
+        if(button.disabled) buttons.find(control=>!control.disabled).focus({preventScroll:true});
+      });
+    }
+    renderLevel();
+    sheet.querySelector('[data-sheet-controls]').hidden=false;
+  }
   const atlasContext=params.get('atlas');
   if(atlasContext&&/^[a-z0-9-]+$/.test(atlasContext)&&document.body.dataset.page.startsWith('studies/')){
     const a=el('a','العودة إلى الموضع في الأطلس');

@@ -9,6 +9,8 @@ import { marketCoordinates, marketWalkways } from '../content/fifth-batch-market
 import { domesticHouseCoordinates } from '../content/eighth-batch-domestic-craft.mjs';
 import { hejazStationCoordinates } from '../content/ninth-batch-hejaz-stations.mjs';
 import { westernRailPhotos } from '../content/ninth-batch-western-rail.mjs';
+import { mandateMapSheets } from '../content/ninth-batch-mandate-maps.mjs';
+import { railRecoveryRows } from '../content/ninth-batch-rail-recovery.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
@@ -195,13 +197,28 @@ const homeGuide = '<details class="section" id="damascene-homes"><summary>دور
   [...Object.keys(domesticHouseCoordinates),'bayt-quwatli','bayt-al-kawa','bayt-al-ajlani','bayt-al-tawil','bayt-al-hakim','haret-al-yahud-damascus','bayt-farhi','bayt-farhi-dahdah','bayt-lisbona','bayt-nabulusi-ajami','qaboun-damascus'].map(id=>
     '<li>'+link('atlas.html?place='+id+'&layer=homes#place-'+id,by(places,id).title)+'</li>'
   ).join('')+'</ul><p>'+link('library.html#damascus-rooms','سجلات القاعات المحفوظة في المتاحف وصورها')+' · '+link('library.html#house-records','مخططات الدور وقيود المتاع')+'</p></details>';
+const historicMapGuide = '<section class="section" id="damascus-historic-plans" aria-labelledby="historic-plans-title">'+
+  '<h2 id="historic-plans-title">قارن خريطتي دمشق في ١٩٣٩ و١٩٤٢</h2>'+
+  '<p>الورقتان بمقياس ١:١٠٬٠٠٠. اختر علامة مرقمة لقراءة دراستها، أو كبّر الورقة وحرّكها داخل الإطار. تتبع العلامات مواضع الرسم في كل ورقة.</p>'+
+  '<div class="historic-sheets">'+mandateMapSheets.map(sheet=>
+    '<figure class="historic-sheet" data-sheet><figcaption id="historic-sheet-'+sheet.id+'">'+safe(sheet.label)+'</figcaption>'+
+    '<div class="atlas-actions" data-sheet-controls hidden><button class="action" type="button" data-sheet-step="1" aria-controls="historic-frame-'+sheet.id+'" aria-label="تكبير خريطة '+safe(sheet.label)+'">تكبير</button>'+
+    '<button class="action" type="button" data-sheet-step="-1" aria-controls="historic-frame-'+sheet.id+'" aria-label="تصغير خريطة '+safe(sheet.label)+'">تصغير</button>'+
+    '<output data-sheet-level aria-live="polite"></output></div>'+
+    '<div class="historic-sheet-frame" id="historic-frame-'+sheet.id+'" dir="ltr" tabindex="0" role="region" aria-labelledby="historic-sheet-'+sheet.id+'">'+
+    '<div class="historic-sheet-paper" data-sheet-paper><img src="assets/'+safe(sheet.file)+'" width="'+sheet.width+'" height="'+sheet.height+'" alt="'+safe(sheet.alt)+'" loading="lazy">'+
+    sheet.marks.map(([label,x,y,id],index)=>'<a class="historic-marker" style="left:'+x+'%;top:'+y+'%" href="'+pArticle(id)+'" aria-label="'+safe(label)+'">'+ar(index+1)+'</a>').join('')+
+    '</div></div><ol>'+sheet.marks.map(([label,,,id])=>'<li>'+link(pArticle(id),label)+'</li>').join('')+
+    '</ol><p>'+link(sheet.scan,'الأصل المصور في غاليكا')+' '+refLinks([sheet.source])+'</p></figure>'
+  ).join('')+'</div><p>'+link(pArticle('damascus-cadastre-city-and-qaymariyya-plans-1929'),'مخططا دمشق والقيمرية في فهرس ١٩٢٩')+' · '+
+  link('library.html#damascus-rail-status','سجل أعمال السكك وتجاربها')+'</p></section>';
 const railwayGuide = '<details class="section" id="railway-stations"><summary>محطات دمشق وخطوطها نحو حوران ووادي بردى</summary>'+
   '<p>تُظهر الخريطة الحديثة محطّتَي الحجاز والقدم بالإحداثيات المسندة. تُعرض المحطات والمواضع الأخرى في الدليل بحسب ما تثبته الخرائط والجداول.</p><ul>'+
   [...Object.keys(hejazStationCoordinates),'damascus-hauran-rail-midan','damascus-wheel-coach-terminal','nasr-street-damascus',
-    'beirut-damascus-road-corridor','suq-wadi-barada-rail-tunnel','rayak-railway-junction','muzayrib-rail-endpoint','sarghaya-rail-picnic-terminus'].map(id=>
+    'baramke-historic-rail-station','qadam-historic-rail-depot','qadam-hejaz-railway-museum','beirut-damascus-road-corridor','suq-wadi-barada-rail-tunnel','rayak-railway-junction','muzayrib-rail-endpoint','sarghaya-rail-picnic-terminus'].map(id=>
     '<li>'+link('atlas.html?place='+id+'&layer=transport#place-'+id,by(places,id).title)+'</li>'
   ).join('')+'</ul><p>'+link('library.html#transport-documents','صور خط بيروت ودمشق وجداول السكك والترام')+'</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+endowmentGuide+provincialDistanceGuide+localDistanceGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+provincialDistanceGuide+localDistanceGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -322,7 +339,13 @@ const transportShelf = '<section class="section" id="transport-documents"><h2>و
     ['ملف عقد كهرباء ورش الحجاز','تزويد الورش بالكهرباء منذ حزيران ١٩٠٩ بحسب خلاصة ملف الشركة.','damascus-hejaz-workshops-electricity-contract-1909',['damascusTramWorkshopContract']]
   ].map(([label,note,id,refs])=>'<tr><th scope="row">'+safe(label)+'</th><td>'+safe(note)+'</td><td>'+link(pArticle(id),by(articles,id).title)+' '+refLinks(refs)+'</td></tr>').join('')+
   '</tbody></table></div><p>'+link('atlas.html?layer=transport#railway-stations','مواضع المحطات في الأطلس')+' · '+link('sources.html#railwayConsularInventory','فهرس مراسلات شركة السكك في قنصلية بيروت')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const railRecoveryShelf = '<section class="section" id="damascus-rail-status"><h2>حالة مشروعات السكة والقطع المتحفية</h2>'+
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="حالة مشروعات السكك"><table><thead><tr>'+
+  '<th scope="col">الموضوع</th><th scope="col">تاريخ الشاهد</th><th scope="col">مرحلة العمل</th><th scope="col">الدراسة ومصدرها</th></tr></thead><tbody>'+
+  railRecoveryRows.map(([label,date,status,id,ref])=>'<tr><th scope="row">'+safe(label)+'</th><td>'+safe(date)+'</td><td>'+safe(status)+'</td>'+
+    '<td>'+link(pArticle(id),by(articles,id).title)+' '+refLinks([ref])+'</td></tr>').join('')+
+  '</tbody></table></div><p>'+link('atlas.html#damascus-historic-plans','خرائط المحطات التاريخية')+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -349,7 +372,7 @@ function batchRow(batch){
     6:[['atlas.html?layer=learning#school-endowments','خريطة المدارس والأوقاف'],['library.html#manuscripts','فهرس المخطوطات وقيودها']],
     7:[['atlas.html?layer=change#vilayet-distances','مسافات الولاية بالساعات'],['library.html#provincial-yearbook','دليل صفحات السالنامة'],['library.html#numismatics','المسكوكات ودار الضرب'],['library.html#capital-documents','وثائق الحكم والمجلس']],
     8:[['atlas.html?layer=homes#damascene-homes','مواضع الدور في الأطلس'],['library.html#damascus-rooms','سجلات القاعات وصورها'],['library.html#house-records','مخططات الدور وقيود المتاع']],
-    9:[['atlas.html?layer=transport#railway-stations','محطات دمشق في الأطلس'],['library.html#transport-documents','صور السكة ووثائق النقل']]
+    9:[['atlas.html?layer=transport#railway-stations','محطات دمشق في الأطلس'],['atlas.html#damascus-historic-plans','قارن خريطتي ١٩٣٩ و١٩٤٢'],['library.html#transport-documents','صور السكة ووثائق النقل'],['library.html#damascus-rail-status','حالة الأعمال والتجارب']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';

@@ -43,11 +43,15 @@ import { houseRecordsSources, houseRecordsPlaces, houseRecordsStudies, houseReco
 import { hejazStationSources, hejazStationPlaces, hejazStationStudies, hejazStationFamilies, hejazStationEvents } from './ninth-batch-hejaz-stations.mjs';
 import { westernRailSources, westernRailPlaces, westernRailStudies, westernRailEvents } from './ninth-batch-western-rail.mjs';
 import { transportServiceSources, transportServicePlaces, transportServiceStudies, transportServiceEvents } from './ninth-batch-transport-services.mjs';
+import { mandateMapSources, mandateMapPlaces, mandateMapStudies, mandateMapEvents } from './ninth-batch-mandate-maps.mjs';
+import { railRecoverySources, railRecoveryPlaces, railRecoveryStudies, railRecoveryEvents } from './ninth-batch-rail-recovery.mjs';
 
 export const sources = {
   ...hejazStationSources,
   ...westernRailSources,
   ...transportServiceSources,
+  ...mandateMapSources,
+  ...railRecoverySources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -148,6 +152,8 @@ export const places = [
   ...hejazStationPlaces,
   ...westernRailPlaces,
   ...transportServicePlaces,
+  ...mandateMapPlaces,
+  ...railRecoveryPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -309,7 +315,9 @@ export const articles = [
   ...houseRecordsStudies,
   ...hejazStationStudies,
   ...westernRailStudies,
-  ...transportServiceStudies
+  ...transportServiceStudies,
+  ...mandateMapStudies,
+  ...railRecoveryStudies
 ];
 
 export const events = [
@@ -353,5 +361,7 @@ export const events = [
   ...houseRecordsEvents,
   ...hejazStationEvents,
   ...westernRailEvents,
-  ...transportServiceEvents
+  ...transportServiceEvents,
+  ...mandateMapEvents,
+  ...railRecoveryEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
