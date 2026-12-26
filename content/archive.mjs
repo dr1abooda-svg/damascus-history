@@ -58,6 +58,8 @@ import { register56Sources, register56Places, register56Families, register56Stud
 import { branchSources, branchPlaces, branchFamilies, branchStudies } from './twelfth-batch-family-branches.mjs';
 import { buildingUseSources, buildingUsePlaces, buildingUseStudies, buildingUseEvents } from './thirteenth-batch-building-uses.mjs';
 import { bathHistorySources, bathHistoryPlaces, bathHistoryFamilies, bathHistoryStudies, bathHistoryEvents } from './thirteenth-batch-baths.mjs';
+import { bathRestorationSources, bathRestorationPlaces, bathRestorationFamilies, bathRestorationStudies, bathRestorationEvents } from './thirteenth-batch-bath-restoration.mjs';
+import { conservationSources, conservationPlaces, conservationFamilies, conservationStudies, conservationEvents } from './thirteenth-batch-conservation.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -78,6 +80,8 @@ export const sources = {
   ...branchSources,
   ...buildingUseSources,
   ...bathHistorySources,
+  ...bathRestorationSources,
+  ...conservationSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -193,6 +197,8 @@ export const places = [
   ...branchPlaces,
   ...buildingUsePlaces,
   ...bathHistoryPlaces,
+  ...bathRestorationPlaces,
+  ...conservationPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -212,6 +218,8 @@ export const families = [
   ...register56Families,
   ...branchFamilies,
   ...bathHistoryFamilies,
+  ...bathRestorationFamilies,
+  ...conservationFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -235,7 +243,7 @@ export const families = [
   ...olderHouseFamilies,
   ...courtyardHouseFamilies,
   ...hejazStationFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam'],claims:[
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening'],claims:[
     ['موثّق في وصف معماري','يضع مشروع عنقاء بيع جناح الحرملك في ١٩٢٢، وشراء الحكومة السورية باقي القصر في ١٩٥١. ويفرد ملف الترميم بدء أعمال السلاملك في الستينيات.',['azmAnqaResearch','azmMitConservation']],
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
     ['موثّق في مسح أثري','تسمي بطاقة البيت في ساروجة محمد فوزي باشا والد خالد العظم، وتصف مراحل توسعة الدار واتصالها بسوق ساروجة.', ['saroujaAzmHouseSurvey']],
@@ -301,7 +309,7 @@ export const articles = [
     ['تقرأ سجلات المبنى مراحل تتصل بالاستعمال التعليمي إلى جانب وظيفته الأصلية دارًا. يَصلح كل سجل لتأريخ وظيفة معيّنة عند إسنادها إلى شاهدها.', ['school','anbar']],
     ['يشير تقرير الترميم إلى شراء وزارة الثقافة المبنى سنة ١٩٧٦ وبدء معالجة الضرر. تتطلب المقارنة المعمارية فصل العناصر التي وصفها التقرير قبل الترميم عما نراه في البناء اليوم.', ['school']]
   ]),
-  article('sulaymaniyya','التكية السليمانية وعلاقة المجموعة بمحيطها','ottoman','التعليم والأديان والأوقاف','تضم المجموعة منشآت متجاورة يمكن تتبع تاريخها ووظائفها على مستوى كل عنصر.',['damascus'],[
+  article('sulaymaniyya','التكية السليمانية وعلاقة المجموعة بمحيطها','ottoman','التعليم والأديان والأوقاف','تضم المجموعة منشآت متجاورة يمكن تتبع تاريخها ووظائفها على مستوى كل عنصر.',['damascus','takiyya-sulaymaniyya'],[
     ['تربط بطاقة آرك نت التكية بالسلطان سليمان الأول وتسمي سنان معماريًا رئيسًا. وتعرض مواد الرسم والتوثيق إلى جانب السجل المكاني.', ['takiyya']],
     ['يتيح المخطط قراءة صلة المسجد بالفناء والمنشآت المجاورة، وفهم توزيع الوظائف ضمن مجموعة تتجاوز مبنى العبادة وحده.', ['takiyya']],
     ['تُسجّل مرحلة كل جزء عند مقارنتها بمصادر الترميم، ويُربط المخطط بسجله بدل تعميم التاريخ الواحد على عناصر المجموعة المختلفة.', ['takiyya']]
@@ -379,7 +387,9 @@ export const articles = [
   ...register56Studies,
   ...branchStudies,
   ...buildingUseStudies,
-  ...bathHistoryStudies
+  ...bathHistoryStudies,
+  ...bathRestorationStudies,
+  ...conservationStudies
 ];
 
 export const events = [
@@ -436,5 +446,7 @@ export const events = [
   ...nameEvidenceEvents,
   ...register56Events,
   ...buildingUseEvents,
-  ...bathHistoryEvents
+  ...bathHistoryEvents,
+  ...bathRestorationEvents,
+  ...conservationEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);

@@ -19,6 +19,8 @@ import { courtNamePlaces, courtNameStudies } from '../content/twelfth-batch-cour
 import { register56Cases, register56Places, register56Studies } from '../content/twelfth-batch-register-56.mjs';
 import { buildingUsePlaces, buildingUseStudies } from '../content/thirteenth-batch-building-uses.mjs';
 import { bathHistoryCoordinates, bathHistoryPlaces, bathHistoryStudies } from '../content/thirteenth-batch-baths.mjs';
+import { bathRestorationPlaces, bathRestorationStudies } from '../content/thirteenth-batch-bath-restoration.mjs';
+import { conservationCoordinates, conservationStudies } from '../content/thirteenth-batch-conservation.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
@@ -105,7 +107,7 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  'building-history':[...buildingUseStudies,...bathHistoryStudies].map(study=>study.id),
+  'building-history':[...buildingUseStudies,...bathHistoryStudies,...bathRestorationStudies,...conservationStudies].map(study=>study.id),
   courts:[...courtNameStudies,...register56Studies].map(study=>study.id),
   hillside:['salihiyya-photo-view','rukniyya-salihiyya','muhajirin-rumelia-and-crete-settlement-dates','muhajirin-yazid-water-tank-and-housing','nazim-pasha-house-and-western-muhajirin-settlement'],
   population:['parish-city','yarmouk-population-baselines','sham-city-versus-sanjak-population-1316','syria-vilayet-births-fiscal-year-1313'],
@@ -141,7 +143,8 @@ const mapCoordinates={
   ...salihiyyaSchoolCoordinates,
   ...domesticHouseCoordinates,
   ...hejazStationCoordinates,
-  ...bathHistoryCoordinates
+  ...bathHistoryCoordinates,
+  ...conservationCoordinates
 };
 const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
   const p=by(places,id);
@@ -151,10 +154,10 @@ const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
     Object.hasOwn(salihiyyaSchoolCoordinates,id)?' data-school-site data-detail-layer="learning"':
     Object.hasOwn(domesticHouseCoordinates,id)?' data-home-site data-detail-layer="homes"':
     Object.hasOwn(hejazStationCoordinates,id)?' data-rail-station data-detail-layer="transport"':
-    Object.hasOwn(bathHistoryCoordinates,id)?' data-bath-site data-detail-layer="building-history"':' data-gate';
+    Object.hasOwn(bathHistoryCoordinates,id)||Object.hasOwn(conservationCoordinates,id)?' data-building-site data-detail-layer="building-history"':' data-gate';
   return '<button class="pin"'+fallback+' data-place="'+id+'" data-lon="'+lon+'" data-lat="'+lat+'" aria-label="'+safe(p.title)+'" title="'+safe(p.title)+'" aria-pressed="false">'+ar(i+1)+'</button>';
 }).join('');
-const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="home-sites" data-focus-layer="homes" hidden>تكبير مواضع الدور</button><button class="action" type="button" data-zoom="rail-sites" data-focus-layer="transport" hidden>عرض محطّتَي الحجاز والقدم</button><button class="action" type="button" data-zoom="bath-sites" data-focus-layer="building-history" hidden>عرض موضعَي البكري والتيروزي</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span><span data-legend-layer="homes" hidden>تمثل العلامات قصر العظم وبيوت نظام والعقاد والسباعي وفق إحداثياتها الحديثة.</span><span data-legend-layer="transport" hidden>تمثّل العلامتان محطّتَي الحجاز والقدم. تظهر المواضع الأخرى بأسمائها في الدليل وفق دقة مصادرها.</span><span data-legend-layer="building-history" hidden>تظهر علامتا حمّامَي البكري والتيروزي وفق موضعيهما الحديثين، وتُقرأ بقية المنشآت من الدليل.</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
+const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="home-sites" data-focus-layer="homes" hidden>تكبير مواضع الدور</button><button class="action" type="button" data-zoom="rail-sites" data-focus-layer="transport" hidden>عرض محطّتَي الحجاز والقدم</button><button class="action" type="button" data-zoom="building-sites" data-focus-layer="building-history" hidden>عرض علامات المنشآت</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span><span data-legend-layer="homes" hidden>تمثل العلامات قصر العظم وبيوت نظام والعقاد والسباعي وفق إحداثياتها الحديثة.</span><span data-legend-layer="transport" hidden>تمثّل العلامتان محطّتَي الحجاز والقدم. تظهر المواضع الأخرى بأسمائها في الدليل وفق دقة مصادرها.</span><span data-legend-layer="building-history" hidden>تظهر علامات خان أسعد باشا وحمّامَي البكري والتيروزي بحسب مواضعها الحديثة. وتُقرأ بقية المنشآت من الدليل.</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
 const riverGuide = '<details class="section" id="barada-network"><summary>مجرى بردى والفروع الستة</summary>'+
   '<p>الضفة في هذا الجدول تُقرأ باتجاه جريان الماء. تستند الأسماء إلى وصف ١٩٠٣، وتستند وجهات الري إلى المسح المنشور عام ١٩٧٧. '+refLinks(['damascusCanals1903','bianquisBranches'])+'</p>'+
   '<p>'+link('atlas.html?place=barada&layer=water#place-barada','المجرى الرئيس لبردى')+' · '+link('atlas.html?place=al-rabweh&layer=water#place-al-rabweh','الربوة عند مدخل الوادي')+' · '+link(pArticle('barada-six-canal-banks'),'دراسة الفروع')+'</p>'+
@@ -300,12 +303,12 @@ const courtPlaceGuide = '<details class="section" id="court-register-places"><su
   '</ul><p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة')+' · '+link('library.html#register-250-56','ابحث عن رقم القضية في سجل العدلية')+
   '</p><p>'+refLinks(['damascusCourtCatalogRecord','damascusCourtCatalogBuildings','register56Marmara'])+'</p></details>';
 const buildingAtlasGroups = [
-  ['القصور',['azm-palace-damascus']],
-  ['الخانات',['khan-jaqmaq','khan-dikkeh','khan-sidraniyya','safarjalani-khan-site','khan-al-tutun','khan-al-rizz',...buildingUsePlaces.map(({id})=>id)]],
-  ['الحمّامات',bathHistoryPlaces.map(({id})=>id)]
+  ['القصور والدور',['azm-palace-damascus','ablaq-palace-sharaf-qibli','nazim-pasha-muhajirin-villa','damascus-palace-hotel-jawzat']],
+  ['الخانات',['khan-asad-pasha','khan-sulayman-pasha-midhat','khan-muqaddam-bab-faradis','khan-jaqmaq','khan-dikkeh','khan-sidraniyya','safarjalani-khan-site','khan-al-tutun','khan-al-rizz',...buildingUsePlaces.map(({id})=>id)]],
+  ['الحمّامات',['hammam-jowzeh-sarouja',...[...bathHistoryPlaces,...bathRestorationPlaces].map(({id})=>id)]]
 ];
 const buildingPhaseAtlas = '<details class="section" id="building-history-places"><summary>مواضع القصور والخانات والحمّامات</summary>'+
-  '<p>تظهر علامتا حمّامَي البكري والتيروزي بحسب الخريطة الحديثة. ويقود اسم كل منشأة إلى وصف موضعها ودراساتها وشواهدها.</p>'+
+  '<p>تعين الخريطة الحديثة مواضع خان أسعد باشا وحمّامَي البكري والتيروزي. ويقود اسم كل منشأة إلى وصف موضعها ودراساتها وشواهدها.</p>'+
   buildingAtlasGroups.map(([label,ids])=>'<h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
     '<li>'+link('atlas.html?place='+id+'&layer=building-history#place-'+id,by(places,id).title)+'</li>'
   ).join('')+'</ul>').join('')+'<p>'+link('library.html#building-phases','قارن تواريخ الإنشاء والترميم والاستعمال')+'</p></details>';
@@ -555,31 +558,44 @@ const register56Shelf = '<section class="section" id="register-250-56" data-cour
   register56Cases.map(([number,kind,localities,id,refs])=>'<tr role="row" data-case-number="'+number+'"><th scope="row" role="rowheader">'+
     link(pArticle(id),ar(number))+'</th><td role="cell">'+safe(kind)+'</td><td role="cell">'+safe(localities)+'</td><td role="cell">'+refLinks(refs)+'</td></tr>'
   ).join('')+'</tbody></table></div></section>';
-const buildingPhaseKinds = [['palace','القصر'],['khan','الخانات'],['bath','الحمّامات']];
+const buildingPhaseKinds = [['palace','القصور والدور'],['khan','الخانات'],['bath','الحمّامات']];
+const buildingPhaseStages = [['build','الإنشاء'],['repair','الترميم والتأهيل'],['use','الاستعمال والإتاحة'],['survey','المسح والتوثيق']];
 const buildingPhaseRows = [
-  ['palace','azm-palace-damascus','١٩٢٢–١٩٤٦','استعمال القصر معهدًا في وثائق البحث.','azm-palace-institute-1922-1946',['azmIfpoCatalog']],
-  ['palace','azm-palace-damascus','١٣ أيلول ١٩٥٤','افتتاح متحف التقاليد الشعبية في الحرملك.','azm-palace-museum-1954-textile-displays',['azmMuseumEncyclopedia','azmMitConservation']],
-  ['palace','azm-palace-damascus','أوائل الستينيات','بدء ترميم جناح الاستقبال.','azm-palace-salamlik-restoration-shafiq-imam',['azmMitConservation','azmProjectBrief']],
-  ['palace','azm-palace-damascus','٢٠١٧','عرض سحابة النقاط في محاضر إيكوموس.','azm-palace-anqa-point-cloud-record',['azmAnqaPointCloud']],
-  ['khan','khan-dikkeh','١٩٨١ و٢٠٠٨','مخطط وصورة ثم وصف المحال والمكاتب والمخازن.','dikka-khan-1981-plan-and-2008-storage',['khansGtzDikka']],
-  ['khan','khan-al-muradiyya-khayyatin','٢٠٠٤ و٢٠٠٨','تجديد الصحن على يد المستأجرين كما رصده الجرد.','muradiyya-khan-courtyard-tenant-works-2004',['khansGtzMuradiyya']],
-  ['khan','khan-al-tutun','٢٠٠٨','مقترحات الصيانة وتجربة لجنة التأهيل.','tutun-khan-participatory-rehabilitation-2008',['khansGtzTutunPilot']],
-  ['khan','khan-al-sanubar','٢٠٠٨','توثيق البقايا والمحلات والمخازن في المعاينة.','sanubar-khan-2008-surviving-building',['khansGtzSanubar']],
-  ['khan','khan-al-rizz','٢٠٠٨','صور المخازن ومقترحات تحسين الصحن.','rizz-khan-storage-and-repair-proposals-2008',['khansGtzRizz']],
-  ['bath','hammam-tayruzi-bab-sreija','٨٢٣ و٨٤٨هـ','نقش تأسيس الجامع وخبر افتتاح الحمّام.','tayruzi-bath-848-and-mosque-inscriptions',['mosqueTawriziSurvey','bathTayruziSurvey']],
-  ['bath','hammam-tayruzi-bab-sreija','٢٠٠٥','تجديد المضاوي والقباب والأرضيات.','tayruzi-bath-2005-dome-and-compartments',['bathTayruziSurvey']],
-  ['bath','hammam-bakri-bab-tuma','١٠٢٦هـ','قراءة تأريخ الحمّام لأبي المواهب.','bakri-bath-abu-al-mawahib-inscription-and-plan',['munajjidBaths19','bathBakriInscription']],
-  ['bath','hammam-fathi-midan','١١٥٦ و١١٥٨هـ','تاريخان للعمارة والكتابة في المصادر.','fathi-midan-bath-inscription-1156-1158',['bathFathiInscription','munajjidBathsMidan']],
-  ['bath','hammam-malika-darwishiyya','١٩٢٥ ثم مطلع الخمسينيات','حريق ثم إصلاح وإزالة في أعمال التنظيم.','malika-bath-fire-and-postwar-removal',['bathAqiqiShihabi']]
+  ['palace','build','ablaq-palace-sharaf-qibli','٦٦٥–٦٦٨هـ','عمارة القصر في الميدان القبلي.','ablaq-palace-ibn-khaldun-and-takiyya-site',['ablaqPalaceIbnKhaldun','ablaqPalaceShihabi']],
+  ['palace','use','nazim-pasha-muhajirin-villa','آب ١٩٢٠','زيارة غورو والمأدبة في قصر المهاجرين.','nazim-palace-gouraud-dinner-1920',['nazimPalaceGouraudDinner','nazimPalaceMemoir1920']],
+  ['palace','use','azm-palace-damascus','١٩٢٢–١٩٤٦','استعمال القصر معهدًا في وثائق البحث.','azm-palace-institute-1922-1946',['azmIfpoCatalog']],
+  ['palace','use','azm-palace-damascus','١٣ أيلول ١٩٥٤','افتتاح متحف التقاليد الشعبية في الحرملك.','azm-palace-museum-1954-textile-displays',['azmMuseumEncyclopedia','azmMitConservation']],
+  ['palace','survey','damascus-palace-hotel-jawzat','١٩٥٨–١٩٥٩ أو ١٩٦١','روايتان عن تاريخ حريق الفندق.','damascus-palace-hotel-house-and-fire',['damascusPalaceHotelArmashi','damascusPalaceHotelFolk']],
+  ['palace','repair','azm-palace-damascus','أوائل الستينيات','بدء ترميم جناح الاستقبال.','azm-palace-salamlik-restoration-shafiq-imam',['azmMitConservation','azmProjectBrief']],
+  ['palace','survey','azm-palace-damascus','٢٠١٧','عرض سحابة النقاط في محاضر إيكوموس.','azm-palace-anqa-point-cloud-record',['azmAnqaPointCloud']],
+  ['khan','repair','khan-asad-pasha','آذار ١٩٨٦','معاينة الركائز وأعمال التدعيم.','asad-khan-piers-conservation-review-1986',['asadKhanPierSequence','asadKhanReviewVisit']],
+  ['khan','survey','khan-dikkeh','١٩٨١ و٢٠٠٨','مخطط وصورة ثم وصف المحال والمكاتب والمخازن.','dikka-khan-1981-plan-and-2008-storage',['khansGtzDikka']],
+  ['khan','repair','khan-al-muradiyya-khayyatin','٢٠٠٤ و٢٠٠٨','تجديد الصحن على يد المستأجرين كما رصده الجرد.','muradiyya-khan-courtyard-tenant-works-2004',['khansGtzMuradiyya']],
+  ['khan','repair','khan-al-tutun','٢٠٠٨','مقترحات الصيانة وتجربة لجنة التأهيل.','tutun-khan-participatory-rehabilitation-2008',['khansGtzTutunPilot']],
+  ['khan','survey','khan-al-sanubar','٢٠٠٨','توثيق البقايا والمحلات والمخازن في المعاينة.','sanubar-khan-2008-surviving-building',['khansGtzSanubar']],
+  ['khan','survey','khan-al-rizz','٢٠٠٨','صور المخازن ومقترحات تحسين الصحن.','rizz-khan-storage-and-repair-proposals-2008',['khansGtzRizz']],
+  ['khan','use','khan-sulayman-pasha-midhat','٥ كانون الثاني ٢٠٢٦','افتتاح استعمال الخان فندقًا.','sulayman-khan-2026-hotel-opening',['sulaymanKhanOpeningArabic','sulaymanKhanOpeningEnglish']],
+  ['khan','use','khan-asad-pasha','٧ تشرين الأول ٢٠٢٦','إعادة فتح الخان للزوار والفعاليات.','asad-khan-october-2026-cultural-reopening',['asadKhanOpened2026','asadKhanClosureReview2026']],
+  ['bath','build','hammam-jarrah-qasr-al-hujjaj','٧٩٩هـ','خبر افتتاح حمّام النشو ومطابقته بالجرّاح.','jarrah-bath-nashu-opening-and-repair-inscription',['jarrahBathEncyclopedia']],
+  ['bath','build','hammam-tayruzi-bab-sreija','٨٢٣ و٨٤٨هـ','نقش تأسيس الجامع وخبر افتتاح الحمّام.','tayruzi-bath-848-and-mosque-inscriptions',['mosqueTawriziSurvey','bathTayruziSurvey']],
+  ['bath','build','hammam-bakri-bab-tuma','١٠٢٦هـ','قراءة تأريخ الحمّام لأبي المواهب.','bakri-bath-abu-al-mawahib-inscription-and-plan',['munajjidBaths19','bathBakriInscription']],
+  ['bath','build','hammam-fathi-midan','١١٥٦ و١١٥٨هـ','تاريخان للعمارة والكتابة في المصادر.','fathi-midan-bath-inscription-1156-1158',['bathFathiInscription','munajjidBathsMidan']],
+  ['bath','repair','hammam-malika-darwishiyya','١٩٢٥ ثم مطلع الخمسينيات','حريق ثم إصلاح وإزالة في أعمال التنظيم.','malika-bath-fire-and-postwar-removal',['bathAqiqiShihabi']],
+  ['bath','use','hammam-jowzeh-sarouja','١٩٤١ و١٩٦٩','انتقال الملكية إلى آل الموصلّي ثم المحافظة.','jowzeh-bath-ownership-and-repairs-1701-1969',['jowzehPropertySurvey']],
+  ['bath','survey','hammam-ammuna-uqayba','١٩٤٢ و٢٠٠٦','مقارنة مخططَي الحمّام قبل التأهيل.','ammuna-1942-2006-plans-and-2007-materials',['ammunaMeasuredPlans']],
+  ['bath','repair','hammam-tayruzi-bab-sreija','٢٠٠٥','تجديد المضاوي والقباب والأرضيات.','tayruzi-bath-2005-dome-and-compartments',['bathTayruziSurvey']],
+  ['bath','repair','hammam-ammuna-uqayba','٢٠٠٨–٢٠١٠','أعمال التأهيل وتعديل توزيع الخدمات.','ammuna-2008-2016-rehabilitation-and-use',['ammunaAdaptations','ammuna2010Evaluation']],
+  ['bath','use','hammam-nawfra-jayrun','صيف ٢٠٢٢','استعمال متأخر لحمّام النوفرة كما وصفته الدورية.','nawfra-bath-darb-al-ajam-2022-use',['nawfraFolkUse']]
 ];
 const buildingPhaseShelf = '<section class="section" id="building-phases" data-building-phases><h2>القصور والخانات والحمّامات عبر مراحلها</h2>'+
   '<p>يعرض كل صف المنشأة وتاريخ الشاهد وما سجّله من بناء أو ترميم أو استعمال. تظهر الأعمال المقترحة بصفتها في وثيقة المشروع.</p>'+
   '<div class="toolbar" data-name-evidence-controls hidden>'+selection('building-kind','نوع المنشأة',buildingPhaseKinds)+
+  selection('building-stage','المرحلة',buildingPhaseStages)+
   '<span data-name-evidence-count role="status"></span></div>'+
   '<div class="table-scroll" role="region" aria-label="جدول مراحل المنشآت"><table role="table"><thead role="rowgroup"><tr role="row">'+
   '<th scope="col" role="columnheader">المنشأة</th><th scope="col" role="columnheader">التاريخ</th>'+
   '<th scope="col" role="columnheader">المرحلة والدراسة</th><th scope="col" role="columnheader">الشواهد</th></tr></thead><tbody role="rowgroup">'+
-  buildingPhaseRows.map(([kind,place,date,description,id,refs])=>'<tr role="row" data-name-evidence-kind="'+kind+'"><th scope="row" role="rowheader">'+
+  buildingPhaseRows.map(([kind,stage,place,date,description,id,refs])=>'<tr role="row" data-name-evidence-kind="'+kind+'" data-building-stage="'+stage+'"><th scope="row" role="rowheader">'+
     link('atlas.html?place='+place+'&layer=building-history#place-'+place,by(places,place).title)+'</th><td role="cell">'+safe(date)+
     '</td><td role="cell">'+link(pArticle(id),description)+'</td><td role="cell">'+refLinks(refs)+'</td></tr>'
   ).join('')+'</tbody></table></div></section>';
@@ -657,8 +673,8 @@ for (const [layer, listed] of Object.entries(layerMembership)) {
  assert(listed.every(id=>by(articles,id)),layer+' has an unknown study');
 }
 const refsOk=rs=>rs.length>0 && rs.every(id=>Object.hasOwn(sources,id));
-assert(buildingPhaseRows.every(([kind,place,date,description,id,refs])=>
-  buildingPhaseKinds.some(([k])=>k===kind) && date && description &&
+assert(buildingPhaseRows.every(([kind,stage,place,date,description,id,refs])=>
+  buildingPhaseKinds.some(([k])=>k===kind) && buildingPhaseStages.some(([s])=>s===stage) && date && description &&
   by(articles,id)?.batch===13 && by(articles,id).places.includes(place) && refsOk(refs)), 'Invalid building phase');
 assert(new Set(register56Cases.map(([number])=>number)).size===register56Cases.length &&
   register56Cases.every(([number,kind,localities,id,refs])=>

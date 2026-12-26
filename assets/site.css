@@ -82,7 +82,7 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .pin[data-market-site]:not([aria-pressed="true"]){background:#704479}
 .pin[data-school-site]:not([aria-pressed="true"]){background:#366146}
 .pin[data-home-site]:not([aria-pressed="true"]){background:#8b4626}
-.pin[data-bath-site]:not([aria-pressed="true"]){background:#415b47}
+.pin[data-building-site]:not([aria-pressed="true"]){background:#415b47}
 .pin[data-rail-station]:not([aria-pressed="true"]){background:#3e4b6f}
 .historic-sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .historic-sheet{margin:0;min-width:0;padding:.8rem;border:1px solid var(--faint);background:var(--paper)}

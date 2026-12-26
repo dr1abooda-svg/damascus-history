@@ -257,18 +257,21 @@
   for(const evidence of document.querySelectorAll('[data-name-evidence],[data-building-phases]')){
     const controls=evidence.querySelector('[data-name-evidence-controls]');
     const select=controls.querySelector('select');
+    const stage=controls.querySelector('[name="building-stage"]');
     const status=controls.querySelector('[data-name-evidence-count]');
     const rows=evidence.querySelectorAll('[data-name-evidence-kind]');
     const count=new Intl.NumberFormat('ar-SY');
     function applyNameEvidence(){
       let visible=0;
       for(const row of rows){
-        row.hidden=Boolean(select.value && row.dataset.nameEvidenceKind!==select.value);
+        row.hidden=Boolean((select.value && row.dataset.nameEvidenceKind!==select.value) ||
+          (stage?.value && row.dataset.buildingStage!==stage.value));
         if(!row.hidden)visible++;
       }
       status.textContent='الشواهد المعروضة '+count.format(visible);
     }
     select.addEventListener('change',applyNameEvidence);
+    stage?.addEventListener('change',applyNameEvidence);
     controls.hidden=false;
     applyNameEvidence();
   }
