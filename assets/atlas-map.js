@@ -8,12 +8,20 @@
   const description = document.querySelector('[data-map-scale]');
   const waterLegend = document.querySelector('[data-water-legend]');
   const waterButton = controls.querySelector('[data-zoom="water-sites"]');
+  const marketLegend = document.querySelector('[data-market-legend]');
+  const marketButton = controls.querySelector('[data-zoom="market-sites"]');
   const layer = document.querySelector('select[name="layer"]');
   const place = layer.form.elements.place;
   const pins = [...viewport.querySelectorAll('button[data-lon][data-lat]')];
   const gatePins = pins.filter(pin=>pin.hasAttribute('data-gate'));
   const waterPins = pins.filter(pin=>pin.hasAttribute('data-water-site'));
   const baradaWays = new Set(canvas.dataset.baradaWays.split(',').map(Number));
+  const marketPaths = JSON.parse(canvas.dataset.marketWalkways).map(([,points])=>points);
+  const marketPoints = marketPaths.flatMap(path=>{
+    const points=[];
+    for(let i=0;i<path.length;i+=2)points.push([path[i],path[i+1]]);
+    return points;
+  });
   const maxZoom = 24;
   const detailZoom = 8;
   const memory = 'damascus-map-camera-v1';
@@ -67,26 +75,27 @@
     const [west,south,east,north]=bounds;
     return Math.min(width/((east-west)*coordScale),height/(north-south));
   }
-  function zoomToPins(group) {
+  function zoomToPoints(points) {
     const {width,height}=viewport.getBoundingClientRect();
-    const lons=group.map(pin=>Number(pin.dataset.lon));
-    const lats=group.map(pin=>Number(pin.dataset.lat));
+    const lons=points.map(([lon])=>lon);
+    const lats=points.map(([,lat])=>lat);
     const west=Math.min(...lons),east=Math.max(...lons);
     const south=Math.min(...lats),north=Math.max(...lats);
     const scale=Math.min((width-76)/((east-west)*coordScale),(height-64)/(north-south));
     return {lon:(east+west)/2,lat:(north+south)/2,zoom:clamp(scale/baseScale(width,height),detailZoom,maxZoom)};
   }
-  function centerOnWater(pin) {
+  function zoomToPins(group) {
+    return zoomToPoints(group.map(pin=>[Number(pin.dataset.lon),Number(pin.dataset.lat)]));
+  }
+  function centerOnSite(pin) {
     const {width,height}=viewport.getBoundingClientRect();
     const scale=baseScale(width,height)*camera.zoom;
     const lon=Number(pin.dataset.lon),lat=Number(pin.dataset.lat);
     if(camera.zoom>=detailZoom&&
       Math.abs(lon-camera.lon)*coordScale*scale<=width/2-15&&
       Math.abs(lat-camera.lat)*scale<=height/2-15)return;
-    camera={
-      lon,lat,
-      zoom:Math.max(camera.zoom,zoomToPins(waterPins).zoom)
-    };
+    const detail=pin.hasAttribute('data-market-site')?zoomToPoints(marketPoints):zoomToPins(waterPins);
+    camera={lon,lat,zoom:Math.max(camera.zoom,detail.zoom)};
   }
   function draw() {
     const {width,height}=viewport.getBoundingClientRect();
@@ -108,8 +117,11 @@
     ctx.fillRect(x(w),y(n),Math.max(0,x(e)-x(w)),Math.max(0,y(s)-y(n)));
 
     const showWater=layer.value==='water';
+    const showMarkets=layer.value==='trade';
     waterLegend.hidden=!showWater;
     waterButton.hidden=!showWater;
+    marketLegend.hidden=!showMarkets;
+    marketButton.hidden=!showMarkets;
     for(const [kind,path,id] of lines){
       const isWater=kind==='river';
       const highPriority=kind==='primary'||kind==='trunk'||kind==='motorway';
@@ -124,14 +136,28 @@
       ctx.stroke();
     }
     ctx.globalAlpha=1;
+    if(showMarkets){
+      ctx.strokeStyle='#704479';
+      ctx.lineWidth=3.3;
+      ctx.lineCap='round';
+      for(const path of marketPaths){
+        ctx.beginPath();
+        ctx.moveTo(x(path[0]),y(path[1]));
+        for(let i=2;i<path.length;i+=2)ctx.lineTo(x(path[i]),y(path[i+1]));
+        ctx.stroke();
+      }
+      ctx.lineCap='butt';
+    }
     const detailed=camera.zoom>=detailZoom;
     for(const pin of pins){
       const ox=x(Number(pin.dataset.lon)),oy=y(Number(pin.dataset.lat));
       const selected=pin.dataset.place===place.value;
       const gate=pin.hasAttribute('data-gate');
       const waterSite=pin.hasAttribute('data-water-site');
-      const showPin=gate?detailed&&(!showWater||selected):
-        waterSite?detailed&&(showWater||selected):!detailed||!showWater||selected;
+      const marketSite=pin.hasAttribute('data-market-site');
+      const showPin=gate?detailed&&((!showWater&&!showMarkets)||selected):
+        waterSite?detailed&&(showWater||selected):
+        marketSite?detailed&&(showMarkets||selected):!detailed||(!showWater&&!showMarkets)||selected;
       const outside=ox<15||ox>width-15||oy<15||oy>height-15||!showPin;
       pin.style.left=ox+'px';
       pin.style.top=oy+'px';
@@ -173,8 +199,8 @@
       ctx=target;
       camera=readCamera();
       const selected=pins.find(pin=>pin.dataset.place===place.value);
-      if(selected?.hasAttribute('data-water-site')){
-        centerOnWater(selected);
+      if(selected?.matches('[data-water-site], [data-market-site]')){
+        centerOnSite(selected);
         keep();
       } else if(camera.zoom<detailZoom&&(selected?.hasAttribute('data-gate')||layer.value==='walls')) {
         camera=zoomToPins(gatePins);
@@ -197,6 +223,7 @@
     else if(action==='down')zoom(1/1.4);
     else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
     else if(action==='water-sites'&&ready){camera=zoomToPins(waterPins);saveAndDraw();}
+    else if(action==='market-sites'&&ready){camera=zoomToPoints(marketPoints);saveAndDraw();}
     else if(action==='reset'&&ready){camera=middle();saveAndDraw();}
   });
   layer.addEventListener('change',()=>{
@@ -209,8 +236,8 @@
     if(!ready)return;
     const pin=pins.find(p=>p.dataset.place===place.value);
     if(!pin)return;
-    if(pin.hasAttribute('data-water-site')){
-      centerOnWater(pin);
+    if(pin.matches('[data-water-site], [data-market-site]')){
+      centerOnSite(pin);
       saveAndDraw();
       return;
     }

@@ -14,6 +14,7 @@ import { waterRightsStudies, waterRightsSources, waterRightsPlaces, waterRightsF
 import { gardenStudies, gardenSources, gardenPlaces, gardenFamilies } from './fourth-batch-gardens.mjs';
 import { cityWaterStudies, cityWaterSources, cityWaterPlaces, cityWaterFamilies, cityWaterEvents } from './fourth-batch-city-water.mjs';
 import { basinStudies, basinSources, basinPlaces, basinFamilies, basinEvents } from './fourth-batch-basin.mjs';
+import { marketStudies, marketSources, marketPlaces, marketFamilies, marketEvents } from './fifth-batch-markets.mjs';
 
 export const sources = {
   ...expandedSources,
@@ -32,6 +33,7 @@ export const sources = {
   ...gardenSources,
   ...cityWaterSources,
   ...basinSources,
+  ...marketSources,
   unesco: ['اليونسكو، مدينة دمشق القديمة', 'https://whc.unesco.org/en/list/20/', 'الوصف ومعايير القيمة العالمية، والخرائط الملحقة'],
   heritage: ['لجنة التراث العالمي، قرار ٤٨ COM 7A.15 بشأن دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'قرار سنة ٢٠٢٦ عن نتائج بعثة ٢٠٢٥، والتوثيق والترميم والارتباط بالريف.'],
   mosque: ['آرك نت، الجامع الأموي الكبير', 'https://www.archnet.org/sites/31', 'وصف الموضع ومراحل البناء والزخرفة'],
@@ -77,13 +79,14 @@ export const places = [
   ...gardenPlaces,
   ...cityWaterPlaces,
   ...basinPlaces,
+  ...marketPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
   {id:'barada',title:'بردى',aliases:['نهر بردى','أبانا','Barada','Abana'],description:'المجرى الرئيس لشبكة من القنوات التي تتفرع عند مدخل دمشق وتروي أجزاء من المدينة والغوطة.',refs:['map','river','bianquisBranches','baradaOsmWays']},
   {id:'old-city',title:'المدينة القديمة',description:'تُراجع حدود موقع التراث العالمي في خرائط اليونسكو، وتُفصل عن نطاقات الأحياء الإدارية.',refs:['unesco','heritage']},
   {id:'bab-tuma',title:'باب توما',description:'الباب الشمالي الشرقي، ويستعمل الاسم أيضًا في وصف الحي وراء المدخل. تمثل العلامة مبنى الباب.',refs:['tumaArchitecture','tumaCoordinate','harasta']},
-  {id:'bazuriyya',title:'سوق البزورية',description:'معلم مرجعي في وصف موقع قصر العظم، جنوب الجامع الأموي.',refs:['azm']},
+  {id:'bazuriyya',title:'سوق البزورية',aliases:['البزورية','سوق البهارات','Bzouriah Street','Buzuriyya'],description:'ممر تجاري يصل سوق السلاح بسوق مدحت باشا، وتنتظم على جانبيه متاجر البهارات وخانات وعمائر تاريخية. تعيّن العلامة نقطة على شارع البزورية في الخريطة الحديثة.',refs:['azm','bazuriyyaShihabi','bazuriyyaCoordinate']},
   {id:'al-midan',title:'الميدان',description:'يظهر الاسم في مخطط منشور عام ١٩٠٣. يخضع تحديد نطاق الحي التاريخي لمراجعة مستقلة.',refs:['map']}
 ];
 
@@ -98,6 +101,7 @@ export const families = [
   ...gardenFamilies,
   ...cityWaterFamilies,
   ...basinFamilies,
+  ...marketFamilies,
   {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752'],claims:[
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
@@ -201,7 +205,8 @@ export const articles = [
   ...waterRightsStudies,
   ...gardenStudies,
   ...cityWaterStudies,
-  ...basinStudies
+  ...basinStudies,
+  ...marketStudies
 ];
 
 export const events = [
@@ -224,5 +229,6 @@ export const events = [
   ...riverEvents,
   ...waterRightsEvents,
   ...cityWaterEvents,
-  ...basinEvents
+  ...basinEvents,
+  ...marketEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
