@@ -115,6 +115,17 @@
     search.addEventListener('submit',e=>{e.preventDefault();show()});
     show();
   }
+  const distanceFilter=document.getElementById('vilayet-distance-filter');
+  if(distanceFilter){
+    const guide=document.getElementById('vilayet-distances');
+    if(location.hash==='#vilayet-distances')guide.open=true;
+    distanceFilter.hidden=false;
+    const rows=guide.querySelectorAll('[data-district]');
+    distanceFilter.elements.district.addEventListener('change',event=>{
+      const district=event.target.value;
+      for(const row of rows)row.hidden=Boolean(district && row.dataset.district!==district);
+    });
+  }
   const filter=document.querySelector('[data-filter]');
   if(filter) {
     const riverInfo=document.getElementById('barada-network');

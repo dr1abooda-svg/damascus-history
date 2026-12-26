@@ -24,6 +24,11 @@ import { manuscriptStudies, manuscriptSources, manuscriptPlaces, manuscriptFamil
 import { endowmentStudies, endowmentSources, endowmentPlaces, endowmentEvents } from './sixth-batch-endowments.mjs';
 import { bookHistoryStudies, bookHistorySources, bookHistoryPlaces, bookHistoryFamilies, bookHistoryEvents } from './sixth-batch-book-history.mjs';
 
+import { capitalCoinSources, capitalCoinStudies, capitalCoinEvents } from './seventh-batch-coins.mjs';
+import { provincialDirectorySources, provincialDirectoryPlaces, provincialDirectoryFamilies, provincialDirectoryStudies, provincialDirectoryEvents } from './seventh-batch-provincial-directory.mjs';
+import { provincialRuralPlaces, provincialRuralStudies } from './seventh-batch-provincial-rural.mjs';
+import { provincialPressSources, provincialPressStudies, provincialPressEvents } from './seventh-batch-provincial-press.mjs';
+
 export const sources = {
   ...expandedSources,
   ...completionSources,
@@ -49,6 +54,9 @@ export const sources = {
   ...manuscriptSources,
   ...endowmentSources,
   ...bookHistorySources,
+  ...capitalCoinSources,
+  ...provincialDirectorySources,
+  ...provincialPressSources,
   unesco: ['اليونسكو، مدينة دمشق القديمة', 'https://whc.unesco.org/en/list/20/', 'الوصف ومعايير القيمة العالمية، والخرائط الملحقة'],
   heritage: ['لجنة التراث العالمي، قرار ٤٨ COM 7A.15 بشأن دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'قرار سنة ٢٠٢٦ عن نتائج بعثة ٢٠٢٥، والتوثيق والترميم والارتباط بالريف.'],
   mosque: ['آرك نت، الجامع الأموي الكبير', 'https://www.archnet.org/sites/31', 'وصف الموضع ومراحل البناء والزخرفة'],
@@ -102,6 +110,8 @@ export const places = [
   ...manuscriptPlaces,
   ...endowmentPlaces,
   ...bookHistoryPlaces,
+  ...provincialDirectoryPlaces,
+  ...provincialRuralPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -130,7 +140,9 @@ export const families = [
   ...salihiyyaSchoolFamilies,
   ...manuscriptFamilies,
   ...bookHistoryFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752'],claims:[
+  ...provincialDirectoryFamilies,
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316'],claims:[
+    ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
     ['موثّق في السجل المعماري','تنقل بطاقة خان سليمان باشا عن نقش المدخل نسبة إنشاء الخان إلى سليمان باشا العظم وتذكر موضعه على محور الشارع المستقيم.', ['khanSulayman']],
@@ -241,7 +253,11 @@ export const articles = [
   ...salihiyyaSchoolStudies,
   ...manuscriptStudies,
   ...endowmentStudies,
-  ...bookHistoryStudies
+  ...bookHistoryStudies,
+  ...capitalCoinStudies,
+  ...provincialDirectoryStudies,
+  ...provincialRuralStudies,
+  ...provincialPressStudies
 ];
 
 export const events = [
@@ -271,5 +287,8 @@ export const events = [
   ...salihiyyaSchoolEvents,
   ...manuscriptEvents,
   ...endowmentEvents,
-  ...bookHistoryEvents
+  ...bookHistoryEvents,
+  ...capitalCoinEvents,
+  ...provincialDirectoryEvents,
+  ...provincialPressEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
