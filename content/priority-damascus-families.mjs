@@ -22,6 +22,9 @@ const harraMarriage = 'asiriya-dhul-ghina-lakud-harra-marriages';
 const rasha = 'rasha-wafic-said-foundation';
 const shibl = 'al-shibl-ayesha-dhul-ghina-damascus';
 const badi = 'rabia-and-muhammad-badi-dhul-ghina-midan';
+const rabia = 'rabia-sulayman-talib-dhul-ghina-midan';
+const fakahani = 'abdallah-dhul-ghina-nahid-al-fakahani';
+const rabiaMidan = 'ruqaq-al-asa-mastabat-saad-al-din';
 const baytar = 'muhammad-bahja-al-baytar-midan';
 const labani = 'salim-and-muhammad-al-labani-midan';
 const marcel = 'marcel-and-rida-said-ituni';
@@ -66,6 +69,21 @@ export const priorityFamilySources={
   saidQabbaniWatanNotice:['الوطن، عرض كتاب صباح قباني عن رضا سعيد','https://www.alwatan.com.sa/article/111382','عرض لكتاب ٢٠١١، يسمي خيرية خانم ماميش ويذكر اللاذقية والزواج سنة ١٩٢٥. ويصف أحد أولادها برجل الأعمال السوري السعودي، باسم رضا في نص العرض.'],
   saidMarriageBobesReading:['محمد العمر، رضا سعيد في قراءة مصادر سيرته','https://snacksyrian.com/رضا-سعيد-مؤسس-الجامعة-السورية-وقائد-ت/','يذكر زواجه من مارسيل وخيرية ماميش، ويحيل إلى كتاب أحمد بوبس لبعض أخبار السيرة.'],
   saidAdnanMedicalGraduates1939:['التاريخ السوري المعاصر، خريجو المعهد الطبي للعام ١٩٣٨–١٩٣٩','https://syrmh.com/2025/01/24/خريجو-المعهد-الطبي-في-الجامعة-السورية-21/','قائمة الخريجين، السطر ٨: عدنان بن رضا سعيد الأيتوني، دمشق ١٩١٣.'],
+  ridaSaidCongressKurun1935:['قورون، ٢ تموز ١٩٣٥، ص ٥، المؤتمر الطبي في دمشق',
+    'https://nek.istanbul.edu.tr/ekos/GAZETE/kurun/kurun_1935/kurun_1935_temmuz_/kurun_1935_temmuz_2_.pdf#page=5',
+    'خبر معاصر محفوظ في مكتبة جامعة إسطنبول. يسمّي رئيس الجامعة السورية بصيغة Rıza Sait bey ويذكر كلمته في الافتتاح برئاسة علي إبراهيم باشا. تاريخ العدد لاحق على موعد المؤتمر.'],
+  ridaSaidEighthCongressPhoto1935:['التاريخ السوري، صورة المشاركين في المؤتمر الطبي الثامن في دمشق',
+    'https://www.syrianhistory.com/ar/photos/2860',
+    'ينسب التعليق الصورة إلى حزيران ١٩٣٥ ويعيّن رضا سعيد جالسًا في الصف الأول قرب علي إبراهيم باشا وأحمد منيف العائدي.'],
+  ridaSaidEighthCongressOpening1935:['التاريخ السوري المعاصر، المؤتمر الطبي الثامن في دمشق في حزيران ١٩٣٥',
+    'https://syrmh.com/2025/12/13/المؤتمر-الطبي-الثامن-في-دمشق-عام-1935م/',
+    'يؤرخ المؤتمر في ١٧–٢١ حزيران ١٩٣٥. ويسمّي رضا سعيد بين المتحدثين في الافتتاح ويعيّنه رئيسًا للجامعة والمعهد الطبي.'],
+  ridaSaidRetirementDecree1936:['الجريدة الرسمية السورية، العدد ٦ م، ص ٦٣، مرسوم رضا سعيد رقم ١٣٩',
+    'https://syrmh.com/2023/01/10/مرسوم-إحالة-رضا-سعيد-رئيس-الجامعة-السو/',
+    'نقل منشور للمرسوم المؤرخ في ٢٢ شباط ١٩٣٦. تسمي المادة الأولى رضا بك سعيد رئيسًا للجامعة السورية ورئيسًا لمعهد الطب وأستاذًا لأمراض العين، وتقضي بإحالته على التقاعد بناء على طلبه.'],
+  midanMastabaSaadArchive:['الذاكرة السورية، مصطبة سعد الدين في الميدان',
+    'https://syrianmemory.org/archive/multimedia/5d316329fbf620000130a71f',
+    'فهرس توثيق حديث يعيّن مصطبة سعد الدين في حي الميدان. يساند تعيين المحلة في ترجمة عبد الله على مستواها العام.'],
   saidMemorialDateQaqarut:['حافظ قرقوط، سيرة رضا سعيد وتاريخ الوفاة','https://microsyria.com/2017/11/09/رضا-سعيد/','نقل منشور عن جيرون بتاريخ ٢٨ تشرين الأول ١٩٤٥ لوفاة رضا سعيد في دمشق.'],
   saidItuniAwqaf:['أوقاف دمشق، مادة الإيتوني في موسوعة الأسر الدمشقية','https://awqaf-damas.com/PrintArticle.php?id=1764','تسمّي فرع رضا سعيد وابنه وفيق وتورد رواية عن قدوم الأجداد من بيروت. إذا تعذرت صفحة الأوقاف فالنص موازٍ للمادة المنشورة في دليل رابطة آل البيت.'],
   saidItuniFamilyDirectory:['رابطة آل البيت، إعادة نشر مادة الإيتوني في دمشق','https://rabettah.net/family/family.php?id=7377','تجمع أسماء الفرع وأخبارًا من مادة الصواف. مادتها عن أصل الأسرة ليست شاهدًا مستقلًا عن نقل الأوقاف.'],
@@ -82,6 +100,9 @@ export const priorityFamilyPlaces=[
   {id:'wiqayat-al-abnaa-midan',title:'مدرسة وقاية الأبناء في الميدان',aliases:['وقاية الأبناء','مدرسة الغرّاء في الميدان','مدرسة وقاية الأبناء قرب الجزماتية'],description:'تضع مادة ذو الغنى المدرسة في الميدان الوسطاني قرب الجزماتية، وتذكر مساندة محمد عيد بن سعيد لطلابها. ويعيّن بيان الجمعية الغرّاء المدرسة ضمن مؤسساتها التاريخية في الحي.',refs:['sawwafMuhammadEidDhulGhina124','gharraaWiqayatSchoolStatement','habannakaWiqayatSchoolBiography']},
   {id:'al-harra-dhul-ghina-lakud',title:'الحارّة في حوران وصلات ذو الغنى ولكود',aliases:['الحارة','الحارّة','الحارة في درعا','Al-Hara','Harra'],description:'بلدة في شمال غربي درعا. يدرجها ملف لكود موضعًا لآل ذو الغنى في معجم المصاهرات، ويفهرس صلاتهم بفروع فندي وفرحان والسعيد. ويحيل الصوّاف إليها في مادته عن ذو الغنى.',refs:['harraDaraaTownMap','sawwafDhulGhinaBranches116','lakudQashamWordSecondEdition','lakudAishaMuhammadFahmi75','lakudMaryamMuhammadHilal136']},
   {id:'housh-al-burj-dhul-ghina-midan',title:'حوش البرج في الميدان',aliases:['حوش البرج','بايكة محمود ذو الغنى'],description:'يضع الصوّاف في ص ١١٦–١١٧ مركز تجارة الحبوب لمحمود بن محمد ذو الغنى في حوش البرج بالميدان. وتذكر حاشيته انتقال الملك إلى آل الهايني في مطلع الأربعينيات. تعيّن البطاقة الحي والموضع كما وردا في النص.',refs:['sawwafDhulGhinaBranches116','sawwafDhulGhinaBranches117']},
+  {id:rabiaMidan,title:'رقاق العصا في مصطبة سعد الدين بالميدان',aliases:['رقاق العصا','مصطبة سعد الدين','الميدان','مولد عبد الله ذو الغنى'],
+    description:'يضع أيمن ذو الغنى مولد عبد الله في رقاق العصا في محلة مصطبة سعد الدين، ويعزو تاريخ الولادة إلى تدوين أبيه. تعيّن البطاقة المحلة بحسب الرواية.',
+    refs:['dhulGhinaAbdallahPaternalLinePdf2','midanMastabaSaadArchive']},
   {id:'latakia-mamish-ituni-family-origin',title:'اللاذقية في سيرة خيرية ماميش',aliases:['اللاذقية','Latakia','خيرية ماميش'],description:'تنسب عروض سيرة رضا سعيد زوجته خيرية ماميش إلى اللاذقية. ومن أرشيف الأسرة صورتا وليمة سنة ١٩٢٦ وجنازة باسم خليل ماميش سنة ١٩٣٦.',refs:['saidQabbaniWatanNotice','mamishLatakiaAlbumJune1926','mamishKhalilFuneral1936']}
 ];
 
@@ -89,7 +110,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -98,6 +119,9 @@ export const priorityFamilyRelations=[
   ...araqsoosiFamilyRelations,
   ...wattarFamilyRelations,
   ...hallaqFamilyRelations,
+  [badi,rabia,'تسمّي ترجمة عبد الله ربيعة بنت سليمان أمًّا له وتعين نسبه في الجهتين.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahPaternalLinePdf2']],
+  [rabia,mahmudBranches,'يقابل الملف ذكر محمود بن طالب في الترجمة مع محمود بن محمد عند الصوّاف.',['dhulGhinaRabiaMaternalLinePdf11','sawwafDhulGhinaBranches116']],
+  [badi,fakahani,'تذكر الترجمة زواج عبد الله بن محمد بديع من ناهد الفاكهاني عام ٢٠٠٤.',['dhulGhinaRabiaMaternalLinePdf11']],
   [shibl,'majed-al-shibl-siblings-midan-riyadh','تتوافق قائمة إخوة ماجد وأخواته في شهادة الشبيلي وحاشية الصوّاف.',['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan']],
   [shibl,'samar-shibl-and-jawharji-family','يصرّح ماجد الشبل باسم ابنته سمر، ويعيّن الشبيلي أبناءها من الجوهرجي.',['shiblOkazDaughterAndGrandson','shiblShubayliFamily2015']],
   [mamishAzhari,'misbah-mamish-latakia-pharmacy','تسمّي صور محفوظات اللاذقية مصباحًا، ويعيّنه الفهرس في سجلات الصيدلة.',['mamishLatakiaAlbumJune1926','misbahMamishMidEastMed']],
@@ -129,10 +153,11 @@ const article=(id,title,era,summary,places,families,paragraphs)=>({id,title,era,
 
 export const priorityFamilyStudies=[
   ...familyFollowupStudies,
-  article('rabia-sulayman-and-muhammad-badi-dhul-ghina-midan','ربيعة بنت سليمان ومحمد بديع ذو الغنى في شواهد الميدان','modern','يربط ترجمتَي عبد الله ومحمد بن سليمان لتعيين فرع ربيعة والتمييز بين صلتي الأخوّة والزواج.',[midan],[zul,badi],[
+  article('rabia-sulayman-and-muhammad-badi-dhul-ghina-midan','ربيعة بنت سليمان ومحمد بديع ذو الغنى في شواهد الميدان','modern','يربط ترجمتَي عبد الله ومحمد بن سليمان لتعيين فرع ربيعة والتمييز بين صلتي الأخوّة والزواج.',[midan,rabiaMidan],[zul,badi,rabia,fakahani],[
     ['تعيّن ترجمة عبد الله ذو الغنى أباه محمد بديع بن عبد الهادي، وأمّه ربيعة بنت سليمان بن حسين. وتضع ولادة الوالدين في الميدان، سنة ١٩١٩ للأب و١٩٢١ للأم بحسب ضبط الكاتب.',['abdallahDhulGhinaFamilyBiography']],
     ['تصرح الترجمة بأن ربيعة ومحمدًا بن سليمان أخوان لأب. وتُسمّي ترجمة محمد زوجته أمينة بنت محمد علي بن حسن. يتيح الاسمان الكاملان تمييز بيت ربيعة ومحمد بديع من بيت أمينة ومحمد بن سليمان.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']],
-    ['كتب الروايتين أيمن ذو الغنى. يرفع تعيين الأسماء قيمة الإحالة للبحث الأسري. وتبقى تواريخ العقود وتسلسل الأجيال الأقدم بحاجة إلى سجلات مستقلة.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']]
+    ['تسمي ص ١١ من ترجمة أيمن ربيعة بنت سليمان بن حسين بن محمود بن طالب بن محمد. وتورد ص ٢ محمود بن طالب بن محمد أيضًا في نسب عبد الله من جهة أبيه. وتقابل الطبعة المطبوعة في رواية أخرى اسم محمود بن محمد، وتبقى مطابقة الرجلين قيد البحث.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahPaternalLinePdf2','sawwafDhulGhinaBranches116']],
+    ['تضع الترجمة ولادة عبد الله في رقاق العصا بمحلة مصطبة سعد الدين، وتعزو تاريخها إلى تدوين والده. وتروي زواجه من ناهد بنت محمد الفاكهاني مطلع عام ٢٠٠٤، وتسمّي خليل الميس في خبر العقد.',['dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaRabiaMaternalLinePdf11']]
   ]),
   article('muhammad-badi-dhul-ghina-bahja-al-baytar-maternal-link','محمد بديع ذو الغنى وخاله محمد بهجة البيطار','modern','يعزل صلة الخؤولة كما سمتها الرواية ويقابل هوية الخال بسجل المجمع العلمي.',[midan,city],[zul,badi,baytar,bahija],[
     ['يسمّي أيمن ذو الغنى محمد بهجة البيطار خالًا لمحمد بديع، ثم يذكر في قسم الأسرة زواج عبد الهادي ذي الغنى من بهيجة بنت محمد بهاء الدين البيطار، شقيقة محمد بهجة. يعيّن الموضعان معًا واسطة الخؤولة في الشهادة العائلية.',['abdallahDhulGhinaFamilyBiography']],
@@ -232,6 +257,7 @@ export const priorityFamilyStudies=[
     ['تسمي الموسوعة العربية الطبيب رضا سعيد الإيتوني. وتعرض مادة الأوقاف بيت الإيتوني وتنسب قدوم أجداده إلى بيروت، فيما يسمي عرضٌ لسيرة رضا في صحيفة الوطن السورية والده محمد سعيد. يبقى تاريخ انتقال الفرع إلى دمشق في انتظار قيد يسمّيه.',['ridaSaidArabEncyclopedia','saidItuniAwqaf','saidItuniFamilyDirectory','ridaSaidFatherAlwatan']],
     ['تذكر مادة الأسرة رفيقًا ووفيقًا وعدنان من أبناء رضا. ويظهر نص اسم أبي عدنان في قائمة خريجي الطب لعام ١٩٣٨–١٩٣٩. وتشهد صفحة مؤسسة سعيد على علاقة وفيق بوالده بنص له بصيغة المتكلم؛ وتسند صلة رفيق إلى مادة الأسرة مع إحالتها.',['saidItuniAwqaf','saidItuniFamilyDirectory','saidFoundationWaficFather','saidAdnanMedicalGraduates1939']],
     ['تسمّي نشرة اتحاد الدول السورية الطبيب «رضا سعيد» و«Riza Said» في قرارَيْ آب وأيلول ١٩٢٣. يثبت الموضع الأول عمله في طب العيون، ويصفه قرار الإجازة برئيس الجامعة السورية. تخص الصيغتان السجل المهني، ويستند تعيين والديه إلى مصادر الأسرة والتراجم.',['rizaFederalBulletin166','rizaFederalBulletin177']],
+    ['في خبر صحيفة قورون المنشور في ٢ تموز ١٩٣٥ يرد رئيس الجامعة بصيغة Rıza Sait bey بين المتحدثين في افتتاح المؤتمر الطبي الثامن. وتؤيد بطاقة صورة حزيران ووصف الافتتاح تعيين الطبيب. وتجمع المادة الأولى من المرسوم ١٣٩ في ٢٢ شباط ١٩٣٦ بين رئاسته الجامعة ومعهد الطب وتدريسه أمراض العين.',['ridaSaidCongressKurun1935','ridaSaidEighthCongressPhoto1935','ridaSaidEighthCongressOpening1935','ridaSaidRetirementDecree1936']],
     ['تؤرخ الموسوعة العربية حياة رضا إلى ١٨٧٦–١٩٤٦، بينما تورد مادة الأوقاف ١٨٧٨–١٩٤٥. يُبحث عن أصل تاريخ الميلاد والوفاة في وثائق تسمي الشخص، وتحدد سيرة حافظ قرقوط يوم ٢٨ تشرين الأول ١٩٤٥. تُفهرس أعداد الضحى وألف باء المتاحة لتوجيه البحث عن نعي مؤرخ.',['ridaSaidArabEncyclopedia','saidItuniAwqaf','saidItuniFamilyDirectory','saidMemorialDateQaqarut','saidDeathPressHolding1945','saidAlifBaIssueOctober1945']]
   ]),
   article('said-ituni-education-family-foundation-1982','التعليم في فرع سعيد الإيتوني من الجامعة السورية إلى مؤسسة سعيد','modern','يتتبع عمل جيلين في التعليم ويقابل تواريخ تأسيس المؤسسة في المصادر.',[city,medical],[said,'rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha],[
@@ -271,6 +297,23 @@ export const priorityFamilyProfiles=[
       ['مكتب الخانكية في شاهد مكتوب','يذكر محمد الطيب الإبراهيم في سيرته أن والده محمد الخليل تسلّم مكتب الخانكية في الجزماتية من سليم اللبني. وتضع السيرة المكتب بجوار جامع التينبية، الذي يُعيّنه دليل الأوقاف في الميدان.',['labaniIbrahimAutobiographyKhankiyya','labaniTinabiyyaAwqafDirectory']],
       ['التعليم والمصاهرة مع محمد الفرا','يذكر أيمن في ترجمة محمد سليم إجازته من محمد سليم الحلواني، ويصف محمد الفرا بتلميذه وصهره. بقي تعيين وجه هذه المصاهرة واسم الزوجة قيد البحث.',['labaniMidanReciterFamilyBiography']],
       ['تاريخ الوفاة في الروايتين','تذكر ترجمة البرماوي ١٤٠٠ هـ. وينقل أيمن عن حفيد المقرئ تاريخ ١٨ شباط ١٩٧٩. يحفظ الخط الزمني التاريخ المفصل بوصفه رواية الأسرة.',['labaniBarmawiRecitersBiography','labaniFamilyDeathDate2013','labaniMidanReciterFamilyBiography']]
+    ]},
+  {id:rabia,title:'ربيعة بنت سليمان وعمودا نسب بيت عبد الله ذو الغنى',
+    aliases:['ربيعة بنت سليمان بن حسين','ربيعة بنت سليمان ذو الغنى','أم نصوح','سليمان بن حسين ذو الغنى','حسين بن محمود ذو الغنى','محمود بن طالب ذو الغنى','طالب بن محمد ذو الغنى'],
+    summary:'يُقرأ نسب ربيعة من أصل ترجمة ابنها عبد الله، ويقابل تعيين محمود بن طالب في عمودَي الأسرة بصيغة محمود بن محمد في رواية أخرى.',
+    places:[midan,rabiaMidan],articles:['rabia-sulayman-and-muhammad-badi-dhul-ghina-midan'],claims:[
+      ['الميلاد والأبوّة في رواية الأسرة','يؤرّخ أيمن ولادة ربيعة في الميدان عام ١٣٤٠ هـ ووفاتها عام ١٤٢٨ هـ. ويعيّن أباها سليمان بن حسين ويصفها بأنها أخت محمد بن سليمان غير الشقيقة.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaSulaymanBio']],
+      ['عمود ربيعة في ص ١١','يورد النص ربيعة بنت سليمان بن حسين بن محمود بن طالب بن محمد. وتتدرج الثقة من تعيين الأب والأم في الترجمة إلى الحلقات الأقدم التي تحتاج قيودًا مستقلة.',['dhulGhinaRabiaMaternalLinePdf11']],
+      ['المقارنة مع نسب محمد بديع','يسرد مطلع الترجمة اسم محمد بديع من جهة عبد الهادي بن أحمد بن محمود بن طالب بن محمد. يظهر محمود بن طالب بن محمد في عمودَي والدي عبد الله وفق رواية أيمن.',['dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaRabiaMaternalLinePdf11']],
+      ['موضع اختلاف الروايات','يرد محمود بن محمد في ترجمة أبي الوليد وطبعة الصوّاف. بقي تعيين أبي محمود ومعنى اختلاف الصيغتين في مصادر الميدان قيد البحث.',['dhulGhinaTextileFamilyBio','sawwafDhulGhinaBranches116','dhulGhinaAbdallahPaternalLinePdf2']]
+    ]},
+  {id:fakahani,title:'عبد الله ذو الغنى وناهد بنت محمد الفاكهاني',
+    aliases:['عبد الله بن محمد بديع ذو الغنى','ناهد الفاكهاني','ناهد بنت محمد الفاكهاني','الفاكهاني','خليل الميس'],
+    summary:'يوثّق ملف المصاهرة تسمية الزوجين في أصل الترجمة العائلية، وتاريخ الزواج التقريبي ومن تولّى العقد.',
+    places:[midan,rabiaMidan],articles:['rabia-sulayman-and-muhammad-badi-dhul-ghina-midan'],claims:[
+      ['بيت عبد الله في الميدان','تصرّح ترجمة أيمن باسم أبيه محمد بديع بن عبد الهادي، وتعين محلة مصطبة سعد الدين موضعًا لولادته، وتسمّي ربيعة بنت سليمان أمًّا له.',['dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaRabiaMaternalLinePdf11']],
+      ['زواج محفوظ في رواية الأسرة','يذكر الكاتب زواج عبد الله من ناهد بنت محمد الفاكهاني في مطلع ٢٠٠٤، ويسمّي خليل الميس في خبر تولّيه عقد القران. ويبقى تعيين يوم العقد ومكانه مرتبطًا بصورته.',['dhulGhinaRabiaMaternalLinePdf11']],
+      ['بيروت في ترجمة ناهد','يذكر المؤلف أن ناهد ولدت في بيروت، ويصف دراستها اللغة العربية والإنكليزية وعملها في التعليم والتحرير. ويبقى تعيين فرع والدها محمد من آل الفاكهاني قيد البحث.',['dhulGhinaRabiaMaternalLinePdf11']]
     ]},
   {id:marcel,title:'مارسيل أولييه في بيت رضا سعيد الإيتوني',
     aliases:['مارسيل','مارسيل أولييه','مارسيل زوجة رضا سعيد','مارسيل أم عدنان ورفيق','أوجيني جدّة مارسيل','Marcel','Marcelle'],
@@ -338,7 +381,7 @@ export const priorityFamilyProfiles=[
     articles:['maqsousa-dhul-ghina-midan-textile-marriage'],
     claims:[
       ['ثقة متوسطة في أبوّة عبد الرحمن','تسمي ترجمة أيمن أبا الوليد محمد بن عبد الرحمن، وتعيّن والده تاجر الحبوب عبد الرحمن بن أحمد أبا عمر.',['dhulGhinaTextileFamilyBio']],
-      ['ثقة متوسطة في تسلسل الأجيال الأقدم','تقابل الرواية المطبوعة تسلسل عبد الرحمن بن أحمد بن محمود بن محمد في ترجمة أبي الوليد. وتظهر مسودة مشجّره في نسخة رقمية باهتة في بعض مواضع الأغصان.',['dhulGhinaTextileFamilyBio','sawwafDhulGhinaBranches117','sawwafDhulGhinaBranches116','dhulGhinaTextileTreeSnapshot2013']],
+      ['تسلسل الأجيال واختلاف اسم والد محمود','تقابل الرواية المطبوعة سلسلة عبد الرحمن بن أحمد بن محمود بن محمد في ترجمة أبي الوليد. وتزيد ترجمة عبد الله طالبًا بين محمود ومحمد في سلسلة فيها أحمد بن محمود أيضًا. ويظل الاتصال بين الصيغتين قيد التحقق من نسخة أوضح من المشجّر.',['dhulGhinaTextileFamilyBio','sawwafDhulGhinaBranches116','dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaTextileTreeSnapshot2013']],
       ['زوجتان وذرية في الشام والعراق','تذكر ترجمة الأسرة وطبعة الصوّاف زوجته الشامية وثمانية أبناء منها، وزوجته العراقية والذرية هناك. وتختلف الروايتان في اسم أسرة الزوجة الشامية. يسند أيمن بالتحديد لفظ مقصوصة، وفي صورة الصوّاف لفظ القصقص.',['dhulGhinaTextileFamilyBio','maqsousaSawwafWaqfeyaPage118','sawwafDhulGhinaContributor123']]
     ]},
   {id:maqsousa,title:'مقصوصة والقصقص في روايتَي مصاهرة آل ذو الغنى',aliases:['مقصوصة','مقصوصه','آل مقصوصة','القصقص','آل القصقص','كمال الدين مقصوصة','كمال مقصوصة','Maqsousa'],
@@ -378,6 +421,9 @@ export const priorityFamilyEvents=[
   {year:'تشرين الثاني ٢٠١٤',label:'منصور جوهرجي يتسلّم تكريم جدّه ماجد الشبل في الرياض',range:[2014,2014],refs:['mansurJawharjiRiyadhAward2014'],family:'samar-shibl-and-jawharji-family'},
   {year:'١٩١١م',label:'عودة رضا سعيد إلى دمشق بعد تخصصه في طب العيون بحسب ترجمته',range:[1911,1911],refs:['ridaSaidParisMedicalTraining','saidMarriageBobesReading'],article:'rida-said-paris-hotel-dieu-and-damascus-return-1911'},
   {year:'٢٥ آب ١٩٢٣',label:'ذكر رضا سعيد أستاذًا للأمراض العينية في قرار اتحاد الدول السورية رقم ١٦٦',range:[1923,1923],refs:['rizaFederalBulletin166'],family:said},
+  {year:'١٧–٢١ حزيران ١٩٣٥',label:'المؤتمر الطبي الثامن في دمشق وخطاب رضا سعيد في افتتاحه',range:[1935,1935],refs:['ridaSaidCongressKurun1935','ridaSaidEighthCongressOpening1935','ridaSaidEighthCongressPhoto1935'],family:said},
+  {year:'٢٢ شباط ١٩٣٦',label:'مرسوم إحالة رضا سعيد رئيس الجامعة السورية ورئيس معهد الطب على التقاعد',range:[1936,1936],refs:['ridaSaidRetirementDecree1936'],family:said},
+  {year:'مطلع ٢٠٠٤ بحسب الترجمة',label:'زواج عبد الله ذو الغنى من ناهد بنت محمد الفاكهاني',range:[2004,2004],refs:['dhulGhinaRabiaMaternalLinePdf11'],family:fakahani},
   {year:'٤ أيلول ١٩٢٣',label:'قرار إجازة رضا سعيد رئيس الجامعة السورية للذهاب إلى مصر',range:[1923,1923],refs:['rizaFederalBulletin177'],family:said},
   {year:'١٩٤٤ بحسب الترجمة',label:'وفاة محمد عيد بن سعيد ذو الغنى المرتبط بمدرسة وقاية الأبناء',range:[1944,1944],refs:['sawwafMuhammadEidDhulGhina124'],family:'muhammad-eid-dhul-ghina-wiqayat-al-abnaa'},
   {year:'١٩٢٤م',label:'ورود رضا سعيد في سجل نقابة ملاكي مياه الفيجة',range:[1924,1924],refs:['fijehWaterOwnersFirstBoardRida'],article:'rida-said-water-owners-fijeh-board-1924'},
