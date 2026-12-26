@@ -4,6 +4,7 @@ import { join, dirname } from 'node:path';
 import { articles, sources, places, events, eras, families } from '../content/archive.mjs';
 import { gateCoordinates } from '../content/third-batch-walls.mjs';
 import { baradaWayIds, riverBranches } from '../content/fourth-batch-rivers.mjs';
+import { cityWaterCoordinates } from '../content/fourth-batch-city-water.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const plan = JSON.parse(await readFile(join(root,'content/program.json'),'utf8'));
@@ -90,7 +91,11 @@ const layerMembership = {
   trade:['khan-asad','trade-khans','damascene-glass','hamidiyya-phases','midan-hajj-route','abu-jabr-farwa','khan-sulayman-midhat','sinaniyya-sukariyya','damascene-tiles-regional-attribution','sulayman-azm-inventory','damascus-mint-dirham','damask-name-versus-production','jabiya-pilgrimage-market','khan-jaqmaq-market-corner','damascus-philip-coin-berlin','maronite-alley-butcher-sale','tabbaa-dikkeh-block-printing','jowhar-douma-aghabani-memory','mezannar-bab-sharqi-silk','bazuriyya-rose-perfume-trade-memory','damascus-glassblowing-safeguarding-2023'],
   memory:['aerial-damascus','meidan-photo','barada-stereo','salihiyya-photo-view','salam-gate-matson','hanania-photo-register','straight-street-photo-series','anonymous-street-archive','st-paul-wall-memory','sanjakdar-named-photo','abana-photo-cataloguing','azm-palace-reused-materials','ecochard-album-photography','sharqi-1998-viewpoint','burton-gate-itinerary','damascus-1950-panorama-card','bab-al-barid-bronze-door-photo','badr-al-sharafi-surviving-drawing','jowhar-douma-aghabani-memory']
 };
-const waterPlaceIds = new Set(['barada','ayn-al-fijeh','al-rabweh',...riverBranches.map(branch=>branch.id)]);
+const waterPlaceIds = new Set([
+  'barada','ayn-al-fijeh','al-rabweh','suq-qatn','suq-suf','sabil-khazna',
+  'sabil-nuriyya-bimaristan','saba-tawali','al-zablatani','adra-wastewater','dummar',
+  ...riverBranches.map(branch=>branch.id),...Object.keys(cityWaterCoordinates)
+]);
 const layersFor = a => mapLayers.filter(([key,,axis]) =>
   layerMembership[key]?.includes(a.id) || (!Object.hasOwn(layerMembership,key) && axis===a.axis) ||
   (key==='families' && a.families?.length) || (key==='water' && a.batch===4 && a.places.some(id=>waterPlaceIds.has(id)))
@@ -101,20 +106,24 @@ const mapCoordinates={
   damascus:[36.29128,33.5102],
   douma:[36.4027,33.57175],
   harasta:[36.36515,33.55869],
-  ...gateCoordinates
+  ...gateCoordinates,
+  ...cityWaterCoordinates
 };
 const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
   const p=by(places,id);
-  const fallback=p.point?' style="left:'+p.point[0]+'%;top:'+p.point[1]+'%"':' data-gate';
+  const fallback=p.point?' style="left:'+p.point[0]+'%;top:'+p.point[1]+'%"':
+    Object.hasOwn(cityWaterCoordinates,id)?' data-water-site':' data-gate';
   return '<button class="pin"'+fallback+' data-place="'+id+'" data-lon="'+lon+'" data-lat="'+lat+'" aria-label="'+safe(p.title)+'" title="'+safe(p.title)+'" aria-pressed="false">'+ar(i+1)+'</button>';
 }).join('');
-const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span class="water-legend" data-water-legend hidden>المقاطع ذات الخط الأزرق الأثخن موسومة باسم بردى في بيانات الخريطة الحديثة.</span> مرجع حديث للطرق والمياه ومواضع عدد من الأبواب من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL)، ولمواضع أخرى من GeoNames ‏(CC BY 4.0). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
+const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span data-water-legend hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
 const riverGuide = '<details class="section" id="barada-network"><summary>مجرى بردى والفروع الستة</summary>'+
   '<p>الضفة في هذا الجدول تُقرأ باتجاه جريان الماء. تستند الأسماء إلى وصف ١٩٠٣، وتستند وجهات الري إلى المسح المنشور عام ١٩٧٧. '+refLinks(['damascusCanals1903','bianquisBranches'])+'</p>'+
   '<p>'+link('atlas.html?place=barada&layer=water#place-barada','المجرى الرئيس لبردى')+' · '+link('atlas.html?place=al-rabweh&layer=water#place-al-rabweh','الربوة عند مدخل الوادي')+' · '+link(pArticle('barada-six-canal-banks'),'دراسة الفروع')+'</p>'+
   '<div class="table-scroll"><table><thead><tr><th scope="col">المجرى</th><th scope="col">الضفة</th><th scope="col">الوجهة في الشواهد</th></tr></thead><tbody>'+
   riverBranches.map(({id,bank,use})=>'<tr><th scope="row">'+link('atlas.html?place='+id+'&layer=water#place-'+id,by(places,id).title)+'</th><td>'+safe(bank)+'</td><td>'+safe(use)+'</td></tr>').join('')+
-  '</tbody></table></div></details>';
+  '</tbody></table></div><p>معالم المياه في دمشق · '+Object.keys(cityWaterCoordinates).map(id=>
+    link('atlas.html?place='+id+'&layer=water#place-'+id,by(places,id).title)
+  ).join(' · ')+'</p></details>';
 const mapSourcesGuide = '<details class="section" id="map-sources"><summary>الخرائط المرجعية وحدود دقّتها</summary><ul>'+
   '<li>مخطط ١٩٠٣ لأسماء المدينة والبلدات والمياه عند نشره. '+refLinks(['map'])+'</li>'+
   '<li>خطط مسح ١٩١٧ و١٩١٨ لقراءة مواضع الأبواب وأجزاء السور في وصف فريق المسح. '+link(pArticle('watzinger-wulzinger-survey'),'دراسة المسح')+'</li>'+
@@ -165,10 +174,10 @@ const riverWays=new Set(baseMap.features.filter(([,kind])=>kind==='river').map((
 assert(new Set(baradaWayIds).size===baradaWayIds.length && baradaWayIds.every(id=>riverWays.has(id)),'Barada labels must refer to distinct water lines in the base map');
 assert(new Set(riverBranches.map(branch=>branch.id)).size===6 && riverBranches.length===6 &&
   riverBranches.every(({id,bank,use})=>by(places,id) && bank && use),'Incorrect Barada branch index');
-assert(Object.entries(gateCoordinates).every(([id,coords])=>
+assert(Object.entries({...gateCoordinates,...cityWaterCoordinates}).every(([id,coords])=>
   by(places,id)?.refs.some(ref=>ref.endsWith('Coordinate')) &&
   coords.length===2 && coords.every(Number.isFinite)
-),'Gate marker has invalid coordinates or lacks a source');
+),'An atlas marker has invalid coordinates or lacks a source');
 assert(plan.batches.length===30 && plan.batchSize*plan.batches.length===plan.goal,'Invalid plan totals');
 assert(plan.batches.every((b,i)=>b.id===i+1 && countFor(b.id)<=plan.batchSize),'Batch sequence or count');
 for (const [layer, listed] of Object.entries(layerMembership)) {

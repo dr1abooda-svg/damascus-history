@@ -7,7 +7,7 @@ export const streetsSources = {
  wallPhoto:['مكتبة الكونغرس، الجدار المنسوب إلى بولس بعد الترميم', 'https://www.loc.gov/item/2019705642/', 'الملف المصور وعنوانه الذي يصرح بحالة الترميم.'],
  qaymariHospital:['آرك نت، البيمارستان القيمري', 'https://www.archnet.org/sites/3078', 'موضعه في الصالحية، تاريخا البداية والنهاية، ووصف صحن البيمارستان وبوابته.'],
  sinaniyya:['آرك نت، جامع السنانية', 'https://www.archnet.org/sites/1848?media_content_id=4359', 'موضع الجامع جنوب غربي المدينة المسوّرة، تاريخ البناء، والسوق والسبيل في وصف المخطط.'],
- darwish:['آرك نت، جامع درويش باشا', 'https://next.archnet.org/sites/1830', 'النقش المؤرخ ٩٨٢هـ / ١٥٧٤م والبوابة والعمارة.'],
+ darwish:['آرك نت، جامع درويش باشا', 'https://next.archnet.org/sites/1830', 'النقش المؤرخ ٩٨٢هـ / ١٥٧٤م والبوابة والصحن وحوضه المضلع بستة عشر ضلعًا.'],
  louvreMosaicA:['متحف اللوفر، قطعة فسيفساء من الجامع الأموي', 'https://collections.louvre.fr/ark:/53355/cl010316758', 'مصدر القطعة وتصنيفها وزمنها وخصائصها المادية.'],
  louvreMosaicB:['متحف اللوفر، قطعة فسيفساء أخرى من الجامع الأموي', 'https://collections.louvre.fr/ark:/53355/cl010316762', 'سجل آخر للمنشأة نفسها، ويصف الذهب تحت طبقة الزجاج والملاط.'],
  potteryVines:['متحف المتروبوليتان، لوحة بلاطات بزخرفة كرمة متموجة', 'https://www.metmuseum.org/art/collection/search/447608', 'ست بلاطات من القرن السادس عشر أو السابع عشر منسوبة إلى إنتاج ولاية سورية العثمانية.'],
@@ -21,7 +21,7 @@ export const streetsSources = {
 export const streetsPlaces = [
   {id:'qaymari-bimaristan',title:'البيمارستان القيمري',description:'مؤسسة طبية تاريخية على الطريق الرئيس في الصالحية، ذات تسجيل معماري مستقل.',refs:['qaymariHospital']},
   {id:'suq-sinaniyya',title:'سوق السنانية',description:'سوق يظهر في وصف جامع السنانية جنوب غربي المدينة المسوّرة، وله صلة بالسُّكرية في المخطط.',refs:['sinaniyya']},
-  {id:'darwishiyya',title:'الدرويشية',description:'موضع عند تقاطع الشارع المستقيم مع شارع درويش، يحدده وصف جامع درويش باشا.',refs:['darwish']},
+  {id:'darwishiyya',title:'الدرويشية',description:'موضع عند تقاطع الشارع المستقيم مع شارع درويش. تدل العلامة على الجامع من واقع الخريطة الحديثة.',refs:['darwish','darwishiyyaCoordinate']},
   {id:'ummayad-mosque',title:'الجامع الأموي',description:'معلم في المدينة القديمة ومرجع لفسيفساء معمارية محفوظة ضمن مجموعات المتاحف.',refs:['mosque','louvreMosaicA','louvreMosaicB']},
   {id:'yarmouk',title:'اليرموك',description:'منطقة في جنوب دمشق، تناولت الأونروا سكانها ومنشآتها والخدمات حسب السنوات التي تغطيها تقاريرها.',refs:['yarmoukProfile','yarmoukOverview','governorate']}
 ];

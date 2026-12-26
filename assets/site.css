@@ -77,7 +77,8 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .atlas-actions button:disabled{opacity:.55;cursor:default}
 .pin{position:absolute;transform:translate(-50%,-50%);min-width:27px;min-height:27px;padding:0 .33rem;border:2px solid white;background:var(--olive);color:white;border-radius:50%;font-size:.8rem}
 .pin[aria-pressed="true"]{background:#8b401d}
-.atlas-modern:not([data-map-ready]) [data-gate]{display:none}
+.atlas-modern:not([data-map-ready]) :is([data-gate],[data-water-site]){display:none}
+.pin[data-water-site]:not([aria-pressed="true"]){background:#16567d}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:start;padding:.52rem .62rem;border-block-end:1px solid var(--faint);vertical-align:top}
 th{background:#ebe6d5}

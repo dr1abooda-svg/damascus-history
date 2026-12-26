@@ -7,13 +7,15 @@
   const controls = document.querySelector('[data-map-actions]');
   const description = document.querySelector('[data-map-scale]');
   const waterLegend = document.querySelector('[data-water-legend]');
+  const waterButton = controls.querySelector('[data-zoom="water-sites"]');
   const layer = document.querySelector('select[name="layer"]');
   const place = layer.form.elements.place;
   const pins = [...viewport.querySelectorAll('button[data-lon][data-lat]')];
   const gatePins = pins.filter(pin=>pin.hasAttribute('data-gate'));
+  const waterPins = pins.filter(pin=>pin.hasAttribute('data-water-site'));
   const baradaWays = new Set(canvas.dataset.baradaWays.split(',').map(Number));
   const maxZoom = 24;
-  const gateZoom = 8;
+  const detailZoom = 8;
   const memory = 'damascus-map-camera-v1';
   const coordScale = Math.cos(33.55 * Math.PI / 180);
   const root = document.body.dataset.root;
@@ -65,14 +67,26 @@
     const [west,south,east,north]=bounds;
     return Math.min(width/((east-west)*coordScale),height/(north-south));
   }
-  function oldCityView() {
+  function zoomToPins(group) {
     const {width,height}=viewport.getBoundingClientRect();
-    const lons=gatePins.map(pin=>Number(pin.dataset.lon));
-    const lats=gatePins.map(pin=>Number(pin.dataset.lat));
+    const lons=group.map(pin=>Number(pin.dataset.lon));
+    const lats=group.map(pin=>Number(pin.dataset.lat));
     const west=Math.min(...lons),east=Math.max(...lons);
     const south=Math.min(...lats),north=Math.max(...lats);
     const scale=Math.min((width-76)/((east-west)*coordScale),(height-64)/(north-south));
-    return {lon:(east+west)/2,lat:(north+south)/2,zoom:clamp(scale/baseScale(width,height),gateZoom,maxZoom)};
+    return {lon:(east+west)/2,lat:(north+south)/2,zoom:clamp(scale/baseScale(width,height),detailZoom,maxZoom)};
+  }
+  function centerOnWater(pin) {
+    const {width,height}=viewport.getBoundingClientRect();
+    const scale=baseScale(width,height)*camera.zoom;
+    const lon=Number(pin.dataset.lon),lat=Number(pin.dataset.lat);
+    if(camera.zoom>=detailZoom&&
+      Math.abs(lon-camera.lon)*coordScale*scale<=width/2-15&&
+      Math.abs(lat-camera.lat)*scale<=height/2-15)return;
+    camera={
+      lon,lat,
+      zoom:Math.max(camera.zoom,zoomToPins(waterPins).zoom)
+    };
   }
   function draw() {
     const {width,height}=viewport.getBoundingClientRect();
@@ -95,6 +109,7 @@
 
     const showWater=layer.value==='water';
     waterLegend.hidden=!showWater;
+    waterButton.hidden=!showWater;
     for(const [kind,path,id] of lines){
       const isWater=kind==='river';
       const highPriority=kind==='primary'||kind==='trunk'||kind==='motorway';
@@ -109,10 +124,15 @@
       ctx.stroke();
     }
     ctx.globalAlpha=1;
+    const detailed=camera.zoom>=detailZoom;
     for(const pin of pins){
       const ox=x(Number(pin.dataset.lon)),oy=y(Number(pin.dataset.lat));
-      const outside=ox<15||ox>width-15||oy<15||oy>height-15||
-        (pin.hasAttribute('data-gate')&&camera.zoom<gateZoom);
+      const selected=pin.dataset.place===place.value;
+      const gate=pin.hasAttribute('data-gate');
+      const waterSite=pin.hasAttribute('data-water-site');
+      const showPin=gate?detailed&&(!showWater||selected):
+        waterSite?detailed&&(showWater||selected):!detailed||!showWater||selected;
+      const outside=ox<15||ox>width-15||oy<15||oy>height-15||!showPin;
       pin.style.left=ox+'px';
       pin.style.top=oy+'px';
       pin.style.visibility=outside?'hidden':'visible';
@@ -153,8 +173,11 @@
       ctx=target;
       camera=readCamera();
       const selected=pins.find(pin=>pin.dataset.place===place.value);
-      if(camera.zoom<gateZoom&&(selected?.hasAttribute('data-gate')||layer.value==='walls')) {
-        camera=oldCityView();
+      if(selected?.hasAttribute('data-water-site')){
+        centerOnWater(selected);
+        keep();
+      } else if(camera.zoom<detailZoom&&(selected?.hasAttribute('data-gate')||layer.value==='walls')) {
+        camera=zoomToPins(gatePins);
         keep();
       }
       preview.hidden=true;
@@ -172,12 +195,13 @@
     const action=event.target.closest('button')?.dataset.zoom;
     if(action==='up')zoom(1.4);
     else if(action==='down')zoom(1/1.4);
-    else if(action==='old-city'&&ready){camera=oldCityView();saveAndDraw();}
+    else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
+    else if(action==='water-sites'&&ready){camera=zoomToPins(waterPins);saveAndDraw();}
     else if(action==='reset'&&ready){camera=middle();saveAndDraw();}
   });
   layer.addEventListener('change',()=>{
-    if(ready&&layer.value==='walls'&&camera.zoom<gateZoom){
-      camera=oldCityView();
+    if(ready&&layer.value==='walls'&&camera.zoom<detailZoom){
+      camera=zoomToPins(gatePins);
       saveAndDraw();
     } else requestDraw();
   });
@@ -185,8 +209,13 @@
     if(!ready)return;
     const pin=pins.find(p=>p.dataset.place===place.value);
     if(!pin)return;
-    if(pin.hasAttribute('data-gate')&&camera.zoom<gateZoom){
-      camera=oldCityView();
+    if(pin.hasAttribute('data-water-site')){
+      centerOnWater(pin);
+      saveAndDraw();
+      return;
+    }
+    if(pin.hasAttribute('data-gate')&&camera.zoom<detailZoom){
+      camera=zoomToPins(gatePins);
       saveAndDraw();
       return;
     }
