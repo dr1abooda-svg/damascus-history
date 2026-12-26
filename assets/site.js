@@ -146,6 +146,8 @@
     if(courtInfo && (params.get('layer')==='courts'||location.hash==='#court-register-places'))courtInfo.open=true;
     const municipalInfo=document.getElementById('municipal-justice-places');
     if(municipalInfo && (params.get('layer')==='municipal-justice'||location.hash==='#municipal-justice-places'))municipalInfo.open=true;
+    const foodPerformanceInfo=document.getElementById('food-performance-places');
+    if(foodPerformanceInfo && (params.get('layer')==='food-performance'||location.hash==='#food-performance-places'))foodPerformanceInfo.open=true;
     const buildingInfo=document.getElementById('building-history-places');
     if(buildingInfo && (params.get('layer')==='building-history'||location.hash==='#building-history-places'))buildingInfo.open=true;
     const waterEstateInfo=document.querySelector('#mills-gardens-places');

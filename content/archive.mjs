@@ -81,7 +81,14 @@ import { judicialRecoverySources, judicialRecoveryPlaces, judicialRecoveryFamili
 import { damascusSulhSources, damascusSulhPlaces, damascusSulhFamilies, damascusSulhStudies } from './seventeenth-batch-sulh-and-waqf.mjs';
 import { mandateCadastreSources, mandateCadastrePlaces, mandateCadastreStudies } from './seventeenth-batch-mandate-cadastre.mjs';
 
+import { coffeeSources, coffeePlaces, coffeeStudies } from './eighteenth-batch-coffeehouses.mjs';
+import { performanceSources, performancePlaces, performanceFamilies, performanceStudies } from './eighteenth-batch-performance.mjs';
+import { foodSources, foodPlaces, foodFamilies, foodStudies } from './eighteenth-batch-pantry.mjs';
+
 export const sources = {
+  ...coffeeSources,
+  ...performanceSources,
+  ...foodSources,
   ...hejazStationSources,
   ...westernRailSources,
   ...transportServiceSources,
@@ -186,6 +193,9 @@ export const eras = [
 ];
 
 export const places = [
+  ...coffeePlaces,
+  ...performancePlaces,
+  ...foodPlaces,
   ...additionalPlaces,
   ...completionPlaces,
   ...secondPlaces,
@@ -269,6 +279,8 @@ export const places = [
 ];
 
 export const families = [
+  ...performanceFamilies,
+  ...foodFamilies,
   ...neighborhoodMigrationFamilies,
   ...salihiyyaQuarterFamilies,
   ...outerDistrictFamilies,
@@ -315,7 +327,7 @@ export const families = [
   ...olderHouseFamilies,
   ...courtyardHouseFamilies,
   ...hejazStationFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture','ismail-al-azm-waqf-agricultural-leases-market-rent'],claims:[
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja','khan-asad-pasha','khan-sulayman-pasha-midhat'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam','asad-khan-october-2026-cultural-reopening','sulayman-khan-2026-hotel-opening','damascus-fawzi-al-azm-municipal-appointment-1910','damascus-marjeh-city-hall-1896-servet-picture','ismail-al-azm-waqf-agricultural-leases-market-rent','azm-palace-two-kitchens-stores-and-guests'],claims:[
     ['موثّق في وصف معماري','يضع مشروع عنقاء بيع جناح الحرملك في ١٩٢٢، وشراء الحكومة السورية باقي القصر في ١٩٥١. ويفرد ملف الترميم بدء أعمال السلاملك في الستينيات.',['azmAnqaResearch','azmMitConservation']],
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
     ['موثّق في مسح أثري','تسمي بطاقة البيت في ساروجة محمد فوزي باشا والد خالد العظم، وتصف مراحل توسعة الدار واتصالها بسوق ساروجة.', ['saroujaAzmHouseSurvey']],
@@ -481,10 +493,19 @@ export const articles = [
   ...civicJurisdictionStudies,
   ...judicialRecoveryStudies,
   ...damascusSulhStudies,
-  ...mandateCadastreStudies
+  ...mandateCadastreStudies,
+  ...coffeeStudies,
+  ...performanceStudies,
+  ...foodStudies
 ];
 
 export const events = [
+  {year:'١٩٣٧–١٩٣٨',label:'افتتاح مقهى الروضة بحسب تاريخَي الصحافة',range:[1937,1938],refs:['rawdaEnab2025','rawdaLeMonde2025'],article:'rawda-cafe-cinema-and-opening-dates'},
+  {year:'١٩٦٤',label:'صدور طبعة كتاب الطبيخ وذيل المآكل الدمشقية',range:[1964,1964],refs:['barudiHindawi1964'],article:'baghdadi-cookbook-damascus-lexicon-edition-1964'},
+  {year:'حوالي ١٩٩٠',label:'استعادة الحكواتي في النوفرة مع رشيد الحلاق',range:[1990,1990],refs:['hallaqAlBayan2008','hallaqAlBayan2012'],article:'rashid-hallaq-nawfara-revival-1990'},
+  {year:'٢٠١٨',label:'إدراج خيال الظل السوري على قائمة الصون العاجل',range:[2018,2018],refs:['unescoShadow2018'],article:'syria-shadow-play-national-inventory-2017-unesco-2018'},
+  {year:'٤ حزيران ٢٠٢٦',label:'عرض خيال الظل وصندوق العجايب في ثقافي الميدان',range:[2026,2026],refs:['midanShadowJune2026'],article:'midan-shadow-wonder-box-anwar-bakir-2026'},
+  {year:'٤ حزيران ٢٠٢٦',label:'عرض خيال الظل وفقرة للحكواتي في ثقافي برزة',range:[2026,2026],refs:['barzehShadowJune2026'],article:'barzeh-shadow-karakoz-children-2026'},
   {year:548,calendar:'هـ',label:'إنشاء البيمارستان النوري',range:[1154,1154],refs:['hospital'],article:'nuri-hospital'},
   {year:'١٢٠٣–١٢١٦',label:'إعادة تشييد قلعة دمشق',range:[1203,1216],refs:['citadel'],article:'damascus-citadel'},
   {year:'١١١٩هـ / ١٧٠٧م',label:'تأريخ خشب القاعة الدمشقية',range:[1707,1707],refs:['room'],article:'damascus-room'},

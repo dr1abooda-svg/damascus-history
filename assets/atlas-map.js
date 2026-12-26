@@ -26,6 +26,7 @@
     learning:pins.filter(pin=>pin.dataset.detailLayer==='learning').map(pinPoint),
     homes:pins.filter(pin=>pin.dataset.detailLayer==='homes').map(pinPoint),
     transport:pins.filter(pin=>pin.dataset.detailLayer==='transport').map(pinPoint),
+    'food-performance':pins.filter(pin=>pin.dataset.detailLayer==='food-performance').map(pinPoint),
     'building-history':pins.filter(pin=>pin.dataset.detailLayer==='building-history').map(pinPoint)
   };
   const maxZoom = 24;
