@@ -28,7 +28,7 @@ export const censusPlacesIndex = [
   {id:'barzeh-damascus',title:'برزة في دمشق',aliases:['برزة','برزة البلد','مساكن برزة','Barzeh'],description:'موضع داخل محافظة دمشق. يورد تعداد ٢٠٠٤ برزة البلد ومساكن برزة ضمن أسطر الأحياء ويورد التقرير الإداري الأحدث برزة على مستوى تقسيم المدينة.',refs:['damascusCensus2004Copy','damascusEUAACityDistricts','barzehGeoCoordinate','alwazSuburbs1968Plan']},
   {id:'jobar-damascus',title:'جوبر في دمشق',aliases:['جوبر','جوبر الغربي','جوبر الشرقي','Jowbar'],description:'موضع في القسم الشرقي من دمشق يسجله تعداد ٢٠٠٤ في سطرين، وله صلات تاريخية بالبلدات المجاورة في الغوطة.',refs:['damascusCensus2004Copy','damascusEUAACityDistricts']},
   {id:'arbin-zamalka-rural',title:'عربين وزملكا في جدول ريف دمشق',aliases:['عربين','زملكا','Arbin','Zamalka'],description:'يرد اسما البلدتين في ناحية عربين في تفريغ تعداد ٢٠٠٤. موضع الدراسة هنا وحدة إحصاء تضم البلدتين بحسب ترتيب الجدول.',refs:['damascusCensus2004Copy']},
-  {id:'jaramana-rural',title:'جرمانا في ريف دمشق',aliases:['جرمانا','Jaramana'],description:'مدينة على حافة التجمع العمراني للعاصمة، ويرد اسمها أيضًا بصفة الناحية في تعداد ٢٠٠٤.',refs:['damascusCensus2004Copy','damascusEUAARuralDistricts']},
+  {id:'jaramana-rural',title:'جرمانا في ريف دمشق',aliases:['جرمانا','Jaramana'],description:'مدينة على حافة التجمع العمراني للعاصمة، ويرد اسمها أيضًا بصفة الناحية في تعداد ٢٠٠٤.',refs:['damascusCensus2004Copy','damascusEUAARuralDistricts','jaramanaReturnCoordinate']},
   {id:'douma-modern-census-district',title:'منطقة دوما في تعداد ٢٠٠٤',aliases:['منطقة دوما','مركز دوما','Douma census district'],description:'تشمل بطاقة البحث ثلاثة مستويات في الجدول المؤرخ، المنطقة والمركز ومدينة دوما. لكل مستوى رقم مستقل.',refs:['damascusCensus2004Copy','damascusEUAARuralDistricts']}
 ];
 

@@ -247,7 +247,7 @@ export const cultureCompletionFamilies=[
   {id:ayman,title:'أيمن بن أحمد ذو الغنى في التراجم والنشر',
     aliases:['أيمن ذو الغنى','أيمن بن أحمد ذو الغنى','أحمد ذو الغنى','محمد علي ذو الغنى','Ayman Ahmad Dhul Ghina'],
     summary:'ملف عن عمل أيمن في تحرير مواد السير وإفادته عن أبيه أحمد وعن جده محمد علي.',
-    places:[city],articles:['ayman-ahmad-dhul-ghina-damascus-oral-to-editorial-record','ahmad-dhul-ghina-science-classroom-and-textbooks'],
+    places:[city],articles:['ayman-ahmad-dhul-ghina-damascus-oral-to-editorial-record','ahmad-dhul-ghina-science-classroom-and-textbooks','ayman-dhul-ghina-arnawut-damascus-amman-editorial-network'],
     claims:[
       ['مصرّح بها في مقابلة منشورة','يذكر أيمن والده أحمد ذو الغنى في حوار عن التنشئة والعلوم المدرسية.',['aymanDhulGhinaLiteraryInterview']],
       ['مصرّح بها في رواية عائلية','يعرّف أيمن محمد علي ذو الغنى بأنه من أجداده في ترجمة تستند إلى أرشيف الأسرة.',['dhulGhinaAliFamilyBio']]

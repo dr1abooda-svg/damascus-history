@@ -72,6 +72,7 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .atlas{position:relative;isolation:isolate}
 .atlas img{width:100%}
 .atlas-modern{aspect-ratio:768/481;background:#e9e8db;overflow:hidden}
+@media(max-width:42rem){.atlas-modern[data-regional-return]{aspect-ratio:1}}
 .atlas-modern canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 .atlas-modern canvas:active{cursor:grabbing}
 .atlas-modern canvas:not([data-zoom="1"]){touch-action:none}

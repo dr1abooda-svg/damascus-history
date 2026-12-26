@@ -138,6 +138,8 @@ import { cultureCompletionSources, cultureCompletionPlaces, cultureCompletionFam
 
 import { streetServiceSources, streetServicePlaces, streetServiceFamilies, streetServiceStudies, streetServiceEvents } from './twenty-ninth-batch-street-services.mjs';
 
+import { returnSources, returnPlaces, returnFamilies, returnStudies, returnEvents } from './thirtieth-batch-return-and-diaspora.mjs';
+
 export const sources = {
   ...streetServiceSources,
   ...cultureCompletionSources,
@@ -153,6 +155,7 @@ export const sources = {
   ...worshipSchoolSources,
   ...worshipRestorationSources,
   ...priorityFamilySources,
+  ...returnSources,
   ...craftFamilySources,
   ...householdWaqfSources,
   ...planningEdgeSources,
@@ -291,6 +294,7 @@ export const places = [
   ...cultureCompletionPlaces,
   ...civicCompletionPlaces,
   ...priorityFamilyPlaces,
+  ...returnPlaces,
   ...householdWaqfPlaces,
   ...craftFamilyPlaces,
   ...coffeePlaces,
@@ -395,6 +399,7 @@ export const places = [
 
 export const families = [
   ...priorityFamilyProfiles,
+  ...returnFamilies,
   ...outsideTradeFamilyProfiles,
   ...tradeCompletionFamilies,
   ...worshipSchoolFamilies,
@@ -667,7 +672,8 @@ export const articles = [
   ...streetServiceStudies,
   ...cultureCompletionStudies,
   ...civicCompletionStudies,
-  ...priorityFamilyStudies
+  ...priorityFamilyStudies,
+  ...returnStudies
 ];
 
 export const events = [
@@ -685,6 +691,7 @@ export const events = [
   ...cultureCompletionEvents,
   ...civicCompletionEvents,
   ...priorityFamilyEvents,
+  ...returnEvents,
   ...householdWaqfEvents,
   ...craftFamilyEvents,
   ...familyPhotographyEvents,

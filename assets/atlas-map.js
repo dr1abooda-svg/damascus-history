@@ -23,7 +23,9 @@
   let settlementRasterContext;
   let renderedSettlementYear;
   const settlementActive=()=>layer.value==='urban-growth';
-  let wasSettlement=settlementActive();
+  const returnActive=()=>layer.value==='return-diaspora';
+  const returnBounds=[36.07,33.42,36.42,33.76];
+  viewport.toggleAttribute('data-regional-return',returnActive());
   const pins = [...viewport.querySelectorAll('button[data-lon][data-lat]')];
   const gatePins = pins.filter(pin=>pin.hasAttribute('data-gate'));
   const pinPoint = pin=>[Number(pin.dataset.lon),Number(pin.dataset.lat)];
@@ -43,6 +45,7 @@
     'water-change':pins.filter(pin=>pin.dataset.detailLayer==='water-change').map(pinPoint),
     'political-transitions':pins.filter(pin=>pin.dataset.detailLayer==='political-transitions').map(pinPoint),
     'media-culture':pins.filter(pin=>pin.dataset.detailLayer==='media-culture').map(pinPoint),
+    'return-diaspora':pins.filter(pin=>pin.dataset.detailLayer==='return-diaspora').map(pinPoint),
     'street-services':pins.filter(pin=>pin.dataset.detailLayer==='street-services').map(pinPoint),
     'changed-landmarks':pins.filter(pin=>pin.dataset.detailLayer==='changed-landmarks').map(pinPoint),
     'urban-growth':pins.filter(pin=>pin.dataset.detailLayer==='urban-growth').map(pinPoint),
@@ -52,8 +55,13 @@
   };
   const maxZoom = 24;
   const detailZoom = 8;
-  const detailZoomFor = group=>['urban-growth','street-services'].includes(group)?1:['transport','tram-medicine','water-change','media-culture'].includes(group)?2:detailZoom;
-  const memory = ()=>settlementActive()?'damascus-map-settlement-v1':'damascus-map-camera-v1';
+  const detailZoomFor = group=>['urban-growth','street-services','return-diaspora'].includes(group)?1:['transport','tram-medicine','water-change','media-culture'].includes(group)?2:detailZoom;
+  const memory = ()=>{
+    if(settlementActive())return 'damascus-map-settlement-v1';
+    if(returnActive())return 'damascus-map-return-v1';
+    return 'damascus-map-camera-v1';
+  };
+  let previousCameraKey=memory();
   const coordScale = Math.cos(33.55 * Math.PI / 180);
   const root = document.body.dataset.root;
   let view;
@@ -66,7 +74,11 @@
   let ready = false;
 
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
-  const displayBounds=()=>settlementActive()?settlement.bounds:bounds;
+  const displayBounds=()=>{
+    if(settlementActive())return settlement.bounds;
+    if(returnActive())return returnBounds;
+    return bounds;
+  };
   function middle() {
     const [west,south,east,north] = displayBounds();
     return {lon:(west+east)/2,lat:(south+north)/2,zoom:1};
@@ -327,7 +339,7 @@
     else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
     else if(ready&&button?.dataset.focusLayer){
       const group=button.dataset.focusLayer;
-      if(['building-history','food-performance','tram-medicine','changed-landmarks','water-change','political-transitions','media-culture','street-services'].includes(group)){
+      if(['building-history','food-performance','tram-medicine','changed-landmarks','water-change','political-transitions','media-culture','street-services','return-diaspora'].includes(group)){
         place.value='';
         layer.form.elements.era.value='';
         place.dispatchEvent(new Event('change'));
@@ -345,8 +357,10 @@
   });
   settlementWindows.addEventListener('change',requestDraw);
   function changeView(){
-    if(ready&&wasSettlement!==settlementActive())camera=readCamera();
-    wasSettlement=settlementActive();
+    viewport.toggleAttribute('data-regional-return',returnActive());
+    const cameraKey=memory();
+    if(ready&&previousCameraKey!==cameraKey)camera=readCamera();
+    previousCameraKey=cameraKey;
     if(ready&&layer.value==='walls'&&camera.zoom<detailZoom){
       camera=zoomToPins(gatePins);
       saveAndDraw();
