@@ -14,7 +14,7 @@ export const transportServiceSources = {
 
 export const transportServicePlaces = [
   {id:'bab-al-musalla-midan',title:'باب المصلّى عند الميدان',aliases:['باب المصلى','Bab al-Mousalla','Bāb al-Muṣallā'],description:'عتبة عمرانية يعتمدها مسح الميدان في تعيين مجال الأحياء جنوب المدينة المسورة واتصالها بطريق القافلة.',refs:['midanStreetSurveys','midanSuburbsRouteChapter']},
-  {id:'muhajirin-tram-district',title:'المهاجرون في ملف ترام دمشق',aliases:['المهاجرون','حي المهاجرين','خط المهاجرين','Mouhajirin'],description:'حي يرد في عرض تاريخ توسّع خطوط ترام دمشق. تُعرض تسميته في الدليل النصي ويظل المسار الجغرافي التفصيلي عن كل مرحلة قيد التحقيق.',refs:['damascusTramLines1907','tramArchive']}
+  {id:'muhajirin-tram-district',title:'حي المهاجرين في دمشق',aliases:['المهاجرون','حي المهاجرين','خط المهاجرين','Mouhajirin'],description:'حي غربي الصالحية تؤرخ دراساته مراحل مساكن المهاجرين والماء والتوسع بالترام.',refs:['kadahMuhajirinSettlement','moubayedMuhajirinPalaces','damascusTramLines1907','tramArchive']}
 ];
 
 const study=(id,title,era,axis,summary,places,paragraphs)=>

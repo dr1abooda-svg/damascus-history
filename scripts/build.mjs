@@ -13,6 +13,7 @@ import { mandateMapSheets } from '../content/ninth-batch-mandate-maps.mjs';
 import { railRecoveryRows } from '../content/ninth-batch-rail-recovery.mjs';
 import { censusComparisons } from '../content/tenth-batch-census.mjs';
 import { mobilityComparisons } from '../content/tenth-batch-mobility.mjs';
+import { settlementRegister } from '../content/tenth-batch-settlement-records.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
 import { provincialDistanceRows } from '../content/seventh-batch-provincial-directory.mjs';
@@ -225,13 +226,15 @@ const railwayGuide = '<details class="section" id="railway-stations"><summary>م
 const populationAtlasPlaces = [
   'damascus-governorate-population','rural-damascus-governorate-population','yarmouk','old-city',
   'barzeh-damascus','jobar-damascus','arbin-zamalka-rural','tabbaleh-damascus','qasiyun-slopes-damascus',
-  'dummar','qudsaya-suburban-rail-proposal','darayya','douma-modern-census-district','jaramana-rural','sayyida-zaynab-rural'
+  'dummar','qudsaya-suburban-rail-proposal','darayya','douma-modern-census-district','jaramana-rural','sayyida-zaynab-rural',
+  'muhajirin-tram-district','rukn-al-din-damascus','marj-al-sultan-ghouta','shaalan-district','husseiniyeh-rif-damascus',
+  ...settlementRegister.map(row=>row.place)
 ];
 const populationAtlasGuide = '<details class="section" id="population-places"><summary>أسماء المواضع ووحدات عدّ السكان</summary>'+
   '<p>تصل البطاقات إلى دراسات المنطقة أو الحي كما سمّاه المصدر. ترد الحدود التي يتعذر رسمها من التعداد في الدليل النصي.</p>'+
   '<ul>'+populationAtlasPlaces.map(id=>'<li>'+
     link('atlas.html?place='+id+'&layer=population#place-'+id,by(places,id).title)+'</li>').join('')+'</ul>'+
-  '<p>'+link('library.html#population-index','قارن الأرقام وفق نطاقها ومصدرها')+'</p></details>';
+  '<p>'+link('library.html#population-index','قارن الأرقام وفق نطاقها ومصدرها')+' · '+link('library.html#damascus-settlement-register','سجلات المخيمات')+'</p></details>';
 page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
@@ -375,7 +378,28 @@ const populationShelf = '<section class="section" id="population-index" data-pop
         '</td><td class="inline-number">'+populationNumber.format(total)+'</td><td>'+refLinks([ref])+'</td></tr>').join('')+
       '</tbody></table></div></section>';
   }).join('')+'<p>'+link('atlas.html?layer=population#population-places','مواضع التعداد في الأطلس')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const migrationFamilyIndex = [
+  ['shamdin-rukn-al-din-family','سعيد باشا في دليل الآثار واسم الجامع والساحة.','said-pasha-shamdin-mosque-and-name'],
+  ['abd-al-qadir-al-hasani-damascus-family','مسار الإقامة في مصدرين وخبر أسري وقيود إدارية وتراجم.','abd-al-qadir-bursa-beirut-damascus-dates'],
+  ['nuri-shaalan-damascus-household','رواية عائلية منشورة عن شراء الدار والانتقال إليها.','nuri-shaalan-house-purchase-and-residence'],
+  ['shanawani-shaalan-family','مقابلة عن السكن والإيجار ودراسة تأسيس الجامع وتقسيم الأراضي.','shanawani-mosque-and-apartment-plots'],
+  ['sibki-shaalan-housing-family','وصف البيوت وشهادة عن ترقيم الشوارع من بحث الشعلان.','sibki-houses-rentals-and-street-numbers']
+];
+const migrationFamilyShelf = '<section class="section" id="migration-households"><h2>شواهد إقامة العائلات في دمشق</h2>'+
+  '<ul>'+migrationFamilyIndex.map(([id,description,article])=>'<li>'+link(pFamily(id),by(families,id).title)+
+    ' '+safe(description)+' '+link(pArticle(article),'الدراسة')+'</li>').join('')+'</ul>'+
+  '<p>'+link(pArticle('marj-al-sultan-1878-settlers-and-2006-testimony'),'شهادة عن تأسيس مرج السلطان في الغوطة')+'</p></section>';
+const settlementShelf = '<section class="section" id="damascus-settlement-register"><h2>سجلات الأونروا في مخيمات ريف دمشق</h2>'+
+  '<p>الأعداد تقديرات للاجئي فلسطين المسجلين في نيسان ٢٠٢٤. توثق الدراسات تواريخ التأسيس والإقامة والعودة والخدمات.</p>'+
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="تسجيل اللاجئين في نيسان ٢٠٢٤"><table><thead><tr>'+
+  '<th scope="col">المخيم</th><th scope="col">المسجلون تقريبًا</th><th scope="col">الدراسة والمصدر</th></tr></thead><tbody>'+
+  settlementRegister.map(({place,number,study,ref})=>'<tr><th scope="row">'+
+    link('atlas.html?place='+place+'&layer=population#place-'+place,by(places,place).title)+'</th>'+
+    '<td class="inline-number">'+populationNumber.format(number)+'</td><td>'+link(pArticle(study),by(articles,study).title)+
+    ' '+refLinks([ref])+'</td></tr>').join('')+'</tbody></table></div>'+
+  '<p>'+link(pArticle('husseiniyeh-return-and-school-access-2015'),'العودة إلى الحسينية واستئناف التعليم')+' · '+
+  link(pArticle('mics-2006-and-damascus-mezzeh-fieldwork-2026'),'المسوح العنقودية لسكان سورية')+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -403,7 +427,7 @@ function batchRow(batch){
     7:[['atlas.html?layer=change#vilayet-distances','مسافات الولاية بالساعات'],['library.html#provincial-yearbook','دليل صفحات السالنامة'],['library.html#numismatics','المسكوكات ودار الضرب'],['library.html#capital-documents','وثائق الحكم والمجلس']],
     8:[['atlas.html?layer=homes#damascene-homes','مواضع الدور في الأطلس'],['library.html#damascus-rooms','سجلات القاعات وصورها'],['library.html#house-records','مخططات الدور وقيود المتاع']],
     9:[['atlas.html?layer=transport#railway-stations','محطات دمشق في الأطلس'],['atlas.html#damascus-historic-plans','قارن خريطتي ١٩٣٩ و١٩٤٢'],['library.html#transport-documents','صور السكة ووثائق النقل'],['library.html#damascus-rail-status','حالة الأعمال والتجارب']],
-    10:[['library.html#population-index','مقارنة أرقام السكان'],['atlas.html?layer=population#population-places','مواضع التعداد في الأطلس']]
+    10:[['library.html#population-index','مقارنة أرقام السكان'],['atlas.html?layer=population#population-places','مواضع التعداد في الأطلس'],['library.html#damascus-settlement-register','سجلات مخيمات ريف دمشق'],['library.html#migration-households','شواهد إقامة العائلات']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -446,6 +470,7 @@ for (const [layer, listed] of Object.entries(layerMembership)) {
  assert(listed.every(id=>by(articles,id)),layer+' has an unknown study');
 }
 const refsOk=rs=>rs.length>0 && rs.every(id=>Object.hasOwn(sources,id));
+assert(new Set(settlementRegister.map(({place})=>place)).size===settlementRegister.length && settlementRegister.every(({place,number,study,ref})=>by(places,place)?.refs.includes(ref) && Number.isInteger(number) && number>0 && by(articles,study)?.places.includes(place) && refsOk([ref])),'Invalid entry in the settlement register');
 assert(populationComparisons.every(({study,unit,values})=>by(articles,study)?.batch===10 && unit && values.length>=2 && values.every(([year,n,ref])=>Number.isInteger(year) && Number.isInteger(n) && n>0 && refsOk([ref]))),'Invalid entry in the population index');
 for(const a of articles) {
  assert(a.summary && a.paragraphs.length>=3 && a.paragraphs.every(([t,rs])=>t && refsOk(rs)),a.id+' lacks evidence or a summary');

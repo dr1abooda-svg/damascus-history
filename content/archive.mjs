@@ -47,6 +47,8 @@ import { mandateMapSources, mandateMapPlaces, mandateMapStudies, mandateMapEvent
 import { railRecoverySources, railRecoveryPlaces, railRecoveryStudies, railRecoveryEvents } from './ninth-batch-rail-recovery.mjs';
 import { censusSources, censusPlacesIndex, censusStudies, censusEvents } from './tenth-batch-census.mjs';
 import { populationMobilitySources, populationMobilityPlaces, populationMobilityStudies, populationMobilityEvents } from './tenth-batch-mobility.mjs';
+import { neighborhoodMigrationSources, neighborhoodMigrationPlaces, neighborhoodMigrationFamilies, neighborhoodMigrationStudies, neighborhoodMigrationEvents } from './tenth-batch-neighborhood-migration.mjs';
+import { settlementRecordSources, settlementRecordPlaces, settlementRecordStudies, settlementRecordEvents } from './tenth-batch-settlement-records.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -56,6 +58,8 @@ export const sources = {
   ...railRecoverySources,
   ...censusSources,
   ...populationMobilitySources,
+  ...neighborhoodMigrationSources,
+  ...settlementRecordSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -160,6 +164,8 @@ export const places = [
   ...railRecoveryPlaces,
   ...censusPlacesIndex,
   ...populationMobilityPlaces,
+  ...neighborhoodMigrationPlaces,
+  ...settlementRecordPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -171,6 +177,7 @@ export const places = [
 ];
 
 export const families = [
+  ...neighborhoodMigrationFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -325,7 +332,9 @@ export const articles = [
   ...mandateMapStudies,
   ...railRecoveryStudies,
   ...censusStudies,
-  ...populationMobilityStudies
+  ...populationMobilityStudies,
+  ...neighborhoodMigrationStudies,
+  ...settlementRecordStudies
 ];
 
 export const events = [
@@ -373,5 +382,7 @@ export const events = [
   ...mandateMapEvents,
   ...railRecoveryEvents,
   ...censusEvents,
-  ...populationMobilityEvents
+  ...populationMobilityEvents,
+  ...neighborhoodMigrationEvents,
+  ...settlementRecordEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
