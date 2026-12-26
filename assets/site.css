@@ -125,6 +125,10 @@ table{width:100%;border-collapse:collapse}
 th,td{text-align:start;padding:.52rem .62rem;border-block-end:1px solid var(--faint);vertical-align:top}
 th{background:#ebe6d5}
 .table-scroll{overflow-x:auto}
+.recharge-table caption{text-align:start;font-weight:700;padding-block:.45rem}
+.recharge-value{display:grid;grid-template-columns:3.25rem minmax(1.8rem,1fr);gap:.5rem;align-items:center}
+.recharge-track{height:.48rem;background:var(--faint);border-radius:1rem;overflow:hidden}
+.recharge-track span{display:block;height:100%;background:var(--olive)}
 .table-cell-label{display:none}
 @media(max-width:620px){
   :is([data-name-evidence],[data-court-case-index],[data-building-phases],[data-water-estates]) :is(table,tbody,th,td){display:block}

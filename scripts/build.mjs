@@ -69,6 +69,8 @@ import { craftFamilyStudies, craftFamilyEvidence, craftFamilyKinds } from '../co
 import { vanishedLandmarkStudies, vanishedLandmarkEvidence, vanishedLandmarkKinds, vanishedLandmarkStatuses, vanishedLandmarkCoordinates, vanishedLandmarkPhotos } from '../content/twenty-third-batch-vanished-landmarks.mjs';
 import { landmarkTransferStudies, landmarkTransferEvidence, landmarkTransferCoordinates, landmarkTransferPhotos } from '../content/twenty-third-batch-landmark-transfers.mjs';
 
+import { waterChangeStudies, waterChangeEvidence, waterChangeKinds, waterChangeScopes, waterChangeCoordinates, waterChangeAtlasGroups, waterChangePhotos, modelRecharge } from '../content/twenty-fourth-batch-water-change.mjs';
+
 const changedLandmarkEvidence = [...vanishedLandmarkEvidence,...landmarkTransferEvidence];
 const changedLandmarkCoordinates = {...vanishedLandmarkCoordinates,...landmarkTransferCoordinates};
 const changedLandmarkPhotos = [...vanishedLandmarkPhotos,...landmarkTransferPhotos];
@@ -128,9 +130,10 @@ page('index.html','أرشيف مدينة دمشق','<section class="hero"><div c
 page('archive.html','الموسوعة','<p class="lead">اقرأ خلاصة الدراسة أو تابع البحث وإحالاته، وصفِّ النتائج بالحقبة والموضوع.</p><form data-filter="articles" class="toolbar">'+selection('era','الحقبة',eras)+selection('axis','المحور',plan.subjects.map(([t])=>[t,t]))+'<button type="reset" class="action">مسح المرشّحات</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+articles.map(a=>'<div data-era="'+safe(a.era)+'" data-axis="'+safe(a.axis)+'">'+listing(a.title,pArticle(a.id),a.summary,known.get(a.era))+'</div>').join('')+'</div>');
 
 for (const a of articles) {
-  const featuredPhoto=[...photoMemoryGallery,...changedLandmarkPhotos].find(photo=>photo.article===a.id);
+  const featuredPhoto=[...photoMemoryGallery,...changedLandmarkPhotos,...waterChangePhotos].find(photo=>photo.article===a.id);
+  const rechargeLink=[modelRecharge.monthlyStudy,modelRecharge.annualStudy].includes(a.id)?'<p>'+link('../library.html#groundwater-recharge-series','قارن القيم في الجدولين')+'</p>':'';
   const assoc = (label,items,find,href)=>items?.length?'<h3>'+label+'</h3><ul>'+items.map(id=>'<li>'+link('../'+href(id),find(id).title)+'</li>').join('')+'</ul>':'';
-  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'')+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
+  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'')+rechargeLink+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
 }
 
 page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p><p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+' · '+link('library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
@@ -167,11 +170,13 @@ const mapLayers = [
   ['family-photography','الصور العائلية والاستوديوهات','السكان والهجرات والذاكرة'],
   ['household-waqf','أوقاف النساء وعقود الحرف','العائلات والأعلام'],
   ['changed-landmarks','المعالم المتغيرة والمفقودة','الآثار والعمارة'],
+  ['water-change','المياه وتغيّر البيئة','المياه والغوطة والبيئة'],
   ['urban-growth','امتداد العمران بحسب لاندسات','الأحياء والعمران'],
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
   'changed-landmarks':[...vanishedLandmarkStudies,...landmarkTransferStudies].map(study=>study.id),
+  'water-change':waterChangeStudies.map(study=>study.id),
   'household-waqf':[...householdWaqfStudies,...craftFamilyStudies].map(study=>study.id),
   'urban-growth':[...planningEdgeStudies,...edgeNeighborhoodStudies,...edgeCompletingStudies].map(study=>study.id),
   'family-photography':[...familyPhotographyStudies,...migrationAlbumStudies,...photoAndOralStudies,...photoClosingStudies].map(study=>study.id),
@@ -224,7 +229,8 @@ const mapCoordinates={
   ...foodPerformanceCoordinates,
   ...hospitalHistoryCoordinates,
   ...planningEdgeCoordinates,
-  ...changedLandmarkCoordinates
+  ...changedLandmarkCoordinates,
+  ...waterChangeCoordinates
 };
 const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
   const p=by(places,id);
@@ -234,6 +240,7 @@ const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
     Object.hasOwn(salihiyyaSchoolCoordinates,id)?' data-school-site data-detail-layer="learning"':
     Object.hasOwn(planningEdgeCoordinates,id)?' data-detail-layer="urban-growth"':
     Object.hasOwn(changedLandmarkCoordinates,id)?' data-detail-layer="changed-landmarks"':
+    Object.hasOwn(waterChangeCoordinates,id)?' data-detail-layer="water-change"':
     Object.hasOwn(hospitalHistoryCoordinates,id)?' data-detail-layer="tram-medicine"':
     Object.hasOwn(foodPerformanceCoordinates,id)?' data-detail-layer="food-performance"':
     Object.hasOwn(domesticHouseCoordinates,id)?' data-home-site data-detail-layer="homes"':
@@ -245,7 +252,7 @@ const settlementBounds=settlementYears.full.bounds;
 const settlementControls='<div class="atlas-actions settlement-controls" data-settlement-controls hidden><label for="settlement-year">سنة الرصد التراكمي</label>'+
   '<input type="range" id="settlement-year" dir="ltr" min="1985" max="2015" step="1" value="2015" disabled><output for="settlement-year" data-settlement-year aria-live="polite"></output>'+
   '<label><input type="checkbox" data-settlement-windows checked> نوافذ المقارنة</label></div>';
-const currentMap = '<figure id="atlas-map"><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" data-settlement="'+safe(JSON.stringify({bounds:settlementBounds,areas:settlementYears.full.km2,windows:Object.values(settlementYears.windows).map(w=>w.bounds),shape:settlementYears.shape}))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="home-sites" data-focus-layer="homes" hidden>تكبير مواضع الدور</button><button class="action" type="button" data-zoom="rail-sites" data-focus-layer="transport" hidden>عرض محطّتَي الحجاز والقدم</button><button class="action" type="button" data-zoom="building-sites" data-focus-layer="building-history" hidden>عرض علامات المنشآت</button><button class="action" type="button" data-zoom="food-performance-sites" data-focus-layer="food-performance" hidden>تكبير موضعَي النوفرة والتنابل</button><button class="action" type="button" data-zoom="hospital-sites" data-focus-layer="tram-medicine" hidden>تكبير مواضع المستشفيات</button><button class="action" type="button" data-zoom="landmark-sites" data-focus-layer="changed-landmarks" hidden>تكبير مواضع يلبغا وتنْكِز والمتحف</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div>'+settlementControls+'<figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span><span data-legend-layer="homes" hidden>تمثل العلامات قصر العظم وبيوت نظام والعقاد والسباعي وفق إحداثياتها الحديثة.</span><span data-legend-layer="transport" hidden>تمثّل العلامتان محطّتَي الحجاز والقدم. تظهر المواضع الأخرى بأسمائها في الدليل وفق دقة مصادرها.</span><span data-legend-layer="building-history" hidden>تظهر علامات خان أسعد باشا وحمّامَي البكري والتيروزي بحسب مواضعها الحديثة. وتُقرأ بقية المنشآت من الدليل.</span><span data-legend-layer="food-performance" hidden>تعيّن العلامتان موضعَي مقهى النوفرة وسوق التنابل اليوم. وتبيّن بطاقات الدليل مدى دقة مواضع المقاهي والعروض والمطابخ الأخرى.</span><span data-legend-layer="tram-medicine" hidden>تعرض العلامات الحديثة مواضع القديس لويس والمجتهد والمواساة. وتوثق بطاقات الأطلس مواضع الترام والمرافق التاريخية بحسب شواهدها.</span><span data-legend-layer="changed-landmarks" hidden>تعيّن العلامات مواضع جامعَي يلبغا وتنْكِز والمتحف الوطني اليوم. تُقرأ مواضع العناصر المنقولة والفنادق القديمة في الدليل.</span><span data-legend-layer="urban-growth" hidden>تبيّن الألوان مراحل تراكم الامتداد المصنّف من لاندسات. تغطي مرجعية الطرق والمياه الحديثة جزءًا من نافذة الرصد. '+link('atlas.html#urban-settlement-growth','فترات الألوان ونطاق الرصد')+'</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
+const currentMap = '<figure id="atlas-map"><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" data-settlement="'+safe(JSON.stringify({bounds:settlementBounds,areas:settlementYears.full.km2,windows:Object.values(settlementYears.windows).map(w=>w.bounds),shape:settlementYears.shape}))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="home-sites" data-focus-layer="homes" hidden>تكبير مواضع الدور</button><button class="action" type="button" data-zoom="rail-sites" data-focus-layer="transport" hidden>عرض محطّتَي الحجاز والقدم</button><button class="action" type="button" data-zoom="building-sites" data-focus-layer="building-history" hidden>عرض علامات المنشآت</button><button class="action" type="button" data-zoom="food-performance-sites" data-focus-layer="food-performance" hidden>تكبير موضعَي النوفرة والتنابل</button><button class="action" type="button" data-zoom="hospital-sites" data-focus-layer="tram-medicine" hidden>تكبير مواضع المستشفيات</button><button class="action" type="button" data-zoom="landmark-sites" data-focus-layer="changed-landmarks" hidden>تكبير مواضع يلبغا وتنْكِز والمتحف</button><button class="action" type="button" data-zoom="water-change-sites" data-focus-layer="water-change" hidden>عرض علامتَي المليحة ودير العصافير</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div>'+settlementControls+'<figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span><span data-legend-layer="homes" hidden>تمثل العلامات قصر العظم وبيوت نظام والعقاد والسباعي وفق إحداثياتها الحديثة.</span><span data-legend-layer="transport" hidden>تمثّل العلامتان محطّتَي الحجاز والقدم. تظهر المواضع الأخرى بأسمائها في الدليل وفق دقة مصادرها.</span><span data-legend-layer="building-history" hidden>تظهر علامات خان أسعد باشا وحمّامَي البكري والتيروزي بحسب مواضعها الحديثة. وتُقرأ بقية المنشآت من الدليل.</span><span data-legend-layer="food-performance" hidden>تعيّن العلامتان موضعَي مقهى النوفرة وسوق التنابل اليوم. وتبيّن بطاقات الدليل مدى دقة مواضع المقاهي والعروض والمطابخ الأخرى.</span><span data-legend-layer="tram-medicine" hidden>تعرض العلامات الحديثة مواضع القديس لويس والمجتهد والمواساة. وتوثق بطاقات الأطلس مواضع الترام والمرافق التاريخية بحسب شواهدها.</span><span data-legend-layer="changed-landmarks" hidden>تعيّن العلامات مواضع جامعَي يلبغا وتنْكِز والمتحف الوطني اليوم. تُقرأ مواضع العناصر المنقولة والفنادق القديمة في الدليل.</span><span data-legend-layer="water-change" hidden>تعيّن العلامتان المليحة ودير العصافير. يبيّن الدليل مواضع القياسات والنماذج على قدر تعيينها في المصادر.</span><span data-legend-layer="urban-growth" hidden>تبيّن الألوان مراحل تراكم الامتداد المصنّف من لاندسات. تغطي مرجعية الطرق والمياه الحديثة جزءًا من نافذة الرصد. '+link('atlas.html#urban-settlement-growth','فترات الألوان ونطاق الرصد')+'</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
 const riverGuide = '<details class="section" id="barada-network"><summary>مجرى بردى والفروع الستة</summary>'+
   '<p>الضفة في هذا الجدول تُقرأ باتجاه جريان الماء. تستند الأسماء إلى وصف ١٩٠٣، وتستند وجهات الري إلى المسح المنشور عام ١٩٧٧. '+refLinks(['damascusCanals1903','bianquisBranches'])+'</p>'+
   '<p>'+link('atlas.html?place=barada&layer=water#place-barada','المجرى الرئيس لبردى')+' · '+link('atlas.html?place=al-rabweh&layer=water#place-al-rabweh','الربوة عند مدخل الوادي')+' · '+link(pArticle('barada-six-canal-banks'),'دراسة الفروع')+'</p>'+
@@ -412,6 +419,14 @@ const vanishedAtlasGuide = '<details class="section" id="changed-landmark-places
   ).join('')+'</ul></section>').join('')+'<p>'+link('atlas.html?layer=changed-landmarks#atlas-map','اعرض علامات المعالم')+
   ' · '+link('atlas.html#damascus-historic-plans','المواضع على خريطتي ١٩٣٩ و١٩٤٢')+
   ' · '+link('library.html#changed-landmark-register','سجل التحولات والصور')+'</p></details>';
+const waterChangeAtlasLink = id=>'atlas.html?layer=water-change&place='+id+'#place-'+id;
+const waterChangeAtlasGuide = '<details class="section" id="water-change-places"><summary>مواضع المياه وتغيّر البيئة</summary>'+
+  '<p>يلخّص الدليل مواضع الفيضانات والعينات والمرئيات وشبكات الخدمة. تعرض الخريطة مركزي بلدتين من الغوطة بحسب مرجع كل علامة.</p>'+
+  waterChangeAtlasGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
+    '<li>'+link(waterChangeAtlasLink(id),by(places,id).title)+'</li>'
+  ).join('')+'</ul></section>').join('')+
+  '<p>'+link('atlas.html?layer=water-change#atlas-map','اعرض العلامتين')+' · '+link('library.html#groundwater-recharge-series','جدولا التغذية الشهرية والسنوية')+
+  ' · '+link('library.html#water-change-register','سجل الشواهد')+'</p></details>';
 const householdWaqfAtlasLink = id=>'atlas.html?layer=household-waqf&place='+id+'#place-'+id;
 const householdWaqfAtlasGroups = [
   ['المزة والقنوات والأسواق',['nafisa-azm-mezzeh-waqf-orchards','mezzeh','ummayad-mosque','hafiza-murahli-qanawat-household','hafiza-murahli-damascus-waqf-shops','suq-suf','qanawat']],
@@ -509,7 +524,7 @@ const settlementGuide = '<details class="section" id="urban-settlement-growth"><
     (id?link(settlementAtlasLink(id),by(places,id).title):'دمشق وجزء من الغوطة')+'</th>'+
     [0,9,19,30].map(index=>'<td>'+settlementAreaFormat.format(area.km2[index])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
   '<p>نوافذ الأحياء مستطيلات متساوية بالأبعاد الزاوية حول العلامات المرجعية. تتداخل نافذتا برزة والقابون، لذلك تظل المساحات مستقلة ويخص كل رقم نافذة الرصد ذاتها. التصنيف تراكمي وقد استُرجعت سنواته استنادًا إلى بصمة ٢٠١٥. يتطلب توثيق الهدم أو التعافي اللاحق أو تعيين المقاسم شواهد مناسبة لتلك الوقائع.</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+vanishedAtlasGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+vanishedAtlasGuide+waterChangeAtlasGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -955,7 +970,45 @@ const vanishedPhotoGallery = '<section class="section" id="changed-landmark-phot
     '<figcaption><strong>'+safe(label)+'</strong><br>'+safe(artist)+' · '+link(licenseUrl,license)+' · '+link(sources[ref][1],'بطاقة المصدر')+
     '<br>'+link(pArticle(article),'الدراسة')+' · '+link(vanishedAtlasLink(place),'الموضع في الأطلس')+'</figcaption></figure>'
   ).join('')+'</div></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+familyPhotoGallery+urbanEdgeShelf+householdWaqfShelf+vanishedRegister+vanishedPhotoGallery+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const waterChangeKindLabels = new Map(waterChangeKinds);
+const waterChangeScopeLabels = new Map(waterChangeScopes);
+const waterChangeColumns = ['الدراسة','نوع الشاهد','النطاق','تاريخ الشاهد أو رقمه','موضوع الشاهد','المصادر'];
+const waterChangeRegister = '<section class="section" id="water-change-register" data-name-evidence><h2>سجل المياه وتغيّر البيئة</h2>'+
+  '<p>قارن شواهد الفيضانات وقياسات الآبار والمرئيات ونتائج النمذجة وأعمال الخدمة. يحدد كل صف نطاق الشاهد ومصدره.</p>'+
+  '<div class="toolbar" data-name-evidence-controls hidden>'+selection('water-change-kind','نوع الشاهد',waterChangeKinds)+
+  selection('building-stage','النطاق',waterChangeScopes)+
+  '<label>اسم أو رقم أو تاريخ <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
+  '<div class="table-scroll" role="region" aria-label="سجل المياه وتغيّر البيئة"><table role="table"><thead role="rowgroup"><tr role="row">'+
+  waterChangeColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
+  waterChangeEvidence.map(([kind,scope,id,locator,summary,place,refs])=>
+    '<tr role="row" data-name-evidence-kind="'+kind+'" data-building-stage="'+scope+'"><th scope="row" role="rowheader">'+link(pArticle(id),by(articles,id).title)+'</th>'+
+    [safe(waterChangeKindLabels.get(kind)),safe(waterChangeScopeLabels.get(scope)),'<bdi>'+safe(locator)+'</bdi>',
+      safe(summary)+' '+link(waterChangeAtlasLink(place),'الموضع في الأطلس'),refLinks(refs)].map((value,index)=>
+        '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(waterChangeColumns[index+1])+'</span>'+value+'</td>'
+    ).join('')+'</tr>'
+  ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=water-change#water-change-places','أطلس المياه وتغيّر البيئة')+'</p></section>';
+const rechargeNumber = new Intl.NumberFormat('ar-SY',{maximumFractionDigits:1,useGrouping:false});
+function rechargeTable(caption,timeHeader,labels,depth,volume){
+  const max = Math.max(...depth);
+  return '<div class="table-scroll" role="region" tabindex="0" aria-label="'+safe(caption)+'"><table class="recharge-table"><caption>'+safe(caption)+'</caption>'+
+    '<thead><tr><th scope="col">'+safe(timeHeader)+'</th><th scope="col">العمق بالملليمتر</th><th scope="col">الحجم بملايين الأمتار المكعبة</th></tr></thead><tbody>'+
+    labels.map((label,i)=>'<tr><th scope="row">'+safe(label)+'</th><td><span class="recharge-value"><bdi>'+rechargeNumber.format(depth[i])+'</bdi>'+
+      '<span class="recharge-track" aria-hidden="true"><span style="width:'+(100*depth[i]/max).toFixed(1)+'%"></span></span></span></td>'+
+      '<td><bdi>'+rechargeNumber.format(volume[i])+'</bdi></td></tr>').join('')+'</tbody></table></div>';
+}
+const rechargeSeries = '<section class="section" id="groundwater-recharge-series"><h2>التغذية الجوفية في نموذج حوض دمشق</h2>'+
+  '<p>تعرض القيم تقديرات نموذج PROMET في مرجع خالد حيدر. يخصّ العمق مساحة نطاق الدراسة، ويبيّن الحجم ما يقابله على المساحة ذاتها. تُقارن أطوال الأشرطة داخل كل جدول.</p>'+
+  rechargeTable('متوسطات الشهور المائية، ١٩٩١–٢٠٠٥','الشهر',modelRecharge.months,modelRecharge.monthlyMm,modelRecharge.monthlyVolume)+
+  '<p>'+link(pArticle(modelRecharge.monthlyStudy),'قراءة السلسلة الشهرية')+'</p>'+
+  rechargeTable('السنوات الهيدرولوجية من ١٩٩٢ إلى ٢٠٠٥','السنة',modelRecharge.years.map(year=>rechargeNumber.format(year)),modelRecharge.annualMm,modelRecharge.annualVolume)+
+  '<p>'+link(pArticle(modelRecharge.annualStudy),'قراءة السلسلة السنوية')+' · '+refLinks([modelRecharge.source])+'</p></section>';
+const waterChangePhotoGallery = '<section class="section" id="water-change-photos"><h2>صورة بردى في يوميات برين</h2><div class="clips landmark-photos">'+
+  waterChangePhotos.map(({file,width,height,alt,label,artist,ref,licenseUrl,license,place,article})=>
+    '<figure id="photo-'+safe(article)+'"><img loading="lazy" src="assets/'+safe(file)+'" width="'+width+'" height="'+height+'" alt="'+safe(alt)+'">'+
+    '<figcaption><strong>'+safe(label)+'</strong><br>'+safe(artist)+' · '+link(licenseUrl,license)+' · '+link(sources[ref][1],'بطاقة المصدر')+
+    '<br>'+link(pArticle(article),'الدراسة')+' · '+link(waterChangeAtlasLink(place),'الموضع في الأطلس')+'</figcaption></figure>'
+  ).join('')+'</div></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+familyPhotoGallery+urbanEdgeShelf+householdWaqfShelf+vanishedRegister+vanishedPhotoGallery+waterChangeRegister+rechargeSeries+waterChangePhotoGallery+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -996,7 +1049,8 @@ function batchRow(batch){
     20:[['library.html#family-photo-evidence','سجل الذاكرة والصور العائلية'],['atlas.html?layer=family-photography#family-photo-places','مواضع الصور وإقامة الأسر'],['library.html#family-photo-gallery','مختارات من الصور والوثائق']],
     21:[['atlas.html?layer=urban-growth#urban-settlement-growth','أطلس امتداد العمران ١٩٨٥–٢٠١٥'],['library.html#urban-edge-register','سجل مخططات الأحياء والأطراف وشواهدها']],
     22:[['library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود'],['atlas.html?layer=household-waqf#household-waqf-places','مواضع الأوقاف والعقود']],
-    23:[['library.html#changed-landmark-register','سجل المعالم المتغيرة والمفقودة'],['atlas.html?layer=changed-landmarks#changed-landmark-places','دليل مواضع المعالم'],['library.html#changed-landmark-photos','الصور المؤرّخة']]
+    23:[['library.html#changed-landmark-register','سجل المعالم المتغيرة والمفقودة'],['atlas.html?layer=changed-landmarks#changed-landmark-places','دليل مواضع المعالم'],['library.html#changed-landmark-photos','الصور المؤرّخة']],
+    24:[['library.html#water-change-register','سجل المياه وتغيّر البيئة'],['atlas.html?layer=water-change#water-change-places','دليل مواضع المياه'],['library.html#groundwater-recharge-series','جدولا التغذية الجوفية']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -1025,7 +1079,7 @@ const riverWays=new Set(baseMap.features.filter(([,kind])=>kind==='river').map((
 assert(new Set(baradaWayIds).size===baradaWayIds.length && baradaWayIds.every(id=>riverWays.has(id)),'Barada labels must refer to distinct water lines in the base map');
 assert(new Set(riverBranches.map(branch=>branch.id)).size===6 && riverBranches.length===6 &&
   riverBranches.every(({id,bank,use})=>by(places,id) && bank && use),'Incorrect Barada branch index');
-assert(Object.entries({...gateCoordinates,...cityWaterCoordinates,...marketCoordinates,...salihiyyaSchoolCoordinates,...domesticHouseCoordinates,...hejazStationCoordinates,...foodPerformanceCoordinates,...hospitalHistoryCoordinates,...planningEdgeCoordinates,...changedLandmarkCoordinates}).every(([id,coords])=>
+assert(Object.entries({...gateCoordinates,...cityWaterCoordinates,...marketCoordinates,...salihiyyaSchoolCoordinates,...domesticHouseCoordinates,...hejazStationCoordinates,...foodPerformanceCoordinates,...hospitalHistoryCoordinates,...planningEdgeCoordinates,...changedLandmarkCoordinates,...waterChangeCoordinates}).every(([id,coords])=>
   by(places,id)?.refs.some(ref=>ref.endsWith('Coordinate')) &&
   coords.length===2 && coords.every(Number.isFinite)
 ),'An atlas marker has invalid coordinates or lacks a source');
@@ -1099,6 +1153,23 @@ assert(changedLandmarkEvidence.length===layerMembership['changed-landmarks'].len
   const study=by(articles,id);
   return vanishedKindLabels.has(kind) && vanishedStatusLabels.has(status) && study?.batch===23 && locator && detail && study.places.includes(place) && refsOk(refs) && refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
 }),'Invalid changed landmark evidence');
+assert(waterChangeEvidence.length===layerMembership['water-change'].length &&
+  new Set(waterChangeEvidence.map(([, ,id])=>id)).size===waterChangeEvidence.length &&
+  waterChangeEvidence.every(([kind,scope,id,locator,summary,place,refs])=>{
+    const study=by(articles,id);
+    return waterChangeKindLabels.has(kind) && waterChangeScopeLabels.has(scope) && study?.batch===24 &&
+      locator && summary && study.places.includes(place) && refsOk(refs) &&
+      refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
+  }),'Invalid water-change evidence');
+assert(waterChangePhotos.every(({article,place,ref,file,licenseUrl,width,height})=>by(articles,article)?.places.includes(place) &&
+  refsOk([ref]) && licenseUrl.startsWith('https://') && file.endsWith('.jpg') && width>0 && height>0),'Invalid water-change photograph');
+assert(modelRecharge.months.length===12 && modelRecharge.period[0]===1991 &&
+  modelRecharge.years.every((year,i)=>year===1992+i) && modelRecharge.years.at(-1)===modelRecharge.period[1] &&
+  modelRecharge.monthlyMm.length===modelRecharge.months.length && modelRecharge.monthlyVolume.length===modelRecharge.months.length &&
+  modelRecharge.annualMm.length===modelRecharge.years.length && modelRecharge.annualVolume.length===modelRecharge.years.length &&
+  [...modelRecharge.monthlyMm,...modelRecharge.monthlyVolume,...modelRecharge.annualMm,...modelRecharge.annualVolume].every(n=>Number.isFinite(n) && n>=0) &&
+  refsOk([modelRecharge.source]) && [modelRecharge.monthlyStudy,modelRecharge.annualStudy].every(id=>
+    by(articles,id)?.paragraphs.some(([,refs])=>refs.includes(modelRecharge.source))),'Invalid recharge series');
 assert(changedLandmarkPhotos.every(({article,place,ref,file,licenseUrl,width,height})=>by(articles,article)?.places.includes(place) && refsOk([ref]) && licenseUrl.startsWith('https://') && file.endsWith('.jpg') && width>0 && height>0),'Invalid landmark photograph');
 assert(allHouseholdWaqfEvidence.length===layerMembership['household-waqf'].length && new Set(allHouseholdWaqfEvidence.map(([, ,id])=>id)).size===allHouseholdWaqfEvidence.length && allHouseholdWaqfEvidence.every(([kind,status,id,locator,role,detail,place,refs])=>{
   const study=by(articles,id);

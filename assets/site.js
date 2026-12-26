@@ -152,6 +152,8 @@
     if(tramMedicalInfo && (params.get('layer')==='tram-medicine'||location.hash==='#tram-medicine-places'))tramMedicalInfo.open=true;
     const photoEvidenceInfo=document.getElementById('family-photo-places');
     if(photoEvidenceInfo && (params.get('layer')==='family-photography'||location.hash==='#family-photo-places'))photoEvidenceInfo.open=true;
+    const waterChangeInfo=document.getElementById('water-change-places');
+    if(waterChangeInfo && (params.get('layer')==='water-change'||location.hash==='#water-change-places'))waterChangeInfo.open=true;
     const vanishedLandmarkInfo=document.getElementById('changed-landmark-places');
     if(vanishedLandmarkInfo && (params.get('layer')==='changed-landmarks'||location.hash==='#changed-landmark-places'))vanishedLandmarkInfo.open=true;
     const householdWaqfInfo=document.getElementById('household-waqf-places');

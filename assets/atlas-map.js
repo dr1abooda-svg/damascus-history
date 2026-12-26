@@ -40,6 +40,7 @@
     learning:pins.filter(pin=>pin.dataset.detailLayer==='learning').map(pinPoint),
     homes:pins.filter(pin=>pin.dataset.detailLayer==='homes').map(pinPoint),
     transport:pins.filter(pin=>pin.dataset.detailLayer==='transport').map(pinPoint),
+    'water-change':pins.filter(pin=>pin.dataset.detailLayer==='water-change').map(pinPoint),
     'changed-landmarks':pins.filter(pin=>pin.dataset.detailLayer==='changed-landmarks').map(pinPoint),
     'urban-growth':pins.filter(pin=>pin.dataset.detailLayer==='urban-growth').map(pinPoint),
     'tram-medicine':pins.filter(pin=>pin.dataset.detailLayer==='tram-medicine').map(pinPoint),
@@ -48,7 +49,7 @@
   };
   const maxZoom = 24;
   const detailZoom = 8;
-  const detailZoomFor = group=>group==='urban-growth'?1:['transport','tram-medicine'].includes(group)?2:detailZoom;
+  const detailZoomFor = group=>group==='urban-growth'?1:['transport','tram-medicine','water-change'].includes(group)?2:detailZoom;
   const memory = ()=>settlementActive()?'damascus-map-settlement-v1':'damascus-map-camera-v1';
   const coordScale = Math.cos(33.55 * Math.PI / 180);
   const root = document.body.dataset.root;
@@ -216,7 +217,7 @@
       if(!settlementLoading){settlementLoading=true;loadSettlement();}
       drawSettlement(x,y);
     } else delete canvas.dataset.settlementYear;
-    const showWater=layer.value==='water';
+    const showWater=['water','water-change'].includes(layer.value);
     const showMarkets=layer.value==='trade';
     for(const button of focusButtons)button.hidden=button.dataset.focusLayer!==layer.value;
     for(const legend of focusLegends)legend.hidden=legend.dataset.legendLayer!==layer.value;
@@ -323,7 +324,7 @@
     else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
     else if(ready&&button?.dataset.focusLayer){
       const group=button.dataset.focusLayer;
-      if(['building-history','food-performance','tram-medicine','changed-landmarks'].includes(group)){
+      if(['building-history','food-performance','tram-medicine','changed-landmarks','water-change'].includes(group)){
         place.value='';
         layer.form.elements.era.value='';
         place.dispatchEvent(new Event('change'));

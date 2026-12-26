@@ -117,9 +117,12 @@ import { vanishedLandmarkSources, vanishedLandmarkPlaces, vanishedLandmarkStudie
 
 import { landmarkTransferSources, landmarkTransferPlaces, landmarkTransferStudies, landmarkTransferFamilies, landmarkTransferEvents } from './twenty-third-batch-landmark-transfers.mjs';
 
+import { waterChangeSources, waterChangePlaces, waterChangeStudies, waterChangeEvents } from './twenty-fourth-batch-water-change.mjs';
+
 export const sources = {
   ...vanishedLandmarkSources,
   ...landmarkTransferSources,
+  ...waterChangeSources,
   ...craftFamilySources,
   ...householdWaqfSources,
   ...planningEdgeSources,
@@ -246,6 +249,7 @@ export const eras = [
 export const places = [
   ...vanishedLandmarkPlaces,
   ...landmarkTransferPlaces,
+  ...waterChangePlaces,
   ...householdWaqfPlaces,
   ...craftFamilyPlaces,
   ...coffeePlaces,
@@ -600,12 +604,14 @@ export const articles = [
   ...householdWaqfStudies,
   ...craftFamilyStudies,
   ...vanishedLandmarkStudies,
-  ...landmarkTransferStudies
+  ...landmarkTransferStudies,
+  ...waterChangeStudies
 ];
 
 export const events = [
   ...vanishedLandmarkEvents,
   ...landmarkTransferEvents,
+  ...waterChangeEvents,
   ...householdWaqfEvents,
   ...craftFamilyEvents,
   ...familyPhotographyEvents,
