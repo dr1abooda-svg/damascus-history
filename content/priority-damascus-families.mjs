@@ -1,3 +1,5 @@
+import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles, familyFollowupRelations } from './thirtieth-batch-priority-family-followup.mjs';
+
 const zul = 'dhul-ghina-midan-family';
 const said = 'rida-said-damascus-medical-institute';
 const mamish = 'khayriya-mamish-said-ituni';
@@ -20,6 +22,7 @@ const medical = 'damascus-arab-medical-institute-ghuraba-1919';
 const city = 'damascus';
 
 export const priorityFamilySources={
+  ...familyFollowupSources,
   abdallahDhulGhinaFamilyBiography:['أيمن ذو الغنى، ترجمة عبد الله بن محمد بديع ذو الغنى','https://www.alukah.net/spotlight/11348/162259/العالم-الصالح-والشيخ-الناصح-عبد-الله-بن-محمد-بديع-ذو-الغنى-pdf/','أقسام النسب والوالدين والتعليم. تسمي الترجمة ربيعة ووالدها ومحمدًا أخاها لأبيها، وتصرح بصلتي البيطار واللبني.'],
   ahmadDhulGhinaScienceBiography:['أيمن ذو الغنى، سيرة المدرّس أحمد ذو الغنى، رابطة العلماء السوريين','https://islamsyria.com/biographies/مربي-الأجيال-الأستاذ-الفيزيائي-أحمد-ذو-الغنى','شهادة الابن عن دراسة أبيه في كلية العلوم، والمدارس التي درّس فيها، والكتب التي ألّفها مع مدرسين آخرين.'],
   baytarDamascusAcademyCentenary:['مجمع اللغة العربية بدمشق، أعلام المجمع في مئة عام','https://arabacademy-sy.org/uploads/academy_publication/books/a3lamalmajma3.pdf#page=108','ص ١٠٧–١٠٩، ترجمة محمد بهجة البيطار وخطابته في الميدان وعضويته في المجمع ومطبوعاته.'],
@@ -58,12 +61,13 @@ export const priorityFamilyPlaces=[
 ];
 
 export const priorityFamilyGroups=[
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,hamawi,maqsousa,shibl,badi,baytar,labani,ayman]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,mamish,adnan,marcel]],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,hamawi,maqsousa,shibl,badi,baytar,'asem-muhammad-bahja-al-baytar',labani,ayman]],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,mamish,adnan,marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
 export const priorityFamilyRelations=[
+  ...familyFollowupRelations,
   [zul,badi,'قرابة داخل الأسرة بحسب ترجمة عائلية تسمي ربيعة بنت سليمان زوجة محمد بديع وأم عبد الله.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']],
   [zul,baytar,'قرابة من جهة الأم بحسب ترجمة عبد الله ذو الغنى؛ فيها أن محمد بهجة البيطار خال أبيه محمد بديع.',['abdallahDhulGhinaFamilyBiography']],
   [zul,labani,'مصاهرة بحسب ترجمة عائلية؛ محمد بن سليم اللبني زوج خالة عبد الله بن محمد بديع ذو الغنى.',['abdallahDhulGhinaFamilyBiography']],
@@ -82,6 +86,7 @@ const family='العائلات والأعلام';
 const article=(id,title,era,summary,places,families,paragraphs)=>({id,title,era,axis:family,summary,places,families,paragraphs,batch:30});
 
 export const priorityFamilyStudies=[
+  ...familyFollowupStudies,
   article('rabia-sulayman-and-muhammad-badi-dhul-ghina-midan','ربيعة بنت سليمان ومحمد بديع ذو الغنى في شواهد الميدان','modern','يربط ترجمتَي عبد الله ومحمد بن سليمان لتعيين فرع ربيعة والتمييز بين صلتي الأخوّة والزواج.',[midan],[zul,badi],[
     ['تعيّن ترجمة عبد الله ذو الغنى أباه محمد بديع بن عبد الهادي، وأمّه ربيعة بنت سليمان بن حسين. وتضع ولادة الوالدين في الميدان، سنة ١٩١٩ للأب و١٩٢١ للأم بحسب ضبط الكاتب.',['abdallahDhulGhinaFamilyBiography']],
     ['تصرح الترجمة بأن ربيعة ومحمدًا بن سليمان أخوان لأب. وتُسمّي ترجمة محمد زوجته أمينة بنت محمد علي بن حسن. يتيح الاسمان الكاملان تمييز بيت ربيعة ومحمد بديع من بيت أمينة ومحمد بن سليمان.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']],
@@ -177,6 +182,7 @@ export const priorityFamilyStudies=[
 ];
 
 export const priorityFamilyProfiles=[
+  ...familyFollowupProfiles,
   {id:badi,title:'بيت ربيعة ومحمد بديع ذو الغنى في الميدان',
     aliases:['ربيعة بنت سليمان','ربيعة ذو الغنى','أم نصوح','محمد بديع ذو الغنى','أبو نصوح','عبد الله ذو الغنى'],
     summary:'ملف لأفراد بيت سمّتهم ترجمة عائلية، مع إحالات إلى فرع سليمان وصلتي البيطار واللبني.',
@@ -187,7 +193,7 @@ export const priorityFamilyProfiles=[
   {id:baytar,title:'محمد بهجة البيطار وصلته ببيت محمد بديع ذو الغنى',
     aliases:['محمد بهجة البيطار','محمد بهجت البيطار','آل البيطار','البيطار','Bahja al-Baytar'],
     summary:'مدخل للبيطار في سجل المجمع والميدان، ولصلة الخؤولة التي تعيّنها ترجمة أسرة ذو الغنى.',
-    places:[midan,city],articles:['muhammad-badi-dhul-ghina-bahja-al-baytar-maternal-link'],claims:[
+    places:[midan,city],articles:priorityFamilyStudies.filter(study=>study.families.includes(baytar)).map(study=>study.id),claims:[
       ['هوية ونشاط مسندان في سجل مؤسسي','يثبت سجل المجمع اسم البيطار وخطابته وتدريسه في حي الميدان وعضويته في المجمع.',['baytarDamascusAcademyCentenary','baytarArabicEncyclopediaFamily']],
       ['قرابة منقولة عن شاهد عائلي','يذكر أيمن ذو الغنى أن البيطار خال محمد بديع، والد عبد الله. اسم أم محمد بديع في هذه الصلة قيد التحقق.',['abdallahDhulGhinaFamilyBiography']]
     ]},
@@ -201,7 +207,7 @@ export const priorityFamilyProfiles=[
   {id:marcel,title:'مارسيل في بيت رضا سعيد الإيتوني',
     aliases:['مارسيل','مارسيل زوجة رضا سعيد','مارسيل أم عدنان ورفيق','Marcel'],
     summary:'بطاقة لمارسيل كما سمّاها عرض سيرة رضا سعيد، ولصلة الأمومة برفيق وعدنان.',
-    places:[city,medical],articles:['marcel-rida-said-children-rafiq-adnan'],claims:[
+    places:[city,medical],articles:priorityFamilyStudies.filter(study=>study.families.includes(marcel)).map(study=>study.id),claims:[
       ['صلة أمومة مذكورة في عرض سيرة','يسمي رياض طبارة مارسيل زوجة رضا سعيد وأم رفيق وعدنان، في عرضه كتاب صباح قباني.',['saidQabbaniFamilyReview']],
       ['بنوة الأب مذكورة في قيد تعليم','تسمي قائمة خريجي المعهد الطبي عدنان بن رضا سعيد الأيتوني.',['saidAdnanMedicalGraduates1939']],
       ['خبر وفاة منقول','يسند العرض الصحفي خبر وفاتها في حلب عام ١٩١٨ إلى سيرة أحمد بوبس، ويظل الاسم الكامل وقيد الوفاة قيد البحث.',['saidMarriageBobesReading']]
@@ -266,6 +272,13 @@ export const priorityFamilyProfiles=[
 ];
 
 export const priorityFamilyEvents=[
+  {year:'١٩١١م',label:'عودة رضا سعيد إلى دمشق بعد تخصصه في طب العيون بحسب ترجمته',range:[1911,1911],refs:['ridaSaidParisMedicalTraining','saidMarriageBobesReading'],article:'rida-said-paris-hotel-dieu-and-damascus-return-1911'},
+  {year:'١٩٢٤م',label:'ورود رضا سعيد في سجل نقابة ملاكي مياه الفيجة',range:[1924,1924],refs:['fijehWaterOwnersFirstBoardRida'],article:'rida-said-water-owners-fijeh-board-1924'},
+  {year:'١٠ كانون الأول ١٩٢٤',label:'ورود رضا سعيد وزيرًا للمعارف في جدول تشكيل الحكومة',range:[1924,1924],refs:['ridaSaidPublicEducationCabinet1924'],article:'rida-said-education-ministry-cabinet-december-1924'},
+  {year:'١٩٥٢م',label:'إجازتا عاصم البيطار في الآداب والتربية كما في سجل المجمع',range:[1952,1952],refs:['asemBaytarAcademyLife'],article:'asem-bahja-al-baytar-midan-school-and-family-testimony'},
+  {year:'١٩٦١–١٩٦٣م',label:'نشر مجلدات حلية البشر بتحقيق محمد بهجة البيطار',range:[1961,1963],refs:['baytarDamascusAcademyCentenary'],article:'abd-al-razzaq-al-baytar-grandson-and-hilya-edition-1961-1963'},
+  {year:'١٩٩٦م',label:'بدء الدراسة في كلية سعيد لإدارة الأعمال بحسب تاريخ جامعة أكسفورد',range:[1996,1996],refs:['waficSaidOxfordSchoolHistory'],article:'wafic-said-oxford-business-school-damascus-education-links'},
+  {year:'٢٠٠٤م',label:'طبعة أسرار العربية بتحقيق محمد بهجة وعاصم البيطار',range:[2004,2004],refs:['baytarTwoAsrarEditions'],article:'baytar-father-and-son-asrar-al-arabiyya-editions-1957-2004'},
   {year:'أواخر تشرين الثاني ١٩٢٧',label:'زواج بهيرة الدالاتي وشكري القوتلي بحسب خبر اليرموك المحال إليه',range:[1927,1927],refs:['bahiraDalatiBiography'],article:'bahira-dalati-shukri-quwatli-marriage-1927'},
   {year:'١٩٢٩م',label:'زواج نازك العابد ومحمد جميل بيهم بحسب ترجمتها والدراسة التاريخية',range:[1929,1929],refs:['nazikBayhumDamascusBeirut','nazikBayhumAssociationStudy'],article:'nazik-abid-jamil-bayhum-damascus-beirut'},
   {year:'٤ حزيران ١٩٤٥',label:'زيارة بهيرة الدالاتي جرحى قصف دمشق في مستشفيَين',range:[1945,1945],refs:['bahiraDalatiJuneHospitals1945'],article:'bahira-dalati-hospital-visits-june-1945'},
