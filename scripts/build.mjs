@@ -95,7 +95,7 @@ const mapLayers = [
   ['archaeology','الآثار','الآثار والعمارة'],
   ['change','التحولات التاريخية','الحكم والإدارة والسياسة'],
   ['population','السكان والهجرة','السكان والهجرات والذاكرة'],
-  ['hillside','الصالحية والسفح','الأحياء والعمران'],
+  ['hillside','الأحياء خارج السور','الأحياء والعمران'],
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
@@ -218,10 +218,23 @@ const hillsideMapMarks = {
     ['الجسر',45.6,28.4,'arnous-and-jisr-mandate-map-neighbors']
   ]
 };
+const outerDistrictMapMarks = {
+  1939:[
+    ['الميدان التحتاني',58.6,68.0,'midan-tahtani-fawqani-on-1939-and-1942-plans'],
+    ['الميدان الفوقاني',58.0,81.0,'midan-tahtani-fawqani-on-1939-and-1942-plans'],
+    ['مز القصب',77.5,38.6,'manjak-midan-and-aqsab-two-mosques']
+  ],
+  1942:[
+    ['الميدان التحتاني',56.5,66.1,'midan-tahtani-fawqani-on-1939-and-1942-plans'],
+    ['الميدان الفوقاني',56.2,79.6,'midan-tahtani-fawqani-on-1939-and-1942-plans'],
+    ['مز القصب',80.9,40.0,'manjak-midan-and-aqsab-two-mosques'],
+    ['سوق ساروجة',58.3,41.8,'sarouja-1942-map-and-thawra-street']
+  ]
+};
 const historicMapGuide = '<section class="section" id="damascus-historic-plans" aria-labelledby="historic-plans-title">'+
   '<h2 id="historic-plans-title">قارن خريطتي دمشق في ١٩٣٩ و١٩٤٢</h2>'+
   '<p>الورقتان بمقياس ١:١٠٬٠٠٠. اختر علامة مرقمة لقراءة دراستها، أو كبّر الورقة وحرّكها داخل الإطار. تتبع العلامات مواضع الرسم في كل ورقة.</p>'+
-  '<div class="historic-sheets">'+mandateMapSheets.map(sheet=>({...sheet,marks:[...sheet.marks,...hillsideMapMarks[sheet.id]]})).map(sheet=>
+  '<div class="historic-sheets">'+mandateMapSheets.map(sheet=>({...sheet,marks:[...sheet.marks,...hillsideMapMarks[sheet.id],...outerDistrictMapMarks[sheet.id]]})).map(sheet=>
     '<figure class="historic-sheet" data-sheet><figcaption id="historic-sheet-'+sheet.id+'">'+safe(sheet.label)+'</figcaption>'+
     '<div class="atlas-actions" data-sheet-controls hidden><button class="action" type="button" data-sheet-step="1" aria-controls="historic-frame-'+sheet.id+'" aria-label="تكبير خريطة '+safe(sheet.label)+'">تكبير</button>'+
     '<button class="action" type="button" data-sheet-step="-1" aria-controls="historic-frame-'+sheet.id+'" aria-label="تصغير خريطة '+safe(sheet.label)+'">تصغير</button>'+
@@ -260,7 +273,18 @@ const hillsideAtlasGuide = '<details class="section" id="salihiyya-hillside"><su
   '<p>'+link('library.html#hillside-panorama','قارن لوحَي ماتسون')+' · '+link('atlas.html#damascus-historic-plans','اقرأ أسماء السفح في خريطتي ١٩٣٩ و١٩٤٢')+'</p><ul>'+
   hillsidePlaceLinks.map(id=>'<li>'+link('atlas.html?place='+id+'&layer=hillside#place-'+id,by(places,id).title)+'</li>').join('')+
   '</ul></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const outerDistrictRoutes = [
+  ['المهاجرون والعفيف',['muhajirin-tram-district','nazim-pasha-muhajirin-villa','mustafa-abed-muhajirin-palace','faysal-afif-residence','nayrabayn-garden-muhajirin','dakk-al-bab-mosque-sites']],
+  ['ركن الدين وأبو جرش',['rukn-al-din-damascus','rukniyya-madrasa','nahhas-bridge-rukn-al-din','dubajiyya-tomb-abu-jarash','ibn-najda-tomb-abu-jarash']],
+  ['الميدان',['bab-al-musalla-midan','midan-tahtani-map-sector','midan-fawqani-map-sector','araq-silahdar-tomb-midan','tanbak-mosque-haqla','daqqaq-mosque-qubaybat','manjak-mosque-midan']],
+  ['ساروجة والأقصاب',['souk-sarouja-damascus','aqsab-mosque-north-of-walls','hammam-jowzeh-sarouja','khaled-al-azm-house-sarouja','abd-al-rahman-yusuf-house-sarouja']]
+];
+const outerDistrictGuide = '<details class="section" id="outside-walls-places"><summary>دليل المهاجرين وركن الدين والميدان وساروجة</summary>'+
+  '<p>'+link('atlas.html#damascus-historic-plans','أسماء الأحياء على خريطتي ١٩٣٩ و١٩٤٢')+' · '+link('library.html#outside-walls-documents','سجلات الدور والطرق خارج السور')+'</p>'+
+  outerDistrictRoutes.map(([title,ids])=>'<section><h3>'+safe(title)+'</h3><ul>'+ids.map(id=>
+    '<li>'+link('atlas.html?place='+id+'&layer=hillside#place-'+id,by(places,id).title)+'</li>'
+  ).join('')+'</ul></section>').join('')+'</details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -448,7 +472,24 @@ const hillsidePhotoShelf = '<section class="section" id="hillside-panorama" data
     ' <bdi dir="ltr">'+safe(paintedPlate.id)+'</bdi> '+link(paintedPlate.license,'CC BY-SA 2.5')+' '+refLinks([paintedPlate.ref])+'</figcaption></figure>'+
   '<p>'+link(pArticle('salihiyya-matson-plates-reading-the-versions'),'دراسة مطابقة اللوحين')+' · '+link(pArticle('salihiyya-tyrwhitt-1907-painted-city-and-orchards'),'قراءة لوحة تيرويت')+
     ' · '+link('atlas.html?layer=hillside#salihiyya-hillside','مواضع السفح في الأطلس')+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+const outerDistrictDocuments = [
+  ['سكن دار ناظم باشا وتسلسل حصصها','رواية عن السكن في ١٩٠٥، ووصف سجل الحصص الذي لا يورد تاريخ كل بيع.','nazim-palace-ownership-shares-and-dates',['nazimHouseDesign','nazimHouseTransfers']],
+  ['دار العفيف ومقر الأعمال','بيت سكنه فيصل، وقصر مارس فيه العمل زمن المملكة السورية.','faysal-afif-residence-and-muhajirin-offices',['faysalResidenceAndOffice','damascusSalhiyePropertyInventory']],
+  ['قصر العابد في المهاجرين','تأريخ اكتمال البناء في الدراسة، وحساب أجرة مقر الرئاسة في ١٩٣٢.','mustafa-abed-palace-and-presidency-1932',['mustafaAbedPalaceDurham']],
+  ['نقش تربة الركنية','دار وحوانيت وجنينة موقوفة لخدمة التربة في سفح قاسيون.','rukniyya-tomb-inscription-urban-endowment',['awqafRukniyyaSaha']],
+  ['محكمة الميدان','قراءة معاملات العقار والتركات في دراسة تمتد من ١٧٤٢ إلى ١٨٣٠.','midan-marino-court-records-1742-1830',['midanMarinoBook','midanMarinoCourtReview']],
+  ['أسماء قطاعات الميدان','الميدان التحتاني والفوقاني في خريطتي الانتداب، مع معالم تعيّنها بطاقات العمارة.','midan-tahtani-fawqani-on-1939-and-1942-plans',['damascusPlan1939','damascusPlan1942']],
+  ['جامعان يحملان اسم منجك','أحدهما في سوق الجرمانية بالميدان والآخر خارج باب السلام.','manjak-midan-and-aqsab-two-mosques',['midanManjakSurvey','aqsabManjakEncyclopedia']],
+  ['دارٌ ومركز للوثائق في ساروجة','تأريخ الدار وقرار تأسيس المركز ثم الاستملاك والترميم.','khaled-azm-house-document-centre-timing',['saroujaAzmHouseSurvey','saroujaHistoricalDocumentsCentre']],
+  ['حادثتان في ساروجة','حريق قرب جامع الورد في ٢٠١٦، وحريق أصاب دارَي العظم واليوسف في ٢٠٢٣.','sarouja-fires-2016-2023-and-built-memory',['saroujaFire2016UNESCO','saroujaFire2023HLP']]
+];
+const outerDistrictShelf = '<section class="section" id="outside-walls-documents"><h2>شواهد العمران خارج السور</h2>'+
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="شواهد العمران خارج السور"><table><thead><tr>'+
+  '<th scope="col">الشاهد</th><th scope="col">ماذا يثبت؟</th><th scope="col">المصدر</th></tr></thead><tbody>'+
+  outerDistrictDocuments.map(([title,scope,id,refs])=>'<tr><th scope="row">'+link(pArticle(id),title)+
+    '</th><td>'+safe(scope)+'</td><td>'+refLinks(refs)+'</td></tr>').join('')+
+  '</tbody></table></div><p>'+link('atlas.html?layer=hillside#outside-walls-places','اعرض مواضع الأحياء في الأطلس')+'</p></section>';
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -477,7 +518,7 @@ function batchRow(batch){
     8:[['atlas.html?layer=homes#damascene-homes','مواضع الدور في الأطلس'],['library.html#damascus-rooms','سجلات القاعات وصورها'],['library.html#house-records','مخططات الدور وقيود المتاع']],
     9:[['atlas.html?layer=transport#railway-stations','محطات دمشق في الأطلس'],['atlas.html#damascus-historic-plans','قارن خريطتي ١٩٣٩ و١٩٤٢'],['library.html#transport-documents','صور السكة ووثائق النقل'],['library.html#damascus-rail-status','حالة الأعمال والتجارب']],
     10:[['library.html#population-index','مقارنة أرقام السكان'],['atlas.html?layer=population#population-places','مواضع التعداد في الأطلس'],['library.html#damascus-settlement-register','سجلات مخيمات ريف دمشق'],['library.html#migration-households','شواهد إقامة العائلات']],
-    11:[['library.html#hillside-panorama','قارن صور الصالحية التاريخية'],['atlas.html?layer=hillside#salihiyya-hillside','مواضع الصالحية والسفح']]
+    11:[['library.html#hillside-panorama','قارن صور الصالحية التاريخية'],['atlas.html?layer=hillside#salihiyya-hillside','مواضع الصالحية والسفح'],['atlas.html?layer=hillside#outside-walls-places','مواضع الأحياء خارج السور'],['library.html#outside-walls-documents','سجلات الدور والطرق']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';

@@ -140,6 +140,8 @@
     if(homeInfo && (params.get('layer')==='homes'||location.hash==='#damascene-homes'))homeInfo.open=true;
     const hillsideInfo=document.getElementById('salihiyya-hillside');
     if(hillsideInfo && (params.get('layer')==='hillside'||location.hash==='#salihiyya-hillside'))hillsideInfo.open=true;
+    const outsideWallsInfo=document.getElementById('outside-walls-places');
+    if(outsideWallsInfo && location.hash==='#outside-walls-places')outsideWallsInfo.open=true;
     const populationInfo=document.getElementById('population-places');
     if(populationInfo && (params.get('layer')==='population'||location.hash==='#population-places'))populationInfo.open=true;
     const schoolInfo=document.getElementById('salihiyya-schools');

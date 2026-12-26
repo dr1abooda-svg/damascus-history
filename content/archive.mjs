@@ -51,6 +51,7 @@ import { neighborhoodMigrationSources, neighborhoodMigrationPlaces, neighborhood
 import { settlementRecordSources, settlementRecordPlaces, settlementRecordStudies, settlementRecordEvents } from './tenth-batch-settlement-records.mjs';
 import { hillsideViewSources, hillsideViewPlaces, hillsideViewStudies, hillsideViewEvents } from './eleventh-batch-hillside-views.mjs';
 import { salihiyyaQuarterSources, salihiyyaQuarterPlaces, salihiyyaQuarterFamilies, salihiyyaQuarterStudies, salihiyyaQuarterEvents } from './eleventh-batch-salihiyya-quarter.mjs';
+import { outerDistrictSources, outerDistrictPlaces, outerDistrictFamilies, outerDistrictStudies, outerDistrictEvents } from './eleventh-batch-outer-districts.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -64,6 +65,7 @@ export const sources = {
   ...settlementRecordSources,
   ...hillsideViewSources,
   ...salihiyyaQuarterSources,
+  ...outerDistrictSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -172,6 +174,7 @@ export const places = [
   ...settlementRecordPlaces,
   ...hillsideViewPlaces,
   ...salihiyyaQuarterPlaces,
+  ...outerDistrictPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -185,6 +188,7 @@ export const places = [
 export const families = [
   ...neighborhoodMigrationFamilies,
   ...salihiyyaQuarterFamilies,
+  ...outerDistrictFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -208,8 +212,9 @@ export const families = [
   ...olderHouseFamilies,
   ...courtyardHouseFamilies,
   ...hejazStationFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316'],claims:[
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing'],claims:[
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
+    ['موثّق في مسح أثري','تسمي بطاقة البيت في ساروجة محمد فوزي باشا والد خالد العظم، وتصف مراحل توسعة الدار واتصالها بسوق ساروجة.', ['saroujaAzmHouseSurvey']],
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
     ['موثّق في السجل المعماري','تنقل بطاقة خان سليمان باشا عن نقش المدخل نسبة إنشاء الخان إلى سليمان باشا العظم وتذكر موضعه على محور الشارع المستقيم.', ['khanSulayman']],
@@ -343,7 +348,8 @@ export const articles = [
   ...neighborhoodMigrationStudies,
   ...settlementRecordStudies,
   ...hillsideViewStudies,
-  ...salihiyyaQuarterStudies
+  ...salihiyyaQuarterStudies,
+  ...outerDistrictStudies
 ];
 
 export const events = [
@@ -395,5 +401,6 @@ export const events = [
   ...neighborhoodMigrationEvents,
   ...settlementRecordEvents,
   ...hillsideViewEvents,
-  ...salihiyyaQuarterEvents
+  ...salihiyyaQuarterEvents,
+  ...outerDistrictEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
