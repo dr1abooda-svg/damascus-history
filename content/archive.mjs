@@ -134,7 +134,10 @@ import { civicCompletionSources, civicCompletionPlaces, civicCompletionFamilies,
 
 import { mediaCultureSources, mediaCulturePlaces, mediaCultureFamilies, mediaCultureStudies, mediaCultureEvents } from './twenty-eighth-batch-media-culture.mjs';
 
+import { cultureCompletionSources, cultureCompletionPlaces, cultureCompletionFamilies, cultureCompletionStudies, cultureCompletionEvents } from './twenty-eighth-batch-cultural-circulation.mjs';
+
 export const sources = {
+  ...cultureCompletionSources,
   ...mediaCultureSources,
   ...civicCompletionSources,
   ...politicalTransitionSources,
@@ -281,6 +284,7 @@ export const places = [
   ...worshipRestorationPlaces,
   ...politicalTransitionPlaces,
   ...mediaCulturePlaces,
+  ...cultureCompletionPlaces,
   ...civicCompletionPlaces,
   ...priorityFamilyPlaces,
   ...householdWaqfPlaces,
@@ -393,6 +397,7 @@ export const families = [
   ...worshipRestorationFamilies,
   ...politicalTransitionFamilies,
   ...mediaCultureFamilies,
+  ...cultureCompletionFamilies,
   ...civicCompletionFamilies,
   ...landmarkTransferFamilies,
   ...householdWaqfFamilies,
@@ -654,6 +659,7 @@ export const articles = [
   ...worshipRestorationStudies,
   ...politicalTransitionStudies,
   ...mediaCultureStudies,
+  ...cultureCompletionStudies,
   ...civicCompletionStudies,
   ...priorityFamilyStudies
 ];
@@ -669,6 +675,7 @@ export const events = [
   ...worshipRestorationEvents,
   ...politicalTransitionEvents,
   ...mediaCultureEvents,
+  ...cultureCompletionEvents,
   ...civicCompletionEvents,
   ...priorityFamilyEvents,
   ...householdWaqfEvents,

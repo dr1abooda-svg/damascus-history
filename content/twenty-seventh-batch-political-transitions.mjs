@@ -261,7 +261,7 @@ export const politicalTransitionFamilies=[
   {id:faris,title:'فارس الخوري في جداول مجلس الأمن',
     aliases:['فارس الخوري','آل الخوري','Faris al-Khoury','Faris el-Khoury','Khouri'],
     summary:'بطاقة للشخصية العامة التي تسميها جداول مجلس الأمن في ١٩٤٧ و١٩٤٨ ضمن التمثيل السوري.',
-    places:[damascus],articles:['faris-al-khoury-syrian-un-council-chair-1947-1948','damascus-douma-parliament-representation-decrees-1947','fayez-faris-khoury-brothers-damascus-un-delegation-1947-1949','said-ghazzi-first-cabinet-and-election-1954'],
+    places:[damascus],articles:['faris-al-khoury-syrian-un-council-chair-1947-1948','damascus-douma-parliament-representation-decrees-1947','fayez-faris-khoury-brothers-damascus-un-delegation-1947-1949','said-ghazzi-first-cabinet-and-election-1954','damascus-cinema-festivity-may-1949-and-faris-khoury'],
     claims:[
       ['موثّق في سجل مؤسسي','تسمي الجداول فارس الخوري عن سورية في رئاسة المجلس خلال آب ١٩٤٧ وحزيران ١٩٤٨.',['unCouncilPresidencyFaris1947']],
       ['سياق التمثيل السوري','يورد سجل الأمم المتحدة إحالة مذكرة من الخارجية السورية في سياق الفترة.',['unSyrianForeignNote1948']]

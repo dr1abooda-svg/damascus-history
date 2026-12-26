@@ -83,7 +83,7 @@ const records=[
       ['تبين مواد افتتاح التلفزيون تاريخًا ومبنى للبث الأول من قاسيون سنة ١٩٦٠. يصل الأرشيف اسم المرفق بخبر العمل الإعلامي في المدينة، وتبقى الإحالة إلى المكان في مستوى المؤسسة ما لم يسمّ شاهد موقع عمل الشبل اليومي.',['damascusTelevisionQasiounHistory','janoTelevisionLaunch1960Card','shiblMidanUneyzahBiography']]
     ]],
   ['sabah-qabbani-rida-said-book-and-damascus-auditorium','رضا سعيد في كتاب صباح قباني وذاكرة مدرج الجامعة','modern',family,'press','٢٠١١ · مراجعة كتاب وذاكرة مدرج',
-    'تربط مراجعة الكتاب بين مشروع توثيق أسرة سعيد الإيتوني واستعمال المدرج الثقافي.',[ridaHall,city],[said],[
+    'تربط مراجعة الكتاب بين مشروع توثيق أسرة سعيد الإيتوني واستعمال المدرج الثقافي.',[ridaHall,city],[said,'sabah-nizar-tawfiq-qabbani-damascus'],[
       ['يؤرخ عرض منشور كتاب صباح قباني عن رضا سعيد في ٢٠١١. ويصف غلافه بأنه استند إلى صورة بورتريه لرضا من عشرينيات القرن العشرين، بحسب قراءة المراجع.',['qabbaniReadsRidaReview2011']],
       ['ينقل العرض إهداء الكتاب إلى وفيق رضا سعيد لدوره في تبنّي إخراج سيرة أبيه. وتعرض صفحة مؤسسة سعيد من جهة أخرى شهادة وفيق بصيغة المتكلم عن والده وصلته بمشروع الجامعة.',['qabbaniReadsRidaReview2011','saidFoundationWaficFather']],
       ['يستعيد المراجع ندوة ثقافية أقيمت في مدرج الجامعة الذي يسميه بمدرج رضا سعيد، ويذكر مركزًا مجاورًا يحمل الاسم. يسجّل الدليل التسميتين ضمن شهادة منشورة، ويفيد موقعها الموصوف مقابل التكية والمتحف في متابعة التعيين.',['qabbaniReadsRidaReview2011']]
@@ -275,7 +275,7 @@ export const mediaCultureFamilies=[
     ]},
   {id:kurdAli,title:'محمد كرد علي في صحافة المقتبس وغرف القراءة',
     aliases:['محمد كرد علي','كردعلي','آل كرد علي','Muhammad Kurd Ali','al-Muqtabas'],summary:'بطاقة توثق العمل في المقتبس والصلة بحفل غرف القراءة عام ١٩٠٨.',
-    places:[city],articles:['kurd-ali-damascus-reading-rooms-inauguration-1908','muqtabas-monthly-cairo-damascus-and-local-newspaper'],
+    places:[city],articles:['kurd-ali-damascus-reading-rooms-inauguration-1908','muqtabas-monthly-cairo-damascus-and-local-newspaper','muhammad-and-mahmud-kurd-ali-cairo-envelope-1921'],
     claims:[
       ['موثّق بفهرس الدورية','تنسب الطبعة الرقمية تحرير مجلة المقتبس إلى محمد كرد علي وتسجل امتداد نشرها بين القاهرة ودمشق.',['muqtabasMonthlyTEIEdition']],
       ['موثّق بإحالة إلى صحيفة معاصرة','تنسب بطاقة الخبر إليه كلمة افتتاح غرف القراءة وتنقل إحالتها إلى عدد ١٩ كانون الأول ١٩٠٨.',['damascusReadingRoomsSpeech1908']]
