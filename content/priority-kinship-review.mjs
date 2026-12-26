@@ -23,6 +23,8 @@ const harraMarriage = 'asiriya-dhul-ghina-lakud-harra-marriages';
 const harraFandi = 'fandi-lakud-and-said-harra-family';
 const harraFahmi = 'fahmi-and-hamdan-dhul-ghina-harra';
 const shibl = 'al-shibl-ayesha-dhul-ghina-damascus';
+const shiblSiblings = 'majed-al-shibl-siblings-midan-riyadh';
+const shiblJawharji = 'samar-shibl-and-jawharji-family';
 const said = 'rida-said-damascus-medical-institute';
 const marcel = 'marcel-and-rida-said-ituni';
 const adnan = 'adnan-rida-said-ituni-ophthalmology';
@@ -60,6 +62,46 @@ const aq = 'saidFamilyAhramNotice2022';
 const bookReview = 'saidQabbaniFamilyReview';
 
 export const kinshipSources = {
+  shiblShubayliFamily2015: [
+    'عبد الرحمن الشبيلي، شهادة زميل ماجد الشبل عن أسرته، الشرق الأوسط',
+    'https://aawsat.com/home/article/487691/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%A7%D9%84%D8%B4%D8%A8%D9%8A%D9%84%D9%8A/%D9%85%D8%A7%D8%AC%D8%AF-%D8%A7%D9%84%D8%B4%D8%A8%D9%84-%D8%A7%D9%84%D8%BA%D8%A7%D8%A6%D8%A8-%D8%A7%D9%84%D8%AD%D8%A7%D8%B6%D8%B1-%D9%81%D9%8A-%D9%84%D9%82%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D9%84%D9%83',
+    '٢ تشرين الثاني ٢٠١٥. يسمّي عاطفًا وغالبًا وبشارًا، وماجدة وشكران ورحاب، إخوة ماجد وأخواته. ويذكر زواج ماجدة وشكران من أبناء عمومتهما ويسمّي سمر وأسباط ماجد.'
+  ],
+  shiblOkazDaughterAndGrandson: [
+    'ماجد الشبل، شهادته عن ابنته سمر وأحفاده في عكاظ',
+    'https://www.okaz.com.sa/article/277901',
+    'في جواب سؤال عن تجربته الأسرية يصرّح ماجد باسم ابنته سمر، ويذكر أن أحفاده من جهتها ويعيّن من بينهم حفيده ماجد.'
+  ],
+  majidJawharjiGrandfatherVoice2016: [
+    'ماجد جوهرجي، شهادة عن جدّه ماجد الشبل، صحيفة مكة الإلكترونية',
+    'https://www.makkahnews.sa/4925330.html',
+    'حديث بصيغة المتكلم يتذكر فيه ماجد جوهرجي جدّه ماجد الشبل. وتعين مقدمة الصحيفة صلة الحفيد والاسم المركب.'
+  ],
+  mansurJawharjiRiyadhAward2014: [
+    'الرياض، تكريم ماجد الشبل في النادي الأدبي',
+    'https://web.archive.org/web/20150127213448/http://www.alriyadh.com:80/993340',
+    'خبر منشور في ١٢ تشرين الثاني ٢٠١٤. يعيّن ماجد ومنصور جوهرجي حفيدين لماجد الشبل، ويذكر تسلّم منصور الدرع بالنيابة عنه. أُحيل إلى نسخة أرشيف الويب.'
+  ],
+  shiblJawharjiFamilyAlRiyadh2016: [
+    'الرياض، شهادة عن ماجد الشبل وابنته سمر',
+    'https://web.archive.org/web/20160520235432/http://www.alriyadh.com:80/1504008',
+    'تسمّي سمر ابنة ماجد الشبل، وتروي أنها سمّت ابنها الأكبر باسم أبيها.'
+  ],
+  shiblMigrationFatherAlWatan: [
+    'الوطن السعودية، خبر انتقال والد ماجد الشبل من عنيزة',
+    'https://www.alwatan.com.sa/article/7122',
+    'تنسب المقالة الانتقال من عنيزة إلى والد ماجد، وتربط إقامته بدمشق. ويشيع تعريفه في الرواية ببيت العقيلات.'
+  ],
+  shiblMigrationGrandfatherMakkah: [
+    'صحيفة مكة الإلكترونية، خبر جد ماجد الشبل وانتقاله إلى الشام',
+    'https://www.makkahnews.sa/4922679.html',
+    'تنسب المقالة انتقال الأسرة من عنيزة إلى الجد، وتذكر دفن والد ماجد بدمشق. يختلف الجيل في هذا الخبر عن رواية الوطن.'
+  ],
+  shiblOnizahQafilahTradeAccount: [
+    'المشومة والعقيلات، الشبل في وثائق تجارة نجد والكويت',
+    'https://www.kazima.org/pages/text/28278?lang=en',
+    'ينقل الكتاب من حسابات التجارة اسم حمد الحماد الشبل في عنيزة ويحيل إلى معجم أسر عنيزة، ج ٨ ص ١٠٩. يخص الشاهد سياق أسر تحمل الاسم في عنيزة.'
+  ],
   mamishTerraSantaLatakiaInventory: [
     'الأرشيف الدبلوماسي الفرنسي، ملف مدرسة الفرنسيسكان في اللاذقية',
     'https://archivesdiplomatiques.diplomatie.gouv.fr/media/1e2802a5-1853-46eb-8e25-dca015cdbe27.pdf#page=23',
@@ -778,6 +820,42 @@ export const kinshipReview = [
     [['shiblBasharRiyadh2010', 'التغطية المعاصرة تعرّف بشارًا بشقيق ماجد'], ['sawwafDhulGhinaFamilyScan', 'ماجد وبشار في أولاد عائشة نفسها']],
     'يعرّف صحفيا الرياض بشار الشبل بشقيق ماجد في خبر اللقاء عام ٢٠١٠. ويسمّيهما الصواف في أولاد عائشة ذو الغنى.',
     ''),
+  review('majid-atif-shibl', 'dhul-ghina', 'ماجد الشبل وأخوه عاطف', 'أخوّة', 'high', [shibl,shiblSiblings],
+    [['shiblShubayliFamily2015', 'يعد عاطفًا من إخوة ماجد'], ['sawwafDhulGhinaFamilyScan', 'عاطف وماجد في أولاد عائشة'], ['dhulGhinaShiblFamilyPhoto2013', 'تسمية عاطف في صورة آل الشبل']],
+    'تعيّن شهادة زميل ماجد عاطفًا أخًا له. وتؤيدها قائمة أولاد عائشة في مادة ذو الغنى.',
+    ''),
+  review('majid-ghaleb-shibl', 'dhul-ghina', 'ماجد الشبل وأخوه غالب', 'أخوّة', 'high', [shibl,shiblSiblings],
+    [['shiblShubayliFamily2015', 'يضع غالبًا في إخوة ماجد'], ['sawwafDhulGhinaFamilyScan', 'غالب وماجد في أولاد عائشة'], ['dhulGhinaShiblFamilyPhoto2013', 'ضبط اسم غالب في صورة الأسرة']],
+    'تتفق شهادة الشبيلي مع حاشية الصوّاف ووصف صورة الأسرة في اسم غالب. ويصرّح الشبيلي بأخوته لماجد.',
+    ''),
+  review('majid-majida-shibl', 'dhul-ghina', 'ماجد الشبل وأخته ماجدة', 'أخوّة', 'high', [shibl,shiblSiblings],
+    [['shiblShubayliFamily2015', 'التصريح باسم ماجدة في أخوات ماجد'], ['sawwafDhulGhinaFamilyScan', 'الاسمان في أولاد عائشة']],
+    'تظهر ماجدة بين أخوات ماجد في شهادة زميله، وبين أولاد عائشة في حاشية موسوعة الصوّاف.',
+    ''),
+  review('majid-shukran-shibl', 'dhul-ghina', 'ماجد الشبل وأخته شكران', 'أخوّة', 'high', [shibl,shiblSiblings],
+    [['shiblShubayliFamily2015', 'تسمية شكران أختًا لماجد'], ['sawwafDhulGhinaFamilyScan', 'شكران في قائمة أولاد عائشة']],
+    'وردت شكران في أخوات ماجد عند الشبيلي، وورد الاسمان في أولاد عائشة في حاشية الصوّاف.',
+    ''),
+  review('majid-rahab-shibl', 'dhul-ghina', 'ماجد الشبل وأخته رحاب', 'أخوّة', 'high', [shibl,shiblSiblings],
+    [['shiblShubayliFamily2015', 'يسمّي رحاب ضمن أخوات ماجد'], ['sawwafDhulGhinaFamilyScan', 'رحاب وماجد في قائمة أولاد عائشة']],
+    'يصرّح الشبيلي بأخوّة رحاب لماجد وتوافقه حاشية الصوّاف في جمع الاسمين في بيت عائشة.',
+    ''),
+  review('majid-samar-shibl', 'dhul-ghina', 'ماجد الشبل وابنته سمر', 'أبوّة', 'high', [shibl,shiblJawharji],
+    [['shiblOkazDaughterAndGrandson', 'تصريح ماجد باسم ابنته سمر'], ['shiblShubayliFamily2015', 'تعيين سمر ابنة ماجد']],
+    'يسمّي ماجد الشبل ابنته سمر في حديثه مع عكاظ. ويتفق الاسم والصلة مع ما أورده زميله عبد الرحمن الشبيلي.',
+    ''),
+  review('majid-jawharji-maternal-grandson', 'dhul-ghina', 'ماجد الشبل وحفيده ماجد الجوهرجي', 'جدّ لأم', 'high', [shibl,shiblJawharji],
+    [['shiblOkazDaughterAndGrandson', 'ماجد الشبل يسمّي حفيده ماجد'], ['majidJawharjiGrandfatherVoice2016', 'ماجد جوهرجي يتحدث عن جدّه'], ['shiblShubayliFamily2015', 'تعيين ماجد جوهرجي بين أولاد سمر'], ['mansurJawharjiRiyadhAward2014', 'تغطية الندوة تعيّن الحفيدين ماجدًا ومنصورًا']],
+    'يذكر ماجد الشبل حفيده ماجد في حديثه عن أولاد ابنته. ويؤكد الحفيد صلته به في حديثه لصحيفة مكة. ويعيّنه الشبيلي بالاسم الكامل.',
+    ''),
+  review('mansur-jawharji-maternal-grandson', 'dhul-ghina', 'ماجد الشبل وحفيده منصور الجوهرجي', 'جدّ لأم', 'high', [shibl,shiblJawharji],
+    [['mansurJawharjiRiyadhAward2014', 'تقديم منصور بصفته حفيد ماجد في ندوة التكريم'], ['shiblShubayliFamily2015', 'منصور في أولاد سمر']],
+    'تذكر تغطية الندوة أن منصور جوهرجي تسلّم تكريم جدّه ماجد الشبل. ويضعه الشبيلي في أولاد سمر ابنة ماجد.',
+    ''),
+  review('shibl-midan-migration-generation', 'dhul-ghina', 'جيل انتقال بيت الشبل بين عنيزة والميدان', 'تعيين جيل', 'open', [shibl,shiblSiblings],
+    [['shiblMigrationFatherAlWatan', 'نسبة الانتقال إلى الأب'], ['shiblMigrationGrandfatherMakkah', 'نسبة الانتقال إلى الجد'], ['shiblFirstPersonDamascus', 'ماجد يذكر أصل أبيه ودفنه بدمشق']],
+    'تضع إحدى المقالتين رحلة عنيزة والشام في جيل عبد الله، وتضعها الأخرى في جيل محمد والد عبد الله. وتثبت مقابلة ماجد مكان دفن أبيه وأصله النجدي، ويظل تعيين أول إقامة للبيت في الميدان قيد البحث.',
+    'وثيقة تجارة أو إقامة تربط محمدًا أو عبد الله بعنيزة ودمشق بتاريخ محدد.'),
   review('rahab-shibl-sayyah-masri', 'dhul-ghina', 'رحاب الشبل وصياح المصري', 'زواج', 'medium', [shibl],
     [['sawwafDhulGhinaFamilyScan', 'تسمية الزوجين في حاشية أولاد عائشة'], ['dhulGhinaShiblFamilyPhoto2013', 'التعليق يسمّي صياح المصري بين أصهار أحمد']],
     'يورد الصواف رحاب في أولاد عائشة ويسمي المهندس صياح المصري زوجًا لها. ويذكر وصف صورة ٢٠١٣ صياحًا بصفة الصهر.',
@@ -790,13 +868,13 @@ export const kinshipReview = [
     [['sawwafDhulGhinaFamilyScan', 'الحاشية تسمي والد هدى بالاسم والمهنة']],
     'تسمّي الحاشية أبا هدى محمد عادل التقي في سياق زواجها من بشار الشبل.',
     'سجل أو نص معاصر يعيّن اسم الأب وابنته ويزيل احتمال تشابه الأسماء.'),
-  review('majida-shibl-abd-al-rahman', 'dhul-ghina', 'ماجدة الشبل وعبد الرحمن الشبل', 'زواج', 'limited', [shibl],
-    [['sawwafDhulGhinaFamilyScan', 'الحاشية تسمي ماجدة وزوجها']],
-    'تورد الحاشية ماجدة بنت عائشة وتذكر أنها تزوجت عبد الرحمن الشبل الذي تصفه بالدبلوماسي.',
+  review('majida-shibl-abd-al-rahman', 'dhul-ghina', 'ماجدة الشبل وعبد الرحمن الشبل', 'زواج', 'limited', [shibl,shiblSiblings],
+    [['sawwafDhulGhinaFamilyScan', 'الحاشية تسمي ماجدة وزوجها'], ['shiblShubayliFamily2015','الشبيلي يذكر زواجها من أحد أبناء العمومة']],
+    'يسمّي الصوّاف عبد الرحمن الشبل زوجًا لماجدة ويصفه بالدبلوماسي. ويذكر الشبيلي زواج ماجدة من أحد أبناء عمومتها من غير تسمية الزوج.',
     'دليل مستقل يعيّن عبد الرحمن المقصود ويثبت الصلة.'),
-  review('shukran-shibl-ibrahim', 'dhul-ghina', 'شكران الشبل وإبراهيم الشبل', 'زواج', 'limited', [shibl],
-    [['sawwafDhulGhinaFamilyScan', 'الحاشية تسمي شكران وزوجها']],
-    'تورد الحاشية شكران بنت عائشة زوجةً لإبراهيم الشبل.',
+  review('shukran-shibl-ibrahim', 'dhul-ghina', 'شكران الشبل وإبراهيم الشبل', 'زواج', 'limited', [shibl,shiblSiblings],
+    [['sawwafDhulGhinaFamilyScan', 'الحاشية تسمي شكران وزوجها'], ['shiblShubayliFamily2015','الشبيلي يذكر زواجها من أحد أبناء العمومة']],
+    'تورد الحاشية شكران بنت عائشة زوجةً لإبراهيم الشبل. ويذكر الشبيلي زواجها من أحد أبناء عمومتها. ويبقى الاسم الكامل للزوج قيد التعيين.',
     'سجل للزواج أو إفادة مستقلة تميّز طرفيه بالاسم الكامل.'),
   review('asem-bahja-baytar', 'dhul-ghina', 'محمد بهجة البيطار وابنه عاصم', 'أبوّة', 'high', [baytar, asem],
     [['asemBaytarOwnAccount', 'تصريح الابن بهوية والده'], ['asemBaytarAcademyLife', 'سجل المجمع يعيّن الأب والابن']],
@@ -988,6 +1066,32 @@ export const kinshipReview = [
 ];
 
 export const kinshipProfiles = [
+  {
+    id:shiblSiblings,
+    title:'إخوة ماجد الشبل وأخواته من بيت عائشة ذو الغنى',
+    aliases:['إخوة ماجد الشبل','عاطف الشبل','غالب الشبل','بشار الشبل','ماجدة الشبل','شكران الشبل','رحاب الشبل','عنيزة والعقيلات'],
+    summary:'يقابل الملف قائمة إخوة ماجد وأخواته في شهادة زميله عبد الرحمن الشبيلي بحاشية موسوعة الصوّاف، ويتتبع روايتَي انتقال الأسرة من عنيزة.',
+    places:['al-midan','damascus'],
+    articles:[],
+    claims:[
+      ['أسماء الإخوة والأخوات','يعيّن الشبيلي عاطفًا وغالبًا وبشارًا إخوةً لماجد، وماجدة وشكران ورحاب أخوات له. وتتكرر الأسماء في حاشية الصوّاف في أولاد عائشة ذو الغنى.', ['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013']],
+      ['ماجدة وشكران','يذكر الشبيلي زواجهما من أبناء العمومة في السعودية، ويسمّي الصوّاف الزوجين عبد الرحمن وإبراهيم بالترتيب. تُنسب تسمية الزوجين إلى مصدرها، وتظل بحاجة إلى شاهد آخر.', ['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan']],
+      ['جيل الانتقال إلى دمشق','تختلف الروايات الصحفية في نسبة الانتقال من عنيزة إلى الأب أو الجد. ويرد اسم الشبل في وثائق التجارة النجدية، بينما يبقى تعيين أول استقرار لهذا البيت في الميدان قيد البحث.', ['shiblMigrationFatherAlWatan','shiblMigrationGrandfatherMakkah','shiblOnizahQafilahTradeAccount']]
+    ]
+  },
+  {
+    id:shiblJawharji,
+    title:'سمر بنت ماجد الشبل وصلتها ببيت الجوهرجي',
+    aliases:['سمر الشبل','سمر بنت ماجد الشبل','سمر ماجد الشبل','ماجد جوهرجي','ماجد الجوهرجي','منصور جوهرجي','منصور الجوهرجي'],
+    summary:'يجمع الملف شهادة ماجد الشبل عن ابنته سمر مع حديث حفيده ماجد وتغطية تسلّم حفيده منصور تكريم جدّه في الرياض.',
+    places:['al-midan','damascus'],
+    articles:[],
+    claims:[
+      ['سمر في شهادة أبيها','يسمّي ماجد الشبل سمر في مقابلته مع عكاظ، ويذكر فيها حفيده ماجد. ويعيّن مقال الشبيلي سمر ابنة ماجد وينسب إليها أسباطه من آل جوهرجي.', ['shiblOkazDaughterAndGrandson','shiblShubayliFamily2015']],
+      ['حديث الحفيد عن جدّه','يستعيد ماجد جوهرجي ذكريات جدّه في حديث نشرته صحيفة مكة الإلكترونية. وتذكر تغطية ندوة النادي الأدبي بالرياض منصور جوهرجي بصفته حفيد ماجد الشبل.', ['majidJawharjiGrandfatherVoice2016','mansurJawharjiRiyadhAward2014']],
+      ['اسم الأب في الجيل التالي','تسمّي الشواهدُ الأمَّ سمر وتصرّح بقرابة الحفيدين من جدّهما لأمّهما. يبقى تعيين والد الحفيدين في سجل القرابة بحاجة إلى شاهد يذكر اسمه وصلة المصاهرة.', ['shiblShubayliFamily2015','shiblJawharjiFamilyAlRiyadh2016']]
+    ]
+  },
   {
     id:daoudiHouse,
     title:'ياسين بن شكيب بن سعيد الداودي وبيت ناديا ونزار',

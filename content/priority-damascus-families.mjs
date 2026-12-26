@@ -84,7 +84,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman]],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman]],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -92,6 +92,8 @@ export const priorityFamilyGroups=[
 export const priorityFamilyRelations=[
   ...araqsoosiFamilyRelations,
   ...hallaqFamilyRelations,
+  [shibl,'majed-al-shibl-siblings-midan-riyadh','تتوافق قائمة إخوة ماجد وأخواته في شهادة الشبيلي وحاشية الصوّاف.',['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan']],
+  [shibl,'samar-shibl-and-jawharji-family','يصرّح ماجد الشبل باسم ابنته سمر، ويعيّن الشبيلي أبناءها من الجوهرجي.',['shiblOkazDaughterAndGrandson','shiblShubayliFamily2015']],
   [mamishAzhari,'misbah-mamish-latakia-pharmacy','تسمّي صور محفوظات اللاذقية مصباحًا، ويعيّنه الفهرس في سجلات الصيدلة.',['mamishLatakiaAlbumJune1926','misbahMamishMidEastMed']],
   [mamishAzhari,'muhammad-khayrat-mamish-latakia-scouts','تتصل شهادة خيرات المنشورة بصورة للكشاف وتاريخ المفوضية في اللاذقية.',['khayratMamishResignation1950','khayratMamishScoutsPhoto1950']],
   [harraMarriage,'fandi-lakud-and-said-harra-family','يقابل الكتاب خبرَي مريم وعصرية في مدخلي فندي والسعيد من لكود.',['lakudAsriyaMahmudHarra','lakudMaryamMuhammadHilal136','lakudAsiriyaMarriageHarra']],
@@ -181,6 +183,7 @@ export const priorityFamilyStudies=[
     ['يصف أيمن ذو الغنى في بطاقة صورة مؤرخة في ١١ آب ٢٠١٣ المربّي أحمد ذو الغنى بأنه خال ماجد الشبل. وتعين ترجمة محمد علي وحاشية الصواف عائشةَ حلقة الوصل بينهما.',['ahmadMajidFamilyPortrait2013','dhulGhinaAliFamilyBio','sawwafDhulGhinaFamilyScan']],
     ['قال الشبل إن والده سماه محمدًا على اسم الجد لأبيه، بينما اختارت له والدته اسم ماجد. وتسميه سيرة الوطن السعودية محمد عبد الله محمد الشبل، وتذكر أن جده غادر عنيزة إلى الشام مع العقيلات.',['shiblFirstPersonDamascus','shiblMidanUneyzahBiography']],
     ['تنقل موسوعة محمد سليمان الطيب عن عبد الله بن يوسف الشبل قولَه إن سليمان بن عبد الله بن عبد المحسن، شيخ العقيلات في الشام، كان جدّ والد ماجد. وتبقى مقابلة الأسماء في الأجيال الوسيطة بسجلات مستقلة قيد البحث.',['shiblAlTayyibTribalEncyclopedia','shiblFirstPersonDamascus']],
+    ['يسمّي عبد الرحمن الشبيلي إخوة ماجد وأخواته، ويذكر زواج ماجدة وشكران من أبناء عمومتهما. وتعيّن حاشية الصوّاف الزوجين باسمَي عبد الرحمن وإبراهيم، وتبقى حاجة إلى شاهد مستقل على كل تعيين.',['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan']],
     ['تسمي حاشية الصواف عاطفًا وغالبًا وبشارًا من أولاد عائشة. ويسمّيهم أيمن ذو الغنى في وصف صورة التقطها سنة ٢٠١٣ مع أبيه أحمد. وفي تغطية الرياض سنة ٢٠١٠ يرد بشار بوصفه شقيق ماجد.',['sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013','shiblBasharRiyadh2010']],
     ['تذكر حاشية ص ١٢١ من مادة ذو الغنى أيضًا زيجات رحاب وماجدة وشكران الشبل، وزواج بشار من هدى التقي. ويظهر صياح المصري، زوج رحاب بحسب الحاشية، في وصف الصورة العائلية بصفة الصهر.',['sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013']],
     ['تختلف التأريخات الصحفية لميلاده، بين ١٩٣٥ في مادة عكاظ ومنتصف الأربعينيات في جريدة الرياض. تحفظ البطاقة اختلافهما وتُثبت صلة الأم والابن بالدليل الذي يعيّنها، مع إبقاء سنة الميلاد بحاجة إلى شاهد أقرب إلى الواقعة.',['shiblBirthOkazBio','shiblBirthRiyadhBio','dhulGhinaAliFamilyBio']]
@@ -323,6 +326,7 @@ export const priorityFamilyProfiles=[
       ['اسم الزوج في موسوعة الأسر','تسمي موسوعة الصواف عبد الله بن محمد الشبل زوجًا لعائشة في مادة ذو الغنى، وتذكر ماجد ضمن أولادها.',['sawwafDhulGhinaFamilyScan']],
       ['صورة من محفوظات الأسرة','يسمي أيمن عاطفًا وغالبًا وبشارًا من أبناء أخت أبيه في وصف صورة التقطها سنة ٢٠١٣. وتسمّي الحاشية أمّهم عائشة.',['dhulGhinaShiblFamilyPhoto2013','sawwafDhulGhinaFamilyScan']],
       ['اسم الأم في شهادة الأسرة','يسمي أيمن ذو الغنى عائشة بنت محمد علي ذو الغنى أمًّا لماجد. ويصف أحمد بصفة خال ماجد في بطاقة صورة ١١ آب ٢٠١٣. ويذكر ماجد في مقابلة أصل والدته الدمشقي.',['dhulGhinaAliFamilyBio','ahmadMajidFamilyPortrait2013','shiblFirstPersonDamascus']],
+      ['الإخوة والأخوات وذرية سمر','تسمّي شهادة عبد الرحمن الشبيلي ثلاثة إخوة وثلاث أخوات لماجد. ويذكر ماجد في مقابلته ابنته سمر وحفيده ماجد. وتتصل هذه الشواهد بملف أسرة الجوهرجي وملف إخوة ماجد.',['shiblShubayliFamily2015','shiblOkazDaughterAndGrandson','majidJawharjiGrandfatherVoice2016']],
       ['سيرة صحافية ومقابلة شخصية','تسجل مصادر الشبل اسمه الرسمي محمد عبد الله محمد الشبل واسم الشهرة ماجد. وتصف انتقال أسرته من القصيم إلى دمشق. ويقول ماجد إن أباه عبد الله سمّاه محمدًا باسم جدّه.',['shiblMidanUneyzahBiography','shiblFirstPersonDamascus','sawwafDhulGhinaFamilyScan']],
       ['ثقة محدودة في تعيين جدّ والد ماجد','تنقل موسوعة الطيب عن عبد الله بن يوسف الشبل تسمية سليمان بن عبد الله بن عبد المحسن جدًّا لوالد ماجد. ويظل وصل سلسلة الأسماء إلى سليمان بحاجة إلى سجل مستقل.',['shiblAlTayyibTribalEncyclopedia']]
     ]}
@@ -332,6 +336,7 @@ export const priorityFamilyEvents=[
   ...araqsoosiEvents,
   ...wattarEvents,
   ...hallaqEvents,
+  {year:'تشرين الثاني ٢٠١٤',label:'منصور جوهرجي يتسلّم تكريم جدّه ماجد الشبل في الرياض',range:[2014,2014],refs:['mansurJawharjiRiyadhAward2014'],family:'samar-shibl-and-jawharji-family'},
   {year:'١٩١١م',label:'عودة رضا سعيد إلى دمشق بعد تخصصه في طب العيون بحسب ترجمته',range:[1911,1911],refs:['ridaSaidParisMedicalTraining','saidMarriageBobesReading'],article:'rida-said-paris-hotel-dieu-and-damascus-return-1911'},
   {year:'٢٥ آب ١٩٢٣',label:'ذكر رضا سعيد أستاذًا للأمراض العينية في قرار اتحاد الدول السورية رقم ١٦٦',range:[1923,1923],refs:['rizaFederalBulletin166'],family:said},
   {year:'٤ أيلول ١٩٢٣',label:'قرار إجازة رضا سعيد رئيس الجامعة السورية للذهاب إلى مصر',range:[1923,1923],refs:['rizaFederalBulletin177'],family:said},
