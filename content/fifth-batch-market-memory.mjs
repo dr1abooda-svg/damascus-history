@@ -28,7 +28,7 @@ export const marketMemoryFamilies = [
     ['موثّق في المصادر المنشورة','تربط مقابلة آيرش تايمز محمد حمدي بكداش بمحل الحميدية، ويوثق فهرس فيبر المحل في وكالة القدسي.', ['bakdashPublishedInterview','weberQudsiAgency']],
     ['رواية عائلية منشورة مع اختلاف التأريخ','يعتمد تاريخ المجموعة العائلي سنة ١٨٩٥، وترد سنة ١٨٨٥ في عرض التراث الشعبي. تتطلب مفاضلة التاريخين وثائق معاصرة للافتتاح.', ['bakdashFamilyStory','hamidiyyaWestFolkSurvey']]
   ]},
-  {id:'qabbani-damascus-theatre-household',title:'أبو خليل القباني في خانات دمشق ومسرحها',aliases:['القباني','أبو خليل القباني','أحمد القباني','Al-Qabbani'],summary:'ملف لعَلَم من بيت القباني يبدأ من المراحل الموثقة لنشاطه المسرحي وصلته بالخانات والفضاءات العامة.',places:['khan-asad-pasha','khan-al-jumruk-damascus','qanawat'],articles:['qabbani-performance-spaces-khans'],claims:[
+  {id:'qabbani-damascus-theatre-household',title:'أبو خليل القباني في خانات دمشق ومسرحها',aliases:['القباني','أبو خليل القباني','أحمد القباني','Al-Qabbani'],summary:'ملف لعَلَم من بيت القباني يبدأ من المراحل الموثقة لنشاطه المسرحي وصلته بالخانات والفضاءات العامة.',places:['khan-asad-pasha','khan-al-jumruk-damascus','qanawat'],articles:['qabbani-performance-spaces-khans','damascus-qabbani-theater-international-theatre-day-march-2026'],claims:[
     ['موثّق في نقل عن صحافة معاصرة','يعين خبر منقول عن ثمرات الفنون موضع المسرح الذي افتُتح بدعم مدحت باشا في القنوات.', ['qabbaniDamascusTheatre']],
     ['روايات مكانية متفاوتة الإسناد','تنسب بعض المصادر بدايات أو عروضًا إلى خانات مختلفة. يتطلب تثبيت كل عرض وثيقة تربط اسمه ومكانه وتاريخه.', ['qabbaniDamascusTheatre','jumrukEncyclopedia','qabbaniTheatreSources']]
   ]}

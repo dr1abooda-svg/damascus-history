@@ -42,6 +42,7 @@
     transport:pins.filter(pin=>pin.dataset.detailLayer==='transport').map(pinPoint),
     'water-change':pins.filter(pin=>pin.dataset.detailLayer==='water-change').map(pinPoint),
     'political-transitions':pins.filter(pin=>pin.dataset.detailLayer==='political-transitions').map(pinPoint),
+    'media-culture':pins.filter(pin=>pin.dataset.detailLayer==='media-culture').map(pinPoint),
     'changed-landmarks':pins.filter(pin=>pin.dataset.detailLayer==='changed-landmarks').map(pinPoint),
     'urban-growth':pins.filter(pin=>pin.dataset.detailLayer==='urban-growth').map(pinPoint),
     'tram-medicine':pins.filter(pin=>pin.dataset.detailLayer==='tram-medicine').map(pinPoint),
@@ -50,7 +51,7 @@
   };
   const maxZoom = 24;
   const detailZoom = 8;
-  const detailZoomFor = group=>group==='urban-growth'?1:['transport','tram-medicine','water-change'].includes(group)?2:detailZoom;
+  const detailZoomFor = group=>group==='urban-growth'?1:['transport','tram-medicine','water-change','media-culture'].includes(group)?2:detailZoom;
   const memory = ()=>settlementActive()?'damascus-map-settlement-v1':'damascus-map-camera-v1';
   const coordScale = Math.cos(33.55 * Math.PI / 180);
   const root = document.body.dataset.root;
@@ -325,7 +326,7 @@
     else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
     else if(ready&&button?.dataset.focusLayer){
       const group=button.dataset.focusLayer;
-      if(['building-history','food-performance','tram-medicine','changed-landmarks','water-change','political-transitions'].includes(group)){
+      if(['building-history','food-performance','tram-medicine','changed-landmarks','water-change','political-transitions','media-culture'].includes(group)){
         place.value='';
         layer.form.elements.era.value='';
         place.dispatchEvent(new Event('change'));

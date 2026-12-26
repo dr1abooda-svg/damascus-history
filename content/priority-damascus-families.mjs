@@ -120,7 +120,7 @@ export const priorityFamilyProfiles=[
   {id:zul,title:'آل ذو الغنى في الميدان الدمشقي',aliases:['ذو الغنى','ذوالغنى','ذي الغنى','ذو الغنا','آل ذو الغنى','Zoulghina','Dhū al-Ghanī','محمد علي ذو الغنى','محمد بن سليمان ذو الغنى','أمينة ذو الغنى','عائشة ذو الغنى','قشاط'],
     summary:'دليل لبيوت من الأسرة في الميدان، يربط تجارة الحبوب وحرفة التريكو والتعليم بروايات الأسرة ووثائقها المصورة.',
     places:[midan,jazmatiyya,'damascus-tawjih-islamic-institute','abu-ayyub-mosque-zahira','al-asruniyeh','busra-dhul-ghina-grain-market','musayfira-dhul-ghina-grain-shop','khirbet-ghazaleh-dhul-ghina-market'],
-    articles:[...priorityFamilyStudies.filter(study=>study.families.includes(zul)).map(study=>study.id),'dhul-ghina-busra-and-musayfira-two-grain-shops','dhul-ghina-khirbet-ghazaleh-grain-corridor','dhul-ghina-tawjih-institute-parttime-and-membership','ashrafiyya-association-signatories-rankusi-dhul-ghina-1953','amina-dhul-ghina-abu-ayyub-zahira-learning-circle'],claims:[
+    articles:[...priorityFamilyStudies.filter(study=>study.families.includes(zul)).map(study=>study.id),'dhul-ghina-busra-and-musayfira-two-grain-shops','dhul-ghina-khirbet-ghazaleh-grain-corridor','dhul-ghina-tawjih-institute-parttime-and-membership','ashrafiyya-association-signatories-rankusi-dhul-ghina-1953','amina-dhul-ghina-abu-ayyub-zahira-learning-circle','al-shibl-dhul-ghina-damascus-early-television-work'],claims:[
       ['رواية عائلية بأسماء الأطراف','تذكر التراجم محمد علي بن حسن، ومحمد بن عبد الرحمن، ومحمد بن سليمان، وتعين أدوارهم في التجارة والحرفة والتعليم.',['dhulGhinaAliFamilyBio','dhulGhinaTextileFamilyBio','dhulGhinaSulaymanBio']],
       ['صورة مؤرخة بحسب صاحب المجموعة','ترجع بطاقة الصورة إلى ٢٥ كانون الثاني ١٩٤٢، ويسمي صاحبها محمد علي بن حسن في وسط المجموعة.',['dhulGhinaMidan1942Photo','dhulGhinaAliFamilyBio']],
       ['قرابة وردت في ترجمة عائلية','يذكر الحفيد حسيبة بنت أحمد ذو الغنى قشّاط أمًّا لمحمد علي، وتذكره الترجمة زوجًا لفاطمة الحموي. ويعين نص آخر أمينة ابنته زوجةً لمحمد بن سليمان.',['dhulGhinaAliFamilyBio','dhulGhinaSulaymanBio']]
@@ -139,7 +139,7 @@ export const priorityFamilyProfiles=[
     ]},
   {id:shibl,title:'فرع الشبل في الميدان وصلته بعائشة ذو الغنى',aliases:['ماجد الشبل','محمد عبد الله محمد الشبل','آل الشبل','بيت الشبل','Al-Shibl'],
     summary:'يجمع ما ورد عن نشأة ماجد الشبل بدمشق، وصلة أمه عائشة بالميدان، ورواية انتقال جده من عنيزة.',
-    places:[midan,city],articles:['ayesha-dhul-ghina-and-majid-al-shibl-midan'],claims:[
+    places:[midan,city],articles:['ayesha-dhul-ghina-and-majid-al-shibl-midan','al-shibl-dhul-ghina-damascus-early-television-work'],claims:[
       ['اسم الأم في شهادة الأسرة','يسمي أيمن ذو الغنى عائشة بنت محمد علي ذو الغنى أمًّا لماجد الشبل. ويقول الشبل في مقابلة إنه نشأ في الميدان وأن والدته شامية.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus']],
       ['سيرة صحافية ومقابلة شخصية','تسجل مصادر الشبل اسمه الرسمي محمد عبد الله محمد الشبل واسم الشهرة ماجد. وتصف الروايات انتقال جده من القصيم إلى دمشق.',['shiblMidanUneyzahBiography','shiblFirstPersonDamascus']]
     ]}
