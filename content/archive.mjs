@@ -15,6 +15,9 @@ import { gardenStudies, gardenSources, gardenPlaces, gardenFamilies } from './fo
 import { cityWaterStudies, cityWaterSources, cityWaterPlaces, cityWaterFamilies, cityWaterEvents } from './fourth-batch-city-water.mjs';
 import { basinStudies, basinSources, basinPlaces, basinFamilies, basinEvents } from './fourth-batch-basin.mjs';
 import { marketStudies, marketSources, marketPlaces, marketFamilies, marketEvents } from './fifth-batch-markets.mjs';
+import { khanMarketStudies, khanMarketSources, khanMarketPlaces, khanMarketFamilies } from './fifth-batch-khans.mjs';
+import { agencyStudies, agencySources, agencyPlaces, agencyFamilies, agencyEvents } from './fifth-batch-agencies.mjs';
+import { marketMemoryStudies, marketMemorySources, marketMemoryPlaces, marketMemoryFamilies, marketMemoryEvents } from './fifth-batch-market-memory.mjs';
 
 export const sources = {
   ...expandedSources,
@@ -34,6 +37,9 @@ export const sources = {
   ...cityWaterSources,
   ...basinSources,
   ...marketSources,
+  ...khanMarketSources,
+  ...agencySources,
+  ...marketMemorySources,
   unesco: ['اليونسكو، مدينة دمشق القديمة', 'https://whc.unesco.org/en/list/20/', 'الوصف ومعايير القيمة العالمية، والخرائط الملحقة'],
   heritage: ['لجنة التراث العالمي، قرار ٤٨ COM 7A.15 بشأن دمشق القديمة', 'https://whc.unesco.org/en/decisions/9006', 'قرار سنة ٢٠٢٦ عن نتائج بعثة ٢٠٢٥، والتوثيق والترميم والارتباط بالريف.'],
   mosque: ['آرك نت، الجامع الأموي الكبير', 'https://www.archnet.org/sites/31', 'وصف الموضع ومراحل البناء والزخرفة'],
@@ -80,6 +86,9 @@ export const places = [
   ...cityWaterPlaces,
   ...basinPlaces,
   ...marketPlaces,
+  ...khanMarketPlaces,
+  ...agencyPlaces,
+  ...marketMemoryPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -102,6 +111,9 @@ export const families = [
   ...cityWaterFamilies,
   ...basinFamilies,
   ...marketFamilies,
+  ...khanMarketFamilies,
+  ...agencyFamilies,
+  ...marketMemoryFamilies,
   {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem'],summary:'صلة موثّقة بقصر العظم وخانَي أسعد باشا وسليمان باشا، من رعاية البناء إلى حضور أوصاف أفراد الأسرة في الترميم.',places:['bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752'],claims:[
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
     ['موثّق','يذكر ملف جائزة الآغا خان أن مرممي القصر رجعوا إلى أوصاف من أفراد الأسرة إلى جانب المخططات. يثبت ذلك دور الروايات في أعمال الترميم.', ['restoration']],
@@ -206,7 +218,10 @@ export const articles = [
   ...gardenStudies,
   ...cityWaterStudies,
   ...basinStudies,
-  ...marketStudies
+  ...marketStudies,
+  ...khanMarketStudies,
+  ...agencyStudies,
+  ...marketMemoryStudies
 ];
 
 export const events = [
@@ -230,5 +245,7 @@ export const events = [
   ...waterRightsEvents,
   ...cityWaterEvents,
   ...basinEvents,
-  ...marketEvents
+  ...marketEvents,
+  ...agencyEvents,
+  ...marketMemoryEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);

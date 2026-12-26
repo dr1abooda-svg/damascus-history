@@ -18,7 +18,7 @@ export const workshopSources = {
 export const workshopPlaces = [
   {id:'khan-dikkeh',title:'خان الدكّة',description:'يضعه توثيق الطباعة على القماش قرب سوق مدحت باشا، ويربطه بعمل أسرة الطبّاع.',refs:['damascusBlockPrinting']},
   {id:'mezannar-loom-workshop',title:'معمل مزنر قرب باب شرقي',description:'يوثق الأرشيف السوري للتراث مدخل المعمل وأنواله وما نقلته الأسرة عن تاريخه.',refs:['mezannarTextileFactory','brocadeTradeLinks']},
-  {id:'al-asruniyeh',title:'العصرونية',description:'منطقة تجارية بين القلعة والجامع الأموي، يرد اسمها في تقارير ترميم الأسواق والمصرف العثماني.',refs:['asruniyehFire2016','ottomanBankRestoration2018']},
+  {id:'al-asruniyeh',title:'العصرونية',aliases:['سوق العصرونية','Al-Asronieh','Asruniyeh'],description:'منطقة تجارية بين القلعة والجامع الأموي، يرد اسمها في تقارير ترميم الأسواق والمصرف العثماني. تعيّن العلامة نقطة على شارع العصرونية الحديث.',refs:['asruniyehFire2016','ottomanBankRestoration2018','asruniyehMarketMap','asruniyehMarketCoordinate']},
   {id:'ayn-al-fijeh',title:'عين الفيجة',description:'موضع النبع في وادي بردى الذي ارتبط بخطوط جرّ المياه إلى دمشق في أكثر من مرحلة.',refs:['fijehHistoricalAnnex','fijehCooperative']}
 ];
 

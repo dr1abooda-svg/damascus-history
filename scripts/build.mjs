@@ -119,7 +119,7 @@ const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
     Object.hasOwn(marketCoordinates,id)?' data-market-site':' data-gate';
   return '<button class="pin"'+fallback+' data-place="'+id+'" data-lon="'+lon+'" data-lat="'+lat+'" aria-label="'+safe(p.title)+'" title="'+safe(p.title)+'" aria-pressed="false">'+ar(i+1)+'</button>';
 }).join('');
-const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" hidden>تكبير الحميدية والبزورية</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span data-water-legend hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend hidden>الخط البنفسجي يشير إلى مقاطع من ممرّي الحميدية والبزورية في الخريطة الحديثة.</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
+const currentMap = '<figure><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div><figcaption><span data-water-legend hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
 const riverGuide = '<details class="section" id="barada-network"><summary>مجرى بردى والفروع الستة</summary>'+
   '<p>الضفة في هذا الجدول تُقرأ باتجاه جريان الماء. تستند الأسماء إلى وصف ١٩٠٣، وتستند وجهات الري إلى المسح المنشور عام ١٩٧٧. '+refLinks(['damascusCanals1903','bianquisBranches'])+'</p>'+
   '<p>'+link('atlas.html?place=barada&layer=water#place-barada','المجرى الرئيس لبردى')+' · '+link('atlas.html?place=al-rabweh&layer=water#place-al-rabweh','الربوة عند مدخل الوادي')+' · '+link(pArticle('barada-six-canal-banks'),'دراسة الفروع')+'</p>'+
@@ -128,11 +128,11 @@ const riverGuide = '<details class="section" id="barada-network"><summary>مجر
   '</tbody></table></div><p>معالم المياه في دمشق · '+Object.keys(cityWaterCoordinates).map(id=>
     link('atlas.html?place='+id+'&layer=water#place-'+id,by(places,id).title)
   ).join(' · ')+'</p></details>';
-const marketGuide = '<details class="section" id="market-walkways"><summary>الحميدية والبزورية</summary>'+
-  '<p>يمثّل الخطان مقطعين مسمّيين في OpenStreetMap. تعيّن الدراسات مواضع الخانات وتصف مراحل بناء كل سوق ومصادرها. '+refLinks(['hamidiyyaWalkway','bazuriyyaCoordinate'])+'</p>'+
-  '<ul>'+['suq-hamidiyya','bazuriyya','khan-asad-pasha','khan-al-harir','khan-sidraniyya'].map(id=>
+const marketGuide = '<details class="section" id="market-walkways"><summary>أسواق دمشق وخاناتها</summary>'+
+  '<p>تشير الخطوط إلى مقاطع من الممرات الحديثة كما تسميها بيانات OpenStreetMap. '+refLinks(marketWalkways.map(([, ,ref])=>ref))+'</p>'+
+  '<ul>'+['suq-hamidiyya','bazuriyya','al-asruniyeh','suq-midhat','suq-al-meskiyeh','khan-asad-pasha','khan-al-harir','khan-al-jumruk-damascus','khan-sidraniyya','wakalat-mardam-bek','wakalat-al-muradi'].map(id=>
     '<li>'+link('atlas.html?place='+id+'&layer=trade#place-'+id,by(places,id).title)+'</li>'
-  ).join('')+'</ul></details>';
+  ).join('')+'</ul><p>'+link(pArticle('asruniyeh-market-1918-plan'),'قراءة مخطط أسواق ١٩١٨')+' · '+link(pArticle('sidi-amud-hariqa-market-photographs-1925'),'صور سيدي عامود بعد قصف ١٩٢٥')+'</p></details>';
 const mapSourcesGuide = '<details class="section" id="map-sources"><summary>الخرائط المرجعية وحدود دقّتها</summary><ul>'+
   '<li>مخطط ١٩٠٣ لأسماء المدينة والبلدات والمياه عند نشره. '+refLinks(['map'])+'</li>'+
   '<li>خطط مسح ١٩١٧ و١٩١٨ لقراءة مواضع الأبواب وأجزاء السور في وصف فريق المسح. '+link(pArticle('watzinger-wulzinger-survey'),'دراسة المسح')+'</li>'+
@@ -152,6 +152,18 @@ const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
 const countFor = id=>studiesByBatch.get(id).length;
 const completedBatches = plan.batches.filter(b=>countFor(b.id)===plan.batchSize).length;
+const coverageRows = plan.subjects.map(([axis])=>{
+  const counts = eras.map(([era])=>articles.filter(a=>a.axis===axis && a.era===era).length);
+  return {axis,counts,total:counts.reduce((sum,count)=>sum+count,0)};
+});
+const coverage = '<details class="section" id="study-coverage"><summary>توزيع الدراسات حسب الموضوع والحقبة</summary>'+
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="توزيع الدراسات المنشورة"><table id="coverage-table"><thead><tr><th scope="col">الموضوع</th>'+
+  eras.map(([,label])=>'<th scope="col">'+safe(label)+'</th>').join('')+'<th scope="col">المجموع</th></tr></thead><tbody>'+
+  coverageRows.map(({axis,counts,total})=>'<tr><th scope="row">'+link('archive.html?axis='+encodeURIComponent(axis),axis)+'</th>'+
+    counts.map(count=>'<td>'+ar(count)+'</td>').join('')+'<td>'+ar(total)+'</td></tr>'
+  ).join('')+'</tbody><tfoot><tr><th scope="row">المجموع</th>'+
+  eras.map((_,index)=>'<td>'+ar(coverageRows.reduce((sum,row)=>sum+row.counts[index],0))+'</td>').join('')+
+  '<td>'+ar(articles.length)+'</td></tr></tfoot></table></div></details>';
 function batchRow(batch){
   const studies = studiesByBatch.get(batch.id);
   const list = studies.length
@@ -160,7 +172,7 @@ function batchRow(batch){
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
   return '<tr id="batch-'+batch.id+'"><td>'+ar(batch.id)+'</td><td><details><summary>'+safe(batch.title)+'</summary><p>'+safe(batch.topics)+'</p><p>'+safe(batch.source)+'</p><p>'+safe(batch.links)+'</p><p>'+safe(batch.review)+'</p></details>'+list+'</td><td class="inline-number">'+ar(studies.length)+' / '+ar(plan.batchSize)+'<br>'+state+'</td></tr>';
 }
-page('program.html','سجل الدفعات','<p class="lead">نُشرت '+ar(articles.length)+' دراسة، وبلغت '+ar(completedBatches)+' من الدفعات حد الاكتمال العددي. تستهدف الخطة '+ar(plan.goal)+' دراسة على '+ar(plan.batches.length)+' دفعة. تضم الدفعة المكتملة '+ar(plan.batchSize)+' دراسة فريدة بإحالات إلى الشواهد.</p><div class="table-scroll"><table><thead><tr><th>الدفعة</th><th>الموضوع والدراسات</th><th>الحصيلة</th></tr></thead><tbody>'+plan.batches.map(batchRow).join('')+'</tbody></table></div>');
+page('program.html','سجل الدفعات','<p class="lead">نُشرت '+ar(articles.length)+' دراسة من أصل '+ar(plan.goal)+' دراسة مقررة. اكتملت '+ar(completedBatches)+' من الدفعات الـ'+ar(plan.batches.length)+'.</p>'+coverage+'<div class="table-scroll"><table><thead><tr><th>الدفعة</th><th>الموضوع والدراسات</th><th>الحصيلة</th></tr></thead><tbody>'+plan.batches.map(batchRow).join('')+'</tbody></table></div>');
 
 page('search.html','البحث في الأرشيف','<form class="toolbar" id="search-form"><label>الكلمات أو الاسم<input type="search" name="q" placeholder="قصر العظم أو باب توما"></label>'+selection('type','نوع المادة',[['study','دراسة'],['family','عائلة'],['source','مصدر'],['place','موضع']])+'<button type="submit" class="button">بحث</button></form><p id="search-status" aria-live="polite"></p><div class="listings" id="hits"></div><noscript><p>يمكنك تصفح <a href="archive.html">الموسوعة</a> أو <a href="families.html">دليل العائلات</a> مباشرة.</p></noscript>',{indexable:false});
 page('saved.html','المحفوظات','<p class="lead">تُحفظ الصفحات التي تختارها داخل هذا المتصفح.</p><ul id="saved-pages"></ul><p id="saved-status" aria-live="polite"></p>',{indexable:false});
@@ -188,8 +200,8 @@ assert(Object.entries({...gateCoordinates,...cityWaterCoordinates,...marketCoord
   coords.length===2 && coords.every(Number.isFinite)
 ),'An atlas marker has invalid coordinates or lacks a source');
 assert(new Set(marketWalkways.map(([id])=>id)).size===marketWalkways.length &&
-  marketWalkways.every(([id,points])=>points.length>=4 && points.length%2===0 && points.every(Number.isFinite) &&
-    [sources.hamidiyyaWalkway,sources.bazuriyyaCoordinate].some(([,url])=>new URL(url).pathname==='/way/'+id)
+  marketWalkways.every(([id,points,ref])=>points.length>=4 && points.length%2===0 && points.every(Number.isFinite) &&
+    sources[ref] && new URL(sources[ref][1]).pathname==='/way/'+id
   ),'A market walkway lacks valid coordinates or OpenStreetMap attribution');
 assert(plan.batches.length===30 && plan.batchSize*plan.batches.length===plan.goal,'Invalid plan totals');
 assert(plan.batches.every((b,i)=>b.id===i+1 && countFor(b.id)<=plan.batchSize),'Batch sequence or count');
