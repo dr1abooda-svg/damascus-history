@@ -121,6 +121,8 @@
     if(riverInfo && (params.get('layer')==='water'||location.hash==='#barada-network'))riverInfo.open=true;
     const marketInfo=document.getElementById('market-walkways');
     if(marketInfo && (params.get('layer')==='trade'||location.hash==='#market-walkways'))marketInfo.open=true;
+    const schoolInfo=document.getElementById('salihiyya-schools');
+    if(schoolInfo && (params.get('layer')==='learning'||location.hash==='#salihiyya-schools'))schoolInfo.open=true;
     const fields=[...filter.elements].filter(c=>c.name);
     const grid=document.querySelector('[data-results]');
     const status=document.querySelector('[data-filter-status]');
