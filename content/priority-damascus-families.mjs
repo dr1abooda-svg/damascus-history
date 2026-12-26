@@ -74,6 +74,7 @@ export const priorityFamilySources={
 
 export const priorityFamilyPlaces=[
   ...wattarPlaces,
+  {id:'wiqayat-al-abnaa-midan',title:'مدرسة وقاية الأبناء في الميدان',aliases:['وقاية الأبناء','مدرسة الغرّاء في الميدان','مدرسة وقاية الأبناء قرب الجزماتية'],description:'تضع مادة ذو الغنى المدرسة في الميدان الوسطاني قرب الجزماتية، وتذكر مساندة محمد عيد بن سعيد لطلابها. ويعيّن بيان الجمعية الغرّاء المدرسة ضمن مؤسساتها التاريخية في الحي.',refs:['sawwafMuhammadEidDhulGhina124','gharraaWiqayatSchoolStatement','habannakaWiqayatSchoolBiography']},
   {id:'al-harra-dhul-ghina-lakud',title:'الحارّة في حوران وصلات ذو الغنى ولكود',aliases:['الحارة','الحارّة','الحارة في درعا','Al-Hara','Harra'],description:'بلدة في شمال غربي محافظة درعا. ترد في رواية الصوّاف عن فرع ذي الغنى، وفي مدخل عصيرية بنت سليم في كتاب لكود القشعم. تعيّن الإحالة الجغرافية موضع البلدة، فيما تخص إحالة الكتاب الصلة العائلية.',refs:['harraDaraaTownMap','sawwafDhulGhinaBranches116','lakudAsiriyaMarriageHarra']},
   {id:'housh-al-burj-dhul-ghina-midan',title:'حوش البرج في الميدان',aliases:['حوش البرج','بايكة محمود ذو الغنى'],description:'يضع الصوّاف في ص ١١٦–١١٧ مركز تجارة الحبوب لمحمود بن محمد ذو الغنى في حوش البرج بالميدان. وتذكر حاشيته انتقال الملك إلى آل الهايني في مطلع الأربعينيات. تعيّن البطاقة الحي والموضع كما وردا في النص.',refs:['sawwafDhulGhinaBranches116','sawwafDhulGhinaBranches117']},
   {id:'latakia-mamish-ituni-family-origin',title:'اللاذقية في سيرة خيرية ماميش',aliases:['اللاذقية','Latakia','خيرية ماميش'],description:'تنسب عروض سيرة رضا سعيد زوجته خيرية ماميش إلى اللاذقية. ومن أرشيف الأسرة صورتا وليمة سنة ١٩٢٦ وجنازة باسم خليل ماميش سنة ١٩٣٦.',refs:['saidQabbaniWatanNotice','mamishLatakiaAlbumJune1926','mamishKhalilFuneral1936']}
@@ -83,14 +84,17 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus',ayman]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman]],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
 export const priorityFamilyRelations=[
   ...araqsoosiFamilyRelations,
   ...hallaqFamilyRelations,
+  [zul,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa','يذكر الصوّاف بيت محمد عيد في تراجم آل ذو الغنى بالميدان.',['sawwafMuhammadEidDhulGhina124','sawwafDhulGhinaContributor123']],
+  ['ahmad-dhul-ghina-and-nadia-daoudi','yasin-shakib-said-al-daoudi-damascus','تعيّن ترجمة أيمن ناديا بنت ياسين وشقيقها نزار.',['sawwafDaoudiFamilyScan','nizarDaoudiDedication1989']],
+  ['naamat-ata-al-ayyubi-and-rafiq-said','ata-ayyubi-children-and-said-affinity','يسمّي نعي عمر رفيق سعيد أمه وإخوتها في بيت عطا الأيوبي.',['saidFamilyAhramNotice2022','ataAyyubiMardamFamilyAccount']],
   [quwatli,dalati,'زواج شكري القوتلي من بهيرة بنت سعيد الدالاتي في مصر، بحسب ترجمتها التي تحيل إلى خبر صحفي من سنة ١٩٢٧.',['bahiraDalatiBiography','saidDalatiMidanBiography','quwatliDalatiBeirutPhoto1966']],
   [abid,bayhum,'زواج نازك العابد من محمد جميل بيهم سنة ١٩٢٩ بحسب الترجمة والدراسة المنشورتين.',['nazikBayhumDamascusBeirut','nazikBayhumAssociationStudy']]
 ];
@@ -115,7 +119,7 @@ export const priorityFamilyStudies=[
     ['تستعمل ترجمة أخرى بقلم الكاتب نفسه اسم «محمد سليم اللبني» للمقرئ، وتذكر إجازته عن محمد سليم الحلواني وعمله في إقراء أهل الميدان وإصلاح الساعات. لذلك تعيّن البطاقة المقرئ باسمه الكامل، وتسمّي ابنه بصيغة «محمد بن سليم» حين تعرض المصاهرة.',['labaniMidanReciterFamilyBiography','abdallahDhulGhinaFamilyBiography']],
     ['تفيد بيانات التعليم والإجازة في تعريف بيت اللبني. وتعود المصاهرة إلى العبارة المحددة في ترجمة عبد الله، وهي شاهد عائلي واحد على صلتها بآل ذو الغنى.',['labaniMidanReciterFamilyBiography','abdallahDhulGhinaFamilyBiography']]
   ]),
-  article('ahmad-dhul-ghina-science-classroom-and-textbooks','أحمد بن محمد علي ذو الغنى من كلية العلوم إلى كتب الفيزياء','modern','يتتبع دراسة أحمد وعمله المدرسي وتأليف الكتب وما تسنده شهادة ابنه.',[midan,city],[zul,ayman,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus'],[
+  article('ahmad-dhul-ghina-science-classroom-and-textbooks','أحمد بن محمد علي ذو الغنى من كلية العلوم إلى كتب الفيزياء','modern','يتتبع دراسة أحمد وعمله المدرسي وتأليف الكتب وما تسنده شهادة ابنه.',[midan,city],[zul,ayman,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus'],[
     ['تعيّن حاشية مادة الداودي أيمنَ ولدًا لناديا. ويوقّع شقيقها نزار إهداءً إلى أيمن بصفة خاله في ٢٢ شباط ١٩٨٩. وتعيّن صورة عائلية سنة ٢٠١٥ رامي بين أولاد أحمد، ويظهر اسمه الكامل في مجلة رواء.',['sawwafDaoudiFamilyScan','nizarDaoudiDedication1989','dhulGhinaSonsPhoto2015','ramiDhulGhinaRawaaSignature2021']],
     ['يؤرخ أيمن ذو الغنى دخول والده أحمد كلية العلوم في الجامعة السورية سنة ١٩٤٦ وتخرجه فيها سنة ١٩٥٠، ويذكر دراسته الفيزياء والكيمياء والرياضيات. فُهرس الخبر بصفته شهادة الابن المنشورة.',['ahmadDhulGhinaScienceBiography','aymanDhulGhinaLiteraryInterview']],
     ['تسمّي الترجمة ثانوية الميدان المعروفة باسم عبد الرحمن الكواكبي وثانوية جودة الهاشمي ضمن المدارس التي درّس فيها، وتذكر تدريس الكيمياء في كلية الصيدلة. وتروي ترجمة عبد الله بن محمد بديع أنه تلقى الفيزياء والكيمياء على أحمد في ثانوية جودة الهاشمي.',['ahmadDhulGhinaScienceBiography','abdallahDhulGhinaFamilyBiography']],
@@ -198,6 +202,7 @@ export const priorityFamilyStudies=[
     ['يسمّي رياض طبّارة خديجة المرادي أمًّا لرضا سعيد عند عرضه سيرة صباح قباني. ويذكر عرض كتاب أحمد بوبس أن رضا فقد أمه في طفولته المبكرة. يبقى اسم والدها وتاريخ وفاتها بحاجة إلى قيد.',['saidQabbaniFamilyReview','bobesRidaChildhoodAlwatan']],
     ['تسمي الموسوعة العربية الطبيب رضا سعيد الإيتوني. وتعرض مادة الأوقاف بيت الإيتوني وتنسب قدوم أجداده إلى بيروت، فيما يسمي عرضٌ لسيرة رضا في صحيفة الوطن السورية والده محمد سعيد. يبقى تاريخ انتقال الفرع إلى دمشق في انتظار قيد يسمّيه.',['ridaSaidArabEncyclopedia','saidItuniAwqaf','saidItuniFamilyDirectory','ridaSaidFatherAlwatan']],
     ['تذكر مادة الأسرة رفيقًا ووفيقًا وعدنان من أبناء رضا. ويظهر نص اسم أبي عدنان في قائمة خريجي الطب لعام ١٩٣٨–١٩٣٩. وتشهد صفحة مؤسسة سعيد على علاقة وفيق بوالده بنص له بصيغة المتكلم؛ وتسند صلة رفيق إلى مادة الأسرة مع إحالتها.',['saidItuniAwqaf','saidItuniFamilyDirectory','saidFoundationWaficFather','saidAdnanMedicalGraduates1939']],
+    ['تسمّي نشرة اتحاد الدول السورية الطبيب «رضا سعيد» و«Riza Said» في قرارَيْ آب وأيلول ١٩٢٣. يثبت الموضع الأول عمله في طب العيون، ويصفه قرار الإجازة برئيس الجامعة السورية. تخص الصيغتان السجل المهني، ويستند تعيين والديه إلى مصادر الأسرة والتراجم.',['rizaFederalBulletin166','rizaFederalBulletin177']],
     ['تؤرخ الموسوعة العربية حياة رضا إلى ١٨٧٦–١٩٤٦، بينما تورد مادة الأوقاف ١٨٧٨–١٩٤٥. يُبحث عن أصل تاريخ الميلاد والوفاة في وثائق تسمي الشخص، وتحدد سيرة حافظ قرقوط يوم ٢٨ تشرين الأول ١٩٤٥. تُراجع الفروع الأخرى التي تحمل اسم سعيد بصورة مستقلة.',['ridaSaidArabEncyclopedia','saidItuniAwqaf','saidItuniFamilyDirectory','saidMemorialDateQaqarut']]
   ]),
   article('said-ituni-education-family-foundation-1982','التعليم في فرع سعيد الإيتوني من الجامعة السورية إلى مؤسسة سعيد','modern','يتتبع عمل جيلين في التعليم ويقابل تواريخ تأسيس المؤسسة في المصادر.',[city,medical],[said,'rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha],[
@@ -282,6 +287,7 @@ export const priorityFamilyProfiles=[
     articles:[...priorityFamilyStudies.filter(study=>study.families.includes(zul)).map(study=>study.id),'dhul-ghina-busra-and-musayfira-two-grain-shops','dhul-ghina-khirbet-ghazaleh-grain-corridor','dhul-ghina-tawjih-institute-parttime-and-membership','ashrafiyya-association-signatories-rankusi-dhul-ghina-1953','amina-dhul-ghina-abu-ayyub-zahira-learning-circle','al-shibl-dhul-ghina-damascus-early-television-work','ayman-ahmad-dhul-ghina-damascus-oral-to-editorial-record','ayman-dhul-ghina-arnawut-damascus-amman-editorial-network'],claims:[
       ['رواية عائلية بأسماء الأطراف','تذكر التراجم محمد علي بن حسن، ومحمد بن عبد الرحمن، ومحمد بن سليمان، وتعين أدوارهم في التجارة والحرفة والتعليم.',['dhulGhinaAliFamilyBio','dhulGhinaTextileFamilyBio','dhulGhinaSulaymanBio']],
       ['الصورة العائلية وتعليقها المطبوع','تؤرَّخ الصورة في ٢٥ كانون الثاني ١٩٤٢. ويسمّي التعليق المطبوع محمد علي بن حسن وعبد الرحمن بن أحمد في صف الجلوس، ومحمد بن عبد الرحمن ومحمد بديع بن عبد الهادي بين الواقفين.',['dhulGhinaMidan1942Photo','sawwafDhulGhinaMidanPhoto108']],
+      ['مصدر التراجم في الموسوعة','ينسب الصوّاف صفحات أعلام ذو الغنى إلى دراسة أيمن ذو الغنى. ويضيف في الصفحة التالية ترجمة محمد عيد بن سعيد المرتبطة بمدرسة وقاية الأبناء في الميدان، وتسمية ابنه نذيرًا.',['sawwafDhulGhinaContributor123','sawwafMuhammadEidDhulGhina124','gharraaWiqayatSchoolStatement']],
       ['فرعا الميدان والحارّة','تضع المادة الرواة المتقدمين لبيت محمود بن محمد في الميدان، وتحيل إلى كتاب لكود القشعم في مصاهرات الحارّة بحوران.',['sawwafDhulGhinaBranches116','sawwafDhulGhinaBranches117','lakudAsiriyaMarriageHarra']],
       ['قرابة وردت في ترجمة عائلية','يذكر الحفيد حسيبة بنت أحمد ذو الغنى قشّاط أمًّا لمحمد علي، وتذكره الترجمة زوجًا لفاطمة الحموي. ويعين نص آخر أمينة ابنته زوجةً لمحمد بن سليمان.',['dhulGhinaAliFamilyBio','dhulGhinaSulaymanBio']]
     ]},
@@ -323,6 +329,9 @@ export const priorityFamilyEvents=[
   ...wattarEvents,
   ...hallaqEvents,
   {year:'١٩١١م',label:'عودة رضا سعيد إلى دمشق بعد تخصصه في طب العيون بحسب ترجمته',range:[1911,1911],refs:['ridaSaidParisMedicalTraining','saidMarriageBobesReading'],article:'rida-said-paris-hotel-dieu-and-damascus-return-1911'},
+  {year:'٢٥ آب ١٩٢٣',label:'ذكر رضا سعيد أستاذًا للأمراض العينية في قرار اتحاد الدول السورية رقم ١٦٦',range:[1923,1923],refs:['rizaFederalBulletin166'],family:said},
+  {year:'٤ أيلول ١٩٢٣',label:'قرار إجازة رضا سعيد رئيس الجامعة السورية للذهاب إلى مصر',range:[1923,1923],refs:['rizaFederalBulletin177'],family:said},
+  {year:'١٩٤٤ بحسب الترجمة',label:'وفاة محمد عيد بن سعيد ذو الغنى المرتبط بمدرسة وقاية الأبناء',range:[1944,1944],refs:['sawwafMuhammadEidDhulGhina124'],family:'muhammad-eid-dhul-ghina-wiqayat-al-abnaa'},
   {year:'١٩٢٤م',label:'ورود رضا سعيد في سجل نقابة ملاكي مياه الفيجة',range:[1924,1924],refs:['fijehWaterOwnersFirstBoardRida'],article:'rida-said-water-owners-fijeh-board-1924'},
   {year:'١٠ كانون الأول ١٩٢٤',label:'ورود رضا سعيد وزيرًا للمعارف في جدول تشكيل الحكومة',range:[1924,1924],refs:['ridaSaidPublicEducationCabinet1924'],article:'rida-said-education-ministry-cabinet-december-1924'},
   {year:'١٩٥٢م',label:'إجازتا عاصم البيطار في الآداب والتربية كما في سجل المجمع',range:[1952,1952],refs:['asemBaytarAcademyLife'],article:'asem-bahja-al-baytar-midan-school-and-family-testimony'},
