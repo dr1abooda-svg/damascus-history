@@ -25,7 +25,7 @@ export const capitalTransitionPlaces = [
 ];
 
 export const capitalTransitionFamilies = [
-  {id:'al-atassi-damascus-treaty',title:'هاشم الأتاسي في وثائق معاهدة ١٩٣٦',aliases:['هاشم الأتاسي','آل الأتاسي','الاتاسي','Hashim al-Atassi'],summary:'يبدأ الملف من دور هاشم الأتاسي، القادم من حمص، في التفاوض ثم الرئاسة في دمشق بحسب سجل المكتبة الوطنية الفرنسية.',places:['damascus','syrian-parliament-damascus','homs-ottoman-qada'],articles:['franco-syrian-treaty-damascus-ratification-1936'],claims:[
+  {id:'al-atassi-damascus-treaty',title:'هاشم الأتاسي في وثائق معاهدة ١٩٣٦',aliases:['هاشم الأتاسي','آل الأتاسي','الاتاسي','Hashim al-Atassi'],summary:'يبدأ الملف من دور هاشم الأتاسي، القادم من حمص، في التفاوض ثم الرئاسة في دمشق بحسب سجل المكتبة الوطنية الفرنسية.',places:['damascus','syrian-parliament-damascus','homs-ottoman-qada'],articles:['franco-syrian-treaty-damascus-ratification-1936','hashim-atassi-damascus-interim-and-september-1950-vote','salih-al-ali-damascus-evacuation-university-and-ghouta-1946'],claims:[
     ['موثّق في الدراسة الأرشيفية','يسمي العرض الفرنسي هاشم الأتاسي رئيسًا للوفد السوري في المفاوضات، ويصف ما تلاها من إقرار البرلمان للمعاهدة وتوليه الرئاسة.', ['bnfDamascusTreaty1936']],
     ['قيد التحقيق','يختص الملف بهاشم الأتاسي وصلته بالعمل في دمشق. أثر أي فرع آخر أو تعيين مكان إقامة الأسرة في المدينة يحتاج إلى وثيقة تربط الأشخاص بالعقار.', ['bnfDamascusTreaty1936']]
   ]},
