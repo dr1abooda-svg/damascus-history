@@ -42,6 +42,8 @@ npm test
 
 - تعرض [خريطة وصلات التجارة](atlas.html#outside-trade-geographic) مراكز المدن من GeoNames وفق CC BY 4.0، مع خلفية يابسة من Natural Earth ‏(الملك العام). تصل الخطوط بين المواضع الواردة في الدراسات. لإعادة تجهيز الخلفية من إصدار ٥٫١٫٢، شغّل `node scripts/prepare-trade-coast.mjs path/to/ne_50m_land.geojson`. يتحقق البرنامج من بصمة الأصل. وتعرض [صور السكة](library.html#outside-trade-rail-photos) لوحة جسر الجلالة المنسوبة إلى أدريان بونفيس، ضمن الملك العام بحسب بطاقة الصورة. [بيانات Natural Earth](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) · [بطاقة الصورة](https://commons.wikimedia.org/wiki/File:Viaduc_du_Djellala_(Beyrouth-Damas).jpeg)
 
+- يبيّن [أطلس المؤسسات الدينية](atlas.html#worship-region-atlas) مواضع بعض المباني ومراكز البلدات، ويصل كل موضع إلى مصدر إحداثياته. تضم [صور الأديرة](library.html#worship-restoration-photos) أصل صورة صيدنايا من Jerzy Strzelecki وفق [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) وأصل صورة مار تقلا من Bernard Gagnon وفق [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). تحفظ المكتبة الملفين كما نُشرا، وتورد تاريخ اللقطة والموضع والمصدر في كل بطاقة.
+
 ## النشر والقياس
 
 يبني المحرر الموقع محليًا، ثم ينشر فرع main في GitHub Pages من جذر المستودع. تبقى أصول العمل الخاصة والنسخ الاحتياطية خارج المستودع العام.

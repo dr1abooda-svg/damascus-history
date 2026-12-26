@@ -126,6 +126,7 @@ import { surfaceWaterSources, surfaceWaterPlaces, surfaceWaterStudies, surfaceWa
 import { outsideTradeSources, outsideTradePlaces, outsideTradeFamilyProfiles, outsideTradeStudies, outsideTradeEvents } from './twenty-fifth-batch-outside-trade.mjs';
 import { tradeCompletionSources, tradeCompletionPlaces, tradeCompletionFamilies, tradeCompletionStudies, tradeCompletionEvents } from './twenty-fifth-batch-trade-rail-and-customs.mjs';
 import { worshipSchoolSources, worshipSchoolPlaces, worshipSchoolFamilies, worshipSchoolStudies, worshipSchoolEvents } from './twenty-sixth-batch-worship-and-schools.mjs';
+import { worshipRestorationSources, worshipRestorationPlaces, worshipRestorationFamilies, worshipRestorationStudies, worshipRestorationEvents } from './twenty-sixth-batch-worship-and-restoration.mjs';
 
 export const sources = {
   ...vanishedLandmarkSources,
@@ -135,6 +136,7 @@ export const sources = {
   ...outsideTradeSources,
   ...tradeCompletionSources,
   ...worshipSchoolSources,
+  ...worshipRestorationSources,
   ...priorityFamilySources,
   ...craftFamilySources,
   ...householdWaqfSources,
@@ -267,6 +269,7 @@ export const places = [
   ...outsideTradePlaces,
   ...tradeCompletionPlaces,
   ...worshipSchoolPlaces,
+  ...worshipRestorationPlaces,
   ...priorityFamilyPlaces,
   ...householdWaqfPlaces,
   ...craftFamilyPlaces,
@@ -375,6 +378,7 @@ export const families = [
   ...outsideTradeFamilyProfiles,
   ...tradeCompletionFamilies,
   ...worshipSchoolFamilies,
+  ...worshipRestorationFamilies,
   ...landmarkTransferFamilies,
   ...householdWaqfFamilies,
   ...craftFamilyFamilies,
@@ -632,6 +636,7 @@ export const articles = [
   ...outsideTradeStudies,
   ...tradeCompletionStudies,
   ...worshipSchoolStudies,
+  ...worshipRestorationStudies,
   ...priorityFamilyStudies
 ];
 
@@ -643,6 +648,7 @@ export const events = [
   ...outsideTradeEvents,
   ...tradeCompletionEvents,
   ...worshipSchoolEvents,
+  ...worshipRestorationEvents,
   ...priorityFamilyEvents,
   ...householdWaqfEvents,
   ...craftFamilyEvents,

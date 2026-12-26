@@ -98,6 +98,21 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .surface-legend span{display:inline-block;width:1em;height:1em;margin-inline-end:.33em;border:1px solid var(--dim);vertical-align:-.1em}
 .surface-layer h4{margin-block:1rem .3rem}
 .surface-table{max-width:640px}
+.worship-region-layout{display:grid;gap:clamp(1rem,4vw,3rem);grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:start}
+.worship-region-layout figure{margin:0;min-width:0;max-width:33rem}
+.worship-region-layout figcaption{font-size:.84rem;padding-block-start:.5rem}
+.worship-region-map{display:block;width:100%;height:auto;background:#f4ecd7;border:1px solid #c7bda2}
+.worship-region-gridlines path{stroke:#d6cbb1;stroke-width:1}
+.worship-region-gridlines text,.worship-region-north text{font:14px var(--body);fill:#44574b;direction:ltr}
+.worship-region-north path,.worship-region-map a path{stroke:#203f35;stroke-width:2;fill:none}
+.worship-region-map a circle{fill:#203f35;stroke:#fffdf5;stroke-width:2.5}
+.worship-region-map a .worship-region-origin{stroke-width:1}
+.worship-region-map a text{fill:#fff;font:700 18px var(--body);pointer-events:none}
+.worship-region-map a:is(:hover,:focus-visible) circle{fill:#813b25;stroke-width:4}
+.worship-region-key{list-style-type:arabic-indic;padding-inline-start:1.5rem}
+.worship-region-key li{margin-block:.35rem}
+.worship-region-key small{display:block;color:var(--dim)}
+@media(max-width:42rem){.worship-region-layout{grid-template-columns:minmax(0,1fr)}}
 .trade-geography-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start}
 .trade-geography-grid figure{margin:0;min-width:0;width:100%;max-width:23.4rem}
 .trade-geography-grid figcaption{padding-block-start:.5rem;font-size:.83rem}
@@ -119,7 +134,22 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .trade-geography-swatch{display:inline-block;flex:0 0 1.25rem;border-block-start:3px dashed var(--trade-line)}
 .trade-geography-swatch.trade-geography-railway{border-block-start-style:solid}
 .trade-geography-swatch.trade-geography-caravan{border-block-start-style:dotted}
-@media(max-width:42rem){.trade-geography-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:42rem){.worship-region-layout{display:grid;gap:clamp(1rem,4vw,3rem);grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:start}
+.worship-region-layout figure{margin:0;min-width:0;max-width:33rem}
+.worship-region-layout figcaption{font-size:.84rem;padding-block-start:.5rem}
+.worship-region-map{display:block;width:100%;height:auto;background:#f4ecd7;border:1px solid #c7bda2}
+.worship-region-gridlines path{stroke:#d6cbb1;stroke-width:1}
+.worship-region-gridlines text,.worship-region-north text{font:14px var(--body);fill:#44574b;direction:ltr}
+.worship-region-north path,.worship-region-map a path{stroke:#203f35;stroke-width:2;fill:none}
+.worship-region-map a circle{fill:#203f35;stroke:#fffdf5;stroke-width:2.5}
+.worship-region-map a .worship-region-origin{stroke-width:1}
+.worship-region-map a text{fill:#fff;font:700 18px var(--body);pointer-events:none}
+.worship-region-map a:is(:hover,:focus-visible) circle{fill:#813b25;stroke-width:4}
+.worship-region-key{list-style-type:arabic-indic;padding-inline-start:1.5rem}
+.worship-region-key li{margin-block:.35rem}
+.worship-region-key small{display:block;color:var(--dim)}
+@media(max-width:42rem){.worship-region-layout{grid-template-columns:minmax(0,1fr)}}
+.trade-geography-grid{grid-template-columns:minmax(0,1fr)}}
 .trade-paths{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
 .trade-paths figure{margin:0;padding:1rem;border:1px solid var(--faint)}
 .trade-stops{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem;padding:0;margin:.75rem 0;list-style:none}
