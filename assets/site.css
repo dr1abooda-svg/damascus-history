@@ -87,6 +87,17 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .settlement-legend li:nth-child(2)::before{background:#5f8b89}
 .settlement-legend li:nth-child(3)::before{background:#d29453}
 .settlement-legend li:nth-child(4)::before{background:#9a4627}
+.surface-layer{margin-block:1.25rem}
+.surface-layer figure{margin:1rem 0;max-width:740px}
+.surface-map{position:relative;border:1px solid var(--faint);background:#f2ecda;overflow:hidden}
+.surface-map img{display:block;width:100%;height:auto}
+.surface-window{position:absolute;outline:1px dashed var(--olive);pointer-events:none}
+.surface-window.is-current{outline:3px solid #643842}
+.surface-map-label{position:absolute;transform:translate(-50%,-100%);margin-top:-3px;padding:0 .3rem;color:var(--deep);background:var(--paper);font-size:clamp(.59rem,1.45vw,.86rem);white-space:nowrap}
+.surface-legend{display:flex;flex-wrap:wrap;gap:.4rem .95rem;list-style:none;padding:0;margin-block:.7rem 1rem}
+.surface-legend span{display:inline-block;width:1em;height:1em;margin-inline-end:.33em;border:1px solid var(--dim);vertical-align:-.1em}
+.surface-layer h4{margin-block:1rem .3rem}
+.surface-table{max-width:640px}
 .atlas-actions button:disabled{opacity:.55;cursor:default}
 .pin{position:absolute;transform:translate(-50%,-50%);min-width:27px;min-height:27px;padding:0 .33rem;border:2px solid white;background:var(--olive);color:white;border-radius:50%;font-size:.8rem}
 .pin[aria-pressed="true"]{background:#8b401d}

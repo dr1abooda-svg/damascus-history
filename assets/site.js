@@ -304,6 +304,24 @@
     controls.hidden=false;
     applyNameEvidence();
   }
+  const surfaceAtlas=document.querySelector('[data-surface-water]');
+  if(surfaceAtlas){
+    const controls=surfaceAtlas.querySelector('[data-surface-controls]');
+    const layerSelect=controls.querySelector('[name="surface-layer"]');
+    const windowSelect=controls.querySelector('[name="surface-window"]');
+    const layers=surfaceAtlas.querySelectorAll('[data-surface-layer]');
+    const windows=surfaceAtlas.querySelectorAll('[data-surface-window]');
+    const boxes=surfaceAtlas.querySelectorAll('[data-surface-box]');
+    function updateSurfaceAtlas(){
+      for(const layer of layers)layer.hidden=layer.dataset.surfaceLayer!==layerSelect.value;
+      for(const window of windows)window.hidden=window.dataset.surfaceWindow!==windowSelect.value;
+      for(const box of boxes)box.classList.toggle('is-current',box.dataset.surfaceBox===windowSelect.value);
+    }
+    layerSelect.addEventListener('change',updateSurfaceAtlas);
+    windowSelect.addEventListener('change',updateSurfaceAtlas);
+    updateSurfaceAtlas();
+    controls.hidden=false;
+  }
   const courtCases=document.querySelector('[data-court-case-index]');
   if(courtCases){
     const form=courtCases.querySelector('form');

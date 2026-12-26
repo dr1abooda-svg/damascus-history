@@ -72,7 +72,9 @@ import { landmarkTransferStudies, landmarkTransferEvidence, landmarkTransferCoor
 import { waterChangeStudies, waterChangeEvidence, waterChangeKinds, waterChangeScopes, waterChangeCoordinates, waterChangeAtlasGroups, waterChangePhotos, modelRecharge } from '../content/twenty-fourth-batch-water-change.mjs';
 
 import { priorityFamilyGroups, priorityFamilyRelations } from '../content/priority-damascus-families.mjs';
+import { surfaceWaterStudies, surfaceWaterEvidence, surfaceWaterLayers, surfaceWaterWindows, surfaceAtlas } from '../content/twenty-fourth-batch-surface-water.mjs';
 
+const fullWaterChangeEvidence = [...waterChangeEvidence,...surfaceWaterEvidence];
 const changedLandmarkEvidence = [...vanishedLandmarkEvidence,...landmarkTransferEvidence];
 const changedLandmarkCoordinates = {...vanishedLandmarkCoordinates,...landmarkTransferCoordinates};
 const changedLandmarkPhotos = [...vanishedLandmarkPhotos,...landmarkTransferPhotos];
@@ -113,8 +115,9 @@ function searchBox(cls='search-inline'){return '<form class="'+cls+'" action="se
 function listing(title, url, text, metadata='') {
   return '<article class="listing">'+(metadata?'<span class="kicker">'+safe(metadata)+'</span>':'')+'<h3>'+link(url,title)+'</h3>'+paragraph(text)+'</article>';
 }
-function selection(name,label,values) {
-  return '<label>'+safe(label)+'<select name="'+name+'"><option value="">الكل</option>'+values.map(([v,t])=>'<option value="'+safe(v)+'">'+safe(t)+'</option>').join('')+'</select></label>';
+function selection(name,label,values,allowAll=true) {
+  const all = allowAll?'<option value="">الكل</option>':'';
+  return '<label>'+safe(label)+'<select name="'+name+'">'+all+values.map(([v,t])=>'<option value="'+safe(v)+'">'+safe(t)+'</option>').join('')+'</select></label>';
 }
 function refLinks(ids,prefix=''){
   return ids.map(id=>'<a class="citation" href="'+prefix+'sources.html#'+safe(id)+'">'+safe(sources[id][0])+'</a>').join('');
@@ -134,8 +137,9 @@ page('archive.html','الموسوعة','<p class="lead">اقرأ خلاصة ال
 for (const a of articles) {
   const featuredPhoto=[...photoMemoryGallery,...changedLandmarkPhotos,...waterChangePhotos].find(photo=>photo.article===a.id);
   const rechargeLink=[modelRecharge.monthlyStudy,modelRecharge.annualStudy].includes(a.id)?'<p>'+link('../library.html#groundwater-recharge-series','قارن القيم في الجدولين')+'</p>':'';
+  const waterMapLink=a.batch===24&&a.paragraphs.some(([,refs])=>refs.some(ref=>ref.startsWith('jrcDamascus')))?'<p>'+link('../atlas.html#surface-water-atlas','خرائط رصد المياه السطحية')+'</p>':'';
   const assoc = (label,items,find,href)=>items?.length?'<h3>'+label+'</h3><ul>'+items.map(id=>'<li>'+link('../'+href(id),find(id).title)+'</li>').join('')+'</ul>':'';
-  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'')+rechargeLink+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
+  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'')+rechargeLink+waterMapLink+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
 }
 
 const priorityFamilyGuide = '<section class="section" id="damascus-family-profiles"><h2>ملفات الأسر الدمشقية</h2>'+
@@ -187,7 +191,7 @@ const mapLayers = [
 ];
 const layerMembership = {
   'changed-landmarks':[...vanishedLandmarkStudies,...landmarkTransferStudies].map(study=>study.id),
-  'water-change':waterChangeStudies.map(study=>study.id),
+  'water-change':[...waterChangeStudies,...surfaceWaterStudies].map(study=>study.id),
   'household-waqf':[...householdWaqfStudies,...craftFamilyStudies].map(study=>study.id),
   'urban-growth':[...planningEdgeStudies,...edgeNeighborhoodStudies,...edgeCompletingStudies].map(study=>study.id),
   'family-photography':[...familyPhotographyStudies,...migrationAlbumStudies,...photoAndOralStudies,...photoClosingStudies].map(study=>study.id),
@@ -431,12 +435,13 @@ const vanishedAtlasGuide = '<details class="section" id="changed-landmark-places
   ' · '+link('atlas.html#damascus-historic-plans','المواضع على خريطتي ١٩٣٩ و١٩٤٢')+
   ' · '+link('library.html#changed-landmark-register','سجل التحولات والصور')+'</p></details>';
 const waterChangeAtlasLink = id=>'atlas.html?layer=water-change&place='+id+'#place-'+id;
+const waterAtlasGroups=[...waterChangeAtlasGroups,['منابع الأعوج والبلدات والنوافذ المدروسة',['awaj-river-southern-basin','bayt-jinn-awaj-headwaters','arnah-awaj-headwaters','awaj-sasaa-confluence-zone','utaybah-village-water-works','damascus-thermal-landsat-study-area','barada-riverbank-radon-study-area']]];
 const waterChangeAtlasGuide = '<details class="section" id="water-change-places"><summary>مواضع المياه وتغيّر البيئة</summary>'+
   '<p>يلخّص الدليل مواضع الفيضانات والعينات والمرئيات وشبكات الخدمة. تعرض الخريطة مركزي بلدتين من الغوطة بحسب مرجع كل علامة.</p>'+
-  waterChangeAtlasGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
+  waterAtlasGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
     '<li>'+link(waterChangeAtlasLink(id),by(places,id).title)+'</li>'
   ).join('')+'</ul></section>').join('')+
-  '<p>'+link('atlas.html?layer=water-change#atlas-map','اعرض العلامتين')+' · '+link('library.html#groundwater-recharge-series','جدولا التغذية الشهرية والسنوية')+
+  '<p>'+link('atlas.html?layer=water-change#atlas-map','اعرض العلامتين')+' · '+link('atlas.html#surface-water-atlas','خرائط المياه السطحية')+' · '+link('library.html#groundwater-recharge-series','جدولا التغذية الشهرية والسنوية')+
   ' · '+link('library.html#water-change-register','سجل الشواهد')+'</p></details>';
 const householdWaqfAtlasLink = id=>'atlas.html?layer=household-waqf&place='+id+'#place-'+id;
 const householdWaqfAtlasGroups = [
@@ -535,7 +540,51 @@ const settlementGuide = '<details class="section" id="urban-settlement-growth"><
     (id?link(settlementAtlasLink(id),by(places,id).title):'دمشق وجزء من الغوطة')+'</th>'+
     [0,9,19,30].map(index=>'<td>'+settlementAreaFormat.format(area.km2[index])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
   '<p>نوافذ الأحياء مستطيلات متساوية بالأبعاد الزاوية حول العلامات المرجعية. تتداخل نافذتا برزة والقابون، لذلك تظل المساحات مستقلة ويخص كل رقم نافذة الرصد ذاتها. التصنيف تراكمي وقد استُرجعت سنواته استنادًا إلى بصمة ٢٠١٥. يتطلب توثيق الهدم أو التعافي اللاحق أو تعيين المقاسم شواهد مناسبة لتلك الوقائع.</p></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+vanishedAtlasGuide+waterChangeAtlasGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const surfaceWaterAtlasLink='atlas.html#surface-water-atlas';
+const surfaceWindowNames=new Map(surfaceWaterWindows.map(([id,name])=>[id,name]));
+const surfaceCoordinate = n=>new Intl.NumberFormat('ar-SY',{maximumFractionDigits:2,useGrouping:false}).format(n);
+const surfaceArea = n=>n.toLocaleString('ar-SY',{minimumFractionDigits:0,maximumFractionDigits:4,useGrouping:false});
+function surfaceRectangle(id,point){
+  const [west,south,east,north]=surfaceAtlas.bounds;
+  const x=lon=>(100*(lon-west)/(east-west)).toFixed(4)+'%';
+  const y=lat=>(100*(north-lat)/(north-south)).toFixed(4)+'%';
+  const [left,bottom,right,top]=surfaceAtlas.windows[id];
+  return '<span class="surface-window" data-surface-box="'+id+'" style="left:'+x(left)+';top:'+y(top)+
+    ';width:'+((right-left)*100/(east-west)).toFixed(4)+'%;height:'+((top-bottom)*100/(north-south)).toFixed(4)+'%"></span>'+
+    '<span class="surface-map-label" style="left:'+x(point[0])+';top:'+y(top)+'">'+safe(surfaceWindowNames.get(id))+'</span>';
+}
+function surfaceTables(layer,labels){
+  const rowsByWindow=surfaceAtlas.layers[layer].windows;
+  return surfaceWaterWindows.map(([id,title, ,study])=>{
+    const bounds=surfaceAtlas.windows[id].map(surfaceCoordinate);
+    return '<section data-surface-window="'+safe(id)+'"><h4>'+safe(title)+'</h4>'+
+      '<p>من '+bounds[0]+'° إلى '+bounds[2]+'° شرقًا ومن '+bounds[1]+'° إلى '+bounds[3]+'° شمالًا. '+link(pArticle(study),'قراءة النافذة')+'</p>'+
+      '<div class="table-scroll" role="region" tabindex="0" aria-label="'+safe(title)+'"><table class="surface-table"><thead><tr>'+
+      '<th scope="col">الفئة</th><th scope="col">عدد الخلايا</th><th scope="col">المساحة كم²</th></tr></thead><tbody>'+
+      labels.map((label,i)=>{
+        const [cells,area]=rowsByWindow[id][i];
+        return '<tr><th scope="row">'+safe(label)+'</th><td><bdi>'+ar(cells)+'</bdi></td><td><bdi>'+surfaceArea(area)+'</bdi></td></tr>';
+      }).join('')+'</tbody></table></div></section>';
+  }).join('');
+}
+const surfaceAtlasGuide='<details class="section" id="surface-water-atlas" data-surface-water open><summary>خرائط رصد المياه السطحية في دمشق والعتيبة والهيجانة</summary>'+
+  '<p>اختر طبقة ونافذة. الألوان على خلية المصدر تلخّص الماء المرئي من لاندسات، والمستطيلات تحدد حدود العدّ. قد تضم النافذة البحيرة ومواضع مائية مجاورة.</p>'+
+  '<div class="toolbar" data-surface-controls hidden>'+selection('surface-layer','طبقة الرصد',surfaceWaterLayers.map(([id,title])=>[id,title]),false)+
+  selection('surface-window','نافذة المقارنة',surfaceWaterWindows.map(([id,title])=>[id,title]),false)+'</div>'+
+  surfaceWaterLayers.map(([id,title,tile,method,labels])=>{
+    const layer=surfaceAtlas.layers[id];
+    return '<section class="surface-layer" data-surface-layer="'+id+'"><h3>'+safe(title)+'</h3>'+
+      '<figure><div class="surface-map" dir="ltr"><img loading="lazy" src="assets/'+safe(layer.file)+'" width="'+layer.imageSize[0]+'" height="'+layer.imageSize[1]+
+      '" alt="خريطة '+safe(title)+' مع مستطيلات لدمشق في الوسط والعتيبة في الشرق والهيجانة في الجنوب الشرقي">'+
+      surfaceWaterWindows.filter(([, ,point])=>point).map(([place, ,point])=>surfaceRectangle(place,point)).join('')+'</div>'+
+      '<figcaption>الشمال إلى أعلى. حد الصورة '+surfaceCoordinate(surfaceAtlas.bounds[0])+'°–'+surfaceCoordinate(surfaceAtlas.bounds[2])+'° شرقًا، و'+
+      surfaceCoordinate(surfaceAtlas.bounds[1])+'°–'+surfaceCoordinate(surfaceAtlas.bounds[3])+'° شمالًا. <bdi lang="en">Source: EC JRC/Google</bdi>. '+refLinks([method,tile])+'</figcaption></figure>'+
+      '<ul class="surface-legend">'+labels.map((label,i)=>'<li><span aria-hidden="true" style="background:'+safe(layer.groups[i][2])+'"></span>'+safe(label)+'</li>').join('')+'</ul>'+
+      surfaceTables(id,labels)+'</section>';
+  }).join('')+
+  '<p>حُسبت المساحة من أبعاد خلايا <bdi>0.00025°</bdi> على سطح الأرض حسب خط العرض، وتعرض الجداول أعداد الخلايا ومساحات الفئات في كل نافذة. مصدر البيانات EC JRC/Google، تحت '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+
+  '، وقصّها ولونها أرشيف دمشق. '+refLinks(['jrcSurfaceWaterAccess','jrcSurfaceWaterRelease'])+'</p></details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+vanishedAtlasGuide+waterChangeAtlasGuide+surfaceAtlasGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -991,13 +1040,13 @@ const waterChangeRegister = '<section class="section" id="water-change-register"
   '<label>اسم أو رقم أو تاريخ <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
   '<div class="table-scroll" role="region" aria-label="سجل المياه وتغيّر البيئة"><table role="table"><thead role="rowgroup"><tr role="row">'+
   waterChangeColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
-  waterChangeEvidence.map(([kind,scope,id,locator,summary,place,refs])=>
+  fullWaterChangeEvidence.map(([kind,scope,id,locator,summary,place,refs])=>
     '<tr role="row" data-name-evidence-kind="'+kind+'" data-building-stage="'+scope+'"><th scope="row" role="rowheader">'+link(pArticle(id),by(articles,id).title)+'</th>'+
     [safe(waterChangeKindLabels.get(kind)),safe(waterChangeScopeLabels.get(scope)),'<bdi>'+safe(locator)+'</bdi>',
       safe(summary)+' '+link(waterChangeAtlasLink(place),'الموضع في الأطلس'),refLinks(refs)].map((value,index)=>
         '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(waterChangeColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
-  ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=water-change#water-change-places','أطلس المياه وتغيّر البيئة')+'</p></section>';
+  ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=water-change#water-change-places','أطلس المياه وتغيّر البيئة')+' · '+link(surfaceWaterAtlasLink,'خرائط المياه السطحية')+'</p></section>';
 const rechargeNumber = new Intl.NumberFormat('ar-SY',{maximumFractionDigits:1,useGrouping:false});
 function rechargeTable(caption,timeHeader,labels,depth,volume){
   const max = Math.max(...depth);
@@ -1061,7 +1110,7 @@ function batchRow(batch){
     21:[['atlas.html?layer=urban-growth#urban-settlement-growth','أطلس امتداد العمران ١٩٨٥–٢٠١٥'],['library.html#urban-edge-register','سجل مخططات الأحياء والأطراف وشواهدها']],
     22:[['library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود'],['atlas.html?layer=household-waqf#household-waqf-places','مواضع الأوقاف والعقود']],
     23:[['library.html#changed-landmark-register','سجل المعالم المتغيرة والمفقودة'],['atlas.html?layer=changed-landmarks#changed-landmark-places','دليل مواضع المعالم'],['library.html#changed-landmark-photos','الصور المؤرّخة']],
-    24:[['library.html#water-change-register','سجل المياه وتغيّر البيئة'],['atlas.html?layer=water-change#water-change-places','دليل مواضع المياه'],['library.html#groundwater-recharge-series','جدولا التغذية الجوفية']],
+    24:[['library.html#water-change-register','سجل المياه وتغيّر البيئة'],['atlas.html?layer=water-change#water-change-places','دليل مواضع المياه'],['library.html#groundwater-recharge-series','جدولا التغذية الجوفية'],['atlas.html#surface-water-atlas','خرائط المياه السطحية']],
     30:[['families.html#damascus-family-profiles','ملفات الأسر الدمشقية وروابطها']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
@@ -1165,14 +1214,30 @@ assert(changedLandmarkEvidence.length===layerMembership['changed-landmarks'].len
   const study=by(articles,id);
   return vanishedKindLabels.has(kind) && vanishedStatusLabels.has(status) && study?.batch===23 && locator && detail && study.places.includes(place) && refsOk(refs) && refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
 }),'Invalid changed landmark evidence');
-assert(waterChangeEvidence.length===layerMembership['water-change'].length &&
-  new Set(waterChangeEvidence.map(([, ,id])=>id)).size===waterChangeEvidence.length &&
-  waterChangeEvidence.every(([kind,scope,id,locator,summary,place,refs])=>{
+assert(fullWaterChangeEvidence.length===layerMembership['water-change'].length &&
+  new Set(fullWaterChangeEvidence.map(([, ,id])=>id)).size===fullWaterChangeEvidence.length &&
+  fullWaterChangeEvidence.every(([kind,scope,id,locator,summary,place,refs])=>{
     const study=by(articles,id);
     return waterChangeKindLabels.has(kind) && waterChangeScopeLabels.has(scope) && study?.batch===24 &&
       locator && summary && study.places.includes(place) && refsOk(refs) &&
       refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
   }),'Invalid water-change evidence');
+assert(surfaceWaterLayers.every(([id,title,tile,method,labels])=>{
+  const layer=surfaceAtlas.layers[id];
+  return title && refsOk([tile,method]) && /^[a-f0-9]{64}$/.test(layer.sha256) && layer.groups.length===labels.length &&
+    layer.groups.every(([min,max,color],i)=>Number.isInteger(min) && min<=max && /^#[a-f0-9]{6}$/.test(color) &&
+      (i===0||min>layer.groups[i-1][1])) &&
+    surfaceWaterWindows.every(([place, ,point,study])=>{
+      const [left,bottom,right,top]=surfaceAtlas.windows[place];
+      const [west,south,east,north]=surfaceAtlas.bounds;
+      const rows=layer.windows[place];
+      return west<=left && left<right && right<=east && south<=bottom && bottom<top && top<=north &&
+        (!point||(left<point[0] && point[0]<right && bottom<point[1] && point[1]<top)) &&
+        rows.length===labels.length && rows.every(([cells,area])=>Number.isInteger(cells) && cells>=0 && Number.isFinite(area) && area>=0) &&
+        rows.reduce((sum,[cells])=>sum+cells,0)===Math.round((right-left)/0.00025)*Math.round((top-bottom)/0.00025) &&
+        by(articles,study)?.batch===24;
+    });
+}),'Invalid data in surface water atlas');
 assert(waterChangePhotos.every(({article,place,ref,file,licenseUrl,width,height})=>by(articles,article)?.places.includes(place) &&
   refsOk([ref]) && licenseUrl.startsWith('https://') && file.endsWith('.jpg') && width>0 && height>0),'Invalid water-change photograph');
 assert(modelRecharge.months.length===12 && modelRecharge.period[0]===1991 &&
