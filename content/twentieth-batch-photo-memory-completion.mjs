@@ -57,7 +57,7 @@ export const photoClosingPlaces = [
 ];
 
 export const photoClosingFamilies = [
-  {id:salma,title:'جميل وسلمى مردم بك في الصورة وحفظ الأوراق',aliases:['جميل مردم بك','سلمى مردم بك','Salma Mardam Bey','Jamil Mardam Bey'],summary:'صلة الأب والابنة في الفهرس المصور، ودور سلمى في نشر دراسة الاستقلال.',places:[city],articles:['salma-jamil-mardam-photo-1936-and-1994-book'],claims:[
+  {id:salma,title:'جميل وسلمى مردم بك في الصورة وحفظ الأوراق',aliases:['جميل مردم بك','سلمى مردم بك','Salma Mardam Bey','Jamil Mardam Bey'],summary:'صلة الأب والابنة في الفهرس المصور، ودور سلمى في نشر دراسة الاستقلال.',places:[city],articles:['salma-jamil-mardam-photo-1936-and-1994-book','damascus-douma-parliament-representation-decrees-1947'],claims:[
     ['مصرّح به في عنوان الصورة','يُعيّن الفهرس سلمى ابنة لجميل ويؤرخ الصورة في الثلاثينيات.',['jamilAndSalmaPhoto1936']],
     ['موثّق ببليوغرافيًا','يسجل فهرس الكتاب سلمى مؤلفة لكتاب عن استقلال سورية نُشر في ١٩٩٤.',['salmaMardamBibliography','jamilMardamEncyclopedia']]
   ]},

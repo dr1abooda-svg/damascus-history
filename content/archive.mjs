@@ -130,7 +130,10 @@ import { worshipRestorationSources, worshipRestorationPlaces, worshipRestoration
 
 import { politicalTransitionSources, politicalTransitionPlaces, politicalTransitionFamilies, politicalTransitionStudies, politicalTransitionEvents } from './twenty-seventh-batch-political-transitions.mjs';
 
+import { civicCompletionSources, civicCompletionPlaces, civicCompletionFamilies, civicCompletionStudies, civicCompletionEvents } from './twenty-seventh-batch-civic-completion.mjs';
+
 export const sources = {
+  ...civicCompletionSources,
   ...politicalTransitionSources,
   ...vanishedLandmarkSources,
   ...landmarkTransferSources,
@@ -274,6 +277,7 @@ export const places = [
   ...worshipSchoolPlaces,
   ...worshipRestorationPlaces,
   ...politicalTransitionPlaces,
+  ...civicCompletionPlaces,
   ...priorityFamilyPlaces,
   ...householdWaqfPlaces,
   ...craftFamilyPlaces,
@@ -384,6 +388,7 @@ export const families = [
   ...worshipSchoolFamilies,
   ...worshipRestorationFamilies,
   ...politicalTransitionFamilies,
+  ...civicCompletionFamilies,
   ...landmarkTransferFamilies,
   ...householdWaqfFamilies,
   ...craftFamilyFamilies,
@@ -643,6 +648,7 @@ export const articles = [
   ...worshipSchoolStudies,
   ...worshipRestorationStudies,
   ...politicalTransitionStudies,
+  ...civicCompletionStudies,
   ...priorityFamilyStudies
 ];
 
@@ -656,6 +662,7 @@ export const events = [
   ...worshipSchoolEvents,
   ...worshipRestorationEvents,
   ...politicalTransitionEvents,
+  ...civicCompletionEvents,
   ...priorityFamilyEvents,
   ...householdWaqfEvents,
   ...craftFamilyEvents,

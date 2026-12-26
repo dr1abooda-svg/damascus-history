@@ -53,6 +53,7 @@ export const politicalTransitionSources={
   unHumanRightsSpecialSession2011:['مجلس حقوق الإنسان، القرار A/HRC/RES/S-16/1','https://digitallibrary.un.org/record/704169/files/A_HRC_RES_S-16_1-EN.pdf#page=2','قرار ٢٩ نيسان ٢٠١١ في الدورة الاستثنائية السادسة عشرة يقضي بطلب بعثة تقصٍّ.'],
   unGenevaCommunique2012:['الأمم المتحدة، بيان جنيف A/66/865–S/2012/522','https://digitallibrary.un.org/record/730361','بيان مجموعة العمل في ٣٠ حزيران ٢٠١٢ مرفق برسالة إحالة مؤرخة ٥ تموز.'],
   apDamascusFridayDec2024:['أسوشيتد برس، تجمعات دمشق الجمعة ١٣ كانون الأول ٢٠٢٤','https://apnews.com/article/4667db0171da539e79662d1de23bd921','تقرير وصور عن أول جمعة بعد سقوط الحكومة السابقة، وفيه تسميتان متميزتان للجامع والساحة.'],
+  umayyadSquareDamascusCoordinate:['ماب كارتا، ساحة الأمويين في OpenStreetMap','https://mapcarta.com/27630398','علامة على مركز الساحة في المرجع الحديث، من بيانات OpenStreetMap.'],
   sanaDialogueAppointment2025:['سانا، قرار تشكيل اللجنة التحضيرية للحوار الوطني',sana('locals/2189540/'),'القرار مؤرخ ١١ شباط ٢٠٢٥، ونشرته الوكالة في ١٢ شباط.'],
   sanaDialogueConclusion2025:['سانا، البيان الختامي لمؤتمر الحوار الوطني',sana('locals/2193486/'),'تقرير ٢٥ شباط ٢٠٢٥ يسمّي القصر ويذكر تلاوة البيان وبنوده.'],
   hudaAtassiAssemblyMember:['السجل العام لأعضاء مجلس الشعب، هدى عبد الباسط أتاسي','https://syrianassembly.com/members/'+encodeURIComponent('هدى-عبد-الباسط-أتاسي'),'بطاقة تعريف منشورة لتعيين صيغة الاسم الكامل.'],
@@ -72,7 +73,7 @@ export const politicalTransitionPlaces=[
   place(auditorium,'مدرج الجامعة السورية في رواية احتفال الجلاء',['مدرج الجامعة السورية','قاعة الجامعة السورية'],'موضع احتفال تسميه رواية زيارة صالح العلي في دمشق. يُعرض باسم المؤسسة الوارد في الرواية.',['salihAlAliEvacuationAccount']),
   place(kingStreet,'شارع الملك فاروق في رواية احتفال الجلاء',['شارع الملك فاروق','احتفال الجلاء ١٨ نيسان'],'اسم شارع في رواية عائلية منشورة عن حضور احتفال ١٨ نيسان ١٩٤٦. دقة التعيين في مستوى الاسم التاريخي.',['salihAlAliEvacuationAccount']),
   place(school,'مدرسة خديجة الكبرى بدمشق',['خديجة الكبرى','مدرسة البنات خديجة الكبرى','Khadija al-Kubra School'],'مؤسسة تعليمية في بطاقة مدرسة دمشقية. يرتبط اسمها بصور للمشاركة في احتفالات الجلاء.',['khadijaSchoolDamascusHistory','khadijaEvacuationGroupPhoto','khadijaEvacuationDressAccount']),
-  place(square,'ساحة الأمويين في تقارير كانون الأول ٢٠٢٤',['ساحة الأمويين','Umayyad Square'],'ساحة عامة تسميها التغطية الصحفية لاحتفالات ١٣ كانون الأول في دمشق.',['apDamascusFridayDec2024']),
+  place(square,'ساحة الأمويين في تقارير كانون الأول ٢٠٢٤',['ساحة الأمويين','Umayyad Square'],'ساحة عامة تسميها التغطية الصحفية لاحتفالات ١٣ كانون الأول في دمشق.',['apDamascusFridayDec2024','umayyadSquareDamascusCoordinate']),
   place(palace,'قصر الشعب في محضر الحوار الوطني',['قصر الشعب','People’s Palace','القصر في مؤتمر الحوار الوطني'],'المقر الذي تعيّنه تغطية ٢٥ شباط ٢٠٢٥ مكانًا لانعقاد مؤتمر الحوار الوطني.',['sanaDialogueConclusion2025'])
 ];
 
@@ -260,7 +261,7 @@ export const politicalTransitionFamilies=[
   {id:faris,title:'فارس الخوري في جداول مجلس الأمن',
     aliases:['فارس الخوري','آل الخوري','Faris al-Khoury','Faris el-Khoury','Khouri'],
     summary:'بطاقة للشخصية العامة التي تسميها جداول مجلس الأمن في ١٩٤٧ و١٩٤٨ ضمن التمثيل السوري.',
-    places:[damascus],articles:['faris-al-khoury-syrian-un-council-chair-1947-1948'],
+    places:[damascus],articles:['faris-al-khoury-syrian-un-council-chair-1947-1948','damascus-douma-parliament-representation-decrees-1947','fayez-faris-khoury-brothers-damascus-un-delegation-1947-1949','said-ghazzi-first-cabinet-and-election-1954'],
     claims:[
       ['موثّق في سجل مؤسسي','تسمي الجداول فارس الخوري عن سورية في رئاسة المجلس خلال آب ١٩٤٧ وحزيران ١٩٤٨.',['unCouncilPresidencyFaris1947']],
       ['سياق التمثيل السوري','يورد سجل الأمم المتحدة إحالة مذكرة من الخارجية السورية في سياق الفترة.',['unSyrianForeignNote1948']]

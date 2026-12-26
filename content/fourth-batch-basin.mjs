@@ -31,7 +31,7 @@ export const basinPlaces = [
 ];
 
 export const basinFamilies = [
-  {id:'al-haffar-fijeh',title:'بيت لطفي الحفّار ومشروع عين الفيجة',aliases:['الحفار','الحفّار','لطفي الحفار','Lutfi al-Haffar'],summary:'ملف يوثق دور لطفي الحفّار في لجنة مياه عين الفيجة ويميز المسؤولية الإدارية عن تصميم المنشأة وتشغيلها.',places:['damascus','ayn-al-fijeh','sanjakdar'],articles:['haffar-fijeh-subscribers-board'],claims:[
+  {id:'al-haffar-fijeh',title:'بيت لطفي الحفّار ومشروع عين الفيجة',aliases:['الحفار','الحفّار','لطفي الحفار','Lutfi al-Haffar'],summary:'ملف يوثق دور لطفي الحفّار في لجنة مياه عين الفيجة ويميز المسؤولية الإدارية عن تصميم المنشأة وتشغيلها.',places:['damascus','ayn-al-fijeh','sanjakdar'],articles:['haffar-fijeh-subscribers-board','damascus-douma-parliament-representation-decrees-1947'],claims:[
     ['موثّق في الدراسة المؤسسية','تسمي الموسوعة لطفي الحفار رئيسًا لمجلس اختير في انتخابات المشتركين في ١٩٢٤ وتذكر أسماء أعضاء آخرين وصفاتهم.', ['fijehCooperative']],
     ['موثّق في ترجمة معاصرة بالبحث','تذكر ترجمة فارس الخوري مشاركته مع لطفي الحفار في تأسيس المشروع لإيصال مياه الفيجة إلى دمشق.', ['khouryWaterProjectBiography']],
     ['قيد التحقيق','يخص هذا الملف لطفي الحفار الذي تسميه المراجع. وتتطلب إضافة بقية الفروع أو تعيين اشتراكها في المرفق عقودًا وأوراقًا تخصها.', ['haffarWaterProject']]

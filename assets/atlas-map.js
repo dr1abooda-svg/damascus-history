@@ -41,6 +41,7 @@
     homes:pins.filter(pin=>pin.dataset.detailLayer==='homes').map(pinPoint),
     transport:pins.filter(pin=>pin.dataset.detailLayer==='transport').map(pinPoint),
     'water-change':pins.filter(pin=>pin.dataset.detailLayer==='water-change').map(pinPoint),
+    'political-transitions':pins.filter(pin=>pin.dataset.detailLayer==='political-transitions').map(pinPoint),
     'changed-landmarks':pins.filter(pin=>pin.dataset.detailLayer==='changed-landmarks').map(pinPoint),
     'urban-growth':pins.filter(pin=>pin.dataset.detailLayer==='urban-growth').map(pinPoint),
     'tram-medicine':pins.filter(pin=>pin.dataset.detailLayer==='tram-medicine').map(pinPoint),
@@ -324,7 +325,7 @@
     else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
     else if(ready&&button?.dataset.focusLayer){
       const group=button.dataset.focusLayer;
-      if(['building-history','food-performance','tram-medicine','changed-landmarks','water-change'].includes(group)){
+      if(['building-history','food-performance','tram-medicine','changed-landmarks','water-change','political-transitions'].includes(group)){
         place.value='';
         layer.form.elements.era.value='';
         place.dispatchEvent(new Event('change'));

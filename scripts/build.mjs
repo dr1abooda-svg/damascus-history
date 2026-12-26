@@ -84,11 +84,16 @@ import { worshipRestorationStudies, worshipRestorationEvidence, worshipRestorati
 
 import { politicalTransitionStudies, politicalTransitionEvidence, politicalTransitionKinds, politicalTransitionScopes, politicalAtlasGroups, politicalTransitionPhotos } from '../content/twenty-seventh-batch-political-transitions.mjs';
 
+import { civicCompletionStudies, civicCompletionEvidence, civicCompletionAtlasGroups, civicFamilyRelations } from '../content/twenty-seventh-batch-civic-completion.mjs';
+
+const allPoliticalStudies=[...politicalTransitionStudies,...civicCompletionStudies];
+const allPoliticalEvidence=[...politicalTransitionEvidence,...civicCompletionEvidence];
+const allPoliticalAtlasGroups=[...politicalAtlasGroups,...civicCompletionAtlasGroups];
 const allWorshipStudies=[...worshipSchoolStudies,...worshipRestorationStudies];
 const allWorshipEvidence=[...worshipSchoolEvidence,...worshipRestorationEvidence];
 const allWorshipAtlasGroups=[...worshipSchoolAtlasGroups,...worshipRestorationAtlasGroups];
 const fullOutsideTradeEvidence=[...outsideTradeEvidence,...tradeCompletionEvidence];
-const archiveFamilyRelations=[...priorityFamilyRelations,...outsideTradeFamilyLinks];
+const archiveFamilyRelations=[...priorityFamilyRelations,...outsideTradeFamilyLinks,...civicFamilyRelations];
 const fullWaterChangeEvidence = [...waterChangeEvidence,...surfaceWaterEvidence];
 const changedLandmarkEvidence = [...vanishedLandmarkEvidence,...landmarkTransferEvidence];
 const changedLandmarkCoordinates = {...vanishedLandmarkCoordinates,...landmarkTransferCoordinates};
@@ -221,7 +226,7 @@ const layerMembership = {
   'water-change':[...waterChangeStudies,...surfaceWaterStudies].map(study=>study.id),
   'outside-trade':[...outsideTradeStudies,...tradeCompletionStudies].map(study=>study.id),
   'worship-schools':allWorshipStudies.map(study=>study.id),
-  'political-transitions':politicalTransitionStudies.map(study=>study.id),
+  'political-transitions':allPoliticalStudies.map(study=>study.id),
   'household-waqf':[...householdWaqfStudies,...craftFamilyStudies].map(study=>study.id),
   'urban-growth':[...planningEdgeStudies,...edgeNeighborhoodStudies,...edgeCompletingStudies].map(study=>study.id),
   'family-photography':[...familyPhotographyStudies,...migrationAlbumStudies,...photoAndOralStudies,...photoClosingStudies].map(study=>study.id),
@@ -259,6 +264,10 @@ const layersFor = a => mapLayers.filter(([key,,axis]) =>
 const atlasFilters = '<form class="toolbar" data-filter="atlas">'+selection('place','الموضع',places.map(p=>[p.id,p.title]))+selection('era','الحقبة',eras)+selection('layer','الطبقة',mapLayers.map(([k,n])=>[k,n]))+'<button class="action" type="reset">إعادة الضبط</button></form>';
 const picture = galleryPicture('damascus-map-1903.png','مخطط مطبوع لمحيط دمشق من عام ١٩٠٣','مخطط دمشق ومحيطها، نُشر عام ١٩٠٣.','map');
 const foodPerformanceCoordinates={...coffeeCoordinates,...householdFoodCoordinates};
+const politicalMapCoordinates={
+  'umayyad-square-damascus-2024':[36.27658,33.5138],
+  'damascus-university-december-2024':[36.26897,33.50745]
+};
 const mapCoordinates={
   damascus:[36.29128,33.5102],
   douma:[36.4027,33.57175],
@@ -275,7 +284,8 @@ const mapCoordinates={
   ...hospitalHistoryCoordinates,
   ...planningEdgeCoordinates,
   ...changedLandmarkCoordinates,
-  ...waterChangeCoordinates
+  ...waterChangeCoordinates,
+  ...politicalMapCoordinates
 };
 const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
   const p=by(places,id);
@@ -286,6 +296,7 @@ const mapPins = Object.entries(mapCoordinates).map(([id,[lon,lat]],i)=>{
     Object.hasOwn(planningEdgeCoordinates,id)?' data-detail-layer="urban-growth"':
     Object.hasOwn(changedLandmarkCoordinates,id)?' data-detail-layer="changed-landmarks"':
     Object.hasOwn(waterChangeCoordinates,id)?' data-detail-layer="water-change"':
+    Object.hasOwn(politicalMapCoordinates,id)?' data-detail-layer="political-transitions"':
     Object.hasOwn(hospitalHistoryCoordinates,id)?' data-detail-layer="tram-medicine"':
     Object.hasOwn(foodPerformanceCoordinates,id)?' data-detail-layer="food-performance"':
     Object.hasOwn(domesticHouseCoordinates,id)?' data-home-site data-detail-layer="homes"':
@@ -297,7 +308,7 @@ const settlementBounds=settlementYears.full.bounds;
 const settlementControls='<div class="atlas-actions settlement-controls" data-settlement-controls hidden><label for="settlement-year">سنة الرصد التراكمي</label>'+
   '<input type="range" id="settlement-year" dir="ltr" min="1985" max="2015" step="1" value="2015" disabled><output for="settlement-year" data-settlement-year aria-live="polite"></output>'+
   '<label><input type="checkbox" data-settlement-windows checked> نوافذ المقارنة</label></div>';
-const currentMap = '<figure id="atlas-map"><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" data-settlement="'+safe(JSON.stringify({bounds:settlementBounds,areas:settlementYears.full.km2,windows:Object.values(settlementYears.windows).map(w=>w.bounds),shape:settlementYears.shape}))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="home-sites" data-focus-layer="homes" hidden>تكبير مواضع الدور</button><button class="action" type="button" data-zoom="rail-sites" data-focus-layer="transport" hidden>عرض محطّتَي الحجاز والقدم</button><button class="action" type="button" data-zoom="building-sites" data-focus-layer="building-history" hidden>عرض علامات المنشآت</button><button class="action" type="button" data-zoom="food-performance-sites" data-focus-layer="food-performance" hidden>تكبير موضعَي النوفرة والتنابل</button><button class="action" type="button" data-zoom="hospital-sites" data-focus-layer="tram-medicine" hidden>تكبير مواضع المستشفيات</button><button class="action" type="button" data-zoom="landmark-sites" data-focus-layer="changed-landmarks" hidden>تكبير مواضع يلبغا وتنْكِز والمتحف</button><button class="action" type="button" data-zoom="water-change-sites" data-focus-layer="water-change" hidden>عرض علامتَي المليحة ودير العصافير</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div>'+settlementControls+'<figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span><span data-legend-layer="homes" hidden>تمثل العلامات قصر العظم وبيوت نظام والعقاد والسباعي وفق إحداثياتها الحديثة.</span><span data-legend-layer="transport" hidden>تمثّل العلامتان محطّتَي الحجاز والقدم. تظهر المواضع الأخرى بأسمائها في الدليل وفق دقة مصادرها.</span><span data-legend-layer="building-history" hidden>تظهر علامات خان أسعد باشا وحمّامَي البكري والتيروزي بحسب مواضعها الحديثة. وتُقرأ بقية المنشآت من الدليل.</span><span data-legend-layer="food-performance" hidden>تعيّن العلامتان موضعَي مقهى النوفرة وسوق التنابل اليوم. وتبيّن بطاقات الدليل مدى دقة مواضع المقاهي والعروض والمطابخ الأخرى.</span><span data-legend-layer="tram-medicine" hidden>تعرض العلامات الحديثة مواضع القديس لويس والمجتهد والمواساة. وتوثق بطاقات الأطلس مواضع الترام والمرافق التاريخية بحسب شواهدها.</span><span data-legend-layer="changed-landmarks" hidden>تعيّن العلامات مواضع جامعَي يلبغا وتنْكِز والمتحف الوطني اليوم. تُقرأ مواضع العناصر المنقولة والفنادق القديمة في الدليل.</span><span data-legend-layer="water-change" hidden>تعيّن العلامتان المليحة ودير العصافير. يبيّن الدليل مواضع القياسات والنماذج على قدر تعيينها في المصادر.</span><span data-legend-layer="urban-growth" hidden>تبيّن الألوان مراحل تراكم الامتداد المصنّف من لاندسات. تغطي مرجعية الطرق والمياه الحديثة جزءًا من نافذة الرصد. '+link('atlas.html#urban-settlement-growth','فترات الألوان ونطاق الرصد')+'</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
+const currentMap = '<figure id="atlas-map"><div class="atlas atlas-modern" data-modern-atlas dir="ltr"><img src="assets/douma-map-reference.png" width="768" height="481" alt="مرجع حديث يعرض دمشق وحرستا ودوما ومجرى بردى"><canvas hidden tabindex="0" data-barada-ways="'+baradaWayIds.join(',')+'" data-market-walkways="'+safe(JSON.stringify(marketWalkways))+'" data-settlement="'+safe(JSON.stringify({bounds:settlementBounds,areas:settlementYears.full.km2,windows:Object.values(settlementYears.windows).map(w=>w.bounds),shape:settlementYears.shape}))+'" aria-label="مرجع حديث للطرق والمياه. حرّك الخريطة بالأسهم واستعمل زائد أو ناقص لتغيير التكبير."></canvas>'+mapPins+'</div><div class="atlas-actions" data-map-actions hidden><button class="action" type="button" data-zoom="up">تكبير</button><button class="action" type="button" data-zoom="down">تصغير</button><button class="action" type="button" data-zoom="old-city">تكبير المدينة القديمة</button><button class="action" type="button" data-zoom="water-sites" data-focus-layer="water" hidden>معالم المياه في دمشق</button><button class="action" type="button" data-zoom="market-sites" data-focus-layer="trade" hidden>تكبير ممرات الأسواق</button><button class="action" type="button" data-zoom="school-sites" data-focus-layer="learning" hidden>تكبير مدارس الصالحية</button><button class="action" type="button" data-zoom="home-sites" data-focus-layer="homes" hidden>تكبير مواضع الدور</button><button class="action" type="button" data-zoom="rail-sites" data-focus-layer="transport" hidden>عرض محطّتَي الحجاز والقدم</button><button class="action" type="button" data-zoom="building-sites" data-focus-layer="building-history" hidden>عرض علامات المنشآت</button><button class="action" type="button" data-zoom="food-performance-sites" data-focus-layer="food-performance" hidden>تكبير موضعَي النوفرة والتنابل</button><button class="action" type="button" data-zoom="hospital-sites" data-focus-layer="tram-medicine" hidden>تكبير مواضع المستشفيات</button><button class="action" type="button" data-zoom="landmark-sites" data-focus-layer="changed-landmarks" hidden>تكبير مواضع يلبغا وتنْكِز والمتحف</button><button class="action" type="button" data-zoom="water-change-sites" data-focus-layer="water-change" hidden>عرض علامتَي المليحة ودير العصافير</button><button class="action" type="button" data-zoom="political-sites" data-focus-layer="political-transitions" hidden>عرض الساحة ومجمع الطب والآداب</button><button class="action" type="button" data-zoom="reset">المنظر العام</button><span data-map-scale aria-live="polite"></span></div>'+settlementControls+'<figcaption><span data-water-legend data-legend-layer="water" hidden>الخط الأزرق الأثخن يشير إلى مقاطع بردى المسماة. وتظهر في العرض المكبّر علامات الساحات والجامع التي ترد في دراسات الماء.</span><span data-market-legend data-legend-layer="trade" hidden>تظهر مقاطع من الحميدية والبزورية والعصرونية ومدحت باشا بالبنفسجي وفق الخريطة الحديثة.</span><span data-school-legend data-legend-layer="learning" hidden>تظهر علامتا العمرية والركنية وعلامة الجامع المظفري في العرض المكبّر.</span><span data-legend-layer="homes" hidden>تمثل العلامات قصر العظم وبيوت نظام والعقاد والسباعي وفق إحداثياتها الحديثة.</span><span data-legend-layer="transport" hidden>تمثّل العلامتان محطّتَي الحجاز والقدم. تظهر المواضع الأخرى بأسمائها في الدليل وفق دقة مصادرها.</span><span data-legend-layer="building-history" hidden>تظهر علامات خان أسعد باشا وحمّامَي البكري والتيروزي بحسب مواضعها الحديثة. وتُقرأ بقية المنشآت من الدليل.</span><span data-legend-layer="food-performance" hidden>تعيّن العلامتان موضعَي مقهى النوفرة وسوق التنابل اليوم. وتبيّن بطاقات الدليل مدى دقة مواضع المقاهي والعروض والمطابخ الأخرى.</span><span data-legend-layer="tram-medicine" hidden>تعرض العلامات الحديثة مواضع القديس لويس والمجتهد والمواساة. وتوثق بطاقات الأطلس مواضع الترام والمرافق التاريخية بحسب شواهدها.</span><span data-legend-layer="changed-landmarks" hidden>تعيّن العلامات مواضع جامعَي يلبغا وتنْكِز والمتحف الوطني اليوم. تُقرأ مواضع العناصر المنقولة والفنادق القديمة في الدليل.</span><span data-legend-layer="water-change" hidden>تعيّن العلامتان المليحة ودير العصافير. يبيّن الدليل مواضع القياسات والنماذج على قدر تعيينها في المصادر.</span><span data-legend-layer="political-transitions" hidden>تظهر علامتان لساحة الأمويين ومجمّع كليتي الطب والآداب. تعرض البطاقات الأخرى المواضع بالدقة المتاحة في مصادرها.</span><span data-legend-layer="urban-growth" hidden>تبيّن الألوان مراحل تراكم الامتداد المصنّف من لاندسات. تغطي مرجعية الطرق والمياه الحديثة جزءًا من نافذة الرصد. '+link('atlas.html#urban-settlement-growth','فترات الألوان ونطاق الرصد')+'</span> مرجع حديث للطرق والمياه والمواضع من <a href="https://www.openstreetmap.org/copyright">© مساهمي OpenStreetMap</a> ‏(ODbL) وGeoNames ‏(CC BY 4.0) ومعجم المعهد الألماني للآثار ‏(CC BY). تظهر علامات الأبواب عند تكبير المدينة القديمة، وتجد مصدر كل علامة في دليل المواضع. '+link('sources.html#atlas','الإسناد')+'، '+link('assets/basemap.json','بيانات الطرق والمياه')+'</figcaption></figure><script src="assets/atlas-map.js" defer></script>';
 const riverGuide = '<details class="section" id="barada-network"><summary>مجرى بردى والفروع الستة</summary>'+
   '<p>الضفة في هذا الجدول تُقرأ باتجاه جريان الماء. تستند الأسماء إلى وصف ١٩٠٣، وتستند وجهات الري إلى المسح المنشور عام ١٩٧٧. '+refLinks(['damascusCanals1903','bianquisBranches'])+'</p>'+
   '<p>'+link('atlas.html?place=barada&layer=water#place-barada','المجرى الرئيس لبردى')+' · '+link('atlas.html?place=al-rabweh&layer=water#place-al-rabweh','الربوة عند مدخل الوادي')+' · '+link(pArticle('barada-six-canal-banks'),'دراسة الفروع')+'</p>'+
@@ -713,9 +724,9 @@ const worshipSchoolAtlas='<section class="section" id="worship-school-atlas"><h2
 const politicalAtlasLink=id=>'atlas.html?layer=political-transitions&place='+encodeURIComponent(id)+'#place-'+id;
 const politicalAtlas='<section class="section" id="political-transitions-atlas"><h2>مواضع الجلاء وتحولات الحياة السياسية</h2>'+
   '<p>تجمع الطبقة المواقع العامة التي تسميها المصادر. وتبيّن بطاقة الموضع إن كان التعيين على مستوى المبنى أو الساحة أو المدينة، أو بحسب اسم المكان في الوثيقة القديمة.</p>'+
-  '<div class="channels">'+politicalAtlasGroups.map(([title,ids])=>
+  '<div class="channels">'+allPoliticalAtlasGroups.map(([title,ids])=>
     '<section><h3>'+safe(title)+'</h3><ul>'+ids.map(id=>'<li>'+link(politicalAtlasLink(id),by(places,id).title)+'</li>').join('')+'</ul></section>'
-  ).join('')+'</div><p>'+link('library.html#political-transitions-register','البحث في سجل الوثائق والشهادات')+' · '+link('timeline.html','الخط الزمني للمدينة')+'</p></section>';
+  ).join('')+'</div><p>'+link('atlas.html?layer=political-transitions#atlas-map','عرض العلامات على الخريطة')+' · '+link('library.html#political-transitions-register','البحث في سجل الوثائق والشهادات')+' · '+link('timeline.html','الخط الزمني للمدينة')+'</p><p>'+link('https://dr1abooda-svg.github.io/aleppo-history/article-aleppo-independence-diplomatic-record.html','من الانتداب إلى الاستقلال في سجلات حلب وسورية')+'</p></section>';
 page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+vanishedAtlasGuide+waterChangeAtlasGuide+surfaceAtlasGuide+outsideTradeAtlasPaths+tradeGeographyAtlas+worshipSchoolAtlas+worshipRegionalAtlas+politicalAtlas+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
@@ -1264,7 +1275,7 @@ const politicalRegister='<section class="section" id="political-transitions-regi
   '<label>تاريخ أو رقم أو اسم <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
   '<div class="table-scroll" role="region" aria-label="سجل شواهد التحولات السياسية"><table role="table"><thead role="rowgroup"><tr role="row">'+
   politicalColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
-  politicalTransitionEvidence.map(({kind,scope,id,locator,summary,place,refs})=>
+  allPoliticalEvidence.map(({kind,scope,id,locator,summary,place,refs})=>
     '<tr role="row" data-name-evidence-kind="'+safe(kind)+'" data-building-stage="'+safe(scope)+'"><th scope="row" role="rowheader">'+link(pArticle(id),by(articles,id).title)+'</th>'+
     [safe(politicalKindLabels.get(kind)),safe(politicalScopeLabels.get(scope)),'<bdi>'+safe(locator)+'</bdi>',
       safe(summary)+' '+link(politicalAtlasLink(place),'الموضع في الأطلس'),refLinks(refs)].map((value,index)=>
@@ -1352,7 +1363,7 @@ const riverWays=new Set(baseMap.features.filter(([,kind])=>kind==='river').map((
 assert(new Set(baradaWayIds).size===baradaWayIds.length && baradaWayIds.every(id=>riverWays.has(id)),'Barada labels must refer to distinct water lines in the base map');
 assert(new Set(riverBranches.map(branch=>branch.id)).size===6 && riverBranches.length===6 &&
   riverBranches.every(({id,bank,use})=>by(places,id) && bank && use),'Incorrect Barada branch index');
-assert(Object.entries({...gateCoordinates,...cityWaterCoordinates,...marketCoordinates,...salihiyyaSchoolCoordinates,...domesticHouseCoordinates,...hejazStationCoordinates,...foodPerformanceCoordinates,...hospitalHistoryCoordinates,...planningEdgeCoordinates,...changedLandmarkCoordinates,...waterChangeCoordinates}).every(([id,coords])=>
+assert(Object.entries({...gateCoordinates,...cityWaterCoordinates,...marketCoordinates,...salihiyyaSchoolCoordinates,...domesticHouseCoordinates,...hejazStationCoordinates,...foodPerformanceCoordinates,...hospitalHistoryCoordinates,...planningEdgeCoordinates,...changedLandmarkCoordinates,...waterChangeCoordinates,...politicalMapCoordinates}).every(([id,coords])=>
   by(places,id)?.refs.some(ref=>ref.endsWith('Coordinate')) &&
   coords.length===2 && coords.every(Number.isFinite)
 ),'An atlas marker has invalid coordinates or lacks a source');
@@ -1454,16 +1465,16 @@ assert(worshipRestorationPhotos.every(({article,place,ref,file,licenseUrl,width,
   by(articles,article)?.places.includes(place) && refsOk([ref]) && licenseUrl.startsWith('https://') &&
   file.endsWith('.jpg') && Number.isInteger(width) && Number.isInteger(height) && width>0 && height>0),
   'Invalid worship restoration photograph');
-assert(politicalTransitionEvidence.length===layerMembership['political-transitions'].length &&
-  new Set(politicalTransitionEvidence.map(({id})=>id)).size===politicalTransitionEvidence.length &&
-  politicalTransitionEvidence.every(({id,kind,scope,locator,summary,place,refs})=>{
+assert(allPoliticalEvidence.length===layerMembership['political-transitions'].length &&
+  new Set(allPoliticalEvidence.map(({id})=>id)).size===allPoliticalEvidence.length &&
+  allPoliticalEvidence.every(({id,kind,scope,locator,summary,place,refs})=>{
     const study=by(articles,id);
     return politicalKindLabels.has(kind) && politicalScopeLabels.has(scope) && study?.batch===27 &&
       locator && summary && study.places.includes(place) && refsOk(refs) &&
       refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
   }),'Invalid political transition evidence');
-assert(politicalAtlasGroups.every(([label,ids])=>label && ids.length &&
-  ids.every(id=>politicalTransitionStudies.some(study=>study.places.includes(id)))),
+assert(allPoliticalAtlasGroups.every(([label,ids])=>label && ids.length &&
+  ids.every(id=>allPoliticalStudies.some(study=>study.places.includes(id)))),
   'Invalid political transition atlas group');
 assert(politicalTransitionPhotos.every(({article,place,ref,file,licenseUrl,width,height})=>
   by(articles,article)?.places.includes(place) && refsOk([ref]) && licenseUrl.startsWith('https://') &&
