@@ -40,6 +40,7 @@
     }
     if (config.cloudflare && !location.search && !location.hash && !document.querySelector('[data-filter]')) {
       const s=script('https://static.cloudflareinsights.com/beacon.min.js');
+      s.type='module';
       s.dataset.cfBeacon=JSON.stringify({token:config.cloudflare,spa:false});
       cfLoaded=true;
       document.head.append(s);

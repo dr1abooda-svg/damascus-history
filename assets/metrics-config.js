@@ -1,1 +1,1 @@
-window.DAMASCUS_METRICS = {"base":"https://dr1abooda-svg.github.io/damascus-history/","repository":"https://github.com/dr1abooda-svg/damascus-history","ga4":"","cloudflare":"","searchConsole":""};
+window.DAMASCUS_METRICS = {"base":"https://dr1abooda-svg.github.io/damascus-history/","repository":"https://github.com/dr1abooda-svg/damascus-history","ga4":"G-YFEP0M81SW","cloudflare":"0b0995cf94fd4c479b79a5e76665ea95","searchConsole":"D7kgadDrrdnB3zpKI3mFbXgS_pk0qoxIMCq4gVQQ17U"};
