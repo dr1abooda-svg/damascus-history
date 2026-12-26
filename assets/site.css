@@ -74,6 +74,16 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .atlas-modern canvas:not([data-zoom="1"]){touch-action:none}
 .atlas-modern canvas:focus-visible{outline-offset:-4px}
 .atlas-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.5rem 0}
+.settlement-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;margin-block:.7rem}
+.settlement-controls input[type=range]{width:100%;min-height:28px;accent-color:var(--olive)}
+.settlement-controls output{min-height:1.65rem}
+.settlement-overview{max-width:720px;margin:1.2rem 0}
+.settlement-overview img{display:block;width:100%;height:auto;border:1px solid var(--faint)}
+.settlement-legend{display:flex;flex-wrap:wrap;gap:.25rem .9rem;padding:0;list-style:none}
+.settlement-legend li::before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-inline-end:.35rem;background:#275359}
+.settlement-legend li:nth-child(2)::before{background:#5f8b89}
+.settlement-legend li:nth-child(3)::before{background:#d29453}
+.settlement-legend li:nth-child(4)::before{background:#9a4627}
 .atlas-actions button:disabled{opacity:.55;cursor:default}
 .pin{position:absolute;transform:translate(-50%,-50%);min-width:27px;min-height:27px;padding:0 .33rem;border:2px solid white;background:var(--olive);color:white;border-radius:50%;font-size:.8rem}
 .pin[aria-pressed="true"]{background:#8b401d}

@@ -34,6 +34,8 @@ npm test
 
 - تعرض [مختارات الصور والوثائق](library.html#family-photo-gallery) طبعتين من متحف ريكز في الملك العام وطبعة من برنامج الإتاحة المفتوحة في متحف كليفلاند. نسخة عقد الزواج الدمشقي لعام ١٨٨٣ من مجموعة المكتبة الوطنية الإسرائيلية، محفوظة كما نُشرت برخصة [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [بطاقة النسخة](https://commons.wikimedia.org/wiki/File:Ketubah_from_Damascus_1883.jpg)
 
+- يعرض [أطلس امتداد العمران](atlas.html?layer=urban-growth#urban-settlement-growth) اشتقاقًا من بلاطة DLR رقم `WSFevolution_v1_36_32` برخصة CC BY 4.0. لإعادة إنتاج الصورتين وجدول المساحات، مرّر البلاطة الأصلية إلى `python scripts/prepare-settlement-grid.py WSFevolution_v1_36_32.tif` في بيئة تتضمن Pillow وNumPy. يحفظ `content/twenty-first-batch-settlement-grid.json` حدود القص ونوافذ القياس وبصمة الأصل. [البيانات والترخيص](https://catalogue.geoservice.dlr.de/web/datasets/wsf_evo)
+
 ## النشر والقياس
 
 يبني المحرر الموقع محليًا، ثم ينشر فرع main في GitHub Pages من جذر المستودع. تبقى أصول العمل الخاصة والنسخ الاحتياطية خارج المستودع العام.

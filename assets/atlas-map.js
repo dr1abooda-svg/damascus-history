@@ -10,6 +10,20 @@
   const focusLegends = [...document.querySelectorAll('[data-legend-layer]')];
   const layer = document.querySelector('select[name="layer"]');
   const place = layer.form.elements.place;
+  const settlement=JSON.parse(canvas.dataset.settlement);
+  const settlementPanel=document.querySelector('[data-settlement-controls]');
+  const settlementYear=document.getElementById('settlement-year');
+  const settlementOutput=settlementPanel.querySelector('[data-settlement-year]');
+  const settlementWindows=settlementPanel.querySelector('[data-settlement-windows]');
+  const yearParam=Number(new URLSearchParams(location.search).get('wsf-year'));
+  if(Number.isInteger(yearParam)&&yearParam>=1985&&yearParam<=2015)settlementYear.value=yearParam;
+  let settlementLoading=false;
+  let settlementCodes;
+  let settlementRaster;
+  let settlementRasterContext;
+  let renderedSettlementYear;
+  const settlementActive=()=>layer.value==='urban-growth';
+  let wasSettlement=settlementActive();
   const pins = [...viewport.querySelectorAll('button[data-lon][data-lat]')];
   const gatePins = pins.filter(pin=>pin.hasAttribute('data-gate'));
   const pinPoint = pin=>[Number(pin.dataset.lon),Number(pin.dataset.lat)];
@@ -26,14 +40,15 @@
     learning:pins.filter(pin=>pin.dataset.detailLayer==='learning').map(pinPoint),
     homes:pins.filter(pin=>pin.dataset.detailLayer==='homes').map(pinPoint),
     transport:pins.filter(pin=>pin.dataset.detailLayer==='transport').map(pinPoint),
+    'urban-growth':pins.filter(pin=>pin.dataset.detailLayer==='urban-growth').map(pinPoint),
     'tram-medicine':pins.filter(pin=>pin.dataset.detailLayer==='tram-medicine').map(pinPoint),
     'food-performance':pins.filter(pin=>pin.dataset.detailLayer==='food-performance').map(pinPoint),
     'building-history':pins.filter(pin=>pin.dataset.detailLayer==='building-history').map(pinPoint)
   };
   const maxZoom = 24;
   const detailZoom = 8;
-  const detailZoomFor = group=>['transport','tram-medicine'].includes(group)?2:detailZoom;
-  const memory = 'damascus-map-camera-v1';
+  const detailZoomFor = group=>group==='urban-growth'?1:['transport','tram-medicine'].includes(group)?2:detailZoom;
+  const memory = ()=>settlementActive()?'damascus-map-settlement-v1':'damascus-map-camera-v1';
   const coordScale = Math.cos(33.55 * Math.PI / 180);
   const root = document.body.dataset.root;
   let view;
@@ -46,22 +61,23 @@
   let ready = false;
 
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+  const displayBounds=()=>settlementActive()?settlement.bounds:bounds;
   function middle() {
-    const [west,south,east,north] = bounds;
+    const [west,south,east,north] = displayBounds();
     return {lon:(west+east)/2,lat:(south+north)/2,zoom:1};
   }
   function readCamera() {
     try {
-      const item = JSON.parse(sessionStorage.getItem(memory));
+      const item = JSON.parse(sessionStorage.getItem(memory()));
       if(item && [item.lon,item.lat,item.zoom].every(Number.isFinite)) {
-        const [west,south,east,north] = bounds;
+        const [west,south,east,north] = displayBounds();
         return {lon:clamp(item.lon,west,east),lat:clamp(item.lat,south,north),zoom:clamp(item.zoom,1,maxZoom)};
       }
     } catch {}
     return middle();
   }
   function keep() {
-    try { sessionStorage.setItem(memory,JSON.stringify(camera)); } catch {}
+    try { sessionStorage.setItem(memory(),JSON.stringify(camera)); } catch {}
   }
   function saveAndDraw() {
     keep();
@@ -81,7 +97,7 @@
     controls.querySelector('[data-zoom="up"]').disabled=camera.zoom>=maxZoom;
   }
   function baseScale(width,height) {
-    const [west,south,east,north]=bounds;
+    const [west,south,east,north]=displayBounds();
     return Math.min(width/((east-west)*coordScale),height/(north-south));
   }
   function zoomToPoints(points,minimumZoom=detailZoom) {
@@ -108,6 +124,72 @@
     const detail=zoomToPoints(clusterPoints[group],minimumZoom);
     camera={lon,lat,zoom:Math.max(camera.zoom,detail.zoom)};
   }
+
+  function loadSettlement() {
+    if(settlementCodes) return;
+    settlementOutput.textContent='جارٍ تحميل بيانات العمران…';
+    settlementYear.disabled=true;
+    const source=new Image();
+    source.onload=()=>{
+      if(source.naturalWidth!==settlement.shape[0]||source.naturalHeight!==settlement.shape[1]){
+        settlementOutput.textContent='تعذّر عرض الطبقة الزمنية. بقيت الخريطة الثابتة متاحة في الدليل.';
+        return;
+      }
+      settlementRaster=document.createElement('canvas');
+      [settlementRaster.width,settlementRaster.height]=settlement.shape;
+      settlementRasterContext=settlementRaster.getContext('2d');
+      settlementRasterContext.drawImage(source,0,0);
+      const encoded=settlementRasterContext.getImageData(0,0,...settlement.shape).data;
+      settlementCodes=new Uint8Array(encoded.length/4);
+      for(let i=0;i<settlementCodes.length;i++)settlementCodes[i]=encoded[4*i];
+      settlementYear.disabled=false;
+      requestDraw();
+    };
+    source.onerror=()=>{
+      settlementOutput.textContent='تعذّر تحميل الطبقة الزمنية. بقيت الخريطة الثابتة متاحة في الدليل.';
+    };
+    source.src=root+'assets/damascus-settlement-year.png';
+  }
+
+  function drawSettlement(x,y){
+    if(!settlementCodes)return;
+    const year=Number(settlementYear.value);
+    if(renderedSettlementYear!==year){
+      const updated=settlementRasterContext.createImageData(...settlement.shape);
+      const palette=[[39,83,89],[95,139,137],[210,148,83],[154,70,39]];
+      const limit=year-1984;
+      for(let cell=0;cell<settlementCodes.length;cell++){
+        const age=settlementCodes[cell];
+        if(!age||age>limit)continue;
+        const [r,g,b]=palette[age===1?0:age<=10?1:age<=20?2:3];
+        const offset=cell*4;
+        updated.data[offset]=r;
+        updated.data[offset+1]=g;
+        updated.data[offset+2]=b;
+        updated.data[offset+3]=238;
+      }
+      settlementRasterContext.putImageData(updated,0,0);
+      renderedSettlementYear=year;
+      const fmt=new Intl.NumberFormat('ar-SY',{maximumFractionDigits:2,minimumFractionDigits:2});
+      settlementOutput.textContent=String(year).replace(/[0-9]/g,digit=>'٠١٢٣٤٥٦٧٨٩'[digit])+' · '+fmt.format(settlement.areas[year-1985])+' كم² ضمن نطاق الرصد';
+    }
+    canvas.dataset.settlementYear=String(year);
+    const [west,south,east,north]=settlement.bounds;
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(settlementRaster,x(west),y(north),x(east)-x(west),y(south)-y(north));
+    ctx.imageSmoothingEnabled=true;
+  }
+
+  function drawSettlementWindows(x,y){
+    if(!settlementWindows.checked)return;
+    ctx.save();
+    ctx.strokeStyle='#182a32';
+    ctx.lineWidth=1.4;
+    ctx.setLineDash([5,4]);
+    for(const [west,south,east,north] of settlement.windows)
+      ctx.strokeRect(x(west),y(north),x(east)-x(west),y(south)-y(north));
+    ctx.restore();
+  }
   function draw() {
     const {width,height}=viewport.getBoundingClientRect();
     if(!width || !height) return;
@@ -116,7 +198,7 @@
       canvas.width=Math.ceil(width*density);
       canvas.height=Math.ceil(height*density);
     }
-    const [w,s,e,n]=bounds;
+    const [w,s,e,n]=displayBounds();
     const scale=baseScale(width,height)*camera.zoom;
     view={scale,width,height};
     const x=lon=>(lon-camera.lon)*coordScale*scale+width/2;
@@ -127,6 +209,12 @@
     ctx.fillStyle='#f5f2e4';
     ctx.fillRect(x(w),y(n),Math.max(0,x(e)-x(w)),Math.max(0,y(s)-y(n)));
 
+    const showSettlement=settlementActive();
+    settlementPanel.hidden=!showSettlement;
+    if(showSettlement){
+      if(!settlementLoading){settlementLoading=true;loadSettlement();}
+      drawSettlement(x,y);
+    } else delete canvas.dataset.settlementYear;
     const showWater=layer.value==='water';
     const showMarkets=layer.value==='trade';
     for(const button of focusButtons)button.hidden=button.dataset.focusLayer!==layer.value;
@@ -135,7 +223,7 @@
       const isWater=kind==='river';
       const highPriority=kind==='primary'||kind==='trunk'||kind==='motorway';
       const markedBarada=showWater&&baradaWays.has(id);
-      const fade=(showWater&&!isWater)||(layer.value==='transport'&&isWater);
+      const fade=(showWater&&!isWater)||(layer.value==='transport'&&isWater)||(showSettlement&&!isWater);
       ctx.beginPath();
       ctx.moveTo(x(path[0]),y(path[1]));
       for(let i=2;i<path.length;i+=2) ctx.lineTo(x(path[i]),y(path[i+1]));
@@ -157,8 +245,9 @@
       }
       ctx.lineCap='butt';
     }
+    if(showSettlement)drawSettlementWindows(x,y);
     const detailed=camera.zoom>=detailZoom;
-    const showGeneral=layer.value==='tram-medicine'||!Object.hasOwn(clusterPoints,layer.value);
+    const showGeneral=showSettlement||layer.value==='tram-medicine'||!Object.hasOwn(clusterPoints,layer.value);
     for(const pin of pins){
       const ox=x(Number(pin.dataset.lon)),oy=y(Number(pin.dataset.lat));
       const selected=pin.dataset.place===place.value;
@@ -182,7 +271,7 @@
   }
   function pan(px,py){
     if(!view) return;
-    const [west,south,east,north]=bounds;
+    const [west,south,east,north]=displayBounds();
     camera.lon=clamp(camera.lon-px/(view.scale*coordScale),west,east);
     camera.lat=clamp(camera.lat+py/view.scale,south,north);
     saveAndDraw();
@@ -243,12 +332,22 @@
     }
     else if(action==='reset'&&ready){camera=middle();saveAndDraw();}
   });
-  layer.addEventListener('change',()=>{
+  settlementYear.addEventListener('input',requestDraw);
+  settlementYear.addEventListener('change',()=>{
+    const url=new URL(location.href);
+    url.searchParams.set('wsf-year',settlementYear.value);
+    history.replaceState(null,'',url);
+  });
+  settlementWindows.addEventListener('change',requestDraw);
+  function changeView(){
+    if(ready&&wasSettlement!==settlementActive())camera=readCamera();
+    wasSettlement=settlementActive();
     if(ready&&layer.value==='walls'&&camera.zoom<detailZoom){
       camera=zoomToPins(gatePins);
       saveAndDraw();
     } else requestDraw();
-  });
+  }
+  layer.addEventListener('change',changeView);
   place.addEventListener('change',()=>{
     if(!ready)return;
     const pin=pins.find(p=>p.dataset.place===place.value);
@@ -268,7 +367,7 @@
     camera.lat=Number(pin.dataset.lat);
     saveAndDraw();
   });
-  layer.form.addEventListener('reset',()=>setTimeout(requestDraw,0));
+  layer.form.addEventListener('reset',()=>setTimeout(changeView,0));
   canvas.addEventListener('keydown',event=>{
     const arrows={ArrowLeft:[45,0],ArrowRight:[-45,0],ArrowUp:[0,45],ArrowDown:[0,-45]};
     if(arrows[event.key]){event.preventDefault();pan(...arrows[event.key]);}

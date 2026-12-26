@@ -18,7 +18,7 @@ export const civicSources = {
 
 export const civicPlaces = [
  {id:'sanjakdar',title:'سنجقدار',description:'اسم شارع يَرِد في فهرس صورة من مجموعة ماتسون، وتحتاج حدوده إلى مقابلة مخطط تاريخي.',refs:['sanjakStreet']},
- {id:'mezzeh',title:'المزة',description:'من نطاقات التوسع المذكورة في سجل مخطط دمشق العام سنة ١٩٦٨.',refs:['plan1968']},
+ {id:'mezzeh',title:'المزة',aliases:['المزة','Mazzeh','Mezzeh'],description:'من نطاقات التوسع في مصور ١٩٦٨. تدل العلامة المعاصرة على مركز اسم الموضع، ويرد اسم المزة القديمة في بطاقة منفصلة.',refs:['plan1968','alwazSuburbs1968Plan','damascusCensus2004Copy','mazzehGeoCoordinate']},
  {id:'nasriya-ghouta',title:'مركز الناصرية في الغوطة',description:'مركز يرد في تقرير عن تأهيل الغطاء النباتي عند حدود الأراضي الزراعية.',refs:['mountNasriya']}
 ];
 

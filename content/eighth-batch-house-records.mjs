@@ -13,7 +13,7 @@ export const houseRecordsSources = {
 };
 
 export const houseRecordsPlaces = [
-  {id:'qaboun-damascus',title:'القابون',aliases:['حي القابون','Al-Qaboun','Qaboun'],description:'حي في شرق دمشق، يرد في شهادة صحفية منشورة في سياق العودة ومحاولات إعادة بناء البيوت. تعرض البطاقة مستوى الحي.',refs:['qabounHomeInterview']}
+  {id:'qaboun-damascus',title:'القابون',aliases:['حي القابون','Al-Qaboun','Qaboun'],description:'حي في شرق دمشق، يرد في شهادة صحفية منشورة في سياق العودة ومحاولات إعادة بناء البيوت. تعرض البطاقة مستوى الحي، وتربط العلامة بموضع الاسم في المرجع الحديث.',refs:['qabounHomeInterview','qabounGeoCoordinate','alwazSuburbs1968Plan']}
 ];
 
 const study=(id,title,era,axis,summary,places,paragraphs)=>
