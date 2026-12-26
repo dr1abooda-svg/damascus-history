@@ -119,12 +119,13 @@ import { landmarkTransferSources, landmarkTransferPlaces, landmarkTransferStudie
 
 import { waterChangeSources, waterChangePlaces, waterChangeStudies, waterChangeEvents } from './twenty-fourth-batch-water-change.mjs';
 
-import { priorityFamilySources, priorityFamilyProfiles, priorityFamilyStudies, priorityFamilyEvents } from './priority-damascus-families.mjs';
+import { priorityFamilySources, priorityFamilyPlaces, priorityFamilyProfiles, priorityFamilyStudies, priorityFamilyEvents } from './priority-damascus-families.mjs';
 
 import { surfaceWaterSources, surfaceWaterPlaces, surfaceWaterStudies, surfaceWaterEvents } from './twenty-fourth-batch-surface-water.mjs';
 
 import { outsideTradeSources, outsideTradePlaces, outsideTradeFamilyProfiles, outsideTradeStudies, outsideTradeEvents } from './twenty-fifth-batch-outside-trade.mjs';
 import { tradeCompletionSources, tradeCompletionPlaces, tradeCompletionFamilies, tradeCompletionStudies, tradeCompletionEvents } from './twenty-fifth-batch-trade-rail-and-customs.mjs';
+import { worshipSchoolSources, worshipSchoolPlaces, worshipSchoolFamilies, worshipSchoolStudies, worshipSchoolEvents } from './twenty-sixth-batch-worship-and-schools.mjs';
 
 export const sources = {
   ...vanishedLandmarkSources,
@@ -133,6 +134,7 @@ export const sources = {
   ...surfaceWaterSources,
   ...outsideTradeSources,
   ...tradeCompletionSources,
+  ...worshipSchoolSources,
   ...priorityFamilySources,
   ...craftFamilySources,
   ...householdWaqfSources,
@@ -264,6 +266,8 @@ export const places = [
   ...surfaceWaterPlaces,
   ...outsideTradePlaces,
   ...tradeCompletionPlaces,
+  ...worshipSchoolPlaces,
+  ...priorityFamilyPlaces,
   ...householdWaqfPlaces,
   ...craftFamilyPlaces,
   ...coffeePlaces,
@@ -370,6 +374,7 @@ export const families = [
   ...priorityFamilyProfiles,
   ...outsideTradeFamilyProfiles,
   ...tradeCompletionFamilies,
+  ...worshipSchoolFamilies,
   ...landmarkTransferFamilies,
   ...householdWaqfFamilies,
   ...craftFamilyFamilies,
@@ -626,6 +631,7 @@ export const articles = [
   ...surfaceWaterStudies,
   ...outsideTradeStudies,
   ...tradeCompletionStudies,
+  ...worshipSchoolStudies,
   ...priorityFamilyStudies
 ];
 
@@ -636,6 +642,7 @@ export const events = [
   ...surfaceWaterEvents,
   ...outsideTradeEvents,
   ...tradeCompletionEvents,
+  ...worshipSchoolEvents,
   ...priorityFamilyEvents,
   ...householdWaqfEvents,
   ...craftFamilyEvents,
