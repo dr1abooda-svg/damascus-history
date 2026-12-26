@@ -23,7 +23,7 @@ export const workshopPlaces = [
 ];
 
 export const workshopFamilies = [
-  {id:'al-tabbaa-block-printers',title:'آل الطبّاع في خان الدكّة',aliases:['الطبّاع','آل الطباع','al-Tabbaa','al-Tabbaʿ'],summary:'أسرة دمشقيّة ينسب إليها توثيق الحرف عمل الطباعة بالقوالب في خان الدكّة.',places:['khan-dikkeh','suq-midhat'],articles:['tabbaa-dikkeh-block-printing'],claims:[
+  {id:'al-tabbaa-block-printers',title:'آل الطبّاع في خان الدكّة',aliases:['الطبّاع','آل الطباع','al-Tabbaa','al-Tabbaʿ'],summary:'أسرة دمشقيّة ينسب إليها توثيق الحرف عمل الطباعة بالقوالب في خان الدكّة.',places:['khan-dikkeh','suq-midhat'],articles:['tabbaa-dikkeh-block-printing','dikka-khan-1981-plan-and-2008-storage'],claims:[
     ['موثّق في بحث ميداني منشور','تنسب رانيا قطاف الطباعة في خان الدكّة إلى رجال من أسرة الطبّاع ضمن توثيقها أماكن هذه الحرفة.', ['damascusBlockPrinting']],
     ['قيد التحقيق','يحتاج تعيين أفراد المعمل ومدد العمل وصلات الفروع إلى سجلات ضريبية أو تجارية وشهادات مؤرخة.', ['damascusBlockPrinting']]
   ]},

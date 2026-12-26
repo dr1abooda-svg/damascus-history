@@ -25,7 +25,8 @@
     trade:marketPoints,
     learning:pins.filter(pin=>pin.dataset.detailLayer==='learning').map(pinPoint),
     homes:pins.filter(pin=>pin.dataset.detailLayer==='homes').map(pinPoint),
-    transport:pins.filter(pin=>pin.dataset.detailLayer==='transport').map(pinPoint)
+    transport:pins.filter(pin=>pin.dataset.detailLayer==='transport').map(pinPoint),
+    'building-history':pins.filter(pin=>pin.dataset.detailLayer==='building-history').map(pinPoint)
   };
   const maxZoom = 24;
   const detailZoom = 8;
@@ -230,6 +231,11 @@
     else if(action==='old-city'&&ready){camera=zoomToPins(gatePins);saveAndDraw();}
     else if(ready&&button?.dataset.focusLayer){
       const group=button.dataset.focusLayer;
+      if(group==='building-history'){
+        place.value='';
+        layer.form.elements.era.value='';
+        place.dispatchEvent(new Event('change'));
+      }
       camera=zoomToPoints(clusterPoints[group],detailZoomFor(group));
       saveAndDraw();
     }

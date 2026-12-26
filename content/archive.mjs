@@ -56,6 +56,8 @@ import { courtNameSources, courtNamePlaces, courtNameFamilies, courtNameStudies 
 import { biographicalNameSources, biographicalNamePlaces, biographicalNameFamilies, biographicalNameStudies, nameEvidenceEvents } from './twelfth-batch-biographical-names.mjs';
 import { register56Sources, register56Places, register56Families, register56Studies, register56Events } from './twelfth-batch-register-56.mjs';
 import { branchSources, branchPlaces, branchFamilies, branchStudies } from './twelfth-batch-family-branches.mjs';
+import { buildingUseSources, buildingUsePlaces, buildingUseStudies, buildingUseEvents } from './thirteenth-batch-building-uses.mjs';
+import { bathHistorySources, bathHistoryPlaces, bathHistoryFamilies, bathHistoryStudies, bathHistoryEvents } from './thirteenth-batch-baths.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -74,6 +76,8 @@ export const sources = {
   ...biographicalNameSources,
   ...register56Sources,
   ...branchSources,
+  ...buildingUseSources,
+  ...bathHistorySources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -187,6 +191,8 @@ export const places = [
   ...biographicalNamePlaces,
   ...register56Places,
   ...branchPlaces,
+  ...buildingUsePlaces,
+  ...bathHistoryPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -205,6 +211,7 @@ export const families = [
   ...biographicalNameFamilies,
   ...register56Families,
   ...branchFamilies,
+  ...bathHistoryFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -228,7 +235,8 @@ export const families = [
   ...olderHouseFamilies,
   ...courtyardHouseFamilies,
   ...hejazStationFamilies,
-  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing'],claims:[
+  {id:'al-azm',title:'آل العظم',aliases:['العظم','العزم','Al-Azm','Azem','خالد العظم','محمد فوزي العظم'],summary:'صلات آل العظم بقصر البزورية والخانات والبيوت في المدينة، وبدار خالد العظم في ساروجة.',places:['azm-palace-damascus','bazuriyya','old-city','suq-midhat','bab-jabiya','shaghur','syria-vilayet-seat-damascus','khaled-al-azm-house-sarouja'],articles:['azm-palace','khan-asad','khan-sulayman-midhat','sulayman-azm-inventory','azm-palace-reused-materials','shaghur-water-outage-1752','vilayet-council-members-1316','khaled-azm-house-document-centre-timing','azm-palace-institute-1922-1946','azm-palace-salamlik-restoration-shafiq-imam'],claims:[
+    ['موثّق في وصف معماري','يضع مشروع عنقاء بيع جناح الحرملك في ١٩٢٢، وشراء الحكومة السورية باقي القصر في ١٩٥١. ويفرد ملف الترميم بدء أعمال السلاملك في الستينيات.',['azmAnqaResearch','azmMitConservation']],
     ['موثّق في السالنامة','تسمي طبعة ١٣١٦هـ محمد فوزي باشا عظم زاده من أعضاء مجلس ولاية سورية المنتخبين. يثبت السجل الوظيفة في زمن الطبعة.', ['annual1316ProvincialCouncil']],
     ['موثّق في مسح أثري','تسمي بطاقة البيت في ساروجة محمد فوزي باشا والد خالد العظم، وتصف مراحل توسعة الدار واتصالها بسوق ساروجة.', ['saroujaAzmHouseSurvey']],
     ['موثّق','ينسب آرك نت بناء القصر إلى أسعد باشا العظم عند تولّيه الحكم العثماني في دمشق. تفيد البطاقة في إثبات الصلة بالمنشأة.', ['azm']],
@@ -369,7 +377,9 @@ export const articles = [
   ...courtNameStudies,
   ...biographicalNameStudies,
   ...register56Studies,
-  ...branchStudies
+  ...branchStudies,
+  ...buildingUseStudies,
+  ...bathHistoryStudies
 ];
 
 export const events = [
@@ -424,5 +434,7 @@ export const events = [
   ...salihiyyaQuarterEvents,
   ...outerDistrictEvents,
   ...nameEvidenceEvents,
-  ...register56Events
+  ...register56Events,
+  ...buildingUseEvents,
+  ...bathHistoryEvents
 ].sort((a,b)=>a.range[0]-b.range[0]);
