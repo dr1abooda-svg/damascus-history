@@ -124,6 +124,7 @@ import { priorityFamilySources, priorityFamilyProfiles, priorityFamilyStudies, p
 import { surfaceWaterSources, surfaceWaterPlaces, surfaceWaterStudies, surfaceWaterEvents } from './twenty-fourth-batch-surface-water.mjs';
 
 import { outsideTradeSources, outsideTradePlaces, outsideTradeFamilyProfiles, outsideTradeStudies, outsideTradeEvents } from './twenty-fifth-batch-outside-trade.mjs';
+import { tradeCompletionSources, tradeCompletionPlaces, tradeCompletionFamilies, tradeCompletionStudies, tradeCompletionEvents } from './twenty-fifth-batch-trade-rail-and-customs.mjs';
 
 export const sources = {
   ...vanishedLandmarkSources,
@@ -131,6 +132,7 @@ export const sources = {
   ...waterChangeSources,
   ...surfaceWaterSources,
   ...outsideTradeSources,
+  ...tradeCompletionSources,
   ...priorityFamilySources,
   ...craftFamilySources,
   ...householdWaqfSources,
@@ -261,6 +263,7 @@ export const places = [
   ...waterChangePlaces,
   ...surfaceWaterPlaces,
   ...outsideTradePlaces,
+  ...tradeCompletionPlaces,
   ...householdWaqfPlaces,
   ...craftFamilyPlaces,
   ...coffeePlaces,
@@ -366,6 +369,7 @@ export const places = [
 export const families = [
   ...priorityFamilyProfiles,
   ...outsideTradeFamilyProfiles,
+  ...tradeCompletionFamilies,
   ...landmarkTransferFamilies,
   ...householdWaqfFamilies,
   ...craftFamilyFamilies,
@@ -621,6 +625,7 @@ export const articles = [
   ...waterChangeStudies,
   ...surfaceWaterStudies,
   ...outsideTradeStudies,
+  ...tradeCompletionStudies,
   ...priorityFamilyStudies
 ];
 
@@ -630,6 +635,7 @@ export const events = [
   ...waterChangeEvents,
   ...surfaceWaterEvents,
   ...outsideTradeEvents,
+  ...tradeCompletionEvents,
   ...priorityFamilyEvents,
   ...householdWaqfEvents,
   ...craftFamilyEvents,

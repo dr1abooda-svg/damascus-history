@@ -98,6 +98,28 @@ nav a:hover,nav a[aria-current="page"]{text-decoration:underline}
 .surface-legend span{display:inline-block;width:1em;height:1em;margin-inline-end:.33em;border:1px solid var(--dim);vertical-align:-.1em}
 .surface-layer h4{margin-block:1rem .3rem}
 .surface-table{max-width:640px}
+.trade-geography-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start}
+.trade-geography-grid figure{margin:0;min-width:0;width:100%;max-width:23.4rem}
+.trade-geography-grid figcaption{padding-block-start:.5rem;font-size:.83rem}
+.trade-geography-map{display:block;width:100%;height:auto;background:#d9e8e9;border:1px solid #aababc}
+.trade-geography-land{fill:#f3ead5}
+.trade-geography-map circle{fill:#203f35;stroke:#fffdf5;stroke-width:2.5}
+.trade-geography-map a:is(:hover,:focus-visible) circle{fill:#8a4028;stroke-width:4}
+.trade-geography-map a text{fill:white;font:700 19px var(--body);pointer-events:none}
+.trade-geography-sea{fill:#36555c;font:18px var(--body)}
+.trade-geography-line{fill:none;stroke:var(--trade-line);stroke-width:3.5;stroke-dasharray:var(--trade-dash);stroke-linecap:round;stroke-linejoin:round}
+.trade-geography-railway{--trade-line:#9a452d;--trade-dash:none}
+.trade-geography-grain{--trade-line:#4c5097;--trade-dash:13 6}
+.trade-geography-caravan{--trade-line:#85611d;--trade-dash:3 10}
+.trade-geography-family{--trade-line:#336646;--trade-dash:5 8}
+.trade-geography-produce{--trade-line:#136574;--trade-dash:14 6 3 6}
+.trade-geography-places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem 1.25rem;padding-inline-start:1.7rem;list-style-type:arabic-indic}
+.trade-geography-legend{padding:0;list-style:none}
+.trade-geography-legend li{display:flex;align-items:baseline;gap:.5rem;margin-block:.35rem}
+.trade-geography-swatch{display:inline-block;flex:0 0 1.25rem;border-block-start:3px dashed var(--trade-line)}
+.trade-geography-swatch.trade-geography-railway{border-block-start-style:solid}
+.trade-geography-swatch.trade-geography-caravan{border-block-start-style:dotted}
+@media(max-width:42rem){.trade-geography-grid{grid-template-columns:minmax(0,1fr)}}
 .trade-paths{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
 .trade-paths figure{margin:0;padding:1rem;border:1px solid var(--faint)}
 .trade-stops{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem;padding:0;margin:.75rem 0;list-style:none}

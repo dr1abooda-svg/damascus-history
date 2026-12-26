@@ -76,6 +76,9 @@ import { surfaceWaterStudies, surfaceWaterEvidence, surfaceWaterLayers, surfaceW
 
 import { outsideTradeStudies, outsideTradeEvidence, outsideTradeKinds, outsideTradeScopes, outsideTradePaths, outsideTradeGrain1910, outsideTradeFamilyLinks } from '../content/twenty-fifth-batch-outside-trade.mjs';
 
+import { tradeCompletionStudies, tradeCompletionEvidence, tradeCompletionPhotos, tradeMapCenters, tradeMapConnections } from '../content/twenty-fifth-batch-trade-rail-and-customs.mjs';
+
+const fullOutsideTradeEvidence=[...outsideTradeEvidence,...tradeCompletionEvidence];
 const archiveFamilyRelations=[...priorityFamilyRelations,...outsideTradeFamilyLinks];
 const fullWaterChangeEvidence = [...waterChangeEvidence,...surfaceWaterEvidence];
 const changedLandmarkEvidence = [...vanishedLandmarkEvidence,...landmarkTransferEvidence];
@@ -138,15 +141,18 @@ page('index.html','أرشيف مدينة دمشق','<section class="hero"><div c
 page('archive.html','الموسوعة','<p class="lead">اقرأ خلاصة الدراسة أو تابع البحث وإحالاته، وصفِّ النتائج بالحقبة والموضوع.</p><form data-filter="articles" class="toolbar">'+selection('era','الحقبة',eras)+selection('axis','المحور',plan.subjects.map(([t])=>[t,t]))+'<button type="reset" class="action">مسح المرشّحات</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+articles.map(a=>'<div data-era="'+safe(a.era)+'" data-axis="'+safe(a.axis)+'">'+listing(a.title,pArticle(a.id),a.summary,known.get(a.era))+'</div>').join('')+'</div>');
 
 for (const a of articles) {
-  const featuredPhoto=[...photoMemoryGallery,...changedLandmarkPhotos,...waterChangePhotos].find(photo=>photo.article===a.id);
+  const featuredPhoto=[...photoMemoryGallery,...changedLandmarkPhotos,...waterChangePhotos,...tradeCompletionPhotos].find(photo=>photo.article===a.id);
   const rechargeLink=[modelRecharge.monthlyStudy,modelRecharge.annualStudy].includes(a.id)?'<p>'+link('../library.html#groundwater-recharge-series','قارن القيم في الجدولين')+'</p>':'';
   const waterMapLink=a.batch===24&&a.paragraphs.some(([,refs])=>refs.some(ref=>ref.startsWith('jrcDamascus')))?'<p>'+link('../atlas.html#surface-water-atlas','خرائط رصد المياه السطحية')+'</p>':'';
+  const tradeMapLink=a.batch===25?'<p>'+link('../atlas.html#outside-trade-geographic','خريطة وصلات دمشق التجارية')+'</p>':'';
   const grainTableLink=a.id===outsideTradeGrain1910.article?'<p>'+link('../library.html#grain-estimates-1910','قارن تقديرات الحبوب في الجدول')+'</p>':'';
   const assoc = (label,items,find,href)=>items?.length?'<h3>'+label+'</h3><ul>'+items.map(id=>'<li>'+link('../'+href(id),find(id).title)+'</li>').join('')+'</ul>':'';
-  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'') +rechargeLink+waterMapLink+grainTableLink+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
+  page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'')  +rechargeLink+waterMapLink+grainTableLink+tradeMapLink+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
 }
 
-const familyGuideGroups=[...priorityFamilyGroups,['التجارة وملفات الأسماء في مجلس الغرفة',['salim-badr-ratib-shallah-damascus','iqbal-amin-tinawi-sarouja-household','muhammad-said-hunaydi-chamber-1935','muhammad-said-zaim-chamber-1935']]];
+const familyGuideGroups=[...priorityFamilyGroups,['التجارة وملفات الأسماء في مجلس الغرفة',['salim-badr-ratib-shallah-damascus','iqbal-amin-tinawi-sarouja-household','muhammad-said-hunaydi-chamber-1935','muhammad-said-zaim-chamber-1935']],
+  ['أسماء ذو الغنى في التجارة والهجرة',['khalil-said-dhul-ghina-argentina','omar-muhyi-al-din-dhul-ghina-fair-2019']],
+  ['أسماء من أسواق دمشق عبر العصور',['ibrahim-al-isirdi-white-bridge','muhammad-aqqad-hall-committees-2026']]];
 const priorityFamilyGuide = '<section class="section" id="damascus-family-profiles"><h2>ملفات الأسر الدمشقية</h2>'+
   '<p>ابدأ بفرعي ذو الغنى وسعيد الإيتوني. تصل كل بطاقة إلى الدراسات والمصادر، وتبين طبيعة الصلة بالأسر الأخرى حين يسميها الشاهد.</p>'+
   '<div class="channels">'+familyGuideGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
@@ -198,7 +204,7 @@ const mapLayers = [
 const layerMembership = {
   'changed-landmarks':[...vanishedLandmarkStudies,...landmarkTransferStudies].map(study=>study.id),
   'water-change':[...waterChangeStudies,...surfaceWaterStudies].map(study=>study.id),
-  'outside-trade':outsideTradeStudies.map(study=>study.id),
+  'outside-trade':[...outsideTradeStudies,...tradeCompletionStudies].map(study=>study.id),
   'household-waqf':[...householdWaqfStudies,...craftFamilyStudies].map(study=>study.id),
   'urban-growth':[...planningEdgeStudies,...edgeNeighborhoodStudies,...edgeCompletingStudies].map(study=>study.id),
   'family-photography':[...familyPhotographyStudies,...migrationAlbumStudies,...photoAndOralStudies,...photoClosingStudies].map(study=>study.id),
@@ -592,6 +598,42 @@ const surfaceAtlasGuide='<details class="section" id="surface-water-atlas" data-
   '<p>حُسبت المساحة من أبعاد خلايا <bdi>0.00025°</bdi> على سطح الأرض حسب خط العرض، وتعرض الجداول أعداد الخلايا ومساحات الفئات في كل نافذة. مصدر البيانات EC JRC/Google، تحت '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+
   '، وقصّها ولونها أرشيف دمشق. '+refLinks(['jrcSurfaceWaterAccess','jrcSurfaceWaterRelease'])+'</p></details>';
 const outsideTradeAtlasLink=id=>'atlas.html?layer=outside-trade&place='+id+'#place-'+id;
+const tradeCoast=JSON.parse(await readFile(join(root,'content/outside-trade-coast.json'),'utf8'));
+const [tradeWest,tradeSouth,tradeEast,tradeNorth]=tradeCoast.bounds;
+const tradeMapWidth=480;
+const tradeMapHeight=740;
+const projectTradePoint=([longitude,latitude])=>[
+  ((longitude-tradeWest)/(tradeEast-tradeWest)*tradeMapWidth).toFixed(2),
+  ((tradeNorth-latitude)/(tradeNorth-tradeSouth)*tradeMapHeight).toFixed(2)
+];
+const tradeMapPoints=new Map(tradeMapCenters.map(([id, ,coordinates])=>[id,projectTradePoint(coordinates)]));
+const tradeLandPath=tradeCoast.land.flatMap(polygon=>polygon.map(ring=>
+  'M'+ring.map(point=>projectTradePoint(point).join(',')).join('L')+'Z'
+)).join(' ');
+const tradeMapGraphic='<svg class="trade-geography-map" viewBox="0 0 '+tradeMapWidth+' '+tradeMapHeight+
+  '" role="group" aria-labelledby="trade-map-title trade-map-description">'+
+  '<title id="trade-map-title">خريطة مواضع تجارة دمشق ومدن الشام</title>'+
+  '<desc id="trade-map-description">تقع دمشق شرق بيروت ورياق. إلى شمالها حلب وطرطوس واللاذقية، وإلى جنوبها درعا وبصرى وحيفا. العلامات المرقمة تفتح بطاقات الأماكن.</desc>'+
+  '<path class="trade-geography-land" fill-rule="evenodd" d="'+tradeLandPath+'"/>'+
+  '<text class="trade-geography-sea" x="75" y="250" text-anchor="middle">البحر المتوسط</text>'+
+  '<g aria-hidden="true">'+tradeMapConnections.map(([kind, ,paths])=>paths.map(stops=>
+    '<polyline class="trade-geography-line trade-geography-'+kind+'" points="'+stops.map(id=>tradeMapPoints.get(id).join(',')).join(' ')+'"/>'
+  ).join('')).join('')+'</g>'+
+  tradeMapCenters.map(([id,label],index)=>{
+    const [x,y]=tradeMapPoints.get(id);
+    return '<a href="'+safe(outsideTradeAtlasLink(id))+'" aria-label="'+safe(label)+'">'+
+      '<circle cx="'+x+'" cy="'+y+'" r="17"/><text x="'+x+'" y="'+y+
+      '" text-anchor="middle" dominant-baseline="central" aria-hidden="true">'+ar(index+1)+'</text></a>';
+  }).join('')+'</svg>';
+const tradeGeographyAtlas='<section class="section" id="outside-trade-geographic"><h2>خريطة وصلات دمشق التجارية</h2>'+
+  '<p>تحدد العلامات مراكز المدن على خريطة حديثة. تصل الخطوط بين مواضع ذكرتها الشواهد وتتيح مقارنة جهاتها، بينما يعود تعيين مسار سكة أو طريق تاريخي إلى الوثائق الخاصة به.</p>'+
+  '<div class="trade-geography-grid"><figure>'+tradeMapGraphic+
+  '<figcaption>اليابسة من '+link(sources.naturalEarthTradeCoast[1],'ناتشورال إيرث')+' · المراكز من '+link(sources.geoNamesTradeCenters[1],'جيونيمز')+'</figcaption></figure>'+
+  '<div><h3>المواضع</h3><ol class="trade-geography-places">'+tradeMapCenters.map(([id,label])=>
+    '<li>'+link(outsideTradeAtlasLink(id),label)+'</li>').join('')+'</ol>'+
+  '<h3>الوصلات ودراساتها</h3><ul class="trade-geography-legend">'+tradeMapConnections.map(([kind,label, ,study])=>
+    '<li><span class="trade-geography-swatch trade-geography-'+kind+'" aria-hidden="true"></span>'+link(pArticle(study),label)+'</li>'
+  ).join('')+'</ul><p>'+link('library.html#outside-trade-register','راجع سجل التجارة الكامل')+'</p></div></div></section>';
 const outsideTradeAtlasPaths='<section class="section" id="outside-trade-atlas"><h2>طرق التجارة بين دمشق ومدن الشام</h2>'+
   '<p>تبيّن المسارات ترتيب المواضع التي يذكرها الشاهد. اضغط على الموضع لقراءة بطاقته، أو افتح الدراسة لمعرفة زمن الرحلة ومسار السلع.</p>'+
   '<div class="trade-paths">'+outsideTradePaths.map(([id,title,description,stops,study,refs])=>
@@ -600,7 +642,7 @@ const outsideTradeAtlasPaths='<section class="section" id="outside-trade-atlas">
     '<p>'+link(pArticle(study),'قراءة المسار')+' · '+refLinks(refs)+'</p></figure>'
   ).join('')+'</div><p>تتبع الأسهم ترتيب المواضع في الشاهد، وتُعطى المسافات من مصدرها حين تتوفر. '+
   link('library.html#outside-trade-register','سجل التجارة')+' · '+link(sources.aleppoArchiveCaravanLink[1],'قافلة حلب في أرشيف حلب')+'</p></section>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+vanishedAtlasGuide+waterChangeAtlasGuide+surfaceAtlasGuide+outsideTradeAtlasPaths+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+libraryHistoryAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+municipalAtlas+foodPerformanceAtlas+tramMedicalAtlas+photoEvidenceAtlas+settlementGuide+householdWaqfAtlas+vanishedAtlasGuide+waterChangeAtlasGuide+surfaceAtlasGuide+outsideTradeAtlasPaths+tradeGeographyAtlas+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -1084,6 +1126,13 @@ const waterChangePhotoGallery = '<section class="section" id="water-change-photo
     '<figcaption><strong>'+safe(label)+'</strong><br>'+safe(artist)+' · '+link(licenseUrl,license)+' · '+link(sources[ref][1],'بطاقة المصدر')+
     '<br>'+link(pArticle(article),'الدراسة')+' · '+link(waterChangeAtlasLink(place),'الموضع في الأطلس')+'</figcaption></figure>'
   ).join('')+'</div></section>';
+const tradeCompletionPhotoGallery='<section class="section" id="outside-trade-rail-photos"><h2>أشغال السكة في صور بونفيس</h2><div class="clips landmark-photos">'+
+  tradeCompletionPhotos.map(({file,width,height,alt,label,artist,ref,licenseUrl,license,place,article})=>
+    '<figure id="photo-'+safe(article)+'"><img loading="lazy" src="assets/'+safe(file)+'" width="'+width+'" height="'+height+'" alt="'+safe(alt)+'">'+
+    '<figcaption><strong>'+safe(label)+'</strong><br>'+safe(artist)+' · '+link(licenseUrl,license)+' · '+link(sources[ref][1],'بطاقة الصورة')+
+    '<br>'+link(pArticle(article),'الدراسة')+' · '+link(outsideTradeAtlasLink(place),'دليل الموضع')+'</figcaption></figure>'
+  ).join('')+'</div><p>'+link(pArticle('damascus-last-rail-bonfils-june-1895'),'لوحة وضع آخر قضيب في دمشق')+' · '+
+  link(pArticle('bonfils-suq-wadi-barada-tunnel-album'),'لوحة نفق سوق وادي بردى')+'</p></section>';
 const outsideTradeKindLabels=new Map(outsideTradeKinds);
 const outsideTradeScopeLabels=new Map(outsideTradeScopes);
 const outsideTradeColumns=['الدراسة','نوع الشاهد','النطاق','مرجع أو تاريخ','موضوع الشاهد','المصادر'];
@@ -1094,13 +1143,13 @@ const outsideTradeRegister='<section class="section" id="outside-trade-register"
   '<label>اسم أو رقم أو تاريخ <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
   '<div class="table-scroll" role="region" aria-label="سجل التجارة خارج دمشق"><table role="table"><thead role="rowgroup"><tr role="row">'+
   outsideTradeColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
-  outsideTradeEvidence.map(([kind,scope,id,locator,summary,place,refs])=>
+  fullOutsideTradeEvidence.map(([kind,scope,id,locator,summary,place,refs])=>
     '<tr role="row" data-name-evidence-kind="'+kind+'" data-building-stage="'+scope+'"><th scope="row" role="rowheader">'+link(pArticle(id),by(articles,id).title)+'</th>'+
     [safe(outsideTradeKindLabels.get(kind)),safe(outsideTradeScopeLabels.get(scope)),'<bdi>'+safe(locator)+'</bdi>',
       safe(summary)+' '+link(outsideTradeAtlasLink(place),'الموضع في الأطلس'),refLinks(refs)].map((value,index)=>
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(outsideTradeColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
-  ).join('')+'</tbody></table></div><p>'+link('atlas.html#outside-trade-atlas','مسارات التجارة في الأطلس')+'</p></section>';
+  ).join('')+'</tbody></table></div><p>'+link('atlas.html#outside-trade-atlas','مسارات التجارة في الأطلس')+' · '+link('atlas.html#outside-trade-geographic','خريطة الوصلات التجارية')+'</p></section>';
 const outsideTradeGrainTable='<section class="section" id="grain-estimates-1910"><h2>تقديرات الحبوب في تقرير ويكلي حول سنة ١٩١٠</h2>'+
   '<p>يعرض الجدول أربع مناطق كما نقلها رجا أبو حسن من تقديرات ويكلي. الوحدة البوشل والمحصول سنوي تقريبي، وصفّ جنوب دمشق يخص عشر قرى.</p>'+
   '<div class="table-scroll" role="region" tabindex="0" aria-label="مقارنة تقديرات المحصول"><table><thead><tr><th scope="col">المنطقة</th>'+
@@ -1109,7 +1158,7 @@ const outsideTradeGrainTable='<section class="section" id="grain-estimates-1910"
     values.map(n=>'<td><bdi>'+n.toLocaleString('ar-SY')+'</bdi></td>').join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link(pArticle(outsideTradeGrain1910.article),'قراءة الجدول ونطاقه')+' · '+
   refLinks(outsideTradeGrain1910.refs)+'</p></section>';
-page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+familyPhotoGallery+urbanEdgeShelf+householdWaqfShelf+vanishedRegister+vanishedPhotoGallery+waterChangeRegister+rechargeSeries+waterChangePhotoGallery+outsideTradeRegister+outsideTradeGrainTable+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
+page('library.html','مكتبة الوثائق والذاكرة','<p class="lead">ترافق الصورة أو الخريطة بطاقة تبيّن عنوان الأصل ومصدره ومدى دقة التاريخ أو الموضع.</p><div class="clips">'+picture+galleryPicture('damascus-barada.jpg','صورة مزدوجة لمجرى بردى بين ضفتين مبنيتين','بردى في صور مجموعة ماتسون.','river')+galleryPicture('damascus-aerial.jpg','صورة قديمة من الجو لدمشق والأراضي الزراعية المحيطة','دمشق من الجو، مجموعة ماتسون.','aerial')+'</div>'+manuscriptGuide+manuscriptProvenanceShelf+coinShelf+annualShelf+capitalDocumentShelf+roomShelf+houseRecordShelf+transportShelf+railRecoveryShelf+populationShelf+migrationFamilyShelf+settlementShelf+hillsidePhotoShelf+outerDistrictShelf+nameEvidenceShelf+register56Shelf+municipalShelf+buildingPhaseShelf+waterEstateShelf+craftSupplyShelf+foodPerformanceShelf+tramMedicalShelf+photoEvidenceShelf+familyPhotoGallery+urbanEdgeShelf+householdWaqfShelf+vanishedRegister+vanishedPhotoGallery+waterChangeRegister+rechargeSeries+waterChangePhotoGallery +outsideTradeRegister+outsideTradeGrainTable+tradeCompletionPhotoGallery+'<p class="section">'+link('sources.html','تصفّح دليل المصادر الكامل')+'</p>');
 
 const studiesByBatch = new Map(plan.batches.map(b=>[b.id,[]]));
 for(const a of articles) studiesByBatch.get(a.batch)?.push(a);
@@ -1152,7 +1201,7 @@ function batchRow(batch){
     22:[['library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود'],['atlas.html?layer=household-waqf#household-waqf-places','مواضع الأوقاف والعقود']],
     23:[['library.html#changed-landmark-register','سجل المعالم المتغيرة والمفقودة'],['atlas.html?layer=changed-landmarks#changed-landmark-places','دليل مواضع المعالم'],['library.html#changed-landmark-photos','الصور المؤرّخة']],
     24:[['library.html#water-change-register','سجل المياه وتغيّر البيئة'],['atlas.html?layer=water-change#water-change-places','دليل مواضع المياه'],['library.html#groundwater-recharge-series','جدولا التغذية الجوفية'],['atlas.html#surface-water-atlas','خرائط المياه السطحية']],
-    25:[['library.html#outside-trade-register','سجل التجارة خارج دمشق'],['atlas.html#outside-trade-atlas','مسارات القوافل والشحن'],['library.html#grain-estimates-1910','تقديرات الحبوب سنة ١٩١٠']],
+    25:[['library.html#outside-trade-register','سجل التجارة خارج دمشق'],['atlas.html#outside-trade-atlas','مسارات القوافل والشحن'],['library.html#grain-estimates-1910','تقديرات الحبوب سنة ١٩١٠'],['atlas.html#outside-trade-geographic','خريطة الوصلات التجارية'],['library.html#outside-trade-rail-photos','أشغال السكة في صور بونفيس']],
     30:[['families.html#damascus-family-profiles','ملفات الأسر الدمشقية وروابطها']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
@@ -1256,14 +1305,25 @@ assert(changedLandmarkEvidence.length===layerMembership['changed-landmarks'].len
   const study=by(articles,id);
   return vanishedKindLabels.has(kind) && vanishedStatusLabels.has(status) && study?.batch===23 && locator && detail && study.places.includes(place) && refsOk(refs) && refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
 }),'Invalid changed landmark evidence');
-assert(outsideTradeEvidence.length===layerMembership['outside-trade'].length &&
-  new Set(outsideTradeEvidence.map(([, ,id])=>id)).size===outsideTradeEvidence.length &&
-  outsideTradeEvidence.every(([kind,scope,id,locator,summary,place,refs])=>{
+assert(fullOutsideTradeEvidence.length===layerMembership['outside-trade'].length &&
+  new Set(fullOutsideTradeEvidence.map(([, ,id])=>id)).size===fullOutsideTradeEvidence.length &&
+  fullOutsideTradeEvidence.every(([kind,scope,id,locator,summary,place,refs])=>{
     const study=by(articles,id);
     return outsideTradeKindLabels.has(kind) && outsideTradeScopeLabels.has(scope) && study?.batch===25 &&
       locator && summary && study.places.includes(place) && refsOk(refs) &&
       refs.every(ref=>study.paragraphs.some(([,citations])=>citations.includes(ref)));
   }),'Invalid outside trade evidence');
+assert(new Set(tradeMapCenters.map(([id])=>id)).size===tradeMapCenters.length &&
+  tradeMapCenters.every(([id,label,[longitude,latitude]])=>label && by(places,id) &&
+    longitude>tradeWest && longitude<tradeEast && latitude>tradeSouth && latitude<tradeNorth) &&
+  tradeMapConnections.every(([kind,label,paths,id])=>/^[a-z]+$/.test(kind) && label && paths.length &&
+    paths.every(stops=>stops.length>=2 && stops.every(place=>tradeMapPoints.has(place))) && by(articles,id)),
+  'Invalid trade geography references');
+assert(tradeCoast.land.length && tradeLandPath && /^[a-f0-9]{64}$/.test(tradeCoast.sha256),
+  'Invalid Natural Earth trade coast');
+assert(tradeCompletionPhotos.every(({article,place,ref,file,licenseUrl,width,height})=>by(articles,article)?.places.includes(place) &&
+  refsOk([ref]) && licenseUrl.startsWith('https://') && file.endsWith('.jpg') && width>0 && height>0),
+  'Invalid outside trade photograph');
 assert(new Set(outsideTradePaths.map(([id])=>id)).size===outsideTradePaths.length &&
   outsideTradePaths.every(([id,title,description,stops,study,refs])=>id && title && description && stops.length>=2 &&
     new Set(stops).size===stops.length && stops.every(place=>by(places,place) && by(articles,study)?.places.includes(place)) &&

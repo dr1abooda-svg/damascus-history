@@ -66,7 +66,7 @@ export const branchFamilies = [
     ['موثّق في تراجم منشورة','يذكر علي الطنطاوي وأوقاف دمشق أن أبا الخير والد أبي اليسر، وتصرّح ترجمة مرشد بأن أبا الخير والده وأن أبا اليسر شقيقه.',['abuYusrMemoir','abuYusrAwqaf','murshidAbidinIjaza']],
     ['قيد التحقيق','ترد درجات قرابة مختلفة في بعض صيغ اختصار الأسماء، ويصرّح الطنطاوي بالترجيح حيث يذكر الصلة بصاحب الحاشية.',['abuYusrAwqaf','abuYusrMemoir']]
   ]},
-  {id:'muhammad-ali-ibn-muzalliq',title:'محمد بن علي بن أبي بكر ابن المزلق',aliases:['ابن المزلق','بنو المزلق','شمس الدين ابن المزلق','المزلقية'],summary:'ملف لصاحب المزلقية وأبيه علي، يربط مهنة الأب بمنشآت الابن بين دمشق وطريق مصر.',places:['damascus','maqbarat-bab-saghir','muzalliq-foundation-bab-saghir'],articles:['ibn-muzalliq-milk-trader-and-foundation'],claims:[
+  {id:'muhammad-ali-ibn-muzalliq',title:'محمد بن علي بن أبي بكر ابن المزلق',aliases:['ابن المزلق','بنو المزلق','شمس الدين ابن المزلق','المزلقية'],summary:'ملف لصاحب المزلقية وأبيه علي، يربط مهنة الأب بمنشآت الابن بين دمشق وطريق مصر.',places:['damascus','maqbarat-bab-saghir','muzalliq-foundation-bab-saghir'],articles:['ibn-muzalliq-milk-trader-and-foundation','ibrahim-isirdi-ibn-muzalliq-merchant-comparison'],claims:[
     ['موثّق في ترجمة تاريخية','يسمّي النعيمي صاحب المزلقية وأباه عليًّا، ويصف عمل الأب عند جامع يلبغا.',['ibnMuzalliqNuaimi']],
     ['موثّق في نشر تاريخي','يورد النعيمي وكرد علي عمران خانات على طريق الشام ومصر ضمن أخبار ابن المزلق.',['ibnMuzalliqNuaimi','ibnMuzalliqRoutes']]
   ]}
