@@ -78,7 +78,7 @@ export const priorityFamilyGroups=[
   wattarFamilyGroup,
   hallaqFamilyGroup,
   ['آل ذو الغنى والأسر المرتبطة بهم',[zul,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus',ayman]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice']],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice','aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
@@ -119,7 +119,8 @@ export const priorityFamilyStudies=[
   article('marcel-rida-said-children-rafiq-adnan','مارسيل أمّ رفيق وعدنان في سيرة رضا سعيد الإيتوني','modern','يعين الطفلين الواردين في مراجعة السيرة ويقابل اسم عدنان في سجل الطب.',[city,medical],[said,adnan,marcel],[
     ['تذكر مراجعة الأسبوع الأدبي لكتاب صباح قباني أن رضا سعيد تزوج مارسيل وأنجبا رفيقًا وعدنان. تسمي المراجعة الأم والابنين في موضع واحد، ويُعتمد الخبر هنا بوصفه نقلًا عن السيرة المنشورة.',['saidQabbaniFamilyReview']],
     ['يظهر عدنان في قائمة خريجي الطب باسم عدنان بن رضا سعيد الأيتوني. وتدرج مادة الإيتوني في موسوعة الصواف رفيقًا وعدنان بين أبناء رضا. يعضد ذلك تعيين الأب والابنين، وتبقى تسمية الأم مستندة إلى عرض الكتاب.',['saidQabbaniFamilyReview','saidAdnanMedicalGraduates1939','saidItuniFamilyDirectory']],
-    ['يتداول العرض الآخر لسيرة رضا خبر وفاة مارسيل في حلب سنة ١٩١٨ بإحالة إلى أحمد بوبس. ويُسجّل تاريخ الوفاة بهذه الإحالة، فيما يبقى اسمها الكامل وموضع قيد الزواج أو الوفاة قيد التحقق.',['saidMarriageBobesReading','saidQabbaniFamilyReview']]
+    ['يسمّي أحمد بوبس في نص محاضرته مارسيل أولييه، ويصفها بالصيدلانية الفرنسية، ويذكر زواجها في باريس وعودتها مع رضا وجدّتها أوجيني إلى إسطنبول. ويذكر وفاتها في حلب، ويضع العرض الصحفي الخبر في سنة ١٩١٨. يبقى الهجاء الفرنسي وتواريخ القيود بحاجة إلى وثائق الحالة المدنية.',['bobesRidaAcademyLecture','saidMarriageBobesReading']],
+    ['رُوجع موضع الرسم المحتمل Ollier في صورة ٢٠ من فهرس زواج الدائرة الرابعة للفترة ١٩٠٣–١٩١٢. يظهر اللقب وتختلف الأسماء الأولى في المداخل المقروءة عن مارسيل. هذا الفحص محدد بالرسم والدائرة واللوحة.',['marcelleParisFourthMarriageTable']]
   ]),
   article('adnan-rida-said-ophthalmology-book-1961','عدنان رضا سعيد وجوزيف قنوح في فهرس أمراض العين سنة ١٩٦١','modern','يصل قيد التخرج بقيد كتاب جامعي ويحدد دور كل اسم في بطاقة النشر.',[medical,city],[said,adnan,'rida-adnan-said-ophthalmology'],[
     ['يثبت المدخل ١١٦ من فهرس مطبوعات جامعة دمشق صدور الجزء الثاني من «الوجيز في أمراض العين» سنة ١٩٦١، ويسمي عدنان رضا سعيد مؤلفًا وجوزيف قنوح بصفة المساعدة.',['adnanSaidEyeBookUniversityCatalogue']],
@@ -162,7 +163,8 @@ export const priorityFamilyStudies=[
   ]),
   article('ayesha-dhul-ghina-and-majid-al-shibl-midan','عائشة ذو الغنى وماجد الشبل في شواهد الميدان','modern','يقابل شهادة ماجد عن الميدان بحاشية الصواف وصورة عائلية لتعيين أولاد عائشة وبعض مصاهراتهم.',[midan,city],[zul,shibl],[
     ['تسمي ترجمة محمد علي ذو الغنى ابنته عائشة وتعيّنها بأنها أم ماجد الشبل. وتقدم مقابلة ماجد في عكاظ شاهدًا مستقلاً على نشأته في الميدان وأصل أمه الدمشقي، من دون أن تورد المقابلة اسمها الشخصي.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus']],
-    ['قال الشبل إن والده اختار له اسم محمد في الأوراق الرسمية، بينما اختارت له والدته اسم ماجد. وتسميه سيرة الوطن السعودية محمد عبد الله محمد الشبل، وتربط إقامة جده بانتقاله من عنيزة إلى دمشق.',['shiblFirstPersonDamascus','shiblMidanUneyzahBiography']],
+    ['قال الشبل إن والده سماه محمدًا على اسم الجد لأبيه، بينما اختارت له والدته اسم ماجد. وتسميه سيرة الوطن السعودية محمد عبد الله محمد الشبل، وتذكر أن جده غادر عنيزة إلى الشام مع العقيلات.',['shiblFirstPersonDamascus','shiblMidanUneyzahBiography']],
+    ['تنقل موسوعة محمد سليمان الطيب عن عبد الله بن يوسف الشبل قولَه إن سليمان بن عبد الله بن عبد المحسن، شيخ العقيلات في الشام، كان جدّ والد ماجد. وتبقى مقابلة الأسماء في الأجيال الوسيطة بسجلات مستقلة قيد البحث.',['shiblAlTayyibTribalEncyclopedia','shiblFirstPersonDamascus']],
     ['تسمي حاشية الصواف عاطفًا وغالبًا وبشارًا من أولاد عائشة. ويسمّيهم أيمن ذو الغنى في وصف صورة التقطها سنة ٢٠١٣ مع أبيه أحمد. وفي تغطية الرياض سنة ٢٠١٠ يرد بشار بوصفه شقيق ماجد.',['sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013','shiblBasharRiyadh2010']],
     ['تذكر حاشية ص ١٢١ من مادة ذو الغنى أيضًا زيجات رحاب وماجدة وشكران الشبل، وزواج بشار من هدى التقي. ويظهر صياح المصري، زوج رحاب بحسب الحاشية، في وصف الصورة العائلية بصفة الصهر.',['sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013']],
     ['تختلف التأريخات الصحفية لميلاده، بين ١٩٣٥ في مادة عكاظ ومنتصف الأربعينيات في جريدة الرياض. تحفظ البطاقة اختلافهما وتُثبت صلة الأم والابن بالدليل الذي يعيّنها، مع إبقاء سنة الميلاد بحاجة إلى شاهد أقرب إلى الواقعة.',['shiblBirthOkazBio','shiblBirthRiyadhBio','dhulGhinaAliFamilyBio']]
@@ -224,13 +226,15 @@ export const priorityFamilyProfiles=[
       ['مصاهرة مذكورة في رواية عائلية','يصف صاحب ترجمة عبد الله ذو الغنى محمد بن سليم اللبني بأنه زوج خالة عبد الله.',['abdallahDhulGhinaFamilyBiography']],
       ['هوية صاحب الإجازة في ترجمة مهنية','تسمي ترجمة المقرئ محمد سليم اللبني وتشرح إجازته وتعليمه في الميدان.',['labaniMidanReciterFamilyBiography']]
     ]},
-  {id:marcel,title:'مارسيل في بيت رضا سعيد الإيتوني',
-    aliases:['مارسيل','مارسيل زوجة رضا سعيد','مارسيل أم عدنان ورفيق','Marcel'],
-    summary:'بطاقة لمارسيل كما سمّاها عرض سيرة رضا سعيد، ولصلة الأمومة برفيق وعدنان.',
+  {id:marcel,title:'مارسيل أولييه في بيت رضا سعيد الإيتوني',
+    aliases:['مارسيل','مارسيل أولييه','مارسيل زوجة رضا سعيد','مارسيل أم عدنان ورفيق','أوجيني جدّة مارسيل','Marcel','Marcelle'],
+    summary:'تقابل البطاقة رسم الاسم عند أحمد بوبس، وصلتي الأمومة في عرض سيرة قباني، ونتيجة فحص جزئي لفهرس باريس.',
     places:[city,medical],articles:priorityFamilyStudies.filter(study=>study.families.includes(marcel)).map(study=>study.id),claims:[
+      ['اسم الزوجة وجدّتها عند أحمد بوبس','يسمي نص بوبس الزوجة مارسيل أولييه ويدعو جدتها أوجيني. ويضع خبر زواجها من رضا في سنوات تخصصه في باريس.',['bobesRidaAcademyLecture']],
       ['صلة أمومة مذكورة في عرض سيرة','تسمي مراجعة الأسبوع الأدبي مارسيل زوجة رضا سعيد وأم رفيق وعدنان، في عرض كتاب صباح قباني.',['saidQabbaniFamilyReview']],
-      ['بنوة الأب مذكورة في قيد تعليم','تسمي قائمة خريجي المعهد الطبي عدنان بن رضا سعيد الأيتوني.',['saidAdnanMedicalGraduates1939']],
-      ['خبر وفاة منقول','يسند العرض الصحفي خبر وفاتها في حلب عام ١٩١٨ إلى سيرة أحمد بوبس، ويظل الاسم الكامل وقيد الوفاة قيد البحث.',['saidMarriageBobesReading']]
+      ['قيد تعليم يعيّن الأب والابن','تسمي قائمة خريجي المعهد الطبي عدنان بن رضا سعيد الأيتوني.',['saidAdnanMedicalGraduates1939']],
+      ['فحص جزئي للقب في سجل باريس','تظهر تهجئة Ollier في فهرس الزواج للدائرة الرابعة. تختلف الأسماء الأولى في المداخل المعاينة عن مارسيل، وتظل الدائرة والتهجئة الأصلية قيد البحث.',['marcelleParisFourthMarriageTable']],
+      ['وفاة حلب في نص بوبس','يذكر بوبس وفاة مارسيل ودفنها في حلب. ويضع العرض الصحفي خبر الوفاة في سنة ١٩١٨.',['bobesRidaAcademyLecture','saidMarriageBobesReading']]
     ]},
   {id:dalati,title:'بهيرة وسعيد الدالاتي وصلتهما بآل القوتلي',
     aliases:['آل الدالاتي','بيت الدالاتي','الدالاتي','بهيرة الدالاتي','سعيد الدالاتي','Dalati'],
@@ -293,13 +297,14 @@ export const priorityFamilyProfiles=[
       ['رواية عائلية باسم الأسرة','تنسب السيرة زوجة محمد بن عبد الرحمن ذو الغنى الدمشقية إلى مقصوصة في الميدان.',['dhulGhinaTextileFamilyBio']],
       ['اسم الشخص قيد التحقق','تورد الترجمة اسم الأسرة واتصالها بالميدان. وتبقى تسمية الزوجة كاملةً وسنة الزواج رهن وثيقة إضافية.',['dhulGhinaTextileFamilyBio']]
     ]},
-  {id:shibl,title:'فرع الشبل في الميدان وصلته بعائشة ذو الغنى',aliases:['ماجد الشبل','محمد عبد الله محمد الشبل','آل الشبل','بيت الشبل','عاطف الشبل','غالب الشبل','بشار الشبل','رحاب الشبل','صياح المصري','هدى التقي','ماجدة الشبل','شكران الشبل','Al-Shibl'],
+  {id:shibl,title:'فرع الشبل في الميدان وصلته بعائشة ذو الغنى',aliases:['ماجد الشبل','محمد عبد الله محمد الشبل','آل الشبل','بيت الشبل','عاطف الشبل','غالب الشبل','بشار الشبل','رحاب الشبل','صياح المصري','هدى التقي','ماجدة الشبل','شكران الشبل','سليمان بن عبد الله بن عبد المحسن الشبل','Al-Shibl'],
     summary:'يجمع شواهد صلة عائشة ذو الغنى وأولادها بالميدان، ويقابل مصاهرات فرع الشبل بحديث ماجد وصورة عائلية.',
     places:[midan,city],articles:['ayesha-dhul-ghina-and-majid-al-shibl-midan','al-shibl-dhul-ghina-damascus-early-television-work'],claims:[
       ['اسم الزوج في موسوعة الأسر','تسمي موسوعة الصواف عبد الله بن محمد الشبل زوجًا لعائشة في مادة ذو الغنى، وتذكر ماجد ضمن أولادها.',['sawwafDhulGhinaFamilyScan']],
       ['صورة من محفوظات الأسرة','يسمي أيمن عاطفًا وغالبًا وبشارًا من أبناء أخت أبيه في وصف صورة التقطها سنة ٢٠١٣. وتسمّي الحاشية أمّهم عائشة.',['dhulGhinaShiblFamilyPhoto2013','sawwafDhulGhinaFamilyScan']],
       ['اسم الأم في شهادة الأسرة','يسمي أيمن ذو الغنى عائشة بنت محمد علي ذو الغنى أمًّا لماجد الشبل. ويقول الشبل في مقابلة إنه نشأ في الميدان وأن والدته شامية.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus']],
-      ['سيرة صحافية ومقابلة شخصية','تسجل مصادر الشبل اسمه الرسمي محمد عبد الله محمد الشبل واسم الشهرة ماجد. وتصف الروايات انتقال أسرته من القصيم إلى دمشق. وفي مقابلة ماجد يصرّح باسم أبيه عبد الله ويروي أنه سُمّي محمدًا باسم جدّه.',['shiblMidanUneyzahBiography','shiblFirstPersonDamascus','sawwafDhulGhinaFamilyScan']]
+      ['سيرة صحافية ومقابلة شخصية','تسجل مصادر الشبل اسمه الرسمي محمد عبد الله محمد الشبل واسم الشهرة ماجد. وتصف انتقال أسرته من القصيم إلى دمشق. ويقول ماجد إن أباه عبد الله سمّاه محمدًا باسم جدّه.',['shiblMidanUneyzahBiography','shiblFirstPersonDamascus','sawwafDhulGhinaFamilyScan']],
+      ['ثقة محدودة في تعيين جدّ والد ماجد','تنقل موسوعة الطيب عن عبد الله بن يوسف الشبل تسمية سليمان بن عبد الله بن عبد المحسن جدًّا لوالد ماجد. ويظل وصل سلسلة الأسماء إلى سليمان بحاجة إلى سجل مستقل.',['shiblAlTayyibTribalEncyclopedia']]
     ]}
 ];
 
@@ -312,6 +317,7 @@ export const priorityFamilyEvents=[
   {year:'١٠ كانون الأول ١٩٢٤',label:'ورود رضا سعيد وزيرًا للمعارف في جدول تشكيل الحكومة',range:[1924,1924],refs:['ridaSaidPublicEducationCabinet1924'],article:'rida-said-education-ministry-cabinet-december-1924'},
   {year:'١٩٥٢م',label:'إجازتا عاصم البيطار في الآداب والتربية كما في سجل المجمع',range:[1952,1952],refs:['asemBaytarAcademyLife'],article:'asem-bahja-al-baytar-midan-school-and-family-testimony'},
   {year:'١٩٦١–١٩٦٣م',label:'نشر مجلدات حلية البشر بتحقيق محمد بهجة البيطار',range:[1961,1963],refs:['baytarDamascusAcademyCentenary'],article:'abd-al-razzaq-al-baytar-grandson-and-hilya-edition-1961-1963'},
+  {year:'١٧ حزيران ٢٠١٤',label:'نعي فاطمة قدرية حسين فوده في الأهرام وتسمية أولادها وصلتها ببيت سعيد',range:[2014,2014],refs:['qadriyaFoudaAhramNotice2014'],family:'qadriya-hussein-fouda-and-hassan-fouda'},
   {year:'٢٠١٢م',label:'استقبال زواج رشا سعيد وخالد خواجة في الأورانجري بفرساي',range:[2012,2012],refs:['versaillesSaidWeddingReport2012','orientLeJourSaidWedding2012'],family:rasha},
   {year:'١٩٩٦م',label:'بدء الدراسة في كلية سعيد لإدارة الأعمال بحسب تاريخ جامعة أكسفورد',range:[1996,1996],refs:['waficSaidOxfordSchoolHistory'],article:'wafic-said-oxford-business-school-damascus-education-links'},
   {year:'٢٠٠٤م',label:'طبعة أسرار العربية بتحقيق محمد بهجة وعاصم البيطار',range:[2004,2004],refs:['baytarTwoAsrarEditions'],article:'baytar-father-and-son-asrar-al-arabiyya-editions-1957-2004'},
