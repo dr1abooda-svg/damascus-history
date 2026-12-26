@@ -384,7 +384,7 @@
     const back=new URLSearchParams({place:atlasContext});
     for(const field of ['era','layer']){
       const v=params.get(field);
-      if(v&&/^[a-z]+$/.test(v)) back.set(field,v);
+      if(v&&/^[a-z]+(?:-[a-z]+)*$/.test(v)) back.set(field,v);
     }
     a.href=root+'atlas.html?'+back+'#place-'+atlasContext;
     document.querySelector('.actions')?.append(a);
