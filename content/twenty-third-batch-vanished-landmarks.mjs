@@ -80,6 +80,7 @@ export const vanishedLandmarkKinds = [
   ['moved','نقل عنصر'],
   ['use','تغيّر الاسم أو الوظيفة'],
   ['mapped','تعيين في خريطة أو صورة'],
+  ['damage','أضرار موثقة'],
   ['proposal','مشروع أو إعلان']
 ];
 

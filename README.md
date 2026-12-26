@@ -36,7 +36,7 @@ npm test
 
 - يعرض [أطلس امتداد العمران](atlas.html?layer=urban-growth#urban-settlement-growth) اشتقاقًا من بلاطة DLR رقم `WSFevolution_v1_36_32` برخصة CC BY 4.0. لإعادة إنتاج الصورتين وجدول المساحات، مرّر البلاطة الأصلية إلى `python scripts/prepare-settlement-grid.py WSFevolution_v1_36_32.tif` في بيئة تتضمن Pillow وNumPy. يحفظ `content/twenty-first-batch-settlement-grid.json` حدود القص ونوافذ القياس وبصمة الأصل. [البيانات والترخيص](https://catalogue.geoservice.dlr.de/web/datasets/wsf_evo)
 
-- تضم [صور المعالم المتغيرة](library.html#changed-landmark-photos) لقطة يلبغا أثناء الإنشاء من upyernoz برخصة CC BY 2.0، وصورة الواجهة لعمر الحافظ برخصة CC BY-SA 3.0، وصورة تنكز لديك أوسمان برخصة CC BY-SA 4.0. حُفظت النسخ المحجمة كما وفرتها ويكيميديا، دون قصّ. وتُعرض صورة الجسر بحسب بيان الملك العام في بطاقتها مع التنبيه إلى عدم حسم تاريخ اللقطة. [بطاقة الجسر](https://commons.wikimedia.org/wiki/File:VictoriaBridgeHotelDamascus.jpg)
+- تضم [صور المعالم المتغيرة](library.html#changed-landmark-photos) لقطة يلبغا أثناء الإنشاء من upyernoz برخصة CC BY 2.0، وصورة الواجهة لعمر الحافظ برخصة CC BY-SA 3.0، وصورتَي تنكز وبوابة قصر الحير الغربي في المتحف الوطني لديك أوسمان برخصة CC BY-SA 4.0. حُفظت النسخ المحجمة كما وفرتها ويكيميديا، دون قصّ. وتُعرض صورة الجسر بحسب بيان الملك العام في بطاقتها مع التنبيه إلى عدم حسم تاريخ اللقطة. [بطاقة الجسر](https://commons.wikimedia.org/wiki/File:VictoriaBridgeHotelDamascus.jpg) · [بطاقة بوابة قصر الحير الغربي](https://commons.wikimedia.org/wiki/File:Damascus_National_Museum_Qasr_al-Heir_al-Gharbi_%28gateway%29_7762.jpg)
 
 ## النشر والقياس
 
