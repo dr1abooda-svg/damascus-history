@@ -35,6 +35,8 @@ const khaled = 'khaled-wafic-said-foundation';
 const rasha = 'rasha-wafic-said-foundation';
 const mamish = 'khayriya-mamish-said-ituni';
 const khalil = 'khalil-mamish-latakia-photos';
+const misbah = 'misbah-mamish-latakia-pharmacy';
+const khayrat = 'muhammad-khayrat-mamish-latakia-scouts';
 const mamishAzhari = 'omar-mamish-majd-al-din-azhari-latakia-archive';
 const saidAunts = 'hazama-rasha-umayma-said-family-notice';
 const khadija = 'khadija-al-muradi-mother-of-rida-said';
@@ -58,6 +60,66 @@ const aq = 'saidFamilyAhramNotice2022';
 const bookReview = 'saidQabbaniFamilyReview';
 
 export const kinshipSources = {
+  mamishTerraSantaLatakiaInventory: [
+    'الأرشيف الدبلوماسي الفرنسي، ملف مدرسة الفرنسيسكان في اللاذقية',
+    'https://archivesdiplomatiques.diplomatie.gouv.fr/media/1e2802a5-1853-46eb-8e25-dca015cdbe27.pdf#page=23',
+    'سلسلة 9BIP، ملف ٣٩، ص ٢٣ من الفهرس. يصف مدخل اللاذقية الدير والكنيسة والمدرسة، ويؤرخ محتويات الملف إلى ١٩١٥–١٩٢٦. ترتبط المدرسة بتعيين موضع الصورة بحسب وصف أرشيف ماميش.'
+  ],
+  misbahMamishMidEastMed: [
+    'MidEastMed، ملف الصيدلي مصباح ماميش',
+    'https://www.mideastmed.org/node/69506',
+    'يعطي الفهرس صيغة Misbah Mamish ومهنة الصيدلة، ويحيل إلى قائمة اليسوعية وإلى نشرات الكلية الفرنسية للأعوام ١٩٣٢ و١٩٣٧ و١٩٤٧.'
+  ],
+  misbahMamishBulletin1932: [
+    'فهرس MidEastMed، نشرة كلية الطب والصيدلة الفرنسية في بيروت ١٩٣١–١٩٣٢',
+    'https://www.mideastmed.org/node/76084',
+    'بطاقة النشرة التي يحيل إليها ملف مصباح لتعيين عمله في صيدلية الاتحاد الوطني في اللاذقية سنة ١٩٣٢.'
+  ],
+  misbahMamishBulletin1937: [
+    'فهرس MidEastMed، نشرة كلية الطب والصيدلة الفرنسية في بيروت ١٩٣٦–١٩٣٧',
+    'https://www.mideastmed.org/node/82746',
+    'بطاقة النشرة التي يحيل إليها ملف مصباح في مدخل عمله باللاذقية لعام ١٩٣٧.'
+  ],
+  misbahMamishBulletin1947: [
+    'فهرس MidEastMed، نشرة كلية الطب والصيدلة الفرنسية في بيروت ١٩٤٦–١٩٤٧',
+    'https://www.mideastmed.org/node/77839',
+    'بطاقة النشرة التي يحيل إليها ملف مصباح في مدخل نشاطه باللاذقية لعام ١٩٤٧.'
+  ],
+  khayratMamishKhabarIssue1950: [
+    'صحيفة الخبر، عدد ٢ شباط ١٩٥٠، مجموعة الصحف المفتوحة',
+    'https://gpa.eastview.com/crl/mena/?a=d&d=khab19500202-01',
+    'يعيّن التقويم العدد في تاريخ نشر كتاب الاستقالة المنقول. وفي الفهرسة الآلية للصفحة الثانية يظهر اسم خيرات بجوار نص مشوّش. تبقى مقابلة صورة المادة مطلوبة.'
+  ],
+  khayratMamishScoutsChronicle: [
+    'التاريخ السوري المعاصر، كشاف اللاذقية',
+    'https://syrmh.com/2019/08/16/كشاف-اللاذقية/',
+    'تسمي مادة الحركة الكشفية محمد خيرات ماميش في خبر الترخيص وتذكر مشاركته في استقبال وفد كشفي سنة ١٩٥١.'
+  ],
+  khayratMamishScoutsPhoto1950: [
+    'صورة من كشاف مفوضية اللاذقية، ١٩٥٠',
+    'https://syrmh.com/2025/12/07/مجموعة-من-كشاف-مفوضية-اللاذقية-عام-1950م/',
+    'يُعرّف التعليق خيرات ماميش في الصورة الجماعية بصفته مفوضًا للكشاف.'
+  ],
+  waficSaidMotherTime2017: [
+    'وفيق رضا سعيد، مقال بتوقيعه عن مغادرة سورية',
+    'https://time.com/4654808/syria-immigration-refugee-donald-trump-order/',
+    'شهادة بصيغة المتكلم تذكر طلب أمه أن يغادر البلاد، وترد بصفة الأم من دون اسم شخصي.'
+  ],
+  waficSaidPublicFullNameRegister: [
+    'سجل الشركات البريطاني، اسم وفيق رضا سعيد في ملف مؤسسة سعيد',
+    'https://find-and-update.company-information.service.gov.uk/company/06621764/filing-history/MzAxNzgwODA4MGFkaXF6a2N4/document#page=1',
+    'نموذج CH01 باسم Wafic Rida Said. يضبط الاسم المركب والصفة المؤسسية، ويفيد في مقارنة استعمال رضا وحده في عرض الكتاب.'
+  ],
+  saidDeathPressHolding1945: [
+    'أرشيف الصحافة العربية، فهرس الأعداد السورية المصورة لسنة ١٩٤٥',
+    'https://dayan.org/file-download/download/public/4490#page=3',
+    'يفهرس الضحى للفترة من تشرين الأول إلى كانون الأول ١٩٤٥. ويوجد في مجموعة الصحف المفتوحة عدد ألف باء المؤرخ ٣٠ تشرين الأول ١٩٤٥. الإحالة إلى أعداد للفحص، ولا تؤرخ وفاة رضا.'
+  ],
+  saidAlifBaIssueOctober1945: [
+    'ألف باء، العدد المؤرخ في ٣٠ تشرين الأول ١٩٤٥',
+    'https://gpa.eastview.com/crl/mena/?a=d&d=abab19451030-01',
+    'العدد مؤرخ بعد يومين من التاريخ الذي تنقله إحدى التراجم لوفاة رضا سعيد. وجود العدد في الفهرس يحدد مرجع البحث عن خبر معاصر.'
+  ],
   sawwafDhulGhinaContributor123: [
     'محمد شريف الصوّاف، مصدر تراجم أعلام ذو الغنى في الموسوعة',
     'https://archive.org/details/20260715_20260715_2101/page/n917/mode/1up',
@@ -777,8 +839,8 @@ export const kinshipReview = [
     'تصف بطاقة صورة الوليمة عمر ماميش بأنه أحد أحفاد مجد الدين أزهري. وتربط صورة محفوظات أسعد الأزهري مجد الدين بالمناسبة نفسها. تبقى جهة القرابة والجيل الوسيط قيد البحث.',
     'شهادة عائلية تفصيلية أو قيد يعيّن واسطة القرابة.'),
   review('khayriya-wafic-said', 'said', 'خيرية ماميش ووالدة وفيق رضا سعيد', 'تعيين الأم', 'limited', [mamish, wafic, said],
-    [['saidQabbaniWatanNotice', 'عرض السيرة ينسب إلى خيرية أمومة ابن رضا الموصوف برجل الأعمال'], ['saidFoundationWaficFather', 'وفيق يسمّي والده ويذكر أثر والدته في عمله الخيري'], ['waficSaidMotherOwnAccount2015', 'وفيق يشهد على دور أمه في مغادرته دمشق']],
-    'يذكر عرض سيرة قباني ابنا لخيرية باسم رضا ويصفه بأنه رجل الأعمال السوري السعودي. ويظهر الاسم الكامل وفيق رضا سعيد في شهادة الابن عن والديه. تَرِد صفة الأم في شهادته من دون اسمها، فيظل الربط بخيرية بحاجة إلى نص يعيّنها.',
+    [['saidQabbaniWatanNotice', 'عرض السيرة ينسب إلى خيرية أمومة ابن رضا الموصوف برجل الأعمال'], ['saidFoundationWaficFather', 'وفيق يسمّي والده ويذكر أثر والدته في عمله الخيري'], ['waficSaidMotherOwnAccount2015', 'شهادة وفيق عن والدته عند مغادرته دمشق'], ['waficSaidMotherTime2017', 'شهادة أخرى بصيغة المتكلم عن دور والدته'], ['waficSaidPublicFullNameRegister', 'صيغة وفيق رضا سعيد في سجل الشركات']],
+    'يذكر عرض سيرة قباني ابنا لخيرية باسم رضا ويصفه بأنه رجل الأعمال السوري السعودي. ويعيّن سجل المؤسسة اسمه الكامل وفيق رضا سعيد. ويستعيد وفيق دور أمه في مقاليه من عامَي ٢٠١٥ و٢٠١٧، وترد فيهما بصفتها من دون اسمها. بقي الربط بخيرية بحاجة إلى شاهد يعيّنها.',
     'أصل من السيرة أو سجل عائلي يسمّي خيرية أمًّا لوفيق بالاسم الكامل.'),
   review('rida-adnan', 'said', 'رضا سعيد وابنه عدنان', 'أبوّة', 'high', [said, adnan],
     [['saidAdnanMedicalGraduates1939', 'اسم عدنان بن رضا سعيد الأيتوني'], [aq, 'يعيّن الجد وعمّ صاحب النعي']],
@@ -999,6 +1061,30 @@ export const kinshipProfiles = [
     ]
   },
   {
+    id:misbah,
+    title:'مصباح ماميش بين الصيدلة في اللاذقية ومحفوظات الأسرة',
+    aliases:['مصباح ماميش','الصيدلي مصباح ماميش','Misbah Mamish','الاتحاد الوطني'],
+    summary:'يجمع الملف تعيين الصيدلي في صور أسرة ماميش مع مداخل الفهرس الطبي المعزوة إلى نشرات اليسوعية.',
+    places:['latakia-mamish-ituni-family-origin'],
+    articles:[],
+    claims:[
+      ['اسم الصيدلي في الصور','تسمّيه بطاقة حفل اليسوعية في بيروت سنة ١٩٢٢، وقائمة وليمة جيمس بالف في اللاذقية سنة ١٩٢٦، وتعليق صورة تأسيس الهلال الأحمر في دمشق سنة ١٩٤٢.',['misbahMamishJesuitGraduation1922','mamishLatakiaAlbumJune1926','misbahMamishRedCrescent1942']],
+      ['إحالات إلى ثلاث نشرات','تعزو MidEastMed إلى نشرات كلية الطب والصيدلة الفرنسية في بيروت عمله في صيدلية الاتحاد الوطني في اللاذقية في بيانات ١٩٣٢ و١٩٣٧، ووجوده في اللاذقية في بيان ١٩٤٧. هذه إحالات من الفهرس إلى النشرات.',['misbahMamishMidEastMed','misbahMamishBulletin1932','misbahMamishBulletin1937','misbahMamishBulletin1947']]
+    ]
+  },
+  {
+    id:khayrat,
+    title:'محمد خيرات ماميش وكشاف اللاذقية في صحيفة الخبر',
+    aliases:['خيرات ماميش','محمد خيرات ماميش','كشاف اللاذقية','مفوضية كشاف اللاذقية'],
+    summary:'يصل الملف نص استقالة خيرات المنقول بموضعه في مجموعة الصحيفة، وبصورته وأخبار الحركة الكشفية.',
+    places:['latakia-mamish-ituni-family-origin'],
+    articles:[],
+    claims:[
+      ['عدد الخبر المؤرخ','يحيل النص المنقول لكتاب الاستقالة، المؤرخ في ١ شباط ١٩٥٠، إلى عدد اليوم التالي. وتفهرس مجموعة الصحف المفتوحة هذا العدد في صفحتين. يظهر أثر اسم خيرات في الفهرسة الآلية للصفحة الثانية، التي تحتاج إلى مقابلة الصورة لتثبيت نص الكتاب.',['khayratMamishResignation1950','khayratMamishKhabarIssue1950']],
+      ['سجل الكشاف وصورته','تذكر مادة تاريخ كشاف اللاذقية أن الترخيص لتنظيم الحركة صدر باسم محمد خيرات ماميش. ويسمّيه تعليق الصورة الجماعية سنة ١٩٥٠ مفوضًا للكشاف. تبقى صلته بخيرية وخليل قيد التوثيق.',['khayratMamishScoutsChronicle','khayratMamishScoutsPhoto1950']]
+    ]
+  },
+  {
     id:khalil,
     title:'خليل ماميش في صورتَي اللاذقية',
     aliases:['خليل ماميش','خليل الماميش','Khalil Mamish','Khalil Mameche'],
@@ -1007,6 +1093,7 @@ export const kinshipProfiles = [
     articles:['khayriya-mamish-rida-said-marriage-1925'],
     claims:[
       ['صورتان مشروحتان من أرشيف عمر ماميش','تذكر قائمة وليمة ١٩٢٦ خليلًا بالرقم ٢٥، وتضع الطبيب ضياء ماميش في الموضع المجاور. ويذكر تعليق الجنازة اسم خليل ماميش وسنة ١٩٣٦.',['mamishLatakiaAlbumJune1926','mamishKhalilFuneral1936']],
+      ['موضع الصورة في فهرس اللاذقية','يضع تعليق الجنازة التصوير مقابل مدرسة الأرض المقدسة. ويفهرس الأرشيف الدبلوماسي الفرنسي ملف دير الفرنسيسكان والكنيسة والمدرسة عن الفترة ١٩١٥–١٩٢٦. يخص الرقم 9BIP/39 المدرسة وملحقاتها.',['mamishKhalilFuneral1936','mamishTerraSantaLatakiaInventory']],
       ['تعيين الأب قيد التحقيق','يحتوي فهرس القنصلية في اللاذقية على ملف لوثائق من الفترة نفسها. يحتاج الربط مع خيرية إلى وثيقة تسمّي الأب والابنة.',['saidQabbaniFamilyReview','mamishLatakiaCivilInventory']]
     ]
   },
@@ -1176,8 +1263,8 @@ export const kinshipProfiles = [
     articles:[],
     claims:[
       ['ثقة متوسطة في قرابة عمر من مجد الدين أزهري','تصف بطاقة صورة وليمة ١٩٢٦ عمر ماميش بأنه أحد أحفاد مجد الدين. وتعيّن صورة من أرشيف أسعد الأزهري الدار وتاريخ اللقاء، وتظل واسطة القرابة قيد البحث.',['mamishLatakiaAlbumJune1926','azhariLatakiaBalfReception1926']],
-      ['مصباح في بيروت واللاذقية ودمشق','يسمّى صيدليًا في تعليق تخرج اليسوعية سنة ١٩٢٢ ووليمة اللاذقية سنة ١٩٢٦ ولقاء مندوبي الهلال الأحمر في دمشق سنة ١٩٤٢. ويظهر بين مؤسسي جمعية المساعي الخيرية في سرد تاريخ الجمعية.',['misbahMamishJesuitGraduation1922','mamishLatakiaAlbumJune1926','misbahMamishRedCrescent1942','mamishLatakiaCharityHistory']],
-      ['خيرات في نص مؤرخ في صحافة اللاذقية','يظهر اسم خيرات وصفته في نقل كتاب استقالته المنشور في صحيفة الخبر سنة ١٩٥٠. وتبقى صلة مصباح وخيرات بخيرية أو خليل مفتوحة حتى تتوافر وثائق أسرية.',['khayratMamishResignation1950','mamishKhalilFuneral1936']]
+      ['مصباح في بيروت واللاذقية ودمشق','يحيل فهرس MidEastMed إلى ثلاث نشرات عن وجوده في اللاذقية، ويسمّى صيدليًا في تعليق تخرج اليسوعية سنة ١٩٢٢ ووليمة اللاذقية سنة ١٩٢٦ ولقاء مندوبي الهلال الأحمر في دمشق سنة ١٩٤٢. ويظهر بين مؤسسي جمعية المساعي الخيرية في سرد تاريخ الجمعية.',['misbahMamishJesuitGraduation1922','mamishLatakiaAlbumJune1926','misbahMamishRedCrescent1942','mamishLatakiaCharityHistory','misbahMamishMidEastMed']],
+      ['خيرات في نص مؤرخ في صحافة اللاذقية','يظهر اسم خيرات وصفته في نقل كتاب استقالته المنشور في صحيفة الخبر سنة ١٩٥٠. وتبقى صلة مصباح وخيرات بخيرية أو خليل مفتوحة حتى تتوافر وثائق أسرية.',['khayratMamishResignation1950','khayratMamishKhabarIssue1950','khayratMamishScoutsChronicle','mamishKhalilFuneral1936']]
     ]
   },
   {
