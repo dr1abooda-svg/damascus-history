@@ -37,6 +37,7 @@ const saniya = 'saniya-al-ayyubi-damascus-womens-union';
 const abdallahBio = 'abdallahDhulGhinaFamilyBiography';
 const aliBio = 'dhulGhinaAliFamilyBio';
 const textileBio = 'dhulGhinaTextileFamilyBio';
+const textileTree = 'dhulGhinaTextileTreeSnapshot2013';
 const sulaymanBio = 'dhulGhinaSulaymanBio';
 const aq = 'saidFamilyAhramNotice2022';
 const bookReview = 'saidQabbaniFamilyReview';
@@ -121,6 +122,11 @@ export const kinshipSources = {
     'مايا رضا سعيد، إقرار بالشكر في أطروحة معهد ماساتشوستس للتكنولوجيا، ٢٠٠٥',
     'https://dsp-group.mit.edu/wp-content/uploads/2024/11/Said_PhD_Final.pdf#page=6',
     'ص ٦، يرد خالد وRacha بوصفهما من أولاد وفيق، في سياق شكر وفيق وزوجته روزماري.'
+  ],
+  dhulGhinaTextileTreeSnapshot2013: [
+    'مسودة مشجّر آل ذو الغنى المنسوبة إلى أبي الوليد، لقطة الأرشيف الشبكي',
+    'https://web.archive.org/web/20130601200245/http://odabasham.net/newimages/ma3amar4682.png',
+    'صورة مرفقة بترجمة أيمن ذو الغنى المنشورة في ٢١ تموز ٢٠١٢. ينسب التعليق خطّ المسودة إلى صاحب الترجمة محمد بن عبد الرحمن، ويؤرّخ شريط الأرشيف اللقطة في ١ حزيران ٢٠١٣. تظهر تسميات على الأغصان والأوراق، وبعضها باهت.'
   ],
   versaillesSaidWeddingReport2012: [
     'قصر فرساي، التقرير السنوي لعام ٢٠١٢، قسم إتاحة القاعات',
@@ -341,10 +347,10 @@ export const kinshipReview = [
   review('mahmud-ahmad-dhul-ghina', 'dhul-ghina', 'محمود بن محمد ذو الغنى وابنه أحمد', 'أبوّة', 'limited', [textile],
     [[textileBio, 'أحمد بن محمود في تسلسل الاسم']],
     'يرد اسم أحمد بن محمود في تسلسل نسب أبي الوليد الذي نُشر في الترجمة العائلية.',
-    'شاهد مستقل يجمع محمودًا وأحمد ويحدّد زمنهما.'),
+    'نسخة أوضح للمقابلة مع المشجّر وشاهد مستقل يجمع محمودًا وأحمد ويحدّد زمنهما.'),
   review('muhammad-mahmud-dhul-ghina', 'dhul-ghina', 'محمد ذو الغنى وابنه محمود في سيرة أبي الوليد', 'أبوّة', 'limited', [textile],
-    [[textileBio, 'محمود بن محمد في تسلسل الاسم']],
-    'ينتهي تسلسل الاسم المنشور في مطلع السيرة بمحمود بن محمد. يُعيَّن محمد الأقدم بموضعه في التسلسل.',
+    [[textileBio, 'محمود بن محمد في تسلسل الاسم'], [textileTree, 'صورة المسودة للمقابلة عند توافر قراءة واضحة']],
+    'ينتهي تسلسل الاسم المنشور في مطلع السيرة بمحمود بن محمد. يُعيَّن محمد الأقدم بموضعه في التسلسل، وتبقى مقابلته بصورة المشجّر قيد التحقق.',
     'قيد مؤرخ يعيّن محمودًا ووالده محمدًا ويميزهما بين المتشابهين في الاسم.'),
   review('maqsousa-midan-marriage', 'dhul-ghina', 'محمد بن عبد الرحمن ذو الغنى وآل مقصوصة', 'زواج', 'limited', [maqsousa, textile],
     [[textileBio, 'تسمية أسرة الزوجة في ترجمة عائلية']],
