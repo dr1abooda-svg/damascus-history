@@ -71,6 +71,8 @@ import { landmarkTransferStudies, landmarkTransferEvidence, landmarkTransferCoor
 
 import { waterChangeStudies, waterChangeEvidence, waterChangeKinds, waterChangeScopes, waterChangeCoordinates, waterChangeAtlasGroups, waterChangePhotos, modelRecharge } from '../content/twenty-fourth-batch-water-change.mjs';
 
+import { priorityFamilyGroups, priorityFamilyRelations } from '../content/priority-damascus-families.mjs';
+
 const changedLandmarkEvidence = [...vanishedLandmarkEvidence,...landmarkTransferEvidence];
 const changedLandmarkCoordinates = {...vanishedLandmarkCoordinates,...landmarkTransferCoordinates};
 const changedLandmarkPhotos = [...vanishedLandmarkPhotos,...landmarkTransferPhotos];
@@ -136,10 +138,19 @@ for (const a of articles) {
   page(pArticle(a.id),a.title,'<div class="study"><div class="meta"><span>'+safe(known.get(a.era))+'</span><span>'+safe(a.axis)+'</span><span>الدفعة '+ar(a.batch)+'</span></div>'+recordingActions(a.title)+'<section id="reading"><h2>خلاصة الدراسة</h2>'+paragraph(a.summary)+(featuredPhoto?'<p>'+link('../library.html#photo-'+a.id,'شاهد النسخة المصورة')+'</p>':'')+rechargeLink+'</section><section id="study"><h2>الدراسة والشواهد</h2>'+a.paragraphs.map((r,i)=>'<div id="p-'+(i+1)+'">'+paragraphRefs(r)+'</div>').join('')+'</section><section><h2>مواد متصلة</h2>'+assoc('العائلات',a.families,id=>by(families,id),pFamily)+assoc('الأماكن',a.places,id=>by(places,id),id=>'atlas.html?place='+id+'#place-'+id)+'<a href="../corrections.html">إعداد تصحيح</a></section></div>',{description:a.summary});
 }
 
-page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p><p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+' · '+link('library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
+const priorityFamilyGuide = '<section class="section" id="damascus-family-profiles"><h2>ملفات الأسر الدمشقية</h2>'+
+  '<p>ابدأ بفرعي ذو الغنى وسعيد الإيتوني. تصل كل بطاقة إلى الدراسات والمصادر، وتبين طبيعة الصلة بالأسر الأخرى حين يسميها الشاهد.</p>'+
+  '<div class="channels">'+priorityFamilyGroups.map(([label,ids])=>'<section><h3>'+safe(label)+'</h3><ul>'+ids.map(id=>
+    '<li>'+link(pFamily(id),by(families,id).title)+'</li>').join('')+'</ul></section>').join('')+'</div></section>';
+page('families.html','موسوعة العائلات','<p class="lead">صفحات مستقلة للعائلات التي صرّح شاهد موثوق بصلتها بدمشق. يجمع كل ملف صيغ الاسم والوقائع المسندة والمسائل التي بقيت قيد التحقيق.</p>'+priorityFamilyGuide+'<p>'+link('library.html#name-evidence','قارن الأسماء المتشابهة وشواهدها')+' · '+link('library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود')+'</p><form class="toolbar" data-filter="families"><label>الاسم أو إحدى صيغه<input type="search" name="name"></label><button class="action" type="reset">مسح البحث</button></form><p data-filter-status aria-live="polite"></p><div class="listings" data-results>'+families.map(f=>'<div data-name="'+safe([f.title,...f.aliases].join(' '))+'">'+listing(f.title,pFamily(f.id),f.summary)+'</div>').join('')+'</div>');
 
 for(const f of families) {
-  page(pFamily(f.id),f.title,'<div class="study"><p class="lead">'+safe(f.summary)+'</p><p class="meta">صيغ الاسم '+safe(f.aliases.join('، '))+'</p>'+recordingActions(f.title)+'<section><h2>ما تقوله الشواهد</h2>'+f.claims.map(([confidence,t,refs])=>'<div><strong>'+safe(confidence)+'</strong><p>'+safe(t)+' '+refLinks(refs,'../')+'</p></div>').join('')+'</section><section><h2>الدراسات والأماكن</h2><ul>'+f.articles.map(id=>'<li>'+link('../'+pArticle(id),by(articles,id).title)+'</li>').join('')+f.places.map(id=>'<li>'+link('../atlas.html?place='+id+'#place-'+id,by(places,id).title)+'</li>').join('')+'</ul></section></div>',{description:f.summary});
+  const relations=priorityFamilyRelations.filter(([first,second])=>first===f.id||second===f.id);
+  const relationSection=relations.length?'<section><h2>الأسر المرتبطة بحسب الشواهد</h2><ul>'+relations.map(([first,second,detail,refs])=>{
+    const related=by(families,first===f.id?second:first);
+    return '<li>'+link('../'+pFamily(related.id),related.title)+paragraph(detail)+'<p>'+refLinks(refs,'../')+'</p></li>';
+  }).join('')+'</ul></section>':'';
+  page(pFamily(f.id),f.title,'<div class="study"><p class="lead">'+safe(f.summary)+'</p><p class="meta">صيغ الاسم '+safe(f.aliases.join('، '))+'</p>'+recordingActions(f.title)+'<section><h2>ما تقوله الشواهد</h2>'+f.claims.map(([confidence,t,refs])=>'<div><strong>'+safe(confidence)+'</strong><p>'+safe(t)+' '+refLinks(refs,'../')+'</p></div>').join('')+'</section>'+relationSection+'<section><h2>الدراسات والأماكن</h2><ul>'+f.articles.map(id=>'<li>'+link('../'+pArticle(id),by(articles,id).title)+'</li>').join('')+f.places.map(id=>'<li>'+link('../atlas.html?place='+id+'#place-'+id,by(places,id).title)+'</li>').join('')+'</ul></section></div>',{description:f.summary});
 }
 
 page('sources.html','دليل المصادر','<p class="lead">تُعرّف كل بطاقة بالشاهد الذي استُخدم، وتذكر نطاقه وطريقة الرجوع إليه. فهرس الوثيقة يعين موضعها ويظل منفصلًا عن قراءة نصها.</p><ol class="refs">'+Object.entries(sources).map(([id,[t,url,loc]])=>'<li id="'+id+'"><strong>'+link(url,t)+'</strong>'+paragraph(loc)+'</li>').join('')+'</ol>');
@@ -1050,7 +1061,8 @@ function batchRow(batch){
     21:[['atlas.html?layer=urban-growth#urban-settlement-growth','أطلس امتداد العمران ١٩٨٥–٢٠١٥'],['library.html#urban-edge-register','سجل مخططات الأحياء والأطراف وشواهدها']],
     22:[['library.html#household-waqf-register','سجل النساء وأصحاب الحرف في الوقف والعقود'],['atlas.html?layer=household-waqf#household-waqf-places','مواضع الأوقاف والعقود']],
     23:[['library.html#changed-landmark-register','سجل المعالم المتغيرة والمفقودة'],['atlas.html?layer=changed-landmarks#changed-landmark-places','دليل مواضع المعالم'],['library.html#changed-landmark-photos','الصور المؤرّخة']],
-    24:[['library.html#water-change-register','سجل المياه وتغيّر البيئة'],['atlas.html?layer=water-change#water-change-places','دليل مواضع المياه'],['library.html#groundwater-recharge-series','جدولا التغذية الجوفية']]
+    24:[['library.html#water-change-register','سجل المياه وتغيّر البيئة'],['atlas.html?layer=water-change#water-change-places','دليل مواضع المياه'],['library.html#groundwater-recharge-series','جدولا التغذية الجوفية']],
+    30:[['families.html#damascus-family-profiles','ملفات الأسر الدمشقية وروابطها']]
   }[batch.id];
   const guides = batchGuides ? '<p>'+batchGuides.map(([path,title])=>link(path,title)).join(' · ')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
@@ -1187,6 +1199,7 @@ assert(settlementYears.years.length===31 && settlementYears.years.every((year,i)
   ),'Invalid settlement grid values');
 assert(new Set(settlementRegister.map(({place})=>place)).size===settlementRegister.length && settlementRegister.every(({place,number,study,ref})=>by(places,place)?.refs.includes(ref) && Number.isInteger(number) && number>0 && by(articles,study)?.places.includes(place) && refsOk([ref])),'Invalid entry in the settlement register');
 assert(populationComparisons.every(({study,unit,values})=>by(articles,study)?.batch===10 && unit && values.length>=2 && values.every(([year,n,ref])=>Number.isInteger(year) && Number.isInteger(n) && n>0 && refsOk([ref]))),'Invalid entry in the population index');
+assert(priorityFamilyRelations.every(([first,second,detail,refs])=>first!==second && by(families,first) && by(families,second) && detail && refsOk(refs)),'Invalid family relationship');
 for(const a of articles) {
  assert(a.summary && a.paragraphs.length>=3 && a.paragraphs.every(([t,rs])=>t && refsOk(rs)),a.id+' lacks evidence or a summary');
  assert(known.has(a.era) && plan.subjects.some(([s])=>s===a.axis) && plan.batches.some(b=>b.id===a.batch),a.id+' has invalid classification');

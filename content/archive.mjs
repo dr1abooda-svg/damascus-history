@@ -119,10 +119,13 @@ import { landmarkTransferSources, landmarkTransferPlaces, landmarkTransferStudie
 
 import { waterChangeSources, waterChangePlaces, waterChangeStudies, waterChangeEvents } from './twenty-fourth-batch-water-change.mjs';
 
+import { priorityFamilySources, priorityFamilyProfiles, priorityFamilyStudies, priorityFamilyEvents } from './priority-damascus-families.mjs';
+
 export const sources = {
   ...vanishedLandmarkSources,
   ...landmarkTransferSources,
   ...waterChangeSources,
+  ...priorityFamilySources,
   ...craftFamilySources,
   ...householdWaqfSources,
   ...planningEdgeSources,
@@ -353,6 +356,7 @@ export const places = [
 ];
 
 export const families = [
+  ...priorityFamilyProfiles,
   ...landmarkTransferFamilies,
   ...householdWaqfFamilies,
   ...craftFamilyFamilies,
@@ -605,13 +609,15 @@ export const articles = [
   ...craftFamilyStudies,
   ...vanishedLandmarkStudies,
   ...landmarkTransferStudies,
-  ...waterChangeStudies
+  ...waterChangeStudies,
+  ...priorityFamilyStudies
 ];
 
 export const events = [
   ...vanishedLandmarkEvents,
   ...landmarkTransferEvents,
   ...waterChangeEvents,
+  ...priorityFamilyEvents,
   ...householdWaqfEvents,
   ...craftFamilyEvents,
   ...familyPhotographyEvents,
