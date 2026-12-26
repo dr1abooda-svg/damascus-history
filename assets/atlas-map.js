@@ -52,7 +52,7 @@
   };
   const maxZoom = 24;
   const detailZoom = 8;
-  const detailZoomFor = group=>group==='urban-growth'?1:['transport','tram-medicine','water-change','media-culture'].includes(group)?2:detailZoom;
+  const detailZoomFor = group=>['urban-growth','street-services'].includes(group)?1:['transport','tram-medicine','water-change','media-culture'].includes(group)?2:detailZoom;
   const memory = ()=>settlementActive()?'damascus-map-settlement-v1':'damascus-map-camera-v1';
   const coordScale = Math.cos(33.55 * Math.PI / 180);
   const root = document.body.dataset.root;

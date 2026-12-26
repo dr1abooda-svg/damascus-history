@@ -1,3 +1,5 @@
+import { streetCompletionSources, streetCompletionRecords, streetCompletionPlaces, streetCompletionCoordinates, streetCompletionAtlasGroups, streetCompletionAliases } from './twenty-ninth-batch-services-completion.mjs';
+
 const city='damascus';
 const marjeh='sahat-al-marjeh';
 const family='العائلات والأعلام';
@@ -24,6 +26,7 @@ const sbeneh='sbeneh-water-purification-station';
 const sur=(date,slug)=>new URL(date+'/'+slug+'/','https://syrmh.com/').href;
 
 export const streetServiceSources={
+  ...streetCompletionSources,
   historicSevenBasinsMonument:['التاريخ السوري المعاصر، نصب ديكاربانتيري في ساحة السبع بحرات',sur('2018/02/03','دمشق-النصب-التذكاري-للكابتن-ديكاربان'),'بطاقة صورة تاريخية من أواخر العشرينيات وتسمية الساحة باسم النصب في تلك المرحلة.'],
   damascusStreetNamesThawra:['صحيفة الثورة، وطن في مدينة وأسماء الشوارع','https://archive.thawra.sy/?p=479132','مقال عن التسميات يتناول ساحة التجريدة المغربية وامتداد تسمية شارع بغداد.'],
   sevenBasinsSquareCoordinate:['ماب كارتا، ساحة السبع بحرات في بيانات OpenStreetMap','https://mapcarta.com/W219102506','مرجع تقريبي للنقطة الوسطى في الساحة الحديثة.'],
@@ -65,6 +68,7 @@ export const streetServiceSources={
 };
 
 const records=[
+  ...streetCompletionRecords,
   ['damascus-marjeh-square-historic-label-and-2025-denial','اسم ساحة المرجة بين بطاقة الصورة التاريخية وتوضيح البلدية في ٢٠٢٥','current',urban,'name','١١ تشرين الأول ٢٠٢٥ · تصريح محافظة وبطاقة صورة',
     'يفرّق السجل بين أسماء المرجة في الشواهد التاريخية وبين ما أوضحته المحافظة عن تداول اسم جديد.',[marjeh,city],[],[
       ['يظهر الميدان الكبير في فهرس صورة لساحة المرجة من مطلع القرن العشرين، وترد تسمية ساحة الشهداء في مداخل تاريخ المدينة. تحفظ بطاقة الأطلس كل صيغة بجوار سندها.',['marjehHistoricalSquarePhotoCard','marjehPlan1918']],
@@ -247,13 +251,14 @@ export const streetServiceStudies=records.map(([id,title,era,axis,,,summary,plac
   id,title,era,axis,summary,places,families,paragraphs,batch:29
 }));
 
-export const streetServiceEvidence=records.map(([id,,,,kind,locator,summary,places,,paragraphs])=>({
-  id,kind,stage:kind==='name'?'name-record':scheduledStudies.has(id)?'proposal':operationStudies.has(id)?'operation':'works',
+export const streetServiceEvidence=records.map(([id,,,,kind,locator,summary,places,,paragraphs,stage])=>({
+  id,kind,stage:stage ?? (kind==='name'?'name-record':scheduledStudies.has(id)?'proposal':operationStudies.has(id)?'operation':'works'),
   locator,summary,place:places[0],refs:[...new Set(paragraphs.flatMap(([,refs])=>refs))]
 }));
 
 const place=(id,title,aliases,description,refs)=>({id,title,aliases,description,refs});
 export const streetServicePlaces=[
+  ...streetCompletionPlaces,
   place(southTerminal,'مركز الانطلاق في شارع الثلاثين بدمشق',['شارع الثلاثين','كراج الجنوب الجديد','مركز انطلاق درعا والسويداء'],'مركز جديد يعيّنه الخبر لمحطات انطلاق الخطين بعد نقلهما من باب مصلى.',['damascusSouthTerminalTransferNotice2026','damascusSouthTerminalFollowup2026']),
   place(freedomBridge,'جسر الحرية في دمشق',['جسر الحرية','جسر الرئيس','Freedom Bridge'],'يرد باسم جسر الحرية في أخبار الإنارة والنقل، وتسمّي تغطية صحفية جسر الرئيس تسمية سابقة له.',['damascusFreedomBridgeLightingStart2025','freedomBridgeEarlierNamePublic','damascusElectricBusLineAnnouncement2026']),
   place(thawraAxis,'محور شارع الثورة وجسر الفيحاء',['جسر الثورة','شارع الثورة','جسر الفيحاء','نفق الثورة','نفق الفيحاء'],'المحور الذي عيّنه خبر أعمال صيانة الطرق والإنارة في تشرين الثاني ٢٠٢٥.',['damascusThawraAxisWorks2025']),
@@ -282,15 +287,18 @@ export const streetServiceFamilies=[
 export const streetServiceAtlasGroups=[
   ['الساحات ومحاور الأسماء الموثقة',[marjeh,seven,azmaSquare,umayyad,baghdad,nasr]],
   ['المحاور البلدية ومراكز النقل',[thawraAxis,freedomBridge,ring,airportRoad,baramkeh,southTerminal,expo]],
-  ['مواضع الربط وخدمات الريف',[makaser,harastaMain,sbeneh,'douma','harasta']]
+  ['مواضع الربط وخدمات الريف',[makaser,harastaMain,sbeneh,'douma','harasta']],
+  ...streetCompletionAtlasGroups
 ];
 
 export const streetServiceCoordinates={
+  ...streetCompletionCoordinates,
   [seven]:[36.29607,33.52058],
   [azmaSquare]:[36.29523,33.51627]
 };
 
 export const streetServiceAliases=[
+  ...streetCompletionAliases,
   [marjeh,['ساحة المرجة','ساحة الشهداء','الميدان الكبير','Place du Saray'],['marjehHistoricalSquarePhotoCard','marjehPlan1918','marjehNameMunicipalDenial2025']],
   [seven,['ساحة السبع بحرات','ساحة التجريدة المغربية','ساحة ديكاربانتيري'],['historicSevenBasinsMonument','damascusStreetNamesThawra']],
   [azmaSquare,['ساحة يوسف العظمة','ساحة المحافظة'],['azmaSquareNamesEnab2018','azmaSquareBednarzPhoto1995']],
@@ -300,6 +308,8 @@ export const streetServiceAliases=[
 ];
 
 export const streetServiceRoutes=[
+  {label:'حافلات دوما–القصير عدرا',date:'بطاقة صورة من سنة ١٩٥٥',
+    segments:[['دوما','القصير عدرا']],ref:'doumaQusayrAdraBus1955Photo',article:'douma-qusayr-adra-bus-photo-1955'},
   {label:'الخطوط الجديدة في ريف دمشق',date:'تقرير بدء التشغيل في ٣ كانون الأول ٢٠٢٥',
     segments:[['دمشق','دوما','حمورية'],['كفربطنا','حمورية','دوما'],['دوما','حرستا','ضاحية الشام'],['دمشق','دروشا','دير خبية']],
     ref:'damascusGhoutaRoutesDec2025',article:'damascus-douma-hamouriya-rural-bus-routes-december-2025'},
@@ -316,6 +326,7 @@ export const streetServicePhotos=[
 ];
 
 const events=[
+  ...streetCompletionRecords.map(([, , , , , , , , , , , event])=>event),
   ['nasr-avenue-visual-sightline-khaja-to-hejaz-1918-1920','١٩١٨–١٩٢٠',[1918,1920],'بطاقة منظر لشارع النصر من سوق الخجا نحو الحجاز'],
   ['sabaa-bahrat-decarpentrie-moroccan-expedition-square-names','أواخر عشرينيات القرن العشرين',[1927,1929],'نصب ديكاربانتيري في بطاقة صورة السبع بحرات'],
   ['baghdad-street-damascus-extension-and-1932-aerial-evidence','١٩٣٢',[1932,1932],'صورة جوية لشارع بغداد ومعهد اللاييك وفق بطاقة الفهرس'],
