@@ -14,6 +14,7 @@ const amina = 'amina-dhul-ghina-midan-and-zahira';
 const hamawi = 'fatima-al-hamawi-midan-household';
 const labani = 'salim-and-muhammad-al-labani-midan';
 const maqsousa = 'maqsousa-midan-household';
+const textile = 'muhammad-abd-al-rahman-dhul-ghina-maqsousa';
 const shibl = 'al-shibl-ayesha-dhul-ghina-damascus';
 const said = 'rida-said-damascus-medical-institute';
 const marcel = 'marcel-and-rida-said-ituni';
@@ -35,6 +36,7 @@ const saniya = 'saniya-al-ayyubi-damascus-womens-union';
 
 const abdallahBio = 'abdallahDhulGhinaFamilyBiography';
 const aliBio = 'dhulGhinaAliFamilyBio';
+const textileBio = 'dhulGhinaTextileFamilyBio';
 const sulaymanBio = 'dhulGhinaSulaymanBio';
 const aq = 'saidFamilyAhramNotice2022';
 const bookReview = 'saidQabbaniFamilyReview';
@@ -119,6 +121,21 @@ export const kinshipSources = {
     'مايا رضا سعيد، إقرار بالشكر في أطروحة معهد ماساتشوستس للتكنولوجيا، ٢٠٠٥',
     'https://dsp-group.mit.edu/wp-content/uploads/2024/11/Said_PhD_Final.pdf#page=6',
     'ص ٦، يرد خالد وRacha بوصفهما من أولاد وفيق، في سياق شكر وفيق وزوجته روزماري.'
+  ],
+  versaillesSaidWeddingReport2012: [
+    'قصر فرساي، التقرير السنوي لعام ٢٠١٢، قسم إتاحة القاعات',
+    'https://en.chateauversailles.fr/sites/default/files/rapport_activites_2012.pdf#page=50',
+    'ص ٥٠ من الملف، الفقرة ٤٫٢٫٤. يسمي رشا ابنة وفيق سعيد في خبر استقبال الزواج في الأورانجري.'
+  ],
+  orientLeJourSaidWedding2012: [
+    'لوريان لوجور، تغطية استقبال زواج رشا سعيد وخالد خواجة',
+    'https://www.lorientlejour.com/article/761112/Quelqu%2527un_m%2527a_dit....html',
+    'في فقرة Rasha-Marie-Antoinette من التغطية المعاصرة، تذكر الصحيفة اسم الزوج خالد خواجة وتسمّي روزماري ووفيق والدَي رشا.'
+  ],
+  saidFoundationRashaKhawaja: [
+    'مؤسسة سعيد، خبر اللقاء السنوي وتقديم جائزة الخريجين',
+    'https://saidfoundation.org/news/said-foundation-annual-dinner/',
+    'يظهر اسم Rasha Said-Khawaja في خبر تقديمها الجائزة بصفتها نائبة لرئيس مجلس الأمناء.'
   ],
   saidFoundationTrusteesRoster: [
     'مؤسسة سعيد، المؤسسون ومجلس الأمناء',
@@ -313,8 +330,24 @@ export const kinshipReview = [
     [[abdallahBio, 'شهادة تسمي الزوج وتعيّن وجه المصاهرة'], ['labaniMidanReciterFamilyBiography', 'تعريف والد الزوج المقرئ محمد سليم']],
     'تسمي الرواية محمد بن سليم اللبني زوجًا لخالة عبد الله. وهي صلة عبر بيت أم عبد الله ربيعة.',
     'الاسم الكامل للخالة وتاريخ العقد.'),
-  review('maqsousa-midan-marriage', 'dhul-ghina', 'محمد بن عبد الرحمن ذو الغنى وآل مقصوصة', 'زواج', 'limited', [maqsousa],
-    [['dhulGhinaTextileFamilyBio', 'تسمية أسرة الزوجة في ترجمة عائلية']],
+  review('abd-al-rahman-muhammad-dhul-ghina', 'dhul-ghina', 'عبد الرحمن بن أحمد ذو الغنى وابنه محمد', 'أبوّة', 'medium', [textile, maqsousa],
+    [[textileBio, 'السيرة العائلية تصرّح باسم الأب وتفرد له فقرة']],
+    'يسمّي أيمن ذو الغنى والد أبي الوليد عبد الرحمن بن أحمد، المعروف بأبي عمر، ويصف عمله في تجارة الحبوب بخربة غزالة.',
+    'قيد أو وثيقة معاصرة تجمع الأب والابن.'),
+  review('ahmad-abd-al-rahman-dhul-ghina', 'dhul-ghina', 'أحمد بن محمود ذو الغنى وابنه عبد الرحمن', 'أبوّة', 'limited', [textile],
+    [[textileBio, 'أحمد في تسلسل النسب وفي اسم عبد الرحمن']],
+    'تضع الترجمة أحمد بعد عبد الرحمن في تسلسل النسب، وتعيد استعمال صيغة عبد الرحمن بن أحمد في وصف تجارة الأب.',
+    'وثيقة تعيّن أحمد وأباه محمودًا وتؤيد أبوّته لعبد الرحمن.'),
+  review('mahmud-ahmad-dhul-ghina', 'dhul-ghina', 'محمود بن محمد ذو الغنى وابنه أحمد', 'أبوّة', 'limited', [textile],
+    [[textileBio, 'أحمد بن محمود في تسلسل الاسم']],
+    'يرد اسم أحمد بن محمود في تسلسل نسب أبي الوليد الذي نُشر في الترجمة العائلية.',
+    'شاهد مستقل يجمع محمودًا وأحمد ويحدّد زمنهما.'),
+  review('muhammad-mahmud-dhul-ghina', 'dhul-ghina', 'محمد ذو الغنى وابنه محمود في سيرة أبي الوليد', 'أبوّة', 'limited', [textile],
+    [[textileBio, 'محمود بن محمد في تسلسل الاسم']],
+    'ينتهي تسلسل الاسم المنشور في مطلع السيرة بمحمود بن محمد. يُعيَّن محمد الأقدم بموضعه في التسلسل.',
+    'قيد مؤرخ يعيّن محمودًا ووالده محمدًا ويميزهما بين المتشابهين في الاسم.'),
+  review('maqsousa-midan-marriage', 'dhul-ghina', 'محمد بن عبد الرحمن ذو الغنى وآل مقصوصة', 'زواج', 'limited', [maqsousa, textile],
+    [[textileBio, 'تسمية أسرة الزوجة في ترجمة عائلية']],
     'تذكر ترجمة محمد أن زوجته في دمشق من آل مقصوصة في الميدان، وتعين اسم الزوج وحده.',
     'قيد أو شهادة مستقلة تسمي الزوجة وتعين فرعها.'),
   review('ayesha-abdallah-shibl', 'dhul-ghina', 'عائشة ذو الغنى وعبد الله بن محمد الشبل', 'زواج', 'medium', [shibl],
@@ -437,10 +470,18 @@ export const kinshipReview = [
     [['saidFoundationTrustees2025', 'التقرير يسمّي روزماري ووفيق والدَي خالد']],
     'يصرّح أمناء المؤسسة بأن خالدًا ابن وفيق وروزماري في فقرة تعيينه رئيسًا للأمناء.',
     ''),
-  review('wafic-rasha', 'said', 'وفيق سعيد وابنته رشا', 'أبوّة', 'medium', [wafic, rasha],
-    [['mayaSaidMITAcknowledgements2005', 'تسمية Racha في أولاد وفيق'], ['saidFoundationTrusteesRoster', 'تعيين Rasha Saïd في مجلس الأمناء'], [aq, 'تمييز رشا الواردة بين عمّات عمر في الجيل السابق']],
-    'تسمي مايا رضا سعيد رشا ضمن أولاد وفيق برسم Racha، وتورد صفحة مجلس الأمناء رسم Rasha. وفي نعي عمر رفيق سعيد ترد رشا أخرى بين عمّاته من جيل وفيق، في سياق عائلي مختلف.',
-    'تصريح مؤسسي أو عائلي ثانٍ يعيّن رشا ابنة وفيق بوضوح.'),
+  review('wafic-rasha', 'said', 'وفيق سعيد وابنته رشا', 'أبوّة', 'high', [wafic, rasha],
+    [['versaillesSaidWeddingReport2012', 'تقرير القصر يصرح باسم الأب وابنته'], ['mayaSaidMITAcknowledgements2005', 'تسمية Racha في أولاد وفيق'], [aq, 'تمييز رشا الواردة بين عمّات عمر في الجيل السابق']],
+    'يعيّن تقرير قصر فرساي رشا ابنةً لوفيق بالاسم. وتذكرها مايا رضا سعيد بين أولاده بصيغة Racha. وفي نعي عمر رفيق سعيد ترد رشا أخرى بين عمّاته من جيل وفيق.',
+    ''),
+  review('rosemary-rasha', 'said', 'روزماري تومبسون وابنتها رشا سعيد', 'أمومة', 'medium', [rosemary, rasha],
+    [['orientLeJourSaidWedding2012', 'التغطية المعاصرة تسمّي رشا ابنةً لروزماري ووفيق'], ['versaillesSaidWeddingReport2012', 'تعيين رشا ووالدها في سجل الاستقبال نفسه']],
+    'تذكر تغطية لوريان لوجور رشا بوصفها ابنة روزماري ووفيق سعيد عند وصف الاستقبال. ويعيّن التقرير الرسمي رشا وأباها في الحدث نفسه.',
+    'إفادة عائلية مباشرة أو وثيقة رسمية تعيّن الأم بالاسم.'),
+  review('rasha-khaled-khawaja', 'said', 'رشا سعيد وخالد خواجة', 'زواج', 'medium', [rasha],
+    [['orientLeJourSaidWedding2012', 'خبر معاصر يسمّي الزوجين'], ['versaillesSaidWeddingReport2012', 'تقرير المكان يسجّل استقبال الزواج سنة ٢٠١٢'], ['saidFoundationRashaKhawaja', 'المؤسسة تستعمل الاسم رشا سعيد خواجة']],
+    'تسمّي لوريان لوجور خالد خواجة زوجًا لرشا. ويسجل تقرير قصر فرساي استقبال الزواج سنة ٢٠١٢. وتستعمل المؤسسة لاحقًا الصيغة Rasha Said-Khawaja. وخالد بن وفيق سعيد المذكور في سجل الأمناء هو أخو رشا.',
+    'قيد مدني يحدد تاريخ العقد ومكانه.'),
   review('rafiq-omar', 'said', 'رفيق رضا سعيد وابنه عمر', 'أبوّة', 'high', [rafiq, omar],
     [[aq, 'النعي العائلي يصرح باسم الأب']],
     'يعيّن النعي عمر ابنًا لرفيق رضا سعيد، ويسمي جده رضا مؤسس جامعة دمشق.',
@@ -546,7 +587,8 @@ export const kinshipProfiles = [
     articles:['said-ituni-education-family-foundation-1982'],
     claims:[
       ['ثقة عالية في الزواج','يظهر وفيق سعيد وآن ر. تومبسون في مدخلين يطابق أحدهما الآخر في الربع والدائرة والمجلد والصفحة. وفي تقرير المؤسسة يسمي وفيق زوجته روزماري.',['waficSaidGROMarriage1969','annThompsonGROMarriage1969','waficSaidAnnualReview2019Family']],
-      ['ثقة عالية في أمومة كريم','يسمي وفيق كريمًا ابنه من روزماري في كلمة رئيس المؤسسة، ويضعهما تأريخ المؤسسة في سياق تأسيسها سنة ١٩٨٢.',['waficSaidAnnualReview2019Family','saidFoundation1982History']]
+      ['ثقة عالية في أمومة كريم','يسمي وفيق كريمًا ابنه من روزماري في كلمة رئيس المؤسسة، ويضعهما تأريخ المؤسسة في سياق تأسيسها سنة ١٩٨٢.',['waficSaidAnnualReview2019Family','saidFoundation1982History']],
+      ['ثقة متوسطة في أمومة رشا','تسمّي التغطية المعاصرة لاستقبال الزواج رشا ابنةً لروزماري ووفيق.',['orientLeJourSaidWedding2012']]
     ]
   },
   {
@@ -571,12 +613,16 @@ export const kinshipProfiles = [
   },
   {
     id:rasha,
-    title:'رشا سعيد في شهادة مايا وسجل المؤسسة',
-    aliases:['رشا سعيد','رشا وفيق سعيد','Rasha Saïd','Racha Said'],
-    summary:'تقابل البطاقة ذكر رشا في إقرار الشكر بالأطروحة واسمها في مجلس أمناء مؤسسة سعيد.',
+    title:'رشا وفيق سعيد ومصاهرة خالد خواجة',
+    aliases:['رشا سعيد','رشا وفيق سعيد','رشا سعيد خواجة','خالد خواجة','Rasha Saïd','Racha Said','Rasha Said-Khawaja','Khaled Khawaja'],
+    summary:'تقارن البطاقة تقرير قصر فرساي وشهادة مايا رضا سعيد وتغطية استقبال الزواج لتعيين الوالدين والزوج.',
     places:[],
     articles:['said-ituni-education-family-foundation-1982'],
-    claims:[['ثقة متوسطة في أبوّة وفيق','تذكر أطروحة مايا رشا من أولاد وفيق. وتعيّن صفحة المؤسسة نائبة مجلس الأمناء باسم رشا سعيد.',['mayaSaidMITAcknowledgements2005','saidFoundationTrusteesRoster']]]
+    claims:[
+      ['ثقة عالية في أبوّة وفيق','يصرح التقرير السنوي لقصر فرساي باسم الأب. وتذكر مايا رضا سعيد رشا ضمن أولاد وفيق.',['versaillesSaidWeddingReport2012','mayaSaidMITAcknowledgements2005']],
+      ['ثقة متوسطة في أمومة روزماري','تصف تغطية الاستقبال رشا بأنها ابنة روزماري ووفيق.',['orientLeJourSaidWedding2012']],
+      ['ثقة متوسطة في تعيين الزوج','تسمّي لوريان لوجور خالد خواجة زوجًا لرشا. ويؤرخ تقرير القصر الاستقبال بسنة ٢٠١٢، فيما تستعمل المؤسسة الاسم المركب رشا سعيد خواجة. ويخضع تاريخ العقد ومكانه للتحقق.',['orientLeJourSaidWedding2012','versaillesSaidWeddingReport2012','saidFoundationRashaKhawaja']]
+    ]
   },
   {
     id:ata,

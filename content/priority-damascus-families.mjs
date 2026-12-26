@@ -12,6 +12,8 @@ const mamish = 'khayriya-mamish-said-ituni';
 const adnan = 'adnan-rida-said-ituni-ophthalmology';
 const hamawi = 'fatima-al-hamawi-midan-household';
 const maqsousa = 'maqsousa-midan-household';
+const textile = 'muhammad-abd-al-rahman-dhul-ghina-maqsousa';
+const rasha = 'rasha-wafic-said-foundation';
 const shibl = 'al-shibl-ayesha-dhul-ghina-damascus';
 const badi = 'rabia-and-muhammad-badi-dhul-ghina-midan';
 const baytar = 'muhammad-bahja-al-baytar-midan';
@@ -48,7 +50,7 @@ export const priorityFamilySources={
   nazikBayhumAssociationStudy:['آلاء عماد يوسف ومسعود إدريس، دراسة الحركة النسوية العربية','https://spu.sharjah.ac.ae/index.php/HSS/article/download/1479/1316/27429#page=12','ص ٥٨٢ وما يليها. تذكر زواج نازك من بيهم وتعاونهما في جمعية تأمين العمل للاجئين الفلسطينيين في بيروت.'],
   dhulGhinaAliFamilyBio:['أيمن ذو الغنى، سيرة محمد علي بن حسن ذو الغنى، رابطة العلماء السوريين','https://islamsyria.com/biographies/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%84%D9%8A-%D8%B0%D9%88-%D8%A7%D9%84%D8%BA%D9%86%D9%89','شهادة حفيد عن بيت الميدان وتجارة الجد وأمه وزواجه وأبنائه، مصحوبة بصورة أسرية ونموذج خط.'],
   dhulGhinaMidan1942Photo:['ويكيميديا كومنز، بطاقة صورة أسرة ذو الغنى في الميدان','https://commons.wikimedia.org/wiki/File%3A%D8%A3%D8%B3%D8%B1%D8%A9_%D8%B0%D9%88_%D8%A7%D9%84%D8%BA%D9%86%D9%89_%D8%A8%D8%AF%D9%85%D8%B4%D9%82_%D8%B3%D9%86%D8%A9_1942%D9%85.jpg','صورة من مجموعة العائلة، يؤرخها الناشر في ٢٥ كانون الثاني ١٩٤٢. تُقرأ مع شرح صاحب المجموعة في ترجمة الجد.'],
-  dhulGhinaTextileFamilyBio:['أيمن ذو الغنى، سيرة محمد بن عبد الرحمن ذو الغنى، رابطة أدباء الشام','https://www.odabasham.net/%D8%AA%D8%B1%D8%A7%D8%AC%D9%85/26087-%D8%A7%D9%84%D8%AD%D8%A7%D8%AC-%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%91%D9%8E%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%B0%D9%88-%D8%A7%D9%84','يصف تجارة والده في حوران، وزواجه من آل مقصوصة، والعمل في التريكو في دمشق والعراق. وتظهر ضمن المادة صورة من مسودة الشجرة.'],
+  dhulGhinaTextileFamilyBio:['أيمن ذو الغنى، سيرة محمد بن عبد الرحمن ذو الغنى، رابطة أدباء الشام','https://www.odabasham.net/%D8%AA%D8%B1%D8%A7%D8%AC%D9%85/26087-%D8%A7%D9%84%D8%AD%D8%A7%D8%AC-%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%91%D9%8E%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%B0%D9%88-%D8%A7%D9%84','ترجمة عائلية منشورة في ٢١ تموز ٢٠١٢. تسرد في مطلعها نسب أبي الوليد وتسمّي والده تاجر الحبوب. وتذكر مصاهرته لآل مقصوصة والعمل في التريكو. يصف تعليق الصورة الأخيرة صفحةً من مسودة مشجّره بخط يده.'],
   dhulGhinaSulaymanBio:['رابطة أدباء الشام، ترجمة محمد بن سليمان ذو الغنى','https://www.odabasham.net/%D8%AA%D8%B1%D8%A7%D8%AC%D9%85/29200-%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D9%85%D9%88%D8%AC%D9%8E%D8%B2%D8%A9-%D9%84%D9%84%D8%B4%D9%8A%D8%AE-%D8%A7%D9%84%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86-%D8%B0%D9%88%D8%A7%D9%84','ترجمة تسمي الفرع وتذكر دور محمد بن سليمان في تأسيس جمعية ومدرسة في العصرونية.'],
   shiblFirstPersonDamascus:['عكاظ، مقابلة مع ماجد الشبل عن نشأته واسمه','https://www.okaz.com.sa/article/277901','يتحدث الشبل عن طفولته في الميدان وأصلي والديه واختلاف الاسم الرسمي واسم الشهرة.'],
   shiblMidanUneyzahBiography:['الوطن السعودية، سيرة ماجد الشبل وجذوره العائلية','https://www.alwatan.com.sa/article/301659','خبر ٢٠١٦ يسمي محمد عبد الله محمد الشبل ويصف انتقال جده من عنيزة إلى دمشق.'],
@@ -75,8 +77,8 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus',ayman]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation','rasha-wafic-said-foundation','naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice']],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,badi,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,shibl,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus',ayman]],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','saniya-al-ayyubi-damascus-womens-union','omar-rafiq-said-ahram-notice']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
@@ -152,10 +154,11 @@ export const priorityFamilyStudies=[
     ['يؤرخ ناشر الصورة العائلية اللقطة في ٢٥ كانون الثاني ١٩٤٢ في الميدان. يسمي الجدَّ الظاهر وسط المجموعة، وهو الشخص نفسه الذي تعيّنه الترجمة، بينما تستند صلة فاطمة به إلى النص العائلي.',['dhulGhinaMidan1942Photo','dhulGhinaAliFamilyBio']],
     ['تتعلق بطاقة الحموي بفاطمة المذكورة تحديدًا، ويظل ضبط اسم والدها وتعيين بيتها وأي صلة ببيوت أخرى تحمل الاسم بحاجة إلى شاهد أسري مستقل أو قيد يعيّنها. تفيد الإحالة إلى الصورة في توثيق زمن المشهد ومكانه العام.',['dhulGhinaAliFamilyBio','dhulGhinaMidan1942Photo']]
   ]),
-  article('maqsousa-dhul-ghina-midan-textile-marriage','مصاهرة مقصوصة وذو الغنى من الميدان إلى حرفة التريكو','modern','يوثق المصاهرة بقدر تسمية المصدر، ويتتبع انتقال الحرفة بين دمشق والعراق.',[midan,city],[zul,maqsousa],[
+  article('maqsousa-dhul-ghina-midan-textile-marriage','مصاهرة مقصوصة وذو الغنى من الميدان إلى حرفة التريكو','modern','يوثق المصاهرة بقدر تسمية المصدر، ويتتبع انتقال الحرفة بين دمشق والعراق.',[midan,city],[zul,textile,maqsousa],[
     ['تنسب ترجمة محمد بن عبد الرحمن ذو الغنى إحدى زوجاته إلى آل مقصوصة في الميدان. تعتمد البطاقة على نسبة الأسرة التي صرح بها كاتب الترجمة، وتبقي اسم الزوجة الشخصي في انتظار وثيقة تسميه.',['dhulGhinaTextileFamilyBio']],
     ['تقول الترجمة إنه تعلم صنع التريكو في دمشق ثم سافر إلى العراق سنة ١٩٦٨ واستمر هناك في العمل بالصناعات النسيجية. تلتقي أخبار المصاهرة والحرفة في سيرة واحدة، ويخص كل منها شاهدًا ومكانًا وزمنًا.',['dhulGhinaTextileFamilyBio']],
-    ['أعدّ المترجم له مسودة لشجرة العائلة، ونشر كاتب السيرة صورة صفحة منها. يفيد ذلك في البحث عن أسماء الفروع، ويحتاج اعتماد صلة جديدة إلى قراءة اسم طرفيها ومقابلتهما بقيد أو شاهد مستقل.',['dhulGhinaTextileFamilyBio']]
+    ['يرد في افتتاح الترجمة تسلسل محمد بن عبد الرحمن بن أحمد بن محمود بن محمد ذو الغنى. وتفرد فقرة تالية لعبد الرحمن بن أحمد، والد أبي الوليد، وتصف نشاطه في تجارة الحبوب في خربة غزالة. تُنسب الصلات الأقدم إلى صيغة النسب التي أوردها الكاتب.',['dhulGhinaTextileFamilyBio']],
+    ['يعرّف تعليق الصورة الأخيرة المرفق بأنه من مسودة مشجّر الأسرة بخط أبي الوليد. يتعذر فتح ملف الصورة مباشرةً، ويستند تسلسل الأسماء في هذه الدراسة إلى نص الترجمة.',['dhulGhinaTextileFamilyBio']]
   ]),
   article('ayesha-dhul-ghina-and-majid-al-shibl-midan','عائشة ذو الغنى وماجد الشبل في شواهد الميدان','modern','يقابل شهادة ماجد عن الميدان بحاشية الصواف وصورة عائلية لتعيين أولاد عائشة وبعض مصاهراتهم.',[midan,city],[zul,shibl],[
     ['تسمي ترجمة محمد علي ذو الغنى ابنته عائشة وتعيّنها بأنها أم ماجد الشبل. وتقدم مقابلة ماجد في عكاظ شاهدًا مستقلاً على نشأته في الميدان وأصل أمه الدمشقي، من دون أن تورد المقابلة اسمها الشخصي.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus']],
@@ -186,11 +189,11 @@ export const priorityFamilyStudies=[
     ['تذكر مادة الأسرة رفيقًا ووفيقًا وعدنان من أبناء رضا. ويظهر نص اسم أبي عدنان في قائمة خريجي الطب لعام ١٩٣٨–١٩٣٩. وتشهد صفحة مؤسسة سعيد على علاقة وفيق بوالده بنص له بصيغة المتكلم؛ وتسند صلة رفيق إلى مادة الأسرة مع إحالتها.',['saidItuniAwqaf','saidItuniFamilyDirectory','saidFoundationWaficFather','saidAdnanMedicalGraduates1939']],
     ['تؤرخ الموسوعة العربية حياة رضا إلى ١٨٧٦–١٩٤٦، بينما تورد مادة الأوقاف ١٨٧٨–١٩٤٥. يُبحث عن أصل تاريخ الميلاد والوفاة في وثائق تسمي الشخص، وتحدد سيرة حافظ قرقوط يوم ٢٨ تشرين الأول ١٩٤٥. تُراجع الفروع الأخرى التي تحمل اسم سعيد بصورة مستقلة.',['ridaSaidArabEncyclopedia','saidItuniAwqaf','saidItuniFamilyDirectory','saidMemorialDateQaqarut']]
   ]),
-  article('said-ituni-education-family-foundation-1982','التعليم في فرع سعيد الإيتوني من الجامعة السورية إلى مؤسسة سعيد','modern','يتتبع عمل جيلين في التعليم ويقابل تواريخ تأسيس المؤسسة في المصادر.',[city,medical],[said,'rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation','rasha-wafic-said-foundation'],[
+  article('said-ituni-education-family-foundation-1982','التعليم في فرع سعيد الإيتوني من الجامعة السورية إلى مؤسسة سعيد','modern','يتتبع عمل جيلين في التعليم ويقابل تواريخ تأسيس المؤسسة في المصادر.',[city,medical],[said,'rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha],[
     ['تربط ترجمة الموسوعة العربية رضا سعيد بإدارة المعهد الطبي ثم رئاسة الجامعة السورية سنة ١٩٢٣. ويستعيد وفيق سعيد هذا المسار في نص منشور لدى مؤسسته عن اهتمامه بالتعليم وصلته بجيل والده.',['ridaSaidArabEncyclopedia','saidFoundationWaficFather']],
     ['تؤرخ صفحة المؤسسة إنشاء مؤسسة كريم رضا سعيد الخيرية إلى ١٩٨٢ وبدء المنح إلى ١٩٨٤. وتذكر مادة الصواف سنة ١٩٨١، بينما يؤرخ التقرير المودع لدى سجل الشركات إنشاء المؤسسة السابقة إلى ١٩٨٦. يحتاج اختلاف تاريخ الإنشاء إلى مراجعة وثيقة التأسيس الأولى.',['saidFoundation1982History','saidItuniAwqaf','saidItuniFamilyDirectory','saidFoundationTrustees2025']],
     ['يصرّح وفيق في كلمة التقرير السنوي لسنة ٢٠١٩ بأن روزماري زوجته وأن كريم ابنهما، ويؤرخ تأسيس المؤسسة إحياءً لذكراه سنة ١٩٨٢. يتطابق مدخلا وفيق سعيد وآن ر. تومبسون في فهرس زواج وستمنستر للربع الثاني من ١٩٦٩، المجلد 5e الصفحة 1847.',['waficSaidAnnualReview2019Family','waficSaidGROMarriage1969','annThompsonGROMarriage1969']],
-    ['يصرّح تقرير المؤسسة المودع لدى سجل الشركات البريطاني بأن خالدًا ابن وفيق وروزماري عند ذكر انتقال رئاسة المجلس إليه. وترد رشا ضمن أولاد وفيق في شكر مايا رضا سعيد، وفي قائمة الأمناء بصفتها نائبة رئيس المجلس.',['saidFoundationTrustees2025','mayaSaidMITAcknowledgements2005','saidFoundationTrusteesRoster']]
+    ['يصرّح تقرير المؤسسة المودع لدى سجل الشركات البريطاني بأن خالدًا ابن وفيق وروزماري عند ذكر انتقال رئاسة المجلس إليه. ويعيّن تقرير فرساي لعام ٢٠١٢ رشا ابنةً لوفيق كما تذكرها مايا رضا سعيد في شكرها المنشور. وترد في قائمة الأمناء بصفتها نائبة لرئيس المجلس.',['saidFoundationTrustees2025','versaillesSaidWeddingReport2012','mayaSaidMITAcknowledgements2005','saidFoundationTrusteesRoster']]
   ])
 ];
 
@@ -274,6 +277,16 @@ export const priorityFamilyProfiles=[
       ['مسمّاة في شهادة حفيد','يذكر الحفيد فاطمة الحموي زوجةً لمحمد علي بن حسن ذو الغنى، وأمًّا لأبنائه المذكورين في الترجمة.',['dhulGhinaAliFamilyBio']],
       ['تعيين محدود للفرع','تتوفر صلة فاطمة ببيت زوجها في الرواية المنشورة. ويحتاج تعيين والدها ونطاق قرابتها في بيوت الحموي إلى قيد مستقل.',['dhulGhinaAliFamilyBio']]
     ]},
+  {id:textile,title:'محمد بن عبد الرحمن ذو الغنى ومصاهرة آل مقصوصة',
+    aliases:['محمد بن عبد الرحمن ذو الغنى','أبو الوليد ذو الغنى','الحاج المعمّر محمد ذو الغنى','عبد الرحمن بن أحمد ذو الغنى','أبو عمر ذو الغنى','محمود ذو الغنى'],
+    summary:'تفهرس البطاقة النسب الوارد في سيرة أبي الوليد، وتربط بيت الميدان بتجارة الحبوب في حوران وحرفة التريكو.',
+    places:[midan,'khirbet-ghazaleh-dhul-ghina-market'],
+    articles:['maqsousa-dhul-ghina-midan-textile-marriage'],
+    claims:[
+      ['ثقة متوسطة في أبوّة عبد الرحمن','تسمي ترجمة أيمن أبا الوليد محمد بن عبد الرحمن، وتعيّن والده تاجر الحبوب عبد الرحمن بن أحمد أبا عمر.',['dhulGhinaTextileFamilyBio']],
+      ['ثقة محدودة في تسلسل الأجيال الأقدم','يضع النص أحمد بن محمود بن محمد بعد عبد الرحمن في سلسلة النسب. ويحدد تعليق الصورة الأخيرة موضع مسودة المشجّر المنسوبة إلى أبي الوليد. تتطلب مقابلة النص بالمسودة نسخة مقروءة.',['dhulGhinaTextileFamilyBio']],
+      ['ثقة محدودة في مصاهرة آل مقصوصة','تذكر الترجمة عائلة الزوجة الدمشقية ومحلّها في الميدان. ويظل اسمها الشخصي وتاريخ الزواج قيد البحث.',['dhulGhinaTextileFamilyBio']]
+    ]},
   {id:maqsousa,title:'آل مقصوصة في رواية مصاهرة آل ذو الغنى',aliases:['مقصوصة','مقصوصه','آل مقصوصة','بيت مقصوصة','Maqsousa'],
     summary:'مدخل للمصاهرة التي تسمي آل مقصوصة في سيرة محمد بن عبد الرحمن ذو الغنى في الميدان.',
     places:[midan],articles:['maqsousa-dhul-ghina-midan-textile-marriage'],claims:[
@@ -299,6 +312,7 @@ export const priorityFamilyEvents=[
   {year:'١٠ كانون الأول ١٩٢٤',label:'ورود رضا سعيد وزيرًا للمعارف في جدول تشكيل الحكومة',range:[1924,1924],refs:['ridaSaidPublicEducationCabinet1924'],article:'rida-said-education-ministry-cabinet-december-1924'},
   {year:'١٩٥٢م',label:'إجازتا عاصم البيطار في الآداب والتربية كما في سجل المجمع',range:[1952,1952],refs:['asemBaytarAcademyLife'],article:'asem-bahja-al-baytar-midan-school-and-family-testimony'},
   {year:'١٩٦١–١٩٦٣م',label:'نشر مجلدات حلية البشر بتحقيق محمد بهجة البيطار',range:[1961,1963],refs:['baytarDamascusAcademyCentenary'],article:'abd-al-razzaq-al-baytar-grandson-and-hilya-edition-1961-1963'},
+  {year:'٢٠١٢م',label:'استقبال زواج رشا سعيد وخالد خواجة في الأورانجري بفرساي',range:[2012,2012],refs:['versaillesSaidWeddingReport2012','orientLeJourSaidWedding2012'],family:rasha},
   {year:'١٩٩٦م',label:'بدء الدراسة في كلية سعيد لإدارة الأعمال بحسب تاريخ جامعة أكسفورد',range:[1996,1996],refs:['waficSaidOxfordSchoolHistory'],article:'wafic-said-oxford-business-school-damascus-education-links'},
   {year:'٢٠٠٤م',label:'طبعة أسرار العربية بتحقيق محمد بهجة وعاصم البيطار',range:[2004,2004],refs:['baytarTwoAsrarEditions'],article:'baytar-father-and-son-asrar-al-arabiyya-editions-1957-2004'},
   {year:'أواخر تشرين الثاني ١٩٢٧',label:'زواج بهيرة الدالاتي وشكري القوتلي بحسب خبر اليرموك المحال إليه',range:[1927,1927],refs:['bahiraDalatiBiography'],article:'bahira-dalati-shukri-quwatli-marriage-1927'},
