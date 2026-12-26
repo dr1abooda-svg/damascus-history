@@ -26,7 +26,7 @@ export const basinPlaces = [
   {id:'hijaneh-lake',title:'بحيرة الهيجانة',aliases:['الهيجانة','Hijaneh','Hyjaneh'],description:'موضع استقبال لمياه الأعوج في أوصاف الحوض. يُقرأ وصول الماء بحسب الموسم المقاس.',refs:['easternLakesHydrology','easternLakesLaterSurvey']},
   {id:'al-zablatani',title:'الزبلطاني',description:'منطقة صناعية في دمشق، خصصت يونيدو سنة ١٩٩٦ دراسة لمياه الصرف المرتبطة بالدباغة وأنشطة صناعية أخرى فيها.',refs:['unidoZablatani1996']},
   {id:'adra-wastewater',title:'عدرا في سجل معالجة مياه دمشق',aliases:['عدرا','محطة عدرا','Adra'],description:'نطاق محطة وردت في تقارير الصرف ومعالجة المياه لدمشق وريفها. تقيد كل دراسة وصف المرفق بتاريخ تقريرها.',refs:['jicaAdraCompletion','jicaAdraOperatingYear']},
-  {id:'dummar',title:'دمر',aliases:['دمّر','Dummar','Dumar'],description:'موضع في جهة دمشق الغربية ترد خدمات مياهه في تقرير اليونيسف عن سنة ٢٠٢٥.',refs:['unicefDummar2026']},
+  {id:'dummar',title:'دمر',aliases:['دمّر','Dummar','Dumar'],description:'موضع في جهة دمشق الغربية ترد خدمات مياهه في تقرير اليونيسف عن سنة ٢٠٢٥.',refs:['unicefDummar2026','dummarGeoCoordinate']},
   {id:'wadi-barada',title:'وادي بردى',description:'مجال سكني وزراعي بين جبلَي لبنان الشرقي ودمشق، ترد قرى الوادي في دراسات عن تغير الانتفاع بالمياه.',refs:['deChatelWadiMemories','baradaGeographicEncyclopedia']}
 ];
 

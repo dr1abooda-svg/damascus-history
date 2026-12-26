@@ -63,6 +63,7 @@ import { photoClosingStudies } from '../content/twentieth-batch-photo-memory-com
 import { planningEdgeStudies, planningEdgeCoordinates, settlementYears } from '../content/twenty-first-batch-planning-edge.mjs';
 import { edgeNeighborhoodStudies } from '../content/twenty-first-batch-neighborhoods.mjs';
 import { urbanEdgeKinds, urbanEdgeRows } from '../content/twenty-first-batch-evidence-register.mjs';
+import { edgeCompletingStudies, edgeCompletingEvidence } from '../content/twenty-first-batch-edge-completion.mjs';
 import { photoEvidenceKinds, photoEvidenceRows, photoEvidenceAtlasGroups } from '../content/twentieth-batch-evidence-register.mjs';
 import { foodAndPerformanceKinds, foodAndPerformanceRows } from '../content/eighteenth-batch-evidence-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
@@ -160,7 +161,7 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  'urban-growth':[...planningEdgeStudies,...edgeNeighborhoodStudies].map(study=>study.id),
+  'urban-growth':[...planningEdgeStudies,...edgeNeighborhoodStudies,...edgeCompletingStudies].map(study=>study.id),
   'family-photography':[...familyPhotographyStudies,...migrationAlbumStudies,...photoAndOralStudies,...photoClosingStudies].map(study=>study.id),
   'tram-medicine':[...tramEvidenceStudies,...medicalSchoolStudies,...tramTraceStudies,...hospitalHistoryStudies,...hospitalServiceStudies].map(study=>study.id),
   'library-history':[...ashrafiyyaBookStudies,...libraryInstitutionStudies,...qubbaCirculationStudies,...mibradCirculationStudies,...rifaiyaCirculationStudies].map(study=>study.id),
@@ -847,6 +848,7 @@ const photoEvidenceShelf = '<section class="section" id="family-photo-evidence" 
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(photoEvidenceColumns[index+1])+'</span>'+value+'</td>'
     ).join('')+'</tr>'
   ).join('')+'</tbody></table></div><p>'+link('atlas.html?layer=family-photography#family-photo-places','مواضع الصور وإقامة الأسر')+'</p></section>';
+const allUrbanEdgeRows = [...urbanEdgeRows,...edgeCompletingEvidence];
 const urbanEdgeColumns = ['الدراسة','نوع الشاهد','التاريخ أو موضع الإحالة','ما يثبته الشاهد','المصادر'];
 const urbanEdgeKindLabels = new Map(urbanEdgeKinds);
 const urbanEdgeShelf = '<section class="section" id="urban-edge-register" data-name-evidence><h2>سجل مخططات الأحياء والأطراف وشواهدها</h2>'+
@@ -855,7 +857,7 @@ const urbanEdgeShelf = '<section class="section" id="urban-edge-register" data-n
   '<label>اسم أو رقم أو تاريخ <input type="search" data-evidence-search autocomplete="off"></label><span data-name-evidence-count role="status"></span></div>'+
   '<div class="table-scroll" role="region" aria-label="سجل شواهد الأحياء الحديثة والأطراف"><table role="table"><thead role="rowgroup"><tr role="row">'+
   urbanEdgeColumns.map(title=>'<th scope="col" role="columnheader">'+safe(title)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+
-  urbanEdgeRows.map(([kind,article,locator,detail,place,refs])=>
+  allUrbanEdgeRows.map(([kind,article,locator,detail,place,refs])=>
     '<tr role="row" data-name-evidence-kind="'+kind+'"><th scope="row" role="rowheader">'+link(pArticle(article),by(articles,article).title)+'</th>'+
     [safe(urbanEdgeKindLabels.get(kind)),'<bdi>'+safe(locator)+'</bdi>',safe(detail)+' '+link(settlementAtlasLink(place),'الموضع في الأطلس'),refLinks(refs)].map((value,index)=>
       '<td role="cell"><span class="table-cell-label" aria-hidden="true">'+safe(urbanEdgeColumns[index+1])+'</span>'+value+'</td>'
@@ -999,7 +1001,7 @@ assert(new Set(register56Cases.map(([number])=>number)).size===register56Cases.l
     Number.isInteger(number) && number>=839 && number<=1208 && kind && localities &&
     register56Studies.some(study=>study.id===id) && refsOk(refs)), 'Invalid case in the register 56 index');
 assert(hillsideViewPlates.length===3 && hillsideViewPlates.every(photo=>refsOk([photo.ref])) && hillsideViewControls.length===7 && hillsideViewControls.every(([,x,y,u,v])=>[x,u].every(c=>Number.isInteger(c)&&c>=0&&c<hillsideRegistration.width) && [y,v].every(c=>Number.isInteger(c)&&c>=0&&c<hillsideRegistration.height)),'Invalid records in the hillside photo comparison');
-assert(urbanEdgeRows.length===layerMembership['urban-growth'].length && new Set(urbanEdgeRows.map(([,id])=>id)).size===urbanEdgeRows.length && urbanEdgeRows.every(([kind,id,locator,detail,place,refs])=>{
+assert(allUrbanEdgeRows.length===layerMembership['urban-growth'].length && new Set(allUrbanEdgeRows.map(([,id])=>id)).size===allUrbanEdgeRows.length && allUrbanEdgeRows.every(([kind,id,locator,detail,place,refs])=>{
   const study=by(articles,id);
   return urbanEdgeKindLabels.has(kind) && study?.batch===21 && locator && detail && study.places.includes(place) && refsOk(refs) && refs.every(ref=>study.paragraphs.some(([,sources])=>sources.includes(ref)));
 }),'Invalid urban edge evidence');

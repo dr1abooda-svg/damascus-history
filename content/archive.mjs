@@ -107,9 +107,12 @@ import { planningEdgeSources, planningEdgePlaces, planningEdgeStudies, planningE
 
 import { edgeNeighborhoodSources, edgeNeighborhoodPlaces, edgeNeighborhoodStudies, edgeNeighborhoodEvents } from './twenty-first-batch-neighborhoods.mjs';
 
+import { edgeCompletingSources, edgeCompletingPlaces, edgeCompletingFamilies, edgeCompletingStudies, edgeCompletingEvents } from './twenty-first-batch-edge-completion.mjs';
+
 export const sources = {
   ...planningEdgeSources,
   ...edgeNeighborhoodSources,
+  ...edgeCompletingSources,
   ...photoClosingSources,
   ...migrationAlbumSources,
   ...photoAndOralSources,
@@ -246,6 +249,7 @@ export const places = [
   ...photoClosingPlaces,
   ...planningEdgePlaces,
   ...edgeNeighborhoodPlaces,
+  ...edgeCompletingPlaces,
   ...additionalPlaces,
   ...completionPlaces,
   ...secondPlaces,
@@ -329,6 +333,7 @@ export const places = [
 ];
 
 export const families = [
+  ...edgeCompletingFamilies,
   ...performanceFamilies,
   ...foodFamilies,
   ...exhibitFamilies,
@@ -570,7 +575,8 @@ export const articles = [
   ...photoAndOralStudies,
   ...photoClosingStudies,
   ...planningEdgeStudies,
-  ...edgeNeighborhoodStudies
+  ...edgeNeighborhoodStudies,
+  ...edgeCompletingStudies
 ];
 
 export const events = [
@@ -580,6 +586,7 @@ export const events = [
   ...photoClosingEvents,
   ...planningEdgeEvents,
   ...edgeNeighborhoodEvents,
+  ...edgeCompletingEvents,
   {year:'١٨٩٦',label:'افتتاح مشفى فيكتوريا بحسب فهرس فيبر',range:[1896,1896],refs:['weberVictoria173'],article:'victoria-zahrawi-hospital-1889-permit-and-1896-opening'},
   {year:'١٩٠٢–١٩٠٤',label:'إنشاء مستشفى القديس لويس كما يؤرخه نقش البناء',range:[1902,1904],refs:['weberSaintLouis170'],article:'saint-louis-qassaa-hospital-1902-1904-foundation-inscription'},
   {year:'٧ شباط ١٩٠٧',label:'مراسم تدشين الترام بحسب تعريف الصورة 3033',range:[1907,1907],refs:['tramCeremonyPhoto3033'],article:'damascus-tram-1907-ceremony-photo-and-route-openings'},
