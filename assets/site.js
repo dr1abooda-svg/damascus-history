@@ -123,6 +123,8 @@
     if(marketInfo && (params.get('layer')==='trade'||location.hash==='#market-walkways'))marketInfo.open=true;
     const schoolInfo=document.getElementById('salihiyya-schools');
     if(schoolInfo && (params.get('layer')==='learning'||location.hash==='#salihiyya-schools'))schoolInfo.open=true;
+    const endowmentInfo=document.getElementById('school-endowments');
+    if(endowmentInfo && location.hash==='#school-endowments')endowmentInfo.open=true;
     const fields=[...filter.elements].filter(c=>c.name);
     const grid=document.querySelector('[data-results]');
     const status=document.querySelector('[data-filter-status]');

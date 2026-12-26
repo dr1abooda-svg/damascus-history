@@ -144,10 +144,23 @@ const mapSourcesGuide = '<details class="section" id="map-sources"><summary>ال
   '</ul></details>';
 const schoolGuide = '<details class="section" id="salihiyya-schools"><summary>مدارس الصالحية وأوقافها</summary>'+
   '<p>تُعرض العمرية والركنية والجامع المظفري بعلامات على الخريطة. توثّق بطاقات المواضع المجاورة مثل المرشدية أعيان الوقف ومصادر تعيينها. '+refLinks(['umariyyaCoordinate','rukniyyaCoordinate','muzaffariCoordinate'])+'</p>'+
-  '<ul>'+['umariyya-madrasa','rukniyya-madrasa','muzaffari-mosque','sahibiyya-madrasa','atabakiyya-madrasa','murshidiyya-madrasa','diya-madrasa','ashrafiyya-barraniyya','mardaniyya-madrasa'].map(id=>
+  '<ul>'+['umariyya-madrasa','rukniyya-madrasa','muzaffari-mosque','sahibiyya-madrasa','atabakiyya-madrasa','murshidiyya-madrasa','diya-madrasa','ashrafiyya-barraniyya','mardaniyya-madrasa','amat-al-latif-tomb','jaharkasiyya-madrasa'].map(id=>
     '<li>'+link('atlas.html?place='+id+'&layer=learning#place-'+id,by(places,id).title)+'</li>'
   ).join('')+'</ul></details>';
-page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
+const endowmentGuide = '<details class="section" id="school-endowments"><summary>أوقاف المدارس وصلاتها بالريف</summary>'+
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="المدارس والأعيان الموقوفة"><table><thead><tr><th scope="col">المدرسة أو الدار</th><th scope="col">العين الموقوفة</th><th scope="col">الدراسة</th></tr></thead><tbody>'+
+  [
+    ['ashrafiyya-barraniyya','dayr-arghi-biqaa','نصف دير أرغي بالبقاع مع الريع والمزارع','ashrafiyya-barraniyya-dayr-arghi-inscription'],
+    ['murshidiyya-madrasa','jubbat-assal-maaloula','أعيان قرب معلولا مع أملاك في الصالحية','murshidiyya-waqf-urban-and-rural-properties'],
+    ['shamiyya-juwwaniyya-madrasa','jubbat-assal-maaloula','حصة في التينة من جبّة عسّال ضمن وقف أوسع','shamiyya-juwwaniyya-inheritance-and-waqf'],
+    ['amat-al-latif-tomb',null,'بستان صدقة وقاعة في دمشق','amat-al-latif-inscribed-endowment-640']
+  ].map(([id,estate,description,studyId])=>{
+    const placeLink=(placeId,title)=>link('atlas.html?place='+placeId+'&layer=learning#place-'+placeId,title);
+    return '<tr><th scope="row">'+placeLink(id,by(places,id).title)+'</th><td>'+(estate?placeLink(estate,description):safe(description))+'</td><td>'+link(pArticle(studyId),by(articles,studyId).title)+'</td></tr>';
+  }).join('')+'</tbody></table></div><p>داخل السور '+['ashrafiyya-juwwaniyya','shamiyya-juwwaniyya-madrasa','tankiziyya-damascus'].map(id=>
+    link('atlas.html?place='+id+'&layer=learning#place-'+id,by(places,id).title)
+  ).join(' · ')+'، وخارجه '+link('atlas.html?place=shamiyya-barraniyya-madrasa&layer=learning#place-shamiyya-barraniyya-madrasa','الشامية البرّانية عند العقيبة')+'.</p></details>';
+page('atlas.html','الأطلس التاريخي','<p class="lead">قارن أسماء المواضع على مخطط دمشق سنة ١٩٠٣ بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+marketGuide+schoolGuide+endowmentGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{
   const matched = articles.filter(a=>a.places.includes(p.id));
   return '<article class="listing" id="place-'+p.id+'" data-item-place="'+p.id+'"><h3>'+safe(p.title)+'</h3>'+paragraph(p.description)+'<ul>'+matched.map(a=>'<li data-study-era="'+safe(a.era)+'" data-study-layers="'+layersFor(a).join(' ')+'">'+link(pArticle(a.id)+'?atlas='+encodeURIComponent(p.id),a.title)+'</li>').join('')+'</ul><p>'+refLinks(p.refs)+'</p></article>';
 }).join('')+'</div></div>');
@@ -160,7 +173,10 @@ const manuscriptIndex = [
   ['umariyya-composite-3817-detached-texts','المكتبة الوطنية السورية، مجموع 3817','majmu3817Binding'],
   ['diya-booklet-3754-11-two-endowments','المكتبة الوطنية السورية، جزء 3754/11','diyaToUmariyya3754'],
   ['ibn-al-mibrad-house-samaa-897','المكتبة الوطنية السورية، مخطوط 3753/6، ورقة 79ب','ibnMibradHouseSama'],
-  ['zahiriyya-shafii-catalogue-commission','المجموعات العربية على الإنترنت، النسخة columbia_aco002815','zahiriyyaShafiiPreface']
+  ['zahiriyya-shafii-catalogue-commission','المجموعات العربية على الإنترنت، النسخة columbia_aco002815','zahiriyyaShafiiPreface'],
+  ['qubbat-al-khazna-aramaic-arabic-palimpsests','ترقيم شولتهس III وIV وXII في الملحق المنشور','qubbaPalimpsestsVollandt'],
+  ['rifaiya-contents-vollers-825-and-758','مكتبة جامعة لايبزيغ، Vollers 825 وVollers 758','rifaiyaContentsWiesmuller'],
+  ['rifaiya-ustuwani-ownership-records','مكتبة جامعة لايبزيغ، Vollers 283','rifaiyaLiebrenz']
 ];
 const manuscriptGuide = '<section class="section" id="manuscripts"><h2>المخطوطات وقيودها</h2>'+
   '<p>تصل البطاقات إلى الدراسة التي قرأت المخطوط أو القيد، وإلى صورة أو فهرس أو وصف منشور بحسب المرجع المتاح.</p>'+
@@ -190,8 +206,9 @@ function batchRow(batch){
   const list = studies.length
     ? '<details><summary>الدراسات المنشورة ('+ar(studies.length)+')</summary><ol>'+studies.map(a=>'<li>'+link(pArticle(a.id),a.title)+'</li>').join('')+'</ol></details>'
     : '';
+  const guides = batch.id===6 ? '<p>'+link('atlas.html?layer=learning#school-endowments','خريطة المدارس والأوقاف')+' · '+link('library.html#manuscripts','فهرس المخطوطات وقيودها')+'</p>' : '';
   const state = studies.length===plan.batchSize ? 'مكتملة' : studies.length>0 ? 'قيد الاستكمال' : 'مجدولة';
-  return '<tr id="batch-'+batch.id+'"><td>'+ar(batch.id)+'</td><td><details><summary>'+safe(batch.title)+'</summary><p>'+safe(batch.topics)+'</p><p>'+safe(batch.source)+'</p><p>'+safe(batch.links)+'</p><p>'+safe(batch.review)+'</p></details>'+list+'</td><td class="inline-number">'+ar(studies.length)+' / '+ar(plan.batchSize)+'<br>'+state+'</td></tr>';
+  return '<tr id="batch-'+batch.id+'"><td>'+ar(batch.id)+'</td><td><details><summary>'+safe(batch.title)+'</summary><p>'+safe(batch.topics)+'</p><p>'+safe(batch.source)+'</p><p>'+safe(batch.links)+'</p><p>'+safe(batch.review)+'</p></details>'+guides+list+'</td><td class="inline-number">'+ar(studies.length)+' / '+ar(plan.batchSize)+'<br>'+state+'</td></tr>';
 }
 page('program.html','سجل الدفعات','<p class="lead">نُشرت '+ar(articles.length)+' دراسة من أصل '+ar(plan.goal)+' دراسة مقررة. اكتملت '+ar(completedBatches)+' من الدفعات الـ'+ar(plan.batches.length)+'.</p>'+coverage+'<div class="table-scroll"><table><thead><tr><th>الدفعة</th><th>الموضوع والدراسات</th><th>الحصيلة</th></tr></thead><tbody>'+plan.batches.map(batchRow).join('')+'</tbody></table></div>');
 
