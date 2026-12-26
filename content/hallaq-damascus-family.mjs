@@ -25,6 +25,8 @@ const rashid = 'rashid-shadi-hallaq-nawfara-shadow-play';
 const merchants = 'muhammad-hallaq-daqqaqin-merchants';
 const industry = 'abd-al-qadir-hallaq-sons-bayt-sahm';
 const akram = 'muhammad-akram-hallaq-mishkat-trade';
+const tawfiq = 'tawfiq-hallaq-deir-atiyah-bab-tuma';
+const deirAtiyah = 'deir-atiyah-nabk-1317';
 const daqqaqin = 'suq-al-daqqaqin-damascus';
 const baytSahm = 'bayt-sahm-hallaq-industry';
 const sinaniyya = 'suq-sinaniyya';
@@ -127,8 +129,40 @@ const akramGs1 = 'hallaqAkramMishkatGs1';
 const lexterApplication = 'hallaqLexterJordanApplication131342';
 const lexterAssignment = 'hallaqLexterJordanAssignment131342';
 const budayriApprenticeship = 'hallaqSajdiIbnBudayrApprenticeship';
+const tawfiqInterview = 'hallaqTawfiqDarunaAuthorInterview2019';
+const tawfiqRead = 'hallaqTawfiqDarunaArabicReview2021';
+const tawfiqCatalog = 'hallaqTawfiqDarunaQnl2733672';
+const tawfiqCv = 'hallaqTawfiqAutobiographicalCv';
+const tawfiqMemory = 'hallaqTawfiqSyrianMemory2187';
+const tawfiqMove = 'hallaqTawfiqOralMoveToDamascus2024';
+const tawfiqHouse = 'hallaqTawfiqOralHouseInDamascus2024';
+const glassSana2026 = 'hallaqAhmadSanaDecember2026';
 
 export const hallaqSources = {
+  [tawfiqInterview]: ['حرية برس، حديث توفيق الحلاق عن دارنا العربية، ٢٥ أيلول ٢٠١٩',
+    'https://horrya.net/archives/113961',
+    'يروي الحلاق طفولته في دير عطية ثم دمشق، ويعيّن الدار التي سكنها في حي باب توما في دمشق القديمة. ويقول إن سرد الكتاب يبدأ من ١٩٥٥، وهي بداية نطاق السرد في تصريحه.'],
+  [tawfiqRead]: ['أحمد العربي، قراءة في دارنا العربية، ٥ حزيران ٢٠٢١',
+    'https://arabiansforum.net/archives/18638',
+    'ينقل قارئ الجزأين الأول والثاني أن الأسرة انتقلت في أعوام دراسة توفيق الابتدائية واشترت دارًا في باب توما وأجّرت غرفًا فيها. ينسب إلى الأم دورًا في تدبير دخل الإيجار، وإلى الأب العمل في النقل بالشاحنة إلى الكويت.'],
+  [tawfiqCatalog]: ['مكتبة قطر الوطنية، دارنا العربية، المجلد الأول، رقم ٢٧٣٣٦٧٢',
+    'https://ediscovery.qnl.qa/ar/islandora/object/QNL%3ABOOKS?display=list&f%5B0%5D=dc.language%3A%22ara%22&f%5B1%5D=dc.date%3A%222018%22&page=5',
+    'يفهرس الجزء الأول لتوفيق الحلاق في مجموعة الإيداع القانوني، رقم النسخة i25767744 ورمز الرف FIC Hal vol. 1. يتيح الفهرس ضبط الطبعة ومكان النسخة.'],
+  [tawfiqCv]: ['توفيق الحلاق، السيرة الذاتية، ملف تنوير المنشور، ص ٢',
+    'https://tanwair.com/wp-content/uploads/2015/05/السيرة-الذاتية-للأستاذ-الدكتور-توفيق-الحلاق.pdf#page=2',
+    'تعيّن السيرة دير عطية مكانًا لميلاده في ١ آذار ١٩٥٠ وتذكر حصوله على إجازة في علم الاجتماع من جامعة دمشق سنة ١٩٨٠.'],
+  [tawfiqMemory]: ['الذاكرة السورية، بطاقة توفيق الحلاق SMI/A300/2187',
+    'https://syrianmemory.org/archive/figures/5f4f535f79845a0001d1d5a4',
+    'تصف خدمته في التلفزيون السوري وتسمّي كتابه وبرنامجه. ويذكر الحقل الجغرافي مدينة دمشق مكانًا للميلاد، خلافًا للسيرة الذاتية التي تعيّن دير عطية.'],
+  [tawfiqMove]: ['ماهر شرف الدين، ذكريات توفيق الحلاق، الحلقة ٤، الرحيل إلى دمشق',
+    'https://www.youtube.com/watch?v=auilEequqE4',
+    'شهادة شفوية منشورة في ١٨ نيسان ٢٠٢٤، يحيل عنوانها إلى رحلة الانتقال. الإحالة إلى التسجيل ضمن السلسلة.'],
+  [tawfiqHouse]: ['ماهر شرف الدين، ذكريات توفيق الحلاق، الحلقة ٥، بيتنا الدمشقي',
+    'https://www.youtube.com/watch?v=5uSNXydK7Kc',
+    'شهادة شفوية منشورة في ١٩ نيسان ٢٠٢٤، يحيل عنوانها إلى البيت الدمشقي. تُقرأ الحلقة مع تصريح الحلاق المنشور عن باب توما.'],
+  [glassSana2026]: ['سانا، شهادة أحمد الحلاق خلال فعالية الحرف في دمشق، ١٢ كانون الأول ٢٠٢٦',
+    'https://sana.sy/culture-and-arts/2663001/',
+    'يذكر أحمد أن أباه علّمه النفخ وأن الأب تلقّى الصنعة عن أجداده. ويقدّر عدد معامل الزجاج في الشاغور قديمًا بنحو ستة عشر، استنادًا إلى ذاكرته.'],
   [merchantsInterview]: ['ريم غانم، مقابلة محمد الحلاق عن تجارة أسرته في الدقاقين، المشهد أونلاين',
     'https://almashhadonline.com/article/5f91d6b43c6f2',
     'يصف صاحب المقابلة نفسه بأنه من الجيل الرابع في العمل العائلي، ويروي أن والد جدّه فتح دكانًا في الدقاقين. ويذكر عمله الخاص في الصناعة ثم الاستيراد.'],
@@ -378,9 +412,9 @@ const profile = (id, title, summary, aliases, places, articles, claims) =>
 
 export const hallaqProfiles = [
   profile(hub, 'أسرة الحلاق في دمشق وبيوت الاسم',
-    'دليل لبيوت الحلاق في دمشق، من القاسمي والدسوقي إلى الزجّاجين والحكواتية، وتجارة الدقاقين وصناعة بيت سحم.',
+    'دليل لبيوت الحلاق في دمشق ومحيطها، من القاسمي والدسوقي إلى الزجّاجين والحكواتية، وتجارة الدقّاقين وصناعة بيت سحم، ودار توفيق الحلاق في باب توما.',
     ['آل الحلاق','الحلاق','الحلّاق','الحلاّق','Hallaq','Hallak','al-Hallaq','الحلاق القاسمي','الحلاق الزجاج'],
-    ['damascus', sinaniyya, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm], [], [
+    ['damascus', sinaniyya, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm, 'bab-tuma', deirAtiyah], [], [
       ['بيت الحلاق القاسمي', 'يسمي جمال الدين في شرف الأسباط جدّه قاسمًا، وزوجة جدّه عائشة من بيت الدسوقي، ويعيّن ابنهما محمد سعيد أبًا له. يطابق الزركلي اسم قاسم بن صالح بن إسماعيل الحلاق وموضعه من الأسرة.', [asbatAisha, asbatSaid, qasimAlam]],
       ['بيت مصطفى بن علي الحلاق', 'تذكر ترجمة معاصرة عمل الجدّ في الحلاقة والحمّام، وتجارة أبيه بالتبغ، وتدريس مصطفى في القنوات وعمله في وكالة الدعاوى. يثبت القاسمي صحبته ويذكر مجلس العنابة، وتظل درجة القرابة بينهما قيد التحقق.', [mustafaTabaqat,mustafaTeaching,mustafaMeeting,mustafaCousinReport]],
       ['رواية بيت المبيض', 'يروي سامي مبيض أن هذا الاسم أطلق على فرع من الحلاق بعد انتقاله إلى تبييض الأواني. وتبقى أسماء المعنيين والفرع الأصلي قيد البحث.', [moubayedAccount]],
@@ -390,7 +424,18 @@ export const hallaqProfiles = [
       ['بيت الحكواتي وخيال الظل', 'تسمي مقابلات الأسرة شادي ابن الحكواتي رشيد الحلاق. ويثبت المعهد الفرنسي تعاون الأب مع مشروع نشر سيرة بيبرس، ويثبت ملف اليونسكو دور الابن في ورش خيال الظل.', [rashidAP, rashidIfpo, 'unescoShadowConsent']],
       ['تجار الدقاقين وصنّاع بيت سحم', 'يروي محمد الحلاق عمل أربعة أجيال في التجارة وافتتاح معمل صابون النجاح. وتسمّي الدلائل المهنية منشأة عبد القادر الحلاق وأولاده في بيت سحم باسم الشركة المتحدة. تظل القرابة بين البيتين قيد التحقق.', [merchantsInterview,merchantsPrint,industryDirectory,industryMedical]],
       ['محمد أكرم الحلاق والمشكاة', 'يصف محمد أكرم بدايته في تجارة المواد الغذائية في البزورية. ويعيّن سجل المنتجات مؤسسته التجارية باسم المشكاة، وتذكر نشرة العلامات الأردنية انتقال ملكية علامة لكستر إلى مؤسسته بوثيقة تنازل مؤرخة في ٢٠٢٢.', [akramInterview,akramGs1,lexterApplication,lexterAssignment]],
+      ['دار توفيق الحلاق في باب توما', 'يروي توفيق طفولته في دير عطية ثم دمشق، ويعيّن دار أسرته في باب توما. وترد دير عطية أيضًا في رواية الصوّاف عن أسلاف القاسميين. يبقى تعيين الصلة بين البيتين مفتوحًا.', [tawfiqInterview,tawfiqCv,qasimScan]],
       ['مشترك اللقب', 'تظهر الحلاقة مهنةً في ترجمة المؤرخ أحمد البديري. وتظهر صيغة الحلاق في بيت قاسم وأبنائه، وفي بيوت صنعت الزجاج وأدت الحكواتي. يبقى ربط هذه البيوت أو ربطها بآل ذو الغنى وسعيد الإيتوني والعرقسوسي والوتار رهن وثيقة تسمّي أطراف الصلة.', [budayriBio, qasimAlam, maternalGlass, rashidAP, merchantsInterview, industryDirectory]]
+    ]),
+  profile(tawfiq, 'أسرة توفيق الحلاق من دير عطية إلى باب توما',
+    'ذاكرة أسرة انتقلت من القلمون إلى دمشق، واتخذت من دار في باب توما مسكنًا وموردًا من الإيجار، بحسب سيرة الكاتب والإعلامي توفيق الحلاق.',
+    ['توفيق الحلاق','توفيق حلاق','دارنا العربية','الحلاق دير عطية','الحلاق باب توما','Tawfiq al-Hallaq','Tawfiq Hallak'],
+    [deirAtiyah, 'bab-tuma', 'damascus'], [], [
+      ['الميلاد والانتقال | ثقة عالية للبلدة', 'تعيّن سيرة الحلاق الذاتية دير عطية مكانًا لميلاده في ١ آذار ١٩٥٠. ويذكر في حديثه عن كتابه طفولته في دير عطية قبل إقامته في دمشق. ويضع فهرس الذاكرة السورية الميلاد في مدينة دمشق. تتقدّم في هذا الترجيح إفادة صاحب السيرة التي تفصّل تاريخ الميلاد وبلدته.', [tawfiqCv,tawfiqInterview,tawfiqMemory]],
+      ['الدار وموضعها | ثقة عالية للحي', 'عيّن الحلاق الدار بحي باب توما في المدينة القديمة. وخصّ الانتقال والبيت بحلقتين من شهادته الشفوية المنشورة في ٢٠٢٤. يتحدد المكان على مستوى الحي، ورقم العقار وتاريخ الانتقال الدقيق قيد البحث.', [tawfiqInterview,tawfiqMove,tawfiqHouse]],
+      ['الأسرة والإيجار | ثقة متوسطة', 'بحسب قراءة أحمد العربي للجزأين الأول والثاني، انتقل البيت حين كان توفيق في التعليم الابتدائي، وخصصت الأسرة غرفًا من الدار للسكن وأجّرت غرفًا للأسر الوافدة إلى دمشق. وينسب الكاتب إلى الأم إدارة شؤون البيت بمساعدة دخل الإيجار، وإلى الأب العمل في النقل بالشاحنة إلى الكويت. تبقى أسماء الوالدين وقيد شراء الدار قيد البحث.', [tawfiqRead,tawfiqInterview]],
+      ['كتاب الذاكرة العائلية', 'صدر الجزء الأول من دارنا العربية بصيغة الرواية. تفيد شهادة المؤلف في تعيين مسار الأسرة والحي، ويضبط فهرس مكتبة قطر الوطنية بيانات الجزء الأول تحت الرقم ٢٧٣٣٦٧٢. يبدأ النطاق الزمني للسرد في تصريح المؤلف من ١٩٥٥، وتحتاج سنة الانتقال إلى شاهد يذكرها صراحةً.', [tawfiqCatalog,tawfiqInterview]],
+      ['احتمال القرابة مع بيت القاسمي | مفتوح', 'يلتقي مسار توفيق الحلاق ورواية الصوّاف عن أسلاف بيت قاسم الحلاق في اسم دير عطية. تحتاج مطابقة البيتين إلى سلسلة أسماء بين أجيال دير عطية وقيد قرابة أو مصاهرة يسمّي طرفي الصلة.', [tawfiqCv,tawfiqInterview,qasimScan]]
     ]),
   profile(qasim, 'قاسم بن صالح الحلاق وبداية اسم القاسمي',
     'يضبط الاسم عبر كتب الحفيد والأعلام، ويصل بين الحلاقة والعلم في السنانية والمصاهرة مع الدسوقي.',
@@ -551,7 +596,8 @@ export const hallaqProfiles = [
       ['صلة من جهة الأم', 'يصف أحمد الحلاق القزّاز بأنهم أسرة والدته. وفي مقابلته مع أسوشيتد برس يذكر أن والده تعلّم من جدّه الذي كان من القزّاز. يحتاج تعيين الأشخاص واسم الجد ووجه القرابة إلى شهادة مسمّاة.', [maternalGlass, glassAP]],
       ['الورشة وأزمنة التأسيس المنقولة', 'ينسب أحمد في خبر أعاد نبض نشره عن سانا افتتاح معمل الأسرة بخان الزجاج قرب باب شرقي إلى ١٩٦٩. ويورد تقرير آخر تقديرًا بعمر أطول للمشغل، لذلك رُبط التاريخ الأول بالافتتاح في روايته، وبقي تاريخ بدء الورشة في موقعها قيد القيد التجاري أو الحرفي.', [glass1969, maternalGlass]],
       ['الورشة عبر جيلين', 'تصف مقابلة ٢٠٢٦ عمل والد أحمد بأجر في أفران المدينة قبل افتتاح ورشته خارج باب شرقي. ويروي محمود تعلّمه بعض مراحل النفخ على يد أبيه أحمد. وتسمّي مادة من ٢٠١٠ مؤيدًا ابنًا لأحمد، وهي صلة محدودة الثقة من النص المفهرس.', [glassMahmoudInterview, glassMuayyad2010, glassWorkshopVisit]],
-      ['شاهد بصري وصون الحرفة', 'تسمّي صور ملف ترشيح اليونسكو أحمد في ورشة الزجاج سنة ٢٠٢٢. وينص قرار ٢٠٢٣ على إدراج الحرفة السورية في قائمة الصون العاجل، بعد ورودها في الجرد الوطني منذ ٢٠١٧.', [glassPhoto, 'glassDecision2023']]
+      ['شاهد بصري وصون الحرفة', 'تسمّي صور ملف ترشيح اليونسكو أحمد في ورشة الزجاج سنة ٢٠٢٢. وينص قرار ٢٠٢٣ على إدراج الحرفة السورية في قائمة الصون العاجل، بعد ورودها في الجرد الوطني منذ ٢٠١٧.', [glassPhoto, 'glassDecision2023']],
+      ['أفران الشاغور في شهادة كانون الأول ٢٠٢٦', 'عاد أحمد إلى ذكر تعلّمه المهنة من والده، وقدّر عدد المعامل قديمًا بنحو ستة عشر. ويقارب ذلك تقديره بنحو خمسة عشر فرنًا في تصريح ٢٠٢٣. يظل الرقمان تقديرين شفويين يتصلان بذاكرة الحرفة في الشاغور.', [glassSana2026,glass1969]]
     ]),
   profile(merchants, 'محمد الحلاق وتجارة أسرته في الدقّاقين',
     'يتتبّع الملف أربعة أجيال في الرواية العائلية، من دكان المواد الغذائية في الدقاقين إلى معمل صابون النجاح ثم الاستيراد.',
@@ -592,7 +638,7 @@ export const hallaqProfiles = [
 
 export const hallaqFamilyGroup = ['آل الحلاق في دمشق والبيوت المرتبطة بهم',
   [hub, qasim, mustafa, aliMustafa, aisha, hasan, saidiyya, qasimChildren, said, saidChildren, jamal, khayr, salah, zafir,
-    jamalChildren, fatimaAbuQura, munira, ghabbra, budayri, glass, ahmad, muhammad, rashid, merchants, industry, akram]];
+    jamalChildren, fatimaAbuQura, munira, ghabbra, budayri, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq]];
 export const hallaqTrack = ['hallaq','آل الحلاق في دمشق والبيوت المرتبطة بهم',hub];
 
 export const hallaqFamilyRelations = [
@@ -604,6 +650,7 @@ export const hallaqFamilyRelations = [
   [hub,merchants,'شهادة محمد الحلاق عن عمل أربعة أجيال من أسرته في الدقاقين.',[merchantsInterview,merchantsPrint]],
   [hub,industry,'منشأة عبد القادر الحلاق وأولاده في بيت سحم في دليلين مهنيين.',[industryDirectory,industryMedical]],
   [hub,akram,'شهادة محمد أكرم عن البزورية وقيد مؤسسته التجارية في دليل المنتجات ونشرة العلامات.',[akramInterview,akramGs1,lexterAssignment]],
+  [hub,tawfiq,'يوثّق الملف بيت توفيق الحلاق وإقامته بين دير عطية وباب توما بحسب روايته المنشورة.',[tawfiqInterview,tawfiqCv]],
   [industry,akram,'التعريف المهني يسمّيه ابن عبد القادر ويذكر صلته بالشركة المتحدة.',[industryAkram,industryDirectory]],
   [hub,saidiyya,'يخصّ جمال الدين اسم القاسمية السعيدية بذرّية والده محمد سعيد.',[asbatBranches,asbatSaid]],
   [aisha,hasan,'يذكر جمال الدين أن حسنًا زوّج شقيقته عائشة للشيخ قاسم الحلاق.',[asbatSaid,asbatHasan]],
@@ -630,6 +677,10 @@ const review = (id, title, type, grade, profiles, evidence, reading, missing = '
   ({id, track:hallaqTrack[0], title, type, grade, profiles, evidence, reading, missing});
 
 export const hallaqReview = [
+  review('hallaq-tawfiq-qasimi-deir-atiyah','صلة بيت توفيق الحلاق ببيت الحلاق القاسمي في دير عطية','تعيين فرع','open',[hub,tawfiq,qasim],
+    [[tawfiqInterview,'يسمّي توفيق دير عطية في ذكريات طفولته وباب توما في دمشق'],[tawfiqCv,'تحدد سيرته دير عطية مسقطًا لرأسه'],[qasimScan,'يروي الصوّاف وصول أسلاف بيت القاسمي إلى دير عطية']],
+    'تثبت الشهادات حضور البلدة في روايتي البيتين، ويبقى رابط النسب بينهما قيد التحقق.',
+    'أسماء جيل والد توفيق وجدّه في دير عطية، وقيد عائلي أو مدني يربطهما بسلسلة نسب بيت قاسم الحلاق.'),
   review('hallaq-daqqaqin-four-generations','أجيال بيت محمد الحلاق في الدقّاقين','قرابة عائلية','medium',[hub,merchants],
     [[merchantsInterview,'محمد يعدّ نفسه من الجيل الرابع وينسب فتح الدكان إلى والد جدّه'],[merchantsPrint,'النسخة الورقية تجمع شهادة المتحدث وما نقلته الصحفية عن الأب والجد']],
     'تعتمد سلسلة الأجيال الأربعة على شهادة أحد أفراد البيت. وتخص المقدمة سنة ١٩٤٠ بالأب والجد، فيما يرجع المتحدث بداية التجارة إلى جيل أسبق.',
@@ -838,11 +889,14 @@ export const hallaqEvents = [
   {year:'١٩١٤م', label:'تخرّج صلاح الدين يوسف القاسمي من مدرسة الطب في دمشق', range:[1914,1914], refs:[salahAlam,salahHanna], family:salah},
   {year:'١٩٤٠م بحسب مقدمة المقابلة', label:'عمل أب محمد الحلاق وجدّه في تجارة الغذاء في الدقّاقين', range:[1940,1940], refs:[merchantsPrint], family:merchants},
   {year:'١٩٥٠م بحسب مقدمة المقابلة', label:'افتتاح معمل صابون النجاح في رواية بيت محمد الحلاق', range:[1950,1950], refs:[merchantsPrint], family:merchants},
+  {year:'١ آذار ١٩٥٠م بحسب السيرة الذاتية', label:'ولادة توفيق الحلاق في دير عطية في سيرته المنشورة', range:[1950,1950], refs:[tawfiqCv,tawfiqInterview], family:tawfiq},
   {year:'١٩٥٩م', label:'صدور طبعة حوادث دمشق اليومية التي سمّت البديري جامعًا ومحمد سعيد القاسمي منقّحًا', range:[1959,1959], refs:[daily,dailyEdition], family:said},
   {year:'١٩٦٩م بحسب الشهادة', label:'افتتاح معمل الحلاق بخان الزجاج قرب باب شرقي في رواية أحمد الحلاق', range:[1969,1969], refs:[glass1969], family:glass},
   {year:'١٩٩٠م بحسب المقابلة', label:'توجّه محمد الحلاق إلى تجارة الاستيراد بعد عمله في صناعة الصابون', range:[1990,1990], refs:[merchantsInterview], family:merchants},
   {year:'أيلول ٢٠١٤', label:'وفاة الحكواتي رشيد الحلاق وفق تقديم المعهد الفرنسي لسيرة بيبرس', range:[2014,2014], refs:[rashidIfpo,rashidName], family:rashid},
   {year:'٢١ أيلول ٢٠٢٢', label:'تاريخ وثيقة التنازل عن علامة لكستر لمؤسسة محمد أكرم الحلاق، وفق إعلان نقل الملكية', range:[2022,2022], refs:[lexterApplication,lexterAssignment], family:akram},
   {year:'١٦ كانون الثاني ٢٠٢٤', label:'نشر إعلان انتقال علامة لكستر إلى مؤسسة محمد أكرم الحلاق في نشرة العلامات الأردنية', range:[2024,2024], refs:[lexterAssignment], family:akram},
-  {year:'٢٧ تشرين الثاني ٢٠٢٦', label:'نشر مقابلة أحمد الحلاق وابنه محمود عن انتقال نفخ الزجاج من الشاغور إلى باب شرقي', range:[2026,2026], refs:[glassMahmoudInterview], family:ahmad}
+  {year:'١٨–١٩ نيسان ٢٠٢٤', label:'نشر شهادتَي توفيق الحلاق الشفويتين عن الانتقال إلى دمشق والبيت الدمشقي', range:[2024,2024], refs:[tawfiqMove,tawfiqHouse], family:tawfiq},
+  {year:'٢٧ تشرين الثاني ٢٠٢٦', label:'نشر مقابلة أحمد الحلاق وابنه محمود عن انتقال نفخ الزجاج من الشاغور إلى باب شرقي', range:[2026,2026], refs:[glassMahmoudInterview], family:ahmad},
+  {year:'١٢ كانون الأول ٢٠٢٦', label:'حديث أحمد الحلاق عن تعلّمه نفخ الزجاج من والده وأفران الشاغور', range:[2026,2026], refs:[glassSana2026], family:ahmad}
 ];
