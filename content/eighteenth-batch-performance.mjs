@@ -25,8 +25,9 @@ export const performancePlaces = [
 ];
 
 export const performanceFamilies = [
-  {id:'rashid-shadi-hallaq-nawfara-shadow-play',title:'رشيد وشادي الحلاق في الحكواتي وخيال الظل',aliases:['رشيد الحلاق','أبو شادي','شادي الحلاق','شادي حلاق','Rashid al-Hallaq','Rashid Saeed al-Hallaq','رشيد سعيد الحلاق','Shadi Hallaq'],summary:'يوثق الملف رواية شادي عن أبيه رشيد، وورود اسم شادي بوصفه مخايلًا في ملف الترشيح السوري.',places:[nawfara,'damascus'],articles:['rashid-hallaq-nawfara-revival-1990','shadi-hallaq-shadow-workshops-2014-2017'],claims:[
+  {id:'rashid-shadi-hallaq-nawfara-shadow-play',title:'رشيد وشادي الحلاق في الحكواتي وخيال الظل',aliases:['رشيد الحلاق','أبو شادي','شادي الحلاق','شادي رشيد الحلاق','شادي حلاق','Rashid al-Hallaq','Rashid Saeed al-Hallaq','رشيد سعيد الحلاق','Shadi Hallaq'],summary:'يوثق الملف رواية شادي عن أبيه رشيد، وورود اسم شادي بوصفه مخايلًا في ملف الترشيح السوري.',places:[nawfara,'damascus'],articles:['rashid-hallaq-nawfara-revival-1990','shadi-hallaq-shadow-workshops-2014-2017'],claims:[
     ['أبوّة مصرّح بها في المقابلات','يسمّي خبر أسوشيتد برس شادي ابن رشيد الحلاق، ويتحدث شادي مباشرة عن عمله مع أبيه في العصرونية قبل التخصص في خيال الظل. وتضبط الهيئة العامة السورية للكتاب اسم الأب بصيغة رشيد سعيد الحلاق.', ['hallaqRashidSyriaAP2014','hallaqShadiShadowInterview2018','hallaqRashidSaeedSyrianBook']],
+    ['طفولة رشيد وذاكرة شادي','ذكر رشيد في مقابلة ٢٠٠٧ أنه ترك المدرسة بعد وفاة أبيه لإعالة أمّه، وسمّى أحمد الربّاط صاحب النوفرة في روايته عن بدايته. وروى شادي أنه جمع كتب الحكواتية التي استُخدمت في عهد أبيه.',['hallaqRashidAlBayan2007','rashidShadiHallaqInterview']],
     ['صلة بتراث سيرة بيبرس','يذكر المعهد الفرنسي تعاون رشيد الحلاق مع محققي سيرة بيبرس لتوضيح جانبها الشفوي، ويقدم الجزء الثاني عشر بإهداء يخلد ذكراه. وتختلف التغطيات في تعيين مسقط رأسه بين دمشق والغوطة.', ['hallaqRashidBaybarsIfpo','hallaqRashidSyriaAP2014','hallaqRashidSaeedSyrianBook']],
     ['دور شادي مؤيد بوثيقة الترشيح','يذكر خطاب تنسيق ورش خيال الظل اسم شادي حلاق بوصفه مخايلًا. ويثبت مجموع الشاهدين نشاط الأب والابن في صورتين من فنون السرد.', ['unescoShadowConsent','rashidShadiHallaqInterview']]
   ]},
