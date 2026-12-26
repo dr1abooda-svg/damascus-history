@@ -28,6 +28,8 @@ import { ghoutaEstatePlaces, ghoutaEstateStudies, ghoutaEstateRows } from '../co
 import { aghabaniPlaces, aghabaniStudies } from '../content/fifteenth-batch-aghabani.mjs';
 import { silkSupplyPlaces, silkSupplyStudies } from '../content/fifteenth-batch-silk-supplies.mjs';
 import { metalworkPlaces, metalworkStudies } from '../content/fifteenth-batch-metalwork.mjs';
+import { glassWoodPlaces, glassWoodStudies } from '../content/fifteenth-batch-glass-and-wood.mjs';
+import { craftWorkshopPlaces, craftWorkshopStudies } from '../content/fifteenth-batch-craft-workshops.mjs';
 import { craftSupplyKinds, craftSupplyRows } from '../content/fifteenth-batch-craft-register.mjs';
 import { receptionRoomPhotos } from '../content/eighth-batch-reception-rooms.mjs';
 import { salihiyyaSchoolCoordinates } from '../content/sixth-batch-salihiyya.mjs';
@@ -117,7 +119,7 @@ const mapLayers = [
   ['memory','الذاكرة المصوّرة','السكان والهجرات والذاكرة']
 ];
 const layerMembership = {
-  'craft-supply':[...aghabaniStudies,...silkSupplyStudies,...metalworkStudies].map(study=>study.id),
+  'craft-supply':[...aghabaniStudies,...silkSupplyStudies,...metalworkStudies,...glassWoodStudies,...craftWorkshopStudies].map(study=>study.id),
   'mills-gardens':[...millStudies,...orchardStudies,...millSiteStudies,...ghoutaEstateStudies].map(study=>study.id),
   'building-history':[...buildingUseStudies,...bathHistoryStudies,...bathRestorationStudies,...conservationStudies].map(study=>study.id),
   courts:[...courtNameStudies,...register56Studies].map(study=>study.id),
@@ -332,7 +334,13 @@ const waterEstateAtlas = '<details class="section" id="mills-gardens-places"><su
 const craftAtlasLink = id => 'atlas.html?place='+encodeURIComponent(id)+'&layer=craft-supply#place-'+id;
 const craftSupplyAtlas = '<details class="section" id="craft-supply-places"><summary>مواضع الحرف وسلاسل التوريد</summary>'+
   '<p>يفتح كل رابط بطاقة موضع العمل أو التداول. ويستند تعيين مواقع الورش التاريخية إلى دقة الوصف في الشاهد.</p>'+
-  [['الأغباني',aghabaniPlaces],['الحرير والنسيج',silkSupplyPlaces],['النحاس والمعادن',metalworkPlaces]].map(([title,items])=>
+  [
+    ['الأغباني',aghabaniPlaces],
+    ['الحرير والنسيج',silkSupplyPlaces],
+    ['النحاس والمعادن',metalworkPlaces],
+    ['الزجاج والصدف',glassWoodPlaces],
+    ['ورش ومصادر الخامات',craftWorkshopPlaces]
+  ].map(([title,items])=>
     '<h3>'+safe(title)+'</h3><ul>'+items.map(({id,title})=>'<li>'+link(craftAtlasLink(id),title)+'</li>').join('')+'</ul>'
   ).join('')+'<p>'+link('library.html#craft-supply-register','تتبّع مراحل الخامة والعمل والتداول')+'</p></details>';
 page('atlas.html','الأطلس التاريخي','<p class="lead">قارن خرائط دمشق التاريخية بالمرجع الحديث. تُقرأ كل خريطة ضمن مقياسها ونطاقها، وتُعرض المواضع التي لم تُعيّن بدقة في الدليل النصي.</p>'+link('atlas.html#damascus-historic-plans','افتح مقارنة خريطتي ١٩٣٩ و١٩٤٢')+atlasFilters+'<div class="clips">'+picture+currentMap+'</div>'+riverGuide+waterEstateAtlas+marketGuide+craftSupplyAtlas+schoolGuide+homeGuide+railwayGuide+historicMapGuide+endowmentGuide+hillsideAtlasGuide+outerDistrictGuide+courtPlaceGuide+buildingPhaseAtlas+provincialDistanceGuide+localDistanceGuide+populationAtlasGuide+mapSourcesGuide+'<div class="section"><h2>دليل المواضع</h2><p aria-live="polite" data-filter-status></p><div class="listings" data-results>'+places.map(p=>{

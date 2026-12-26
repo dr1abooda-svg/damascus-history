@@ -67,6 +67,8 @@ import { ghoutaEstateSources, ghoutaEstatePlaces, ghoutaEstateStudies } from './
 import { aghabaniSources, aghabaniPlaces, aghabaniFamilies, aghabaniStudies } from './fifteenth-batch-aghabani.mjs';
 import { silkSupplySources, silkSupplyPlaces, silkSupplyStudies } from './fifteenth-batch-silk-supplies.mjs';
 import { metalworkSources, metalworkPlaces, metalworkFamilies, metalworkStudies } from './fifteenth-batch-metalwork.mjs';
+import { glassWoodSources, glassWoodPlaces, glassWoodFamilies, glassWoodStudies } from './fifteenth-batch-glass-and-wood.mjs';
+import { craftWorkshopSources, craftWorkshopPlaces, craftWorkshopFamilies, craftWorkshopStudies } from './fifteenth-batch-craft-workshops.mjs';
 
 export const sources = {
   ...hejazStationSources,
@@ -96,6 +98,8 @@ export const sources = {
   ...aghabaniSources,
   ...silkSupplySources,
   ...metalworkSources,
+  ...glassWoodSources,
+  ...craftWorkshopSources,
   ...olderHouseSources,
   ...courtyardHouseSources,
   ...houseRecordsSources,
@@ -220,6 +224,8 @@ export const places = [
   ...aghabaniPlaces,
   ...silkSupplyPlaces,
   ...metalworkPlaces,
+  ...glassWoodPlaces,
+  ...craftWorkshopPlaces,
   {id:'damascus',title:'دمشق',description:'نقطة مرجعية على رسم حديث. يتغيّر نطاق المدينة بحسب الفترة والشاهد.',point:[18.9,71.1],refs:['atlas','unesco']},
   {id:'douma',title:'دوما',description:'موضع حديث يتيح قراءة صلات الغوطة بدمشق وإحالة تفاصيلها إلى أرشيفها المستقل.',point:[49.3,38.7],refs:['atlas','water']},
   {id:'harasta',title:'حرستا',description:'من مواضع الغوطة التي تربطها تراجم أشخاص بمواقع داخل دمشق.',point:[39.1,45.5],refs:['atlas','harasta']},
@@ -246,6 +252,8 @@ export const families = [
   ...millSiteFamilies,
   ...aghabaniFamilies,
   ...metalworkFamilies,
+  ...glassWoodFamilies,
+  ...craftWorkshopFamilies,
   ...completionFamilies,
   ...secondFamilies,
   ...streetsFamilies,
@@ -422,7 +430,9 @@ export const articles = [
   ...ghoutaEstateStudies,
   ...aghabaniStudies,
   ...silkSupplyStudies,
-  ...metalworkStudies
+  ...metalworkStudies,
+  ...glassWoodStudies,
+  ...craftWorkshopStudies
 ];
 
 export const events = [
@@ -492,5 +502,10 @@ export const events = [
   {year:'٦٣٩هـ / ١٢٤١–١٢٤٢م',label:'تأريخ آلة محمد بن ختلخ الموصلي في المتحف البريطاني',range:[1241,1242],refs:['metalKhutlukhBritishMuseum'],article:'khutlukh-dated-instrument-attribution'},
   {year:'٦٥٧هـ / ١٢٥٨–١٢٥٩م',label:'توقيع النقّاش بدمشق على إبريق الناصر يوسف',range:[1258,1259],refs:['metalNasirEwerLouvre'],article:'nasir-yusuf-ewer-louvre-maker-record-and-signature'},
   {year:'١٧ نيسان ١٩٢٨',label:'مشاهدة فريا ستارك لتلميع النحاس في دمشق',range:[1928,1928],refs:['metalDamascusTinStark'],article:'damascus-tinsmith-polishing-stark-1928'},
-  {year:'٢٧ حزيران ٢٠٢٦',label:'نشر تقرير محاضرة أحمد برهوم عن أغباني دوما وأسواقه',range:[2026,2026],refs:['aghabaniBarhoum2026'],article:'aghabani-douma-hamidiyya-and-harir-deliveries'}
+  {year:'٢٧ حزيران ٢٠٢٦',label:'نشر تقرير محاضرة أحمد برهوم عن أغباني دوما وأسواقه',range:[2026,2026],refs:['aghabaniBarhoum2026'],article:'aghabani-douma-hamidiyya-and-harir-deliveries'},
+  {year:'٦٩٧هـ',label:'تأريخ شمعدان علي بن كسيرات المصنوع في دمشق من أجل جامع ابن طولون',range:[1297,1298],refs:['craftKasiratCandlestick','craftKasiratLajinCommission'],article:'damascus-kasirat-lajin-candlestick-cairo-128'},
+  {year:'١٩٢٧م',label:'ظهور صنّاع الأنوال الدمشقيين في جرد مهن لويس ماسينيون',range:[1927,1927],refs:['craftLoomMakers1927'],article:'damascus-loom-makers-and-spinners-massignon-1927'},
+  {year:'١٩٣٨م',label:'توثيق نقل جرار زجاجية إلى السوق في يوميات جون وايتنغ المصورة',range:[1938,1938],refs:['glassCraftsDamascus','glassMatsonJars'],article:'damascus-glass-jars-to-market-matson-1938'},
+  {year:'٢٠ تشرين الأول ٢٠٢٦',label:'بداية المدة المعلنة لمشروع صون مهارات نفخ الزجاج في دمشق',range:[2026,2026],refs:['glassProjectUnesco'],article:'damascus-glass-unesco-training-project-02475'},
+  {year:'١٢ كانون الأول ٢٠٢٦',label:'نشر شهادة أحمد الحلّاق عن معامل الزجاج في الشاغور',range:[2026,2026],refs:['glassHallaqShaghur2026'],article:'shaghur-glass-factories-hallaq-memory-2026'}
 ].sort((a,b)=>a.range[0]-b.range[0]);

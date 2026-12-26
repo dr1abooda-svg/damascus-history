@@ -43,5 +43,38 @@ export const craftSupplyRows = [
   ],ref:'textilePermanentDye'},
   {kind:'markets',article:'zarda-midhat-copper-workshop-and-azm-display',title:'عرض نقش أيمن زردة',year:'تموز ٢٠٢٦، عرض للحرفة',stages:[
     {label:'عمل الحرفي في سوق مدحت باشا',place:'zarda-copper-workshop-midhat'},{label:'عرض النقش في قصر العظم',place:'azm-palace-damascus'}
-  ],ref:'metalZardaAzm2026'}
+  ],ref:'metalZardaAzm2026'},
+  {kind:'materials',article:'damascus-adra-sand-glass-makers-qasimi',title:'رمل أفران الزجاج',year:'أواخر العهد العثماني',stages:[
+    {label:'الرمل من مغارات جبل عذرا',place:'jabal-adhra-glass-sand'},{label:'تجهيز مادة الأفران عند زجّاجي دمشق',place:'damascus'}
+  ],ref:'glassCraftsDamascus'},
+  {kind:'materials',article:'damascus-glass-cullet-from-bottlers-and-glaziers',title:'تجميع كِسَر الزجاج',year:'السبعينيات',stages:[
+    {label:'مصانع المشروبات والزجّاجون وجامعو الكِسر'},{label:'توريد الزجاج لإعادة صهره في ورش دمشق',place:'damascus'}
+  ],ref:'glassCulletShaddoud'},
+  {kind:'materials',article:'ghouta-alaja-local-weft-and-imported-yarn',title:'خيط لُحمة العلاجة',year:'ثلاثينيات القرن التاسع عشر',stages:[
+    {label:'الغزل المحلي في قرى الغوطة قبل دخول الخيط المستورد',place:'ghouta-alaja-yarn-supply'},{label:'النسج في دمشق بخيط محلي أو مستورد بحسب الفترة',place:'damascus'}
+  ],ref:'craftAlajaOxford'},
+  {kind:'materials',article:'qalamoun-madder-roots-damascus-dye-works',title:'الفوّة للصبغة الحمراء',year:'القرن التاسع عشر',stages:[
+    {label:'زراعة الفوّة في القلمون، وطحن قسم من الجذور في الغوطة',place:'qalamoun-fuwa-damascus-dye-supply'},{label:'استعمال قسم من المحصول لدى صبّاغي دمشق',place:'damascus'}
+  ],ref:'craftMadderOxford'},
+  {kind:'materials',article:'damascus-oud-walnut-wood-east-ghouta-supply',title:'مورد الجوز لآلة العود',year:'شهادة علي خليفة سنة ٢٠١٧',stages:[
+    {label:'خشب الجوز من الغوطة الشرقية',place:'ghouta'},{label:'تجهيزه لصناعة العود في دمشق',place:'damascus'}
+  ],ref:'craftOudWalnut2017'},
+  {kind:'production',article:'douma-aghabani-machine-repair-bunduqji',title:'صيانة ماكينات الأغباني',year:'رواية أحمد برهوم المنشورة في ٢٠٢٦',stages:[
+    {label:'ورش البندقجي والماكنجي',place:'douma-aghabani-machine-repair'},{label:'دعم استعمال الماكينات في عمل الأغباني في دوما',place:'douma-aghabani-households'}
+  ],ref:'aghabaniBarhoum2026'},
+  {kind:'production',article:'damascus-qamarji-stucco-and-coloured-glass',title:'تصنيع القمرية',year:'قاموس الصناعات الشامية',stages:[
+    {label:'تقطيع الزجاج الملون'},{label:'تركيبه في إطار جبسي في ورشة القمرجي',place:'damascus-qamarji-workshops'}
+  ],ref:'glassQamarjiQasimi'},
+  {kind:'production',article:'damascus-intarsia-wood-restoration-and-orders',title:'تطعيم الأثاث بحسب الطلب',year:'معاينة يوهانس كالتر',stages:[
+    {label:'طلب صيانة الأثاث أو صنعه وفق رسم'},{label:'تشكيل وحدات التطعيم في ورشة دمشقية',place:'damascus'}
+  ],ref:'woodIntarsiaKalter'},
+  {kind:'markets',article:'damascus-glass-jars-to-market-matson-1938',title:'نقل جرار الزجاج',year:'يوميات مصورة سنة ١٩٣٨',stages:[
+    {label:'صناعة الجرار في دمشق',place:'damascus'},{label:'نقلها إلى السوق كما يصف فهرس الصورة'}
+  ],ref:'glassCraftsDamascus'},
+  {kind:'markets',article:'damascus-candlesticks-1293-order-and-quantity',title:'طلب شمعدانات للقاهرة',year:'١٢٩٣م، طلب توريد',stages:[
+    {label:'١٥٠ شمعدانًا من دمشق في نص الطلب',place:'damascus-medieval-signed-metalwork'},{label:'القاهرة، جهة الإرسال المطلوبة'}
+  ],ref:'craftMamlukOrders1293'},
+  {kind:'markets',article:'damascus-kasirat-lajin-candlestick-cairo-128',title:'شمعدان لاجين',year:'٦٩٧هـ، رقم الحفظ ١٢٨',stages:[
+    {label:'صنع علي بن كسيرات الشمعدان في دمشق',place:'damascus-medieval-signed-metalwork'},{label:'تكليف يخص جامع ابن طولون في القاهرة'}
+  ],ref:'craftKasiratLajinCommission'}
 ];
