@@ -3,7 +3,7 @@ import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } 
 import { kinshipSources, kinshipProfiles } from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
 import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarFamilyRelations, wattarEvents } from './wattar-damascus-family.mjs';
-import { hallaqSources, hallaqProfiles, hallaqFamilyGroup, hallaqFamilyRelations, hallaqEvents } from './hallaq-damascus-family.mjs';
+import { hallaqSources, hallaqPlaces, hallaqProfiles, hallaqFamilyGroup, hallaqFamilyRelations, hallaqEvents } from './hallaq-damascus-family.mjs';
 
 const zul = 'dhul-ghina-midan-family';
 const bahija = 'bahija-al-baytar-and-abd-al-hadi-dhul-ghina';
@@ -74,6 +74,7 @@ export const priorityFamilySources={
 
 export const priorityFamilyPlaces=[
   ...wattarPlaces,
+  ...hallaqPlaces,
   {id:'ata-ayyubi-palace-afif',title:'قصر عطا الأيوبي في العفيف',aliases:['قصر عطا الأيوبي','دار عطا الأيوبي','قصر الأيوبي في منطقة نوري باشا','العفيف'],description:'يضع التقرير القصر في جوار قصر نوري باشا بمنطقة العفيف، ويؤرخ بناءه سنة ١٩٢٨ وينسب تصميمه إلى فرناندو دي أراندا. يدل الجوار على المنطقة العامة للقصر، ويبقى تعيين العقار بحاجة إلى مخطط أو سجل بناء.',refs:['ayyubiAfifPalace','ayyubiSyrmhAtaPersonalNames']},
   {id:'wiqayat-al-abnaa-midan',title:'مدرسة وقاية الأبناء في الميدان',aliases:['وقاية الأبناء','مدرسة الغرّاء في الميدان','مدرسة وقاية الأبناء قرب الجزماتية'],description:'تضع مادة ذو الغنى المدرسة في الميدان الوسطاني قرب الجزماتية، وتذكر مساندة محمد عيد بن سعيد لطلابها. ويعيّن بيان الجمعية الغرّاء المدرسة ضمن مؤسساتها التاريخية في الحي.',refs:['sawwafMuhammadEidDhulGhina124','gharraaWiqayatSchoolStatement','habannakaWiqayatSchoolBiography']},
   {id:'al-harra-dhul-ghina-lakud',title:'الحارّة في حوران وصلات ذو الغنى ولكود',aliases:['الحارة','الحارّة','الحارة في درعا','Al-Hara','Harra'],description:'بلدة في شمال غربي درعا. يدرجها ملف لكود موضعًا لآل ذو الغنى في معجم المصاهرات، ويفهرس صلاتهم بفروع فندي وفرحان والسعيد. ويحيل الصوّاف إليها في مادته عن ذو الغنى.',refs:['harraDaraaTownMap','sawwafDhulGhinaBranches116','lakudQashamWordSecondEdition','lakudAishaMuhammadFahmi75','lakudMaryamMuhammadHilal136']},
