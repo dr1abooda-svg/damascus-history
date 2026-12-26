@@ -65,6 +65,7 @@ export const outsideTradeSources={
   syriaCommerceChambersDecree3487:['مرسوم تعيين أعضاء غرف التجارة رقم ٣٤٨٧، ٦ شباط ١٩٣٥','https://syrmh.com/2017/09/05/%D9%85%D8%B1%D8%B3%D9%88%D9%85-%D8%AA%D8%B9%D9%8A%D9%8A%D9%86-%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D8%BA%D8%B1%D9%81-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B3%D9%88/','النص المنقول في قوائم مرتبة بحسب المدن، ويذكر مرسوم المراكز رقم ٣١٨٧.'],
   musayfiraGeoNamesTrade:['جيونيمز، المسيفرة في درعا','https://www.geonames.org/173416/al-musayfirah.html','موضع البلدة الحديثة التي وردت في رواية تجارة الحبوب.'],
   kirbetGhazalehUnochaTrade:['أوتشا، خريطة مرجعية لناحية خربة غزالة','https://humanitarianatlas.org/syria/othermaps/dara/ocharosyr_kherbet_ghazala_subdistrict_SY120002.pdf#page=1','مخطط إداري يثبت اسم الناحية ومركزها.'],
+  khirbetGhazalehArchaeologyMarket:['موسوعة الآثار في سورية، خربة غزالة وموضع سوق الحبوب','https://www.arab-ency.com.sy/archeology/details/166959','يصف المدخل تجميع الحبوب وتسويقها في خربة غزالة خلال العهدين العثماني والفرنسي، ويعيّن محطة القطار في البلدة.'],
   busraUnescoTrade:['اليونسكو، مدينة بصرى القديمة','https://whc.unesco.org/en/list/22/','تعريف المدينة وصلتها التاريخية بالطرق ومحطة الحج.'],
   hwrnHistoricGeographyTrade:['الموسوعة العربية، حوران','https://arab-ency.com.sy/details/14795','تعريف الحوض ومراكزه، مع ذكر الخط الحديدي وحي المحطة في درعا.'],
   aleppoCaravanIbnAdim:['ابن العديم، خبر القافلة إلى دمشق في زبدة الحلب','https://books.rafed.net/view/2422/page/386','صفحة ٣٨٦ في النسخة الرقمية، خبر خروج سكان وتجار من حلب إلى دمشق.'],
@@ -77,7 +78,7 @@ export const outsideTradePlaces=[
   place(jerusalem,'القدس في رواية نقل حبوب البلقاء',['القدس','Jerusalem'],'وجهة وردت في شهادة ليز عن انتقال حبوب البلقاء من سوق عمّان.',['hawranAmmanLeesMarket']),
   place(busra,'بصرى الشام في سجل تجارة آل ذو الغنى',['بصرى','بصرى الشام','Bosra'],'موضع محل الحبوب في الرواية العائلية، ومدينة تظهر في قوائم الحج.',['dhulGhinaAliFamilyBio','busraUnescoTrade']),
   place(musayfira,'المسيفرة في سجل تجارة حبوب الميدان',['المسيفرة','Al-Musayfirah'],'بلدة ذكرها أيمن ذو الغنى ضمن مواضع عمل جده.',['dhulGhinaAliFamilyBio','musayfiraGeoNamesTrade']),
-  place(khirbet,'خربة غزالة في مسار عبد الرحمن ذو الغنى',['خربة غزالة','Khirbet Ghazaleh'],'موضع تجارة يسميه الشاهد على مستوى البلدة.',['dhulGhinaTextileFamilyBio','kirbetGhazalehUnochaTrade']),
+  place(khirbet,'خربة غزالة في مسار عبد الرحمن ذو الغنى',['خربة غزالة','Khirbet Ghazaleh'],'تعيّن الرواية العائلية البلدة موضع عمل عبد الرحمن ذو الغنى. وتبين موسوعة الآثار دور البلدة في تسويق حبوب حوران وموقعها على الخط الحديدي الحجازي.',['dhulGhinaTextileFamilyBio','kirbetGhazalehUnochaTrade','khirbetGhazalehArchaeologyMarket']),
   place(deir,'دير سلمان في سجل مزرعة آل الشلاح',['دير سلمان','مزرعة الشلاح'],'ملكية زراعية في المرج يصف الشاهد تعاقب شرائها والعمل فيها.',['shalahDeirSalmanHannaAccount']),
   place(daraa,'درعا عند تفرع السكة إلى حيفا',['درعا','أذرعات','Deraa'],'موضع انتقال بين سكك حوران وطريق شحن الحبوب إلى الساحل.',['hawranDeraaHaifaFreight','hwrnHistoricGeographyTrade','shamiHajjArchaeologyRoute']),
   place(haifa,'مرفأ حيفا في شحنات حوران',['حيفا','مرفأ حيفا','Haifa'],'وجهة ساحلية في دراسة نقل الحبوب من حوران.',['hawranDeraaHaifaFreight','hawranTradeRails1894']),
@@ -113,9 +114,9 @@ const records=[
     'يقدم تعريف بصرى لدى اليونسكو خلفية عن موقعها على الطرق التي عبرت حوران، وتثبت بطاقة المسيفرة اسم البلدة الحديثة. وتبقى عناوين المحلات وسنوات فتحها مرهونة بدفاتر التجارة أو الشواهد المحلية.',
     'تقابل الدراسة الموضعين بمرحلة المحل في الجزماتية التي تصفها الترجمة بعد أحداث ١٩٢٥. ويعرض الأطلس أسماء البلدة والمدينة والسوق وفق مقدار دلالة كل شاهد.'
   ]],
-  ['dhul-ghina-khirbet-ghazaleh-grain-corridor','خربة غزالة في مسار تجارة عبد الرحمن ذو الغنى','modern',people,'family','south','رواية عن تاجر الحبوب · خربة غزالة','يعيّن تاجرًا آخر من آل ذو الغنى ونطاق عمله في حوران.',[khirbet,midan,haur],[zul],['dhulGhinaTextileFamilyBio','kirbetGhazalehUnochaTrade','hawranTradeRails1894'],[
+  ['dhul-ghina-khirbet-ghazaleh-grain-corridor','خربة غزالة في مسار تجارة عبد الرحمن ذو الغنى','modern',people,'family','south','رواية عن تاجر الحبوب · خربة غزالة','يعيّن تاجرًا آخر من آل ذو الغنى ونطاق عمله في حوران.',[khirbet,midan,haur],[zul],['dhulGhinaTextileFamilyBio','kirbetGhazalehUnochaTrade','hawranTradeRails1894','khirbetGhazalehArchaeologyMarket'],[
     'تسمي ترجمة الابن محمد، عبد الرحمن بن أحمد ذو الغنى تاجرًا للحبوب، وتذكر أن أكثر تجارته كان في خربة غزالة. يُحفظ الاسم كاملًا حتى يمكن تتبعه في القيود التي تستعمل الأسماء المركّبة.',
-    'تعين خريطة الناحية البلدة التي تحمل الاسم اليوم. وتوضع إلى جانب الدراسة الإقليمية عن نمو النقل عبر حوران، التي تساعد في فهم قرب أسواق الحبوب من طرق الحركة.',
+    'تعيّن خريطة الناحية البلدة التي تحمل الاسم اليوم. وتذكر موسوعة الآثار أن خربة غزالة كانت مركزًا لتجميع الحبوب وتسويقها في العهدين العثماني والفرنسي، وتصل هذا النشاط بمحطة البلدة على الخط الحجازي.',
     'تفيد الرواية في ربط التاجر بالبلدة. وتحتاج نسبة استعمال خط سكة بعينه، أو تعيين زبائنه وكمية ما اشتراه، إلى سجل معاملة أو نقل يذكر اسمه.'
   ]],
   ['shallah-salim-badr-ratib-sarouja-three-generations','من سليم الشلاح في ساروجة إلى بدر الدين وراتب','modern',people,'family','city','حارة قولي · ثلاثة أجيال في التراجم','يقابل أسماء الفرع التجاري بما تذكره التراجم عن أدوار أجياله.',[quli,sarouja,chamber],[sh],['shalahBadrCommercialBiography','shalahRatibMajalla','shalahRatibSyriaTv'],[

@@ -23,6 +23,7 @@ const hamawi = 'fatima-al-hamawi-midan-household';
 const labani = 'salim-and-muhammad-al-labani-midan';
 const maqsousa = 'maqsousa-midan-household';
 const textile = 'muhammad-abd-al-rahman-dhul-ghina-maqsousa';
+const abuWalidHouseholds = 'abu-al-walid-dhul-ghina-damascus-iraq-households';
 const mahmudBranches = 'mahmud-muhammad-dhul-ghina-midan-branches';
 const harraMarriage = 'asiriya-dhul-ghina-lakud-harra-marriages';
 const harraFandi = 'fandi-lakud-and-said-harra-family';
@@ -92,6 +93,12 @@ const abdallahBio = 'abdallahDhulGhinaFamilyBiography';
 const aliBio = 'dhulGhinaAliFamilyBio';
 const textileBio = 'dhulGhinaTextileFamilyBio';
 const textileTree = 'dhulGhinaTextileTreeSnapshot2013';
+const textilePrint = 'maqsousaSawwafWaqfeyaPage118';
+const maqsousaIndustry = 'maqsousaTextileIndustryDirectory';
+const labaniBarmawi = 'labaniBarmawiRecitersBiography';
+const labaniIbrahim = 'labaniIbrahimAutobiographyKhankiyya';
+const labaniDate = 'labaniFamilyDeathDate2013';
+const labaniAwqaf = 'labaniTinabiyyaAwqafDirectory';
 const sulaymanBio = 'dhulGhinaSulaymanBio';
 const aq = 'saidFamilyAhramNotice2022';
 const bookReview = 'saidQabbaniFamilyReview';
@@ -245,7 +252,7 @@ export const kinshipSources = {
   sawwafDhulGhinaTextile118: [
     'محمد شريف الصوّاف، مادة ذو الغنى، ابنا عبد الرحمن وفرع محمد علي',
     'https://archive.org/details/20260715_20260715_2101/page/n912/mode/1up',
-    'الطبعة الثانية، ص ١١٨. في صدر الصفحة محمد ومحمود ابنا عبد الرحمن. يرد فيها لقب القصقص في خبر زوجة محمد، واسم محمد علي بن حسن بن محمود في ترجمة تاجر الميدان.'
+    'الجزء الثاني، الطبعة الثانية، ص ١١٨. تذكر الصفحة محمدًا ومحمودًا ابني عبد الرحمن، وثمانية أبناء لمحمد في الشام من زوجته من آل القصقص، وزوجة عراقية وذرية في العراق. وتذكر محمد علي بن حسن بن محمود في ترجمة تاجر الميدان.'
   ],
   lakudQashamWordSecondEdition: [
     'محمد منير لكود، لكود القشعم، ملف الجزء الثاني ببيانات طبعة ٢٠٠٣',
@@ -321,6 +328,36 @@ export const kinshipSources = {
     'أيمن ذو الغنى، صورة أحمد ذو الغنى مع ماجد الشبل',
     'https://commons.wikimedia.org/wiki/File:أحمد_ذو_الغنى_ماجد_الشبل.jpg',
     '١١ آب ٢٠١٣ بحسب بطاقة الصورة. يصف المصوّر أحمد ذو الغنى بأنه خال ماجد الشبل.'
+  ],
+  [textilePrint]: [
+    'الصوّاف، موسوعة الأسر الدمشقية، الجزء الثاني، ص ١١٨، نسخة المكتبة الوقفية',
+    'https://archive.org/download/fp125513_202505/02_125514.pdf#page=118',
+    'تُعاين فيها فقرة محمد بن عبد الرحمن وضبط «القصقص» وعدد الأبناء وذكر الزوجة العراقية. وهي نسخة أخرى من الطبعة الثانية الصادرة سنة ٢٠١٠.'
+  ],
+  [maqsousaIndustry]: [
+    'الدليل الصناعي السوري، دليل النسيج، مدخل Maqsousa Trading Company',
+    'https://industrysy.com/textile/en/company/maqsousa-trading-company',
+    'يعرض الاسم التجاري Maqsousa وعمل الشركة في التنجيد والتبطين والمنتجات النسيجية. والعنوان الظاهر عند المعاينة في الكسوة الشرقية بريف دمشق. يخص القيد المنشأة التجارية الحديثة.'
+  ],
+  [labaniBarmawi]: [
+    'إلياس البرماوي، إمتاع الفضلاء بتراجم القراء، ترجمة محمد سليم اللبني',
+    'https://arabic-keyboard.info/books/ar/read-book/إمتاع-الفضلاء-بتراجم-القراء-فيما-بعد-القرن-الثامن-الهجري',
+    'تسمّيه الترجمة محمد سليم بن أحمد اللبني، وتصرح بأنه حفظ على والده أحمد. وتذكر إقراءه في مسجد بلوزة ووفاته سنة ١٤٠٠ هـ.'
+  ],
+  [labaniIbrahim]: [
+    'محمد الطيب الإبراهيم، سيرته بخطّه، مكتبة الجامع لعلوم القرآن',
+    'https://quran-uni.com/quran_sciences_author/محمد-الطيب-الإبراهيم/?lang=en',
+    'ينقل سبط المؤلف من سيرته أن والده محمد الخليل الإبراهيم تسلّم مكتب الخانكية من المقرئ سليم اللبني. يضعه النص في الجزماتية بجوار جامع التينبية.'
+  ],
+  [labaniDate]: [
+    'أيمن ذو الغنى، تعليق سنة ٢٠١٣ على كتاب القراءات وكبار القراء في دمشق',
+    'https://www.alukah.net/sharia/0/64198/',
+    'يقابل رواية المطبوعات المؤرخة في ١٤٠٠ هـ بتأريخ الوفاة في ١٨ شباط ١٩٧٩ الذي نقله عن حفيد اللبني.'
+  ],
+  [labaniAwqaf]: [
+    'مديرية أوقاف دمشق، بطاقة جامع التينبية',
+    'https://awqaf-damas.com/?category_id=165&id=561&lang=ar&page=show_det',
+    'تعيّن البطاقة الجامع في منطقة الميدان. وتذكر سيرة محمد الطيب الإبراهيم مكتب الخانكية في جواره.'
   ],
   kamalMaqsousaHawwaMemoir: [
     'سعيد حوّى، هذه تجربتي وهذه شهادتي، ذكر كمال الدين مقصوصة',
@@ -976,6 +1013,18 @@ export const kinshipReview = [
     [[abdallahBio, 'شهادة تسمي الزوج وتعيّن وجه المصاهرة'], ['labaniMidanReciterFamilyBiography', 'تعريف والد الزوج المقرئ محمد سليم']],
     'تسمي الرواية محمد بن سليم اللبني زوجًا لخالة عبد الله. وهي صلة عبر بيت أم عبد الله ربيعة.',
     'الاسم الكامل للخالة وتاريخ العقد.'),
+  review('labani-ahmad-salim-father','dhul-ghina','أحمد اللبني وابنه المقرئ محمد سليم','أبوّة','medium',[labani],
+    [[labaniBarmawi,'الترجمة تجمع الاسم الأبوي وتصرح بحفظ الابن على والده أحمد'],[labaniIbrahim,'سيرة الإبراهيم تعين سليم اللبني المقرئ في الميدان']],
+    'يسمّي البرماوي أحمد والد محمد سليم وأول من علّمه القراءة. وتساند الشهادة عن مكتب الخانكية تعيين الابن المقرئ في الحي.',
+    'إجازة مبكرة أو قيد مستقل يجمع الأب والابن.'),
+  review('labani-salim-muhammad-father','dhul-ghina','المقرئ محمد سليم اللبني وابنه محمد','أبوّة','medium',[labani,badi],
+    [[abdallahBio,'الكاتب يسمي محمدًا ابن مقرئ الميدان سليم اللبني'],['labaniMidanReciterFamilyBiography','تعيين المقرئ بصيغة اسمه الكامل'],[labaniBarmawi,'ضبط صيغة محمد سليم بن أحمد اللبني']],
+    'يصرح خبر المصاهرة باسم محمد بن سليم اللبني، وتعين ترجمتا المقرئ اسم سليم الكامل ودوره في الميدان.',
+    'قيد عائلي ثانٍ يسمّي الأب والابن معًا.'),
+  review('labani-muhammad-farra-affinity','dhul-ghina','محمد الفرا والمقرئ محمد سليم اللبني','مصاهرة','limited',[labani],
+    [['labaniMidanReciterFamilyBiography','يصف أيمن محمد الفرا بأنه تلميذ للمقرئ وصهر له']],
+    'يصرح المصدر بصلة المصاهرة والتلمذة. بقي اتجاه المصاهرة واسم الزوجة رهن شاهد يسمّيهما.',
+    'عقد أو شهادة مباشرة تحدد وجه المصاهرة وأطرافها.'),
   review('abd-al-rahman-muhammad-dhul-ghina', 'dhul-ghina', 'عبد الرحمن بن أحمد ذو الغنى وابنه محمد', 'أبوّة', 'medium', [textile, maqsousa, mahmudBranches],
     [[textileBio, 'السيرة العائلية تصرّح باسم الأب وتفرد له فقرة'], ['sawwafDhulGhinaTextile118', 'تسمية محمد في ولدَي عبد الرحمن'], ['sawwafDhulGhinaMidanPhoto108', 'الفصل بين موضعَي الأب والابن في الصورة المؤرخة']],
     'يسمّي أيمن ذو الغنى والد أبي الوليد عبد الرحمن بن أحمد، المعروف بأبي عمر، ويصف عمله في تجارة الحبوب بخربة غزالة.',
@@ -992,10 +1041,26 @@ export const kinshipReview = [
     [[textileBio, 'تسلسل النسب في ترجمة أبي الوليد'], ['sawwafDhulGhinaBranches116', 'تعريف تاجر الحبوب بصيغة محمود بن محمد في الطبعة']],
     'يسمّي الصوّاف تاجر الحبوب في الميدان محمود بن محمد، ويوافق ذلك خاتمة تسلسل الأسماء في سيرة أبي الوليد. ويبقى قيد محمد الأقدم وأبنائه قيد البحث.',
     'قيد مؤرخ يعيّن محمودًا ووالده محمدًا ويميزهما بين المتشابهين في الاسم.'),
-  review('maqsousa-midan-marriage', 'dhul-ghina', 'أسرة زوجة محمد بن عبد الرحمن ذو الغنى بين مقصوصة والقصقص', 'زواج', 'open', [maqsousa, textile],
-    [[textileBio, 'ترجمة ٢٠١٢ تسمي آل مقصوصة'], ['sawwafDhulGhinaTextile118', 'الطبعة المصوّرة تسمي آل القصقص'], ['kamalMaqsousaHawwaMemoir', 'شاهد مستقل على اسم مقصوصة في الميدان']],
-    'ترد مقصوصة في ترجمة أيمن المنشورة سنة ٢٠١٢، وترد القصقص في ص ١١٨ من طبعة الصوّاف لعام ٢٠١٠. كلا النصين يصف محمد بن عبد الرحمن نسّابةً للأسرة وعاملًا في التريكو، ويورد خبر زوجته الدمشقية في السياق نفسه. بقي اسم الزوجة ورسم لقب أسرتها قيد التحقيق.',
-    'عقد أو شهادة مستقلة تسمي الزوجة وأباها وتضبط رسم الأسرة.'),
+  review('maqsousa-midan-marriage', 'dhul-ghina', 'أسرة زوجة محمد بن عبد الرحمن ذو الغنى بين مقصوصة والقصقص', 'زواج', 'open', [maqsousa, textile, abuWalidHouseholds],
+    [[textileBio,'ترجمة ٢٠١٢ تسمي آل مقصوصة'],[textilePrint,'صورة الصفحة ١١٨ تقرأ آل القصقص'],['sawwafDhulGhinaContributor123','الصوّاف يذكر دراسة أيمن مصدرًا لصفحات الأعلام'],['kamalMaqsousaHawwaMemoir','شهادة مستقلة على كتابة مقصوصة في الميدان'],[maqsousaIndustry,'صيغة Maqsousa في مدخل منشأة حديثة بريف دمشق']],
+    'تثبت صورة الطبعة لفظ القصقص في الموضع الذي تسمي فيه ترجمة أيمن أسرة مقصوصة. وينسب الصوّاف صفحات الأعلام إلى دراسة زوّده بها أيمن. تؤيد الشواهد المستقلة تداول مقصوصة في دمشق، ويبقى اسم الزوجة ورسم لقب أسرتها في وثيقة معاصرة قيد البحث.',
+    'عقد أو شهادة مستقلة تسمّي الزوجة وأباها وتضبط رسم الأسرة.'),
+  review('dhul-ghina-abu-walid-damascus-wife','dhul-ghina','أبو الوليد ذو الغنى وزوجته الشامية','زواج','medium',[textile,maqsousa,abuWalidHouseholds],
+    [[textileBio,'ترجمة أيمن تصف زوجته بالشامية وتضع أبناءها في الشام'],[textilePrint,'الفقرة المطبوعة تذكر الزوجة الشامية وتربط بها ثمانية أبناء'],['sawwafDhulGhinaContributor123','بيان أصل مادة الأعلام']],
+    'يرد خبر الزوجة الشامية بصيغة صريحة في النصين ذوي الأصل العائلي المشترك. يختص الحكم بوقوع الزواج كما روته الأسرة، ويبقى اسم الزوجة في بطاقة مستقلة قيد التحقيق.',
+    'عقد زواج أو وثيقة أسرية تعيّن اسم الزوجة وتاريخ الزواج.'),
+  review('dhul-ghina-abu-walid-iraqi-wife','dhul-ghina','أبو الوليد ذو الغنى وزوجته العراقية','زواج','medium',[textile,abuWalidHouseholds],
+    [[textileBio,'ترجمة الأسرة تذكر زواجًا في سياق عمله في العراق'],[textilePrint,'الصوّاف يورد خبر الزوجة العراقية والذرية']],
+    'تتفق روايتا الأسرة والطبعة على ذكر زوجة عراقية. بقي الاسم وموضع الزواج وتاريخه خارج النصين.',
+    'عقد أو إفادة عائلية تسمّي الزوجة وتحدد موضع الأسرة.'),
+  review('dhul-ghina-abu-walid-damascus-children','dhul-ghina','أبناء أبي الوليد من زوجته الشامية','أمومة','limited',[maqsousa,abuWalidHouseholds],
+    [[textileBio,'الرواية تذكر ثمانية أبناء في الشام من الزوجة الدمشقية'],[textilePrint,'الطبعة تسند العدد إلى الزوجة الشامية']],
+    'تعين الروايتان منشأ خبر الأمومة على مستوى المجموعة وتذكران ثمانية أبناء في الشام. تبقى الأسماء الفردية واسم الأم رهن قيد عائلي.',
+    'مشجر موقّع أو نعي يعيّن الأم والأولاد بأسمائهم.'),
+  review('dhul-ghina-abu-walid-iraq-descendants','dhul-ghina','ذرية أبي الوليد في العراق وصلتها بالزوجة العراقية','أمومة','limited',[textile,abuWalidHouseholds],
+    [[textileBio,'خبر الزوجة العراقية والذرية المقيمة هناك'],[textilePrint,'يورد الزواج والذرية في عبارة واحدة']],
+    'يقرن النصان ذكر الزواج بذكر ذرية في العراق، وهو سند إجمالي. بقيت أمومة كل اسم من أبناء البيت في العراق قيد التحقق.',
+    'إفادة تسمّي الأم وأبناءها أو سجل عائلي يعيّنهم.'),
   review('mahmud-qashshat-brothers', 'dhul-ghina', 'محمود بن محمد وأخوه أحمد بن محمد قشّاط', 'أخوّة', 'medium', [mahmudBranches],
     [['sawwafDhulGhinaBranches116', 'سياق رواية الفروع'], ['sawwafDhulGhinaBranches117', 'تصريح بالأخوّة وتسمية الأب']],
     'يعيّن الصوّاف أحمد بن محمد قشّاط أخًا لمحمود بن محمد. ويضع عمل أحمد في القشطة بباب السريجة وعمل محمود في تجارة الحبوب بالميدان.',
