@@ -572,6 +572,36 @@ export const kinshipSources = {
     'https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-tables-decennales',
     'مجلد V11E 52، الصورة ٢٠ من ٢١، يمين اللوحة، الورقة ٦٠. عوين موضع Ollier في الحرف O، ولم يظهر اسم أول مطابق لمارسيل بين مداخل اللقب في هذا الموضع. اقتصر الفحص على هذه اللوحة وهذه التهجئة.'
   ],
+  marcelleParisFifthMarriageTable: [
+    'أرشيف باريس، فهرس زواج الدائرة الخامسة ١٩٠٣–١٩١٢، الورقة ٦٦',
+    'https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-tables-decennales',
+    'المجلد V11E 80، الصورة ٦ من ٢١، يسار اللوحة. تظهر صيغ Olier وOllier وOlivier وOllivier، وتختلف الأسماء الأولى المعاينة لهذه الصيغ عن مارسيل.'
+  ],
+  marcelleParisSixthMarriageTable: [
+    'أرشيف باريس، فهرس زواج الدائرة السادسة ١٩٠٣–١٩١٢، الورقة ٥٥',
+    'https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-tables-decennales',
+    'المجلد V11E 107، الصورة ١٥ من ٢١، يمين اللوحة. يفهرس زواج Maria Ollier في ٢٣ نيسان ١٩١٠ وزواج Marcelle Marie Olive في ٣٠ كانون الثاني ١٩٠٩ تحت لقب مختلف. يورد الفهرس كل طرف في مدخل منفصل.'
+  ],
+  mariaOllierLeroyMarriageParis1910: [
+    'أرشيف باريس، عقد زواج Jules Raphaël Leroy وMaria Ollier، الدائرة السادسة، ٢٣ نيسان ١٩١٠',
+    'https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil',
+    'المجلد 6M 211، دفعة ١٤–٣٠ نيسان، الصورة ١٨ من ٣١، يمين اللوحة، العقد ٣١٠. يعيّن العقد Maria Ollier خيّاطةً وزوجةً لـ Jules Raphaël Leroy، موظف تجارة. يطابق اسمها وتاريخ العقد المدخل في الفهرس.'
+  ],
+  marcelleParisPharmacyInterns1908: [
+    'دليل متدرّبي الصيدلة في المستشفيات المدنية بباريس، ١٩٠٨، ص ٨٨',
+    'https://numerabilis.u-paris.fr/ressources/pdf/medica/bibnum/pharma_p040447x1908/pharma_p040447x1908.pdf#page=91',
+    'نسخة مكتبة الصحة الجامعية في باريس، P 40447. تغطي القائمة الأبجدية دفعات التدريب ١٨١٥–١٩٠٧. لم تظهر مارسيل تحت Ollier أو Olier أو Olivier أو Ollivier في موضع هذه الأسماء. يتحدد نطاق القائمة بمتدرّبي المستشفيات حتى ١٩٠٧.'
+  ],
+  marcelleParisPharmacyArchives: [
+    'الأرشيف الوطني الفرنسي، دليل محفوظات كلية الصيدلة في باريس',
+    'https://numerabilis.u-pariscite.fr/apps/p/ressources/pdf/histmed-aj16-med-pharma-sciences.pdf#page=4',
+    'ص ٤–٥ من دليل المجموعة AJ/16. يحدد ملفات الطلبة AJ/16/1912–2217 ومحاضر الامتحانات AJ/16/2240–2346، ويعيّن نطاق سجلات القيد. يتيح وصف المجموعة تضييق البحث عن قيد دراسي أو امتحان إذا عُرف الرسم الفرنسي للاسم.'
+  ],
+  marcelleConstantinopleCivilRegisters: [
+    'الأرشيف الدبلوماسي الفرنسي، سجلات الحالة المدنية في القسطنطينية',
+    'https://archivesdiplomatiques.diplomatie.gouv.fr/media/d3548f76-55d4-4712-af8f-8bbd2eab9e36.pdf#page=6',
+    'جرد المجموعة 51EC، ص ٦–٧. يعيّن 51EC/37 للولادات بين ١٩٠٧ و١٩١١، و51EC/42 لعقود الزواج من حزيران ١٩٠٨ إلى ١٩١٠، و51EC/56–57 لإعلانات الزواج حول فترة الانتقال المذكورة في رواية بوبس. الإحالة إلى وصف المجلدات.'
+  ],
   [shiblPedigree]: [
     'محمد سليمان الطيب، موسوعة القبائل العربية، حديث عبد الله بن يوسف الشبل عن أسرته',
     'https://qurangallery.com/maktabah/book/897?w=7000',
@@ -599,13 +629,13 @@ export const kinshipSources = {
   ],
   marcelleDutchAleppoInventory: [
     'الأرشيف الوطني الهولندي، فهرس قنصلية القسطنطينية، ملف حلب ٦٣٤',
-    'https://www.nationaalarchief.nl/onderzoeken/archief/2.05.94/download/pdf#page=46',
-    'المجموعة 2.05.94، ص ٤٦. الملف ٦٣٤ يخص حلب بين ١٩٠٠ و١٩١٩. الفهرس يحدد الملف، وتحتاج محتوياته إلى فحص للبحث عن خبر الوفاة.'
+    'https://www.nationaalarchief.nl/onderzoeken/archief/2.05.94/invnr/634',
+    'المجموعة 2.05.94، الملف ٦٣٤، حلب ١٩٠٠–١٩١٩. تصف بطاقة الأرشيف إتاحته بصفته ملفًا ورقيًا، ولا تعرض صورًا رقمية للوثائق التي يحتويها.'
   ],
   marcelleDutchFrenchCivilInventory: [
     'الأرشيف الوطني الهولندي، المصالح الفرنسية في محفوظات قنصلية بيروت',
-    'https://www.nationaalarchief.nl/onderzoeken/archief/2.05.300/download/pdf#page=25',
-    'المجموعة 2.05.300، ص ٢٥. الملف ١٠٦ للفترة ١٩١٧–١٩٢٩ يضم شؤون الحالة المدنية والتركات وقوائم للرعايا. الوصف قرينة على مكان بحث محتمل.'
+    'https://www.nationaalarchief.nl/onderzoeken/archief/2.05.300/invnr/106',
+    'المجموعة 2.05.300، الملف ١٠٦ للفترة ١٩١٧–١٩٢٩. يضم شؤون الحالة المدنية والتركات وقوائم للرعايا ونقل المحفوظات في ١٩٢٠. تصفه بطاقة الأرشيف بأنه ملف ورقي ولا تعرض صورًا من داخله.'
   ],
   saidKabbaniTakwinReview: [
     'التاريخ السوري المعاصر، قراءة فصل التكوين من سيرة رضا سعيد',
@@ -969,9 +999,9 @@ export const kinshipReview = [
     'يسمي رياض طبّارة خديجة المرادي أمًّا لرضا في عرضه لسيرة صباح قباني. ويذكر عرض كتاب أحمد بوبس فقد رضا والدته في طفولته. يبقى تاريخ وفاتها وفرعها من آل المرادي بحاجة إلى تحقيق.',
     'قيد الولادة أو وثيقة أسرية تُعيّن خديجة ووالدها.'),
   review('rida-marcel', 'said', 'رضا سعيد ومارسيل أولييه', 'زواج', 'limited', [said, marcel],
-    [[bobesPaper, 'المؤلف يسمّي الزوجة ويذكر باريس'], [bookReview, 'عرض سيرة صباح قباني'], ['saidKabbaniTakwinReview', 'قراءة أخرى لفصل التكوين'], ['saidParisMarriageTables', 'دليل فهارس الزواج في باريس'], ['saidParisMarriageNameIndex', 'فحص جزئي للدائرتين الأولى والثانية باسم Said'], ['marcelleParisFourthMarriageTable', 'فحص موضع Ollier في فهرس الدائرة الرابعة'], ['marcelleAleppoConsularInventory', 'تحديد فجوة سنة ١٩١٨ في السجل الفرنسي'], ['marcelleDutchAleppoInventory', 'دليل ملف حلب للفترة ١٩٠٠–١٩١٩'], ['marcelleDutchFrenchCivilInventory', 'دليل ملفات الحالة المدنية والمصالح الفرنسية']],
-    'يسمي أحمد بوبس الصيدلانية مارسيل أولييه زوجةً لرضا في باريس، وتذكر مراجعة سيرة صباح قباني الزواج من مارسيل. شمل الفحص بتهجئة Said الدائرتين الأولى والثانية بين ١٩٠٨ و١٩١٣، وعوين موضع الرسم المحتمل Ollier في فهرس الدائرة الرابعة للفترة ١٩٠٣–١٩١٢. لم يظهر اسم أول مطابق لمارسيل في المداخل المعاينة للرسم.',
-    'تهجئة اسم مارسيل في وثيقة فرنسية، وبلدية تسجيل الزواج، ورقم العقد. ويبقى تبليغ وفاتها في حلب بحاجة إلى فحص ملف حلب ٦٣٤ وملف المصالح الفرنسية ١٠٦ في الأرشيف الهولندي.'),
+    [[bobesPaper, 'المؤلف يسمّي الزوجة ويذكر باريس'], [bookReview, 'عرض سيرة صباح قباني'], ['saidKabbaniTakwinReview', 'قراءة أخرى لفصل التكوين'], ['saidParisMarriageTables', 'دليل فهارس الزواج في باريس'], ['saidParisMarriageNameIndex', 'فحص جزئي للدائرتين الأولى والثانية باسم Said'], ['marcelleParisFourthMarriageTable', 'فحص موضع Ollier في فهرس الدائرة الرابعة'], ['marcelleParisFifthMarriageTable', 'اللوحة ٦ من فهرس الدائرة الخامسة'], ['marcelleParisSixthMarriageTable', 'اللوحة ١٥ من فهرس الدائرة السادسة'], ['mariaOllierLeroyMarriageParis1910','أصل العقد ٣١٠ يعيّن زوج Maria Ollier'], ['marcelleConstantinopleCivilRegisters', 'تعيين أرقام مجلدات الحالة المدنية القنصلية في إسطنبول'], ['marcelleAleppoConsularInventory', 'تحديد فجوة سنة ١٩١٨ في السجل الفرنسي'], ['marcelleDutchAleppoInventory', 'دليل ملف حلب للفترة ١٩٠٠–١٩١٩'], ['marcelleDutchFrenchCivilInventory', 'دليل ملفات الحالة المدنية والمصالح الفرنسية']],
+    'يسمي أحمد بوبس الصيدلانية مارسيل أولييه زوجةً لرضا في باريس، وتذكر مراجعة سيرة صباح قباني الزواج من مارسيل. شمل الفحص بتهجئة Said الدائرتين الأولى والثانية بين ١٩٠٨ و١٩١٣، وعوينت مواضع Ollier في فهارس الدوائر الرابعة والخامسة والسادسة للفترة ١٩٠٣–١٩١٢. لم يظهر اسم أول مطابق لمارسيل تحت هذا الرسم في هذه المواضع. ويعيّن العقد ٣١٠ في الدائرة السادسة زوج الخيّاطة Maria Ollier باسم Jules Raphaël Leroy.',
+    'تهجئة اسم مارسيل في وثيقة فرنسية، وبلدية تسجيل الزواج، ورقم العقد. ويبقى تبليغ وفاتها في حلب بحاجة إلى معاينة ملفَّي حلب ٦٣٤ والمصالح الفرنسية ١٠٦، المعروض وصفهما في فهرس الأرشيف الهولندي.'),
   review('eugenie-marcelle-grandmother', 'said', 'أوجيني جدّة مارسيل أولييه في رواية أحمد بوبس', 'جدّة', 'limited', [marcel],
     [[bobesPaper, 'نص المحاضرة يسمّي أوجيني ويصفها بالجدّة']],
     'يسمّي بوبس أوجيني جدّة لمارسيل في خبر عودة الزوجين من باريس إلى إسطنبول، ويذكر مرافقتها الأسرة في الرحلة إلى حلب.',
