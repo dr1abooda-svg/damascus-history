@@ -109,7 +109,7 @@ export const outsideTradePaths=[
 const records=[
 
 
-  ['dhul-ghina-busra-and-musayfira-two-grain-shops','بصرى والمسيفرة في رواية تجارة محمد علي ذو الغنى','modern',people,'family','south','محلان في نص الترجمة · بصرى والمسيفرة','يتتبع الموضعين اللذين سمّتهما الرواية خارج سوق الميدان.',[busra,musayfira,midan],[zul],['dhulGhinaAliFamilyBio','busraUnescoTrade','musayfiraGeoNamesTrade'],[
+  ['dhul-ghina-busra-and-musayfira-two-grain-shops','بصرى والمسيفرة في رواية تجارة محمد علي ذو الغنى','modern',people,'family','south','محلان في نص الترجمة · بصرى والمسيفرة','يتتبع الموضعين اللذين سمّتهما الرواية خارج سوق الميدان.',[busra,musayfira,midan],[zul,'muhammad-ali-hasan-dhul-ghina-midan'],['dhulGhinaAliFamilyBio','busraUnescoTrade','musayfiraGeoNamesTrade'],[
     'يذكر أيمن ذو الغنى في ترجمة جده محمد علي بن حسن اشتغاله بالحبوب وافتتاح محل في بصرى الشام وآخر في المسيفرة. وتُقرأ الإشارتان إلى المتجرين بوصفهما موضعَي عمل منفصلين يصلهما اسم التاجر نفسه.',
     'يقدم تعريف بصرى لدى اليونسكو خلفية عن موقعها على الطرق التي عبرت حوران، وتثبت بطاقة المسيفرة اسم البلدة الحديثة. وتبقى عناوين المحلات وسنوات فتحها مرهونة بدفاتر التجارة أو الشواهد المحلية.',
     'تقابل الدراسة الموضعين بمرحلة المحل في الجزماتية التي تصفها الترجمة بعد أحداث ١٩٢٥. ويعرض الأطلس أسماء البلدة والمدينة والسوق وفق مقدار دلالة كل شاهد.'

@@ -1,6 +1,6 @@
 import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } from './thirtieth-batch-priority-family-followup.mjs';
 
-import { kinshipSources, kinshipProfiles } from './priority-kinship-review.mjs';
+import { additionalParisMarriageIndexes, kinshipSources, kinshipProfiles } from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
 import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarFamilyRelations, wattarEvents } from './wattar-damascus-family.mjs';
 import { hallaqSources, hallaqPlaces, hallaqProfiles, hallaqFamilyGroup, hallaqFamilyRelations, hallaqEvents } from './hallaq-damascus-family.mjs';
@@ -33,6 +33,7 @@ const bayhum = 'nazik-al-abid-and-muhammad-jamil-bayhum';
 const quwatli = 'quwatli-household';
 const abid = 'abid';
 const ayman = 'ayman-ahmad-and-muhammad-ali-dhul-ghina';
+const aliDhulGhina = 'muhammad-ali-hasan-dhul-ghina-midan';
 const midan = 'al-midan';
 const jazmatiyya = 'jazmatiyya-food-market-midan';
 const medical = 'damascus-arab-medical-institute-ghuraba-1919';
@@ -58,6 +59,18 @@ export const priorityFamilySources={
   nazikBayhumDamascusBeirut:['تلفزيون سوريا، نازك العابد ونشاطها في دمشق وبيروت','https://www.syria.tv/نازك-العابد-نموذج-مشرق-لنساء-سوريا','يسمي زوجها محمد جميل بيهم ويؤرخ الزواج في ١٩٢٩ والانتقال إلى بيروت في ١٩٣٠.'],
   nazikBayhumAssociationStudy:['آلاء عماد يوسف ومسعود إدريس، دراسة الحركة النسوية العربية','https://spu.sharjah.ac.ae/index.php/HSS/article/download/1479/1316/27429#page=12','ص ٥٨٢ وما يليها. تذكر زواج نازك من بيهم وتعاونهما في جمعية تأمين العمل للاجئين الفلسطينيين في بيروت.'],
   dhulGhinaAliFamilyBio:['أيمن ذو الغنى، سيرة محمد علي بن حسن ذو الغنى، رابطة العلماء السوريين','https://islamsyria.com/biographies/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%84%D9%8A-%D8%B0%D9%88-%D8%A7%D9%84%D8%BA%D9%86%D9%89','شهادة حفيد عن بيت الميدان وتجارة الجد وأمه وزواجه وأبنائه، مصحوبة بصورة أسرية ونموذج خط.'],
+  dhulGhinaAliMidanDelegation1934:['أسماء الوفد من حي الميدان، صورة نشرها أيمن ذو الغنى',
+    'https://islamsyria.com/portal/uploads/userfiles/images/%D8%B0%D9%88%20%D8%A7%D9%84%D8%BA%D9%86%D9%891.jpg',
+    'تظهر صيغة محمد علي زلغنه في الصف الرابع من العمود الرابع من اليمين، في صورة أحال ناشرها إلى تاريخ علماء دمشق في القرن الرابع عشر الهجري، ج ٢ ص ٥٩٥. ويسند تعليق الناشر سنة ١٩٣٤ إلى زيارة الوفد للشيخ بدر الدين الحسني.'],
+  dhulGhinaAliLedger1941:['ورقة حسابات محمد علي ذو الغنى، مع تعقيب حفيده أيمن بخط اليد',
+    'https://islamsyria.com/portal/uploads/userfiles/images/%D8%B0%D9%88%20%D8%A7%D9%84%D8%BA%D9%86%D9%89%203.jpg',
+    'صورة ورقة الحسابات مع تعقيب بالحبر في ذيلها، يعرّف فيه أيمن الورقة بأنها بخط جدّه محمد علي، ويؤرخ كتابتها سنة ١٣٦٠ هـ. ووقّع التعقيب بصيغة أيمن أحمد محمد علي ذو الغنى، مؤرخًا في دمشق في ١٥ شباط ١٩٩٤.'],
+  dhulGhinaAbuShaarMidanDelegation:['محمد شريف الصوّاف، أسرة أبو شعر، مديرية أوقاف دمشق، الحاشية ١٢',
+    'https://www.awqaf-damas.com/?category_id=329&id=1597&num_page=2&page=show_det',
+    'يسمّي عبد الله بن محمود أبو شعر في الوفد الذي زار بدر الدين الحسني. وترد في الحاشية قائمة أعضائه، ومنها محمد علي زلغنة مع تفسير اللقب بذي الغنى. تحيل الحاشية إلى تاريخ علماء دمشق، ج ٢ ص ٥٩٥.'],
+  dhulGhinaMidanTijaniyyaTantawi:['علي الطنطاوي، ذكريات، الجزء السابع، فتنة التجانية في الشام',
+    'https://s2.ketabonline.com/uploads/2020/04/2363160530731955240.pdf#page=33',
+    'شهادة مشارك في سجال الجمعية الغرّاء، ص ٣٣–٣٧. تذكر مقالة معاصرة في رمضان ١٣٥٣ هـ وتصف رسالة مؤرخة في ٢١ ربيع الأول ١٣٥٣ هـ. تساند ضبط زمن الخلاف، وترد قائمة الوفد في مصدرها المصوّر.'],
   dhulGhinaMidan1942Photo:['ويكيميديا كومنز، بطاقة صورة أسرة ذو الغنى في الميدان','https://commons.wikimedia.org/wiki/File%3A%D8%A3%D8%B3%D8%B1%D8%A9_%D8%B0%D9%88_%D8%A7%D9%84%D8%BA%D9%86%D9%89_%D8%A8%D8%AF%D9%85%D8%B4%D9%82_%D8%B3%D9%86%D8%A9_1942%D9%85.jpg','صورة من مجموعة العائلة، يؤرخها الناشر في ٢٥ كانون الثاني ١٩٤٢. تُقرأ مع شرح صاحب المجموعة في ترجمة الجد.'],
   dhulGhinaTextileFamilyBio:['أيمن ذو الغنى، سيرة محمد بن عبد الرحمن ذو الغنى، رابطة أدباء الشام','https://www.odabasham.net/%D8%AA%D8%B1%D8%A7%D8%AC%D9%85/26087-%D8%A7%D9%84%D8%AD%D8%A7%D8%AC-%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%91%D9%8E%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%B0%D9%88-%D8%A7%D9%84','ترجمة عائلية منشورة في ٢١ تموز ٢٠١٢. تسرد في مطلعها نسب أبي الوليد وتسمّي والده تاجر الحبوب. وتذكر مصاهرته لآل مقصوصة والعمل في التريكو. يصف تعليق الصورة الأخيرة صفحةً من مسودة مشجّره بخط يده.'],
   dhulGhinaSulaymanBio:['رابطة أدباء الشام، ترجمة محمد بن سليمان ذو الغنى','https://www.odabasham.net/%D8%AA%D8%B1%D8%A7%D8%AC%D9%85/29200-%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D9%85%D9%88%D8%AC%D9%8E%D8%B2%D8%A9-%D9%84%D9%84%D8%B4%D9%8A%D8%AE-%D8%A7%D9%84%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86-%D8%B0%D9%88%D8%A7%D9%84','ترجمة تسمي الفرع وتذكر دور محمد بن سليمان في تأسيس جمعية ومدرسة في العصرونية.'],
@@ -65,7 +78,7 @@ export const priorityFamilySources={
   shiblMidanUneyzahBiography:['الوطن السعودية، سيرة ماجد الشبل وجذوره العائلية','https://www.alwatan.com.sa/article/301659','خبر ٢٠١٦ يسمي محمد عبد الله محمد الشبل ويصف انتقال جده من عنيزة إلى دمشق.'],
   shiblBirthRiyadhBio:['الرياض، مسيرة ماجد الشبل بين دمشق والإعلام السعودي','https://www.alriyadh.com/1502682','يؤرخ التقرير الولادة تقريبًا في منتصف الأربعينيات، مع تسمية دمشق مقرًا للأسرة في ذلك الوقت.'],
   shiblBirthOkazBio:['عكاظ، سيرة ماجد الشبل في الذاكرة الإعلامية','https://www.okaz.com.sa/local/na/1550174','سيرة تستعيد بداياته وتورد سنة ١٩٣٥ لميلاده في دمشق.'],
-  saidQabbaniFamilyReview:['الأسبوع الأدبي، قراءة سيرة رضا سعيد لصباح قباني','https://www.awu.sy/PublicFiles/pdf/alsboa/1285.pdf#page=8','العدد ١٢٨٥، ص ٨، ٢٥ شباط ٢٠١٢. يورد اسم «خيرية خليل ماميش» ويسمي مارسيل أمًّا لرفيق وعدنان ويذكر خديجة المرادي أمًّا لرضا.'],
+  saidQabbaniFamilyReview:['الأسبوع الأدبي، قراءة سيرة رضا سعيد لصباح قباني','https://www.awu.sy/PublicFiles/pdf/alsboa/1285.pdf#page=8','العدد ١٢٨٥، ص ٨، ٢٥ شباط ٢٠١٢. يورد اسم «خيرية خليل ماميش» ويسمي مارسيل أمًّا لرفيق وعدنان وخديجة المرادي أمًّا لرضا. تاريخ وفاة خديجة ظاهر في الطباعة سنة ١٩٧٧، ويخالف خبر فقد رضا أمه في طفولته.'],
   saidDamascusConsularCopies1913:['الأرشيف الدبلوماسي الفرنسي، نسخ الأحوال المدنية القنصلية في دمشق، 486QO/77/1',
     'https://archivesdiplomatiques.diplomatie.gouv.fr/media/34c546b1-c77d-428e-b024-68d1db25ac66.pdf#page=13',
     'يفهرس ص ١٣ نسخ سجلات دمشق من ١٩٠١ إلى ١٩١٤، ويعدّ ١٩١٣ منها. الإحالة إلى دليل الحفظ العام وتبقى صورة قيد عدنان بحاجة إلى معاينة.'],
@@ -119,7 +132,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,'asem-muhammad-bahja-al-baytar',hamawi,'amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni','wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -128,6 +141,9 @@ export const priorityFamilyRelations=[
   ...araqsoosiFamilyRelations,
   ...wattarFamilyRelations,
   ...hallaqFamilyRelations,
+  [zul,aliDhulGhina,'ترد صيغة زلغنه في قائمة وفد الميدان، ويسمّي الحفيد محمد علي بن حسن في الترجمة وتعقيب دفتر الحسابات.',['dhulGhinaAliMidanDelegation1934','dhulGhinaAliLedger1941','dhulGhinaAliFamilyBio']],
+  [aliDhulGhina,hamawi,'يعيّن الحفيد فاطمة الحموي زوجةً لمحمد علي بن حسن وأمًّا لأولاده الخمسة.',['dhulGhinaAliFamilyBio']],
+  [aliDhulGhina,ayman,'يسمّي أيمن جدّه محمد علي في التعقيب الموقّع على ورقة الحسابات.',['dhulGhinaAliLedger1941']],
   [badi,rabia,'تسمّي ترجمة عبد الله ربيعة بنت سليمان أمًّا له وتعين نسبه في الجهتين.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahPaternalLinePdf2']],
   [rabia,mahmudBranches,'يقابل الملف ذكر محمود بن طالب في الترجمة مع محمود بن محمد عند الصوّاف.',['dhulGhinaRabiaMaternalLinePdf11','sawwafDhulGhinaBranches116']],
   [badi,fakahani,'تذكر الترجمة زواج عبد الله بن محمد بديع من ناهد الفاكهاني عام ٢٠٠٤.',['dhulGhinaRabiaMaternalLinePdf11']],
@@ -190,6 +206,8 @@ export const priorityFamilyStudies=[
     ['يظهر عدنان في قائمة خريجي الطب باسم عدنان بن رضا سعيد الأيتوني. وتدرج مادة الإيتوني في موسوعة الصواف رفيقًا وعدنان بين أبناء رضا. يعضد ذلك تعيين الأب والابنين، وتبقى تسمية الأم مستندة إلى عرض الكتاب.',['saidQabbaniFamilyReview','saidAdnanMedicalGraduates1939','saidItuniFamilyDirectory']],
     ['يسمّي أحمد بوبس مارسيل أولييه ويصفها بالصيدلانية الفرنسية. ويذكر أن رضا عاد معها ومع جدّتها أوجيني إلى إسطنبول سنة ١٩١٢. وفي خبر رحلتهم بالقطار إلى حلب يسمّي بوبس عدنان ابنًا لرضا، ويذكر إقامة عدنان وأوجيني في فندق بارون بعد وفاة مارسيل. تبقى صلة الأمومة مستندة بالتصريح إلى عرض كتاب صباح قباني.',['bobesRidaAcademyLecture','saidQabbaniFamilyReview']],
     ['عوين موضع الرسم المحتمل Ollier في فهارس زواج الدوائر الرابعة والخامسة والسادسة للفترة ١٩٠٣–١٩١٢. يحمل المجلد V11E 80 للخامسة الرسمين Olier وOllier في الصورة ٦، ويظهر في المجلد V11E 107 للسادسة مدخل Maria Ollier في الصورة ١٥. وتختلف الأسماء الأولى المقروءة في مداخل Ollier عن مارسيل. ويسمّي العقد ٣١٠ المؤرخ في ٢٣ نيسان ١٩١٠ زوج الخيّاطة Maria Ollier بالاسم Jules Raphaël Leroy. ويظل تعيين زوج Marcelle Marie Olive، ذات اللقب المختلف في اللوحة نفسها، قيد البحث.',['marcelleParisFourthMarriageTable','marcelleParisFifthMarriageTable','marcelleParisSixthMarriageTable','mariaOllierLeroyMarriageParis1910']],
+    ['امتد فحص مواضع Ollier وOlier وOlivier وOllivier وOlive في الفهارس العشرية ١٩٠٣–١٩١٢ إلى الدوائر العشرين. تبيّن المراجع أرقام المجلدات والصور التي روجعت. يتعلق الفحص بمواضع هذه الألقاب في الحرف O، وتظل التهجئات الأخرى أو التسجيل خارج باريس احتمالًا مفتوحًا.',additionalParisMarriageIndexes],
+    ['يضع فهرس الدائرة الثالثة عشرة اسم Marcelle Léonie Olivier في ٣٠ تموز ١٩٠٩. لكن صورة سجل 13M 197 تنتقل من العقد ٩٣٨ في ٢٩ تموز إلى ٩٣٩ في ٣١ تموز. وخلت العقود ٩١٣–٩١٧ المؤرخة في ٣٠ تموز ١٩٠٨ من الاسم، عند اختبار احتمال اختلاف السنة. وخلا سجل الدائرة السادسة 6M 205، في العقود ٦٤–٧٤ المؤرخة في ٣٠ كانون الثاني ١٩٠٩، من صيغة Marcelle Marie Olive الواردة في فهرسها. يبقى مدخلا الفهرسين قرينتين للبحث في أصل القيد.', ['marcelleParisDistrict13Index','marcelleOlivierJuly1909Register','marcelleOlivierJuly1908Register','marcelleParisSixthMarriageTable','marcelleOliveJanuary1909Register']],
     ['في الدائرة الثامنة يحيل مدخل Marie Clémence Ollier في المجلد V11E 158، الصورة ١٥ يمينًا، إلى ١٢ كانون الأول ١٩٠٨. ويسمّي أصل العقد ١٠٩٨ زوجها Jean Baptiste Bionaz ويذكر أن مهنتها الطهو. يتيح العقد فصل هذا المدخل عن خبر زواج رضا.',['marieClemenceOllierBionazMarriageParis1908']],
     ['لا يظهر اسم مارسيل في الموضع الأبجدي للصيغ المحتملة في قائمة متدرّبي الصيدلة بالمستشفيات الباريسية حتى ١٩٠٧. ويضع دليل الأرشيف الوطني ملفات الطلبة وسجلات الامتحان في مجموعة أخرى يمكن الرجوع إليها للتحقق من الاسم والمهنة.',['marcelleParisPharmacyInterns1908','marcelleParisPharmacyArchives']],
     ['تتيح أرقام مجلدات القنصلية الفرنسية في القسطنطينية تعيين سجلات الولادة والزواج وإعلاناته عند مراجعة خبر انتقال الأسرة. ويقتصر المتاح من ملفَّي حلب والمصالح الفرنسية في الأرشيف الهولندي على وصفهما في الفهرس.',['marcelleConstantinopleCivilRegisters','marcelleDutchAleppoInventory','marcelleDutchFrenchCivilInventory']],
@@ -218,12 +236,14 @@ export const priorityFamilyStudies=[
   ]),
 
 
-  article('dhul-ghina-midan-grain-trade-and-jazmatiyya','تجارة آل ذو الغنى من حوران إلى الجزماتية في الميدان','modern','يفصل خبر تجارة محمد علي عن مسار تاجر آخر من الأسرة ويعيّن مواضع العمل.',[midan,jazmatiyya],[zul],[
+  article('dhul-ghina-midan-grain-trade-and-jazmatiyya','تجارة آل ذو الغنى من حوران إلى الجزماتية في الميدان','modern','يفصل خبر تجارة محمد علي عن مسار تاجر آخر من الأسرة ويعيّن مواضع العمل.',[midan,jazmatiyya],[zul,aliDhulGhina],[
     ['يذكر حفيد محمد علي بن حسن ذو الغنى أنه نشأ في زقاق عبّاس خلف جامع كريم الدين في الميدان الفوقاني، وعمل في الحبوب في بصرى الشام والمسيفرة. وتصف الترجمة انتقال عمله إلى محل في الجزماتية بعد أحداث ١٩٢٥.',['dhulGhinaAliFamilyBio']],
     ['وتذكر ترجمة محمد بن عبد الرحمن أن والده عبد الرحمن بن أحمد كان يتاجر بالحبوب، وتركز نشاطه في خربة غزالة بحوران. يمثّل ورود الأسماء الكاملة في الترجمتين قرينة على أن هذه أخبار تاجرين ومواضع عمل متباينة.',['dhulGhinaAliFamilyBio','dhulGhinaTextileFamilyBio']],
+    ['تظهر في ورقة الحسابات أعداد مختصرة، ويتضمن ذيلها بيان أيمن أن الورقة بخط جدّه محمد علي وأن كتابتها في ١٣٦٠ هـ. ويوقّع التعقيب باسمه متبوعًا بأحمد ومحمد علي. تسند الورقة جانبًا من عمل الجد التجاري بحسب تعيين الحفيد.',['dhulGhinaAliLedger1941','dhulGhinaAliFamilyBio']],
+    ['تضبط صورة وفد الميدان الصيغة المتداولة محمد علي زلغنه. وفي خبر عبد الله أبو شعر يُذكر اللفظ زلغنة مقرونًا بذو الغنى. شهد الوفد زيارةً إلى بدر الدين الحسني في سياق الخلاف حول الجمعية الغرّاء سنة ١٣٥٣ هـ بحسب الترجمة العائلية.',['dhulGhinaAliMidanDelegation1934','dhulGhinaAbuShaarMidanDelegation','dhulGhinaMidanTijaniyyaTantawi']],
     ['تحفظ خريطة الأرشيف الميدان والجزماتية بوصفهما موضعَي الدراسة. ويظل تعيين المحلات ومراحل العمل في حوران معتمدًا على عين المكان في الرواية إلى أن تظهر وثائق تجارية أو عقارية.',['dhulGhinaAliFamilyBio','dhulGhinaTextileFamilyBio']]
   ]),
-  article('fatima-hamawi-dhul-ghina-1942-family-photo','فاطمة الحموي وبيت ذو الغنى في رواية الأسرة وصورة ١٩٤٢','modern','يربط زواجًا مذكورًا باسمي طرفيه بصورة أسرية مؤرخة عبر صاحب المجموعة.',[midan],[zul,hamawi],[
+  article('fatima-hamawi-dhul-ghina-1942-family-photo','فاطمة الحموي وبيت ذو الغنى في رواية الأسرة وصورة ١٩٤٢','modern','يربط زواجًا مذكورًا باسمي طرفيه بصورة أسرية مؤرخة عبر صاحب المجموعة.',[midan],[zul,hamawi,aliDhulGhina],[
     ['تسمّي ترجمة محمد علي بن حسن ذو الغنى زوجته فاطمة الحموي، وتسمي أبناءهما في سياق سرد صاحب الترجمة لحياة جده. وتذكر أن حسيبة بنت أحمد ذو الغنى، المعروف بقشّاط، هي أم محمد علي.',['dhulGhinaAliFamilyBio']],
     ['يؤرخ ناشر الصورة اللقطة في ٢٥ كانون الثاني ١٩٤٢ في الميدان. وتسمّي الطبعة المطبوعة محمد علي بن حسن في صف الجلوس. تستند صلة فاطمة به إلى ترجمة الحفيد.',['dhulGhinaMidan1942Photo','sawwafDhulGhinaMidanPhoto108','dhulGhinaAliFamilyBio']],
     ['تتعلق بطاقة الحموي بفاطمة المذكورة تحديدًا، ويظل ضبط اسم والدها وتعيين بيتها وأي صلة ببيوت أخرى تحمل الاسم بحاجة إلى شاهد أسري مستقل أو قيد يعيّنها. تفيد الإحالة إلى الصورة في توثيق زمن المشهد ومكانه العام.',['dhulGhinaAliFamilyBio','dhulGhinaMidan1942Photo']]
@@ -264,7 +284,7 @@ export const priorityFamilyStudies=[
     ['يتيح التصريح باسم الأب في القائمة مقارنة الصيغة «الأيتوني» بصيغة «الإيتوني» في مادة الأسرة. ويظل تأريخ اختصاص عدنان وبدء تدريسه رهن قرار تكليف أو فهرس للهيئة التدريسية.',['saidAdnanMedicalGraduates1939','saidItuniAwqaf']]
   ]),
   article('said-ituni-damascus-name-and-three-generations','فرع سعيد الإيتوني في دمشق من محمد إلى رضا وأبنائه','modern','يحدد الفرع بالأسماء المسندة ويقارن روايات الأصل وسنوات حياة رضا سعيد.',[city,medical],[said,'khadija-al-muradi-mother-of-rida-said'],[
-    ['يسمّي رياض طبّارة خديجة المرادي أمًّا لرضا سعيد عند عرضه سيرة صباح قباني. ويذكر عرض كتاب أحمد بوبس أن رضا فقد أمه في طفولته المبكرة. يبقى اسم والدها وتاريخ وفاتها بحاجة إلى قيد.',['saidQabbaniFamilyReview','bobesRidaChildhoodAlwatan']],
+    ['يسمّي رياض طبّارة خديجة المرادي أمًّا لرضا سعيد، ويورد في الصفحة نفسها ولادته سنة ١٨٧٦ ووفاتها مطبوعةً في ١٠ كانون الثاني ١٩٧٧. ويذكر عرض كتاب أحمد بوبس أن رضا فقد أمه في طفولته المبكرة. لا تتيح الشهادتان ترجيح سنة وفاة محدّدة، وتحتاج التسمية إلى قيد يسمّي خديجة ووالدها.',['saidQabbaniFamilyReview','bobesRidaChildhoodAlwatan']],
     ['تسمي الموسوعة العربية الطبيب رضا سعيد الإيتوني. وتعرض مادة الأوقاف بيت الإيتوني وتنسب قدوم أجداده إلى بيروت، فيما يسمي عرضٌ لسيرة رضا في صحيفة الوطن السورية والده محمد سعيد. يبقى تاريخ انتقال الفرع إلى دمشق في انتظار قيد يسمّيه.',['ridaSaidArabEncyclopedia','saidItuniAwqaf','saidItuniFamilyDirectory','ridaSaidFatherAlwatan']],
     ['تذكر مادة الأسرة رفيقًا ووفيقًا وعدنان من أبناء رضا. ويظهر نص اسم أبي عدنان في قائمة خريجي الطب لعام ١٩٣٨–١٩٣٩. وتشهد صفحة مؤسسة سعيد على علاقة وفيق بوالده بنص له بصيغة المتكلم؛ وتسند صلة رفيق إلى مادة الأسرة مع إحالتها.',['saidItuniAwqaf','saidItuniFamilyDirectory','saidFoundationWaficFather','saidAdnanMedicalGraduates1939']],
     ['تسمّي نشرة اتحاد الدول السورية الطبيب «رضا سعيد» و«Riza Said» في قرارَيْ آب وأيلول ١٩٢٣. يثبت الموضع الأول عمله في طب العيون، ويصفه قرار الإجازة برئيس الجامعة السورية. تخص الصيغتان السجل المهني، ويستند تعيين والديه إلى مصادر الأسرة والتراجم.',['rizaFederalBulletin166','rizaFederalBulletin177']],
@@ -328,12 +348,13 @@ export const priorityFamilyProfiles=[
     ]},
   {id:marcel,title:'مارسيل أولييه في بيت رضا سعيد الإيتوني',
     aliases:['مارسيل','مارسيل أولييه','مارسيل زوجة رضا سعيد','مارسيل أم عدنان ورفيق','أوجيني جدّة مارسيل','Marcel','Marcelle'],
-    summary:'تقابل البطاقة رسم الاسم عند أحمد بوبس، وصلتي الأمومة في عرض سيرة قباني، ونتيجة فحص جزئي لفهرس باريس.',
+    summary:'تقابل رسم الاسم عند أحمد بوبس بخبر الأمومة في عرض سيرة قباني وبنتائج فحص مواضع الألقاب القريبة في فهارس باريس.',
     places:[city,medical],articles:priorityFamilyStudies.filter(study=>study.families.includes(marcel)).map(study=>study.id),claims:[
       ['اسم الزوجة وجدّتها عند أحمد بوبس','يسمي نص بوبس الزوجة مارسيل أولييه ويدعو جدتها أوجيني. ويضع خبر زواجها من رضا في سنوات تخصصه في باريس.',['bobesRidaAcademyLecture']],
       ['صلة أمومة مذكورة في عرض سيرة','تسمي مراجعة الأسبوع الأدبي مارسيل زوجة رضا سعيد وأم رفيق وعدنان، في عرض كتاب صباح قباني.',['saidQabbaniFamilyReview']],
       ['قيد تعليم يعيّن الأب والابن','تسمي قائمة خريجي المعهد الطبي عدنان بن رضا سعيد الأيتوني.',['saidAdnanMedicalGraduates1939']],
       ['فهارس الزواج في باريس','عوينت مواضع Ollier في جداول الدوائر الرابعة والخامسة والسادسة للفترة ١٩٠٣–١٩١٢. وتختلف الأسماء الأولى المقروءة تحت هذا الرسم عن مارسيل. وقوبل مدخل Maria Ollier في الدائرة السادسة بأصل عقدها، فعيّنها العقد خيّاطة وسمّى زوجها Jules Raphaël Leroy. تبقى تهجئة لقب مارسيل وبلدية تسجيل عقدها قيد البحث.',['marcelleParisFourthMarriageTable','marcelleParisFifthMarriageTable','marcelleParisSixthMarriageTable','mariaOllierLeroyMarriageParis1910']],
+      ['فحص الدوائر العشرين ومقابلة الأسماء المتقاربة','تشمل الإحالات مواضع الألقاب القريبة في فهارس زواج الدوائر العشرين بين ١٩٠٣ و١٩١٢. ويسمّي عقد الدائرة الثامنة Marie Clémence Ollier وزوجها Jean Baptiste Bionaz. وتظل مطابقة مدخلَي Olivier في الثالثة عشرة وOlive في السادسة بأصل عقد يسمّي الطرفين قيد التحقق.',['marieClemenceOllierBionazMarriageParis1908','marcelleParisDistrict13Index','marcelleOlivierJuly1909Register','marcelleOliveJanuary1909Register']],
       ['دليل الصيادلة وملفات الدراسة','رُوجع موضع الألقاب القريبة في قائمة متدرّبي الصيدلة في مستشفيات باريس حتى ١٩٠٧. لم يظهر اسم مارسيل في هذا الموضع. ويعيّن فهرس الأرشيف الوطني مجموعات ملفات كلية الصيدلة.',['marcelleParisPharmacyInterns1908','marcelleParisPharmacyArchives']],
       ['سجلات قنصلية للفترة','يفهرس أرشيف نانت مجلدات الولادة وإعلانات الزواج في القسطنطينية حول فترة الانتقال التي ذكرها بوبس. وتعرض بطاقتا الأرشيف الهولندي وصف ملف حلب وملف المصالح الفرنسية من دون صور الوثائق.',['marcelleConstantinopleCivilRegisters','marcelleDutchAleppoInventory','marcelleDutchFrenchCivilInventory']],
       ['رحلة حلب في نص بوبس','يذكر بوبس وفاة مارسيل ودفنها في حلب، وإقامة جدّتها أوجيني وعدنان في فندق بارون. ويضع العرض الصحفي خبر الوفاة في سنة ١٩١٨، ولا يذكر بوبس يوم الوفاة في نص المحاضرة.',['bobesRidaAcademyLecture','saidMarriageBobesReading']],
@@ -385,6 +406,18 @@ export const priorityFamilyProfiles=[
     places:[midan],articles:['fatima-hamawi-dhul-ghina-1942-family-photo'],claims:[
       ['مسمّاة في شهادة حفيد','يذكر الحفيد فاطمة الحموي زوجةً لمحمد علي بن حسن ذو الغنى، وأمًّا لأبنائه المذكورين في الترجمة.',['dhulGhinaAliFamilyBio']],
       ['تعيين محدود للفرع','تتوفر صلة فاطمة ببيت زوجها في الرواية المنشورة. ويحتاج تعيين والدها ونطاق قرابتها في بيوت الحموي إلى قيد مستقل.',['dhulGhinaAliFamilyBio']]
+    ]},
+  {id:aliDhulGhina,title:'محمد علي بن حسن ذو الغنى في وفد الميدان ودفتر الحسابات',
+    aliases:['محمد علي ذو الغنى','محمد علي زلغنة','محمد علي زلغنه','أبو أسعد ذو الغنى','محمد علي بن حسن بن محمود ذو الغنى'],
+    summary:'ملف يجمع اسم تاجر الميدان في قائمة وفد ١٩٣٤ وورقة من حساباته وشواهد أسرته من قشّاط والحموي والشبل.',
+    places:[midan,jazmatiyya,'busra-dhul-ghina-grain-market','musayfira-dhul-ghina-grain-shop'],
+    articles:['dhul-ghina-midan-grain-trade-and-jazmatiyya','fatima-hamawi-dhul-ghina-1942-family-photo','dhul-ghina-busra-and-musayfira-two-grain-shops'],
+    claims:[
+      ['الاسم في قائمة الوفد','ترد صيغة محمد علي زلغنه في الصف الرابع من العمود الرابع من اليمين. ويعيّنه حفيده عضوًا في وفد حي الميدان الذي قابل بدر الدين الحسني سنة ١٩٣٤. ويجمع الصوّاف لقبَي زلغنة وذو الغنى في الحاشية التي تسمي أعضاء الوفد.',['dhulGhinaAliMidanDelegation1934','dhulGhinaAbuShaarMidanDelegation','dhulGhinaAliFamilyBio']],
+      ['دفتر الحسابات وتوقيع الحفيد','ينسب أيمن في تعقيب خطي مؤرخ في شباط ١٩٩٤ ورقة حسابات من سنة ١٣٦٠ هـ إلى جدّه محمد علي، ويوقّع بصيغة أيمن أحمد محمد علي ذو الغنى. يتفق التعقيب مع تسمية الأب والجد في ترجمته العائلية.',['dhulGhinaAliLedger1941','dhulGhinaAliFamilyBio']],
+      ['الأب والأم | ثقة متوسطة','تسمي ترجمة الحفيد والتسمية المطبوعة للصورة محمد علي بن حسن. وتذكر ترجمة الحفيد حسيبة بنت أحمد ذو الغنى، المعروف بقشّاط، أمًّا له.',['sawwafDhulGhinaTextile118','sawwafDhulGhinaMidanPhoto108','dhulGhinaAliFamilyBio']],
+      ['فاطمة الحموي والأولاد | ثقة متوسطة في المصاهرة','يسمّي الحفيد فاطمة الحموي زوجته، ويذكر بين أولادهما عائشة ومحمد أسعد وأمينة ومحمدًا المكنّى بأبي معروف وأحمد والد صاحب الترجمة. وتصل عائشة إلى آل الشبل، وأمينة إلى بيت محمد بن سليمان ذو الغنى.',['dhulGhinaAliFamilyBio','sawwafDhulGhinaFamilyScan','dhulGhinaSulaymanBio']],
+      ['مواضع العمل','ترجع معرفة محلَّي الحبوب في بصرى الشام والمسيفرة ومحل الجزماتية إلى رواية الحفيد. وتضيء ورقة الحسابات جانبًا من عمله في أواخر حياته، ويبقى تعيين المحال على مستوى الموضع العام.',['dhulGhinaAliFamilyBio','dhulGhinaAliLedger1941']]
     ]},
   {id:textile,title:'محمد بن عبد الرحمن ذو الغنى ومصاهرة الميدان',
     aliases:['محمد بن عبد الرحمن ذو الغنى','أبو الوليد ذو الغنى','الحاج المعمّر محمد ذو الغنى','عبد الرحمن بن أحمد ذو الغنى','أبو عمر ذو الغنى','محمود ذو الغنى'],
@@ -465,6 +498,8 @@ export const priorityFamilyEvents=[
   {year:'١٩٦٨م بحسب الرواية',label:'انتقال أبي الوليد ذو الغنى للعمل في النسيج في العراق',range:[1968,1968],refs:['dhulGhinaTextileFamilyBio','maqsousaSawwafWaqfeyaPage118'],family:abuWalidHouseholds},
   {year:'١٨ شباط ١٩٧٩ بحسب إفادة الحفيد',label:'وفاة مقرئ الميدان محمد سليم اللبني في رواية الأسرة',range:[1979,1979],refs:['labaniFamilyDeathDate2013','labaniBarmawiRecitersBiography'],family:labani},
   {year:'٢٥ كانون الثاني ١٩٤٢',label:'صورة آل ذو الغنى في الميدان بحسب بطاقة المجموعة العائلية',range:[1942,1942],refs:['dhulGhinaMidan1942Photo','sawwafDhulGhinaMidanPhoto108','dhulGhinaAliFamilyBio'],article:'fatima-hamawi-dhul-ghina-1942-family-photo'},
+  {year:'١٣٥٣ هـ / ١٩٣٤م بحسب الترجمة',label:'محمد علي زلغنه في قائمة الوفد من حي الميدان إلى بدر الدين الحسني',range:[1934,1934],refs:['dhulGhinaAliMidanDelegation1934','dhulGhinaAliFamilyBio','dhulGhinaAbuShaarMidanDelegation'],family:aliDhulGhina},
+  {year:'١٣٦٠ هـ بحسب تعقيب الحفيد',label:'ورقة حسابات منسوبة إلى محمد علي ذو الغنى في أرشيف الأسرة',range:[1941,1942],refs:['dhulGhinaAliLedger1941'],family:aliDhulGhina},
   {year:'١٩٥٣م',label:'مشاركة محمد بن سليمان ذو الغنى في تأسيس جمعية ومدرسة في العصرونية بحسب ترجمته',range:[1953,1953],refs:['dhulGhinaSulaymanBio'],article:'aminah-and-muhammad-sulayman-dhul-ghina-two-branches'},
   {year:'ربع حزيران ١٩٦٩',label:'مدخلا وفيق سعيد وآن ر. تومبسون في فهرس زواج وستمنستر',range:[1969,1969],refs:['waficSaidGROMarriage1969','annThompsonGROMarriage1969'],article:'said-ituni-education-family-foundation-1982'},
   {year:'١ تموز ١٩٧٢',label:'نتائج البكالوريا الجزائرية في قصاصة ناديا الداودي',range:[1972,1972],refs:['ahmadDhulGhinaNadiaLetter1972'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},

@@ -106,8 +106,52 @@ const labaniAwqaf = 'labaniTinabiyyaAwqafDirectory';
 const sulaymanBio = 'dhulGhinaSulaymanBio';
 const aq = 'saidFamilyAhramNotice2022';
 const bookReview = 'saidQabbaniFamilyReview';
+const aliDhulGhina = 'muhammad-ali-hasan-dhul-ghina-midan';
+
+const marriageIndexFolios = [
+  [1, 2, '11087/image/11017/3', 'الصورة ٤ يمينًا إلى ٥ يسارًا'],
+  [2, 16, '11196/image/11126/11', 'الصورة ١٢ يسارًا'],
+  [3, 31, '11291/image/11221/11', 'الصورة ١٢ يمينًا'],
+  [7, 133, '87059/image/81594/12', 'الصورة ١٣ يمينًا إلى ١٤ يسارًا'],
+  [8, 158, '87278/image/81813/14', 'الصورة ١٥ يمينًا، ومنها مدخل Marie Clémence Ollier'],
+  [9, 182, '87475/image/82010/16', 'الصورة ١٧ يمينًا إلى ١٨ يسارًا'],
+  [10, 204, '87695/image/82230/1', 'الصورة ٢ يمينًا إلى ٣ يسارًا'],
+  [11, 258, '88394/image/82929/12', 'الصورة ١٣ يمينًا إلى ١٤ يسارًا'],
+  [12, 302, '88786/image/83321/18', 'وجها الصورة ١٩'],
+  [13, 350, '89232/image/83767/1', 'وجها الصورة ٢، وفي اليسار Marcelle Léonie Olivier بتاريخ ٣٠ تموز ١٩٠٩'],
+  [14, 409, '89778/image/84313/5', 'الصورة ٦ يمينًا إلى ٧ يسارًا'],
+  [15, 478, '90440/image/84975/7', 'وجها الصورة ٨'],
+  [16, 530, '90962/image/85497/16', 'الصورة ١٧ يمينًا'],
+  [17, 566, '91319/image/85854/1', 'وجها الصورة ٢ ويسار الصورة ٣'],
+  [18, 609, '95813/image/90348/1', 'وجها الصورة ٢'],
+  [19, 666, '96360/image/90895/18', 'الصورة ١٩ يمينًا'],
+  [20, 703, '96681/image/91216/6', 'الصورة ٧ يمينًا إلى ٨ يسارًا'],
+];
+const marriageIndexSourceId = district => 'marcelleParisDistrict'+district+'Index';
+
+export const additionalParisMarriageIndexes = marriageIndexFolios.map(([district]) => marriageIndexSourceId(district));
 
 export const kinshipSources = {
+  ...Object.fromEntries(marriageIndexFolios.map(([district, shelf, image, reading]) => [marriageIndexSourceId(district), [
+    'أرشيف باريس، فهرس زواج الدائرة '+district+' للفترة ١٩٠٣–١٩١٢، V11E '+shelf,
+    'https://archives.paris.fr/_recherche-images/show/'+image+'/full/2800,/0/default.jpg',
+    'موضع فحص الألقاب القريبة في الحرف O: '+reading+'. يتعلّق الفحص بمداخل الألقاب في هذا الموضع.'
+  ]])),
+  marcelleOlivierJuly1909Register: [
+    'أرشيف باريس، سجل زواج الدائرة الثالثة عشرة، 13M 197، تموز ١٩٠٩',
+    'https://archives.paris.fr/_recherche-images/show/441779/image/318900/28/full/2800,/0/default.jpg',
+    'في الصورة ٢٩ يجاور العقد ٩٣٨ المؤرخ في ٢٩ تموز العقد ٩٣٩ المؤرخ في ٣١ تموز. ثم تتابع قيود ٣١ تموز في بقية الصفحات والدفعة التالية حتى العقد ٩٦٠. لم يتعيّن عقد Marcelle Léonie Olivier من هذا التسلسل.'
+  ],
+  marcelleOlivierJuly1908Register: [
+    'أرشيف باريس، سجل زواج الدائرة الثالثة عشرة، 13M 191، تموز ١٩٠٨',
+    'https://archives.paris.fr/_recherche-images/show/441750/image/318871/22/full/2800,/0/default.jpg',
+    'الصورة ٢٣ إلى يسار الصورة ٢٥، العقود ٩١٣–٩١٧ المؤرخة في ٣٠ تموز ١٩٠٨. قُوبلت أسماء الأزواج عند اختبار احتمال اختلاف سنة المدخل، ولم يظهر فيها الاسم المفهرس.'
+  ],
+  marcelleOliveJanuary1909Register: [
+    'أرشيف باريس، سجل زواج الدائرة السادسة، 6M 205، كانون الثاني ١٩٠٩',
+    'https://archives.paris.fr/_recherche-images/show/437041/image/314162/2/full/2800,/0/default.jpg',
+    'تمتد عقود ٣٠ كانون الثاني ١٩٠٩ من ٦٤ إلى ٧٤، من يمين الصورة ٣ إلى يمين الصورة ٨. لم يظهر مدخل Marcelle Marie Olive بين أسماء الزوجين في هذه العقود.'
+  ],
   [abdallahPaternalPdf]: [
     'أيمن ذو الغنى، ترجمة عبد الله ذو الغنى، ص ٢، عمود نسب الأب',
     'https://www.alukah.net/Books/Files/Book_14861/BookFile/tarjamat_alshaykh.pdf#page=3',
@@ -946,7 +990,7 @@ export const kinshipReview = [
     [[sulaymanBio, 'تسمية الزوجة في ترجمة كتبها ابن أخيها'], ['sawwafDhulGhinaFamilyScan', 'مادة الأسرة تعيّن أمينة زوجة محمد بن سليمان']],
     'تعيّن ترجمة محمد بن سليمان أمينة بنت محمد علي بن حسن زوجةً له. وتسميها مادة الصواف زوجةً له في موضع آخر.',
     'عقد يعيّن تاريخ الزواج أو صورة من وثائق البيت تحمل الاسمين.'),
-  review('ali-fatima-hamawi', 'dhul-ghina', 'محمد علي ذو الغنى وفاطمة الحموي', 'زواج', 'medium', [ayman, hamawi],
+  review('ali-fatima-hamawi', 'dhul-ghina', 'محمد علي ذو الغنى وفاطمة الحموي', 'زواج', 'medium', [aliDhulGhina, ayman, hamawi],
     [[aliBio, 'الحفيد يسمي الزوجة'], ['dhulGhinaMidan1942Photo', 'قرينة على المجموعة وتاريخ الصورة وفق إسناد الناشر']],
     'يسمي الحفيد جدته فاطمة الحموي زوجةً لمحمد علي بن حسن. تُقرأ الصورة العائلية مع شرح صاحبها.',
     'قيد الزواج واسم والد فاطمة لتعيين فرع الحموي.'),
@@ -958,17 +1002,17 @@ export const kinshipReview = [
     [[aliBio, 'أمينة ضمن بنات فاطمة في ترجمة الحفيد'], [sulaymanBio, 'تعيين أمينة بالاسم واسم الأب والزوج']],
     'تظهر أمينة بين أولاد محمد علي وفاطمة الحموي في ترجمة الحفيد. وتعيّن ترجمة زوجها محمد بن سليمان اسم أبيها وتصل بيتَي الأسرة.',
     'قيد يسمّي فاطمة أمًّا لأمينة.'),
-  review('ali-ahmad', 'dhul-ghina', 'محمد علي ذو الغنى وابنه أحمد', 'أبوّة', 'medium', [ahmadNadia, ayman],
-    [[aliBio, 'تسمية أحمد ابنًا لمحمد علي وفاطمة الحموي'], ['ahmadDhulGhinaScienceBiography', 'تعيين أحمد في ترجمة ابنه']],
-    'يسمي أيمن ذو الغنى أباه أحمد بين أبناء محمد علي بن حسن وفاطمة الحموي. وتذكر سيرة أحمد اسم الأب وأعمال ابنه التعليمية.',
+  review('ali-ahmad', 'dhul-ghina', 'محمد علي ذو الغنى وابنه أحمد', 'أبوّة', 'medium', [aliDhulGhina, ahmadNadia, ayman],
+    [[aliBio, 'تسمية أحمد ابنًا لمحمد علي وفاطمة الحموي'], ['ahmadDhulGhinaScienceBiography', 'تعيين أحمد في ترجمة ابنه'], ['dhulGhinaAliLedger1941', 'أيمن يوقّع تعقيبه باسمه متبوعًا بأحمد ومحمد علي']],
+    'يسمي أيمن ذو الغنى أباه أحمد بين أبناء محمد علي بن حسن وفاطمة الحموي. ويتفق اسما الأب والجد في الترجمة مع توقيع أيمن أسفل صورة ورقة الحسابات. وترجع الشهادتان إلى أيمن نفسه.',
     'قيد عائلي أو سجل يذكر الأب والابن بالاسم الكامل.'),
   review('ahmad-ayman', 'dhul-ghina', 'أحمد ذو الغنى وابنه أيمن', 'أبوّة', 'high', [ahmadNadia, ayman],
     [['aymanDhulGhinaLiteraryInterview', 'شهادة الابن بصيغة المتكلم'], [aliBio, 'تعيين أحمد في رواية الحفيد عن جده']],
     'يُعرّف أيمن والده أحمد ذو الغنى في حواره مع مجلة الأدب الإسلامي، ويصف كيف علّمه الأدب إلى جانب عمله في تدريس الفيزياء.',
     ''),
-  review('ali-ayman-grandfather', 'dhul-ghina', 'محمد علي ذو الغنى وحفيده أيمن', 'جدّ لأب', 'high', [ahmadNadia, ayman],
-    [[aliBio, 'الحفيد يعيّن جدّه وأباه في شهادته'], ['aymanDhulGhinaLiteraryInterview', 'تعيين أحمد أبًا لأيمن']],
-    'يصف أيمن محمد علي بأنه جدّه، ويسمي والده أحمد في عداد أبناء محمد علي. وترد بنوة أيمن لأحمد أيضًا في حواره المنشور.',
+  review('ali-ayman-grandfather', 'dhul-ghina', 'محمد علي ذو الغنى وحفيده أيمن', 'جدّ لأب', 'high', [aliDhulGhina, ahmadNadia, ayman],
+    [[aliBio, 'الحفيد يعيّن جدّه وأباه في شهادته'], ['aymanDhulGhinaLiteraryInterview', 'تعيين أحمد أبًا لأيمن'], ['dhulGhinaAliLedger1941','الحفيد يصف صاحب الورقة بأنه جدّه في تعقيب مؤرخ وموقّع']],
+    'يصف أيمن محمد علي بأنه جدّه ويسمي والده أحمد في عداد أبنائه. ويظهر قول الحفيد بخط يده في تعقيب مؤرخ في شباط ١٩٩٤، أسفل ورقة نسبها إلى جدّه.',
     ''),
   review('ahmad-nadia-daoudi', 'dhul-ghina', 'أحمد ذو الغنى وناديا الداودي', 'زواج', 'medium', [ahmadNadia],
     [['ahmadDhulGhinaScienceBiography', 'تسمية الزوجة وسنة ١٩٦٥ في ترجمة الابن'], ['ahmadDhulGhinaNadiaLetter1972', 'رسالة النجاح مع اسم ناديا في قصاصة المجاهد'], ['sawwafDaoudiFamilyScan', 'معجم الأسرة يسمّي الزوجين في مادة الداودي']],
@@ -1056,7 +1100,7 @@ export const kinshipReview = [
     [['dhulGhinaSonsPhoto2015', 'وصف الصورة العائلية يسمّي رامي بين أبناء أحمد'], ['ramiDhulGhinaRawaaSignature2021', 'الابن يوقع باسمه واسم والده']],
     'يعيّن وصف صورة ٢٠١٥ رامي ابنًا لأحمد. ويطابق ذلك اسم رامي أحمد ذو الغنى الذي يوقّع به مقالاته.',
     ''),
-  review('ali-hasiba-qashshat', 'dhul-ghina', 'حسيبة ذو الغنى ومحمد علي بن حسن', 'أمومة', 'medium', [ayman],
+  review('ali-hasiba-qashshat', 'dhul-ghina', 'حسيبة ذو الغنى ومحمد علي بن حسن', 'أمومة', 'medium', [aliDhulGhina, ayman],
     [[aliBio, 'تسمية الأم ووالدها في النص']],
     'ينسب أيمن ذو الغنى جدّه لأبيه محمد علي إلى حسيبة بنت أحمد ذو الغنى المعروف بقشّاط من جهة الأم.',
     'سجل نفوس أو حجة تركة لتعيين فرع حسيبة.'),
@@ -1120,7 +1164,7 @@ export const kinshipReview = [
     [['sawwafDhulGhinaBranches117', 'حسن في أولاد محمود'], ['sawwafDhulGhinaTextile118', 'محمد علي بن حسن بن محمود']],
     'تعدّ الصفحة ١١٧ حسنًا من أولاد محمود. وتذكر الصفحة التالية محمد علي باسم أبيه حسن وجدّه محمود في ترجمة تاجر الميدان.',
     'سجل أو حجة عائلية تجمع حسنًا ووالده محمودًا.'),
-  review('hasan-muhammad-ali-dhul-ghina', 'dhul-ghina', 'حسن بن محمود ذو الغنى وابنه محمد علي', 'أبوّة', 'medium', [mahmudBranches, ayman],
+  review('hasan-muhammad-ali-dhul-ghina', 'dhul-ghina', 'حسن بن محمود ذو الغنى وابنه محمد علي', 'أبوّة', 'medium', [aliDhulGhina, mahmudBranches, ayman],
     [['sawwafDhulGhinaTextile118', 'اسم الأب والجد في الترجمة المطبوعة'], ['sawwafDhulGhinaMidanPhoto108', 'تسمية محمد علي بن حسن في صف الجلوس'], [aliBio, 'نسب الجد في ترجمة الحفيد']],
     'تسمّي الموسوعة التاجر محمد علي بن حسن بن محمود. ويظهر باسم محمد علي بن حسن في صف الجلوس في صورة ١٩٤٢. وتعيّن ترجمة أيمن الاسم نفسه لجده.',
     'قيد معاصر مستقل يجمع محمد علي وأباه حسنًا.'),
@@ -1326,11 +1370,11 @@ export const kinshipReview = [
     'قيد ولادة رضا أو وثيقة الخدمة التي تعيّن الاسم الكامل لوالده.'),
   review('khadija-rida-muradi', 'said', 'خديجة المرادي وابنها رضا سعيد', 'أمومة', 'limited', [khadija, said],
     [[bookReview, 'رياض طبّارة يسمّي الأم في عرضه لسيرة قباني'], ['bobesRidaChildhoodAlwatan', 'عرض سيرة بوبس يذكر وفاة أم رضا في طفولته']],
-    'يسمي رياض طبّارة خديجة المرادي أمًّا لرضا في عرضه لسيرة صباح قباني. ويذكر عرض كتاب أحمد بوبس فقد رضا والدته في طفولته. يبقى تاريخ وفاتها وفرعها من آل المرادي بحاجة إلى تحقيق.',
+    'يسمي رياض طبّارة خديجة المرادي أمًّا لرضا في عرضه لسيرة صباح قباني. وتطبع الصفحة تاريخ وفاتها ١٠ كانون الثاني ١٩٧٧، بعدما تؤرخ ولادة ابنها في ١٨٧٦، بينما يذكر عرض سيرة أحمد بوبس فقده أمه في طفولته. بقي التاريخ الصحيح وفرع خديجة من آل المرادي قيد التحقق.',
     'قيد الولادة أو وثيقة أسرية تُعيّن خديجة ووالدها.'),
   review('rida-marcel', 'said', 'رضا سعيد ومارسيل أولييه', 'زواج', 'limited', [said, marcel],
-    [[bobesPaper, 'المؤلف يسمّي الزوجة ويذكر باريس'], [bookReview, 'عرض سيرة صباح قباني'], ['saidKabbaniTakwinReview', 'قراءة أخرى لفصل التكوين'], ['saidParisMarriageTables', 'دليل فهارس الزواج في باريس'], ['saidParisMarriageNameIndex', 'فحص جزئي للدائرتين الأولى والثانية باسم Said'], ['marcelleParisFourthMarriageTable', 'فحص موضع Ollier في فهرس الدائرة الرابعة'], ['marcelleParisFifthMarriageTable', 'اللوحة ٦ من فهرس الدائرة الخامسة'], ['marcelleParisSixthMarriageTable', 'اللوحة ١٥ من فهرس الدائرة السادسة'], ['mariaOllierLeroyMarriageParis1910','أصل العقد ٣١٠ يعيّن زوج Maria Ollier'], ['marcelleConstantinopleCivilRegisters', 'تعيين أرقام مجلدات الحالة المدنية القنصلية في إسطنبول'], ['marcelleAleppoConsularInventory', 'تحديد فجوة سنة ١٩١٨ في السجل الفرنسي'], ['marcelleDutchAleppoInventory', 'دليل ملف حلب للفترة ١٩٠٠–١٩١٩'], ['marcelleDutchFrenchCivilInventory', 'دليل ملفات الحالة المدنية والمصالح الفرنسية']],
-    'يسمي أحمد بوبس الصيدلانية مارسيل أولييه زوجةً لرضا في باريس، وتذكر مراجعة سيرة صباح قباني الزواج من مارسيل. شمل الفحص بتهجئة Said الدائرتين الأولى والثانية بين ١٩٠٨ و١٩١٣، وعوينت مواضع Ollier في فهارس الدوائر الرابعة والخامسة والسادسة للفترة ١٩٠٣–١٩١٢. لم يظهر اسم أول مطابق لمارسيل تحت هذا الرسم في هذه المواضع. ويعيّن العقد ٣١٠ في الدائرة السادسة زوج الخيّاطة Maria Ollier باسم Jules Raphaël Leroy.',
+    [[bobesPaper, 'المؤلف يسمّي الزوجة ويذكر باريس'], [bookReview, 'عرض سيرة صباح قباني'], ['saidKabbaniTakwinReview', 'قراءة أخرى لفصل التكوين'], ['saidParisMarriageTables', 'دليل فهارس الزواج في باريس'], ['saidParisMarriageNameIndex', 'فحص جزئي للدائرتين الأولى والثانية باسم Said'], ['marcelleParisFourthMarriageTable', 'فحص موضع Ollier في فهرس الدائرة الرابعة'], ['marcelleParisFifthMarriageTable', 'اللوحة ٦ من فهرس الدائرة الخامسة'], ['marcelleParisSixthMarriageTable', 'اللوحة ١٥ من فهرس الدائرة السادسة'], ['mariaOllierLeroyMarriageParis1910','أصل العقد ٣١٠ يعيّن زوج Maria Ollier'], ['marieClemenceOllierBionazMarriageParis1908','أصل العقد ١٠٩٨ يعيّن زوج Marie Clémence Ollier'], ['marcelleOliveJanuary1909Register','مقابلة مدخل Olive بعقود الدائرة السادسة'], ['marcelleParisDistrict13Index','مدخل Marcelle Léonie Olivier الموجود في الفهرس'], ['marcelleOlivierJuly1909Register','العقدان المتجاوران من ٢٩ و٣١ تموز'], ['marcelleOlivierJuly1908Register','عقود ٣٠ تموز من السنة السابقة'], ['marcelleConstantinopleCivilRegisters', 'تعيين أرقام مجلدات الحالة المدنية القنصلية في إسطنبول'], ['marcelleAleppoConsularInventory', 'تحديد فجوة سنة ١٩١٨ في السجل الفرنسي'], ['marcelleDutchAleppoInventory', 'دليل ملف حلب للفترة ١٩٠٠–١٩١٩'], ['marcelleDutchFrenchCivilInventory', 'دليل ملفات الحالة المدنية والمصالح الفرنسية']],
+    'يسمي أحمد بوبس الصيدلانية مارسيل أولييه زوجةً لرضا في باريس، وتذكر مراجعة سيرة صباح قباني الزواج من مارسيل. توسّع فحص مواضع الألقاب الفرنسية المحتملة في جداول ١٩٠٣–١٩١٢ إلى الدوائر العشرين. عيّنت العقود زوجَي Maria Ollier وMarie Clémence Ollier، وبقيت مطابقة مدخلَي Marcelle Léonie Olivier وMarcelle Marie Olive بعقدٍ يسمّي الطرفين قيد البحث.',
     'تهجئة اسم مارسيل في وثيقة فرنسية، وبلدية تسجيل الزواج، ورقم العقد. ويبقى تبليغ وفاتها في حلب بحاجة إلى معاينة ملفَّي حلب ٦٣٤ والمصالح الفرنسية ١٠٦، المعروض وصفهما في فهرس الأرشيف الهولندي.'),
   review('eugenie-marcelle-grandmother', 'said', 'أوجيني جدّة مارسيل أولييه في رواية أحمد بوبس', 'جدّة', 'limited', [marcel],
     [[bobesPaper, 'نص المحاضرة يسمّي أوجيني ويصفها بالجدّة']],
@@ -1891,7 +1935,10 @@ export const kinshipProfiles = [
     summary:'يفهرس المدخل تسمية أم مؤسس الجامعة السورية في عرض رياض طبّارة لكتاب صباح قباني.',
     places:['damascus'],
     articles:['said-ituni-damascus-name-and-three-generations'],
-    claims:[['ثقة محدودة في تعيين الأم بالاسم','يذكر طبّارة خديجة المرادي أمًا لرضا. ويذكر عرض سيرة بوبس وفاة والدته في طفولته المبكرة.',['saidQabbaniFamilyReview','bobesRidaChildhoodAlwatan']]]
+    claims:[
+      ['ثقة محدودة في تعيين الأم بالاسم','يذكر طبّارة خديجة المرادي أمًا لرضا. ويذكر عرض سيرة بوبس وفاة والدته في طفولته المبكرة.',['saidQabbaniFamilyReview','bobesRidaChildhoodAlwatan']],
+      ['تعارض تاريخ الوفاة','يطبع عرض طبّارة سنة ١٩٧٧ للوفاة مع تاريخ ولادة رضا سنة ١٨٧٦. يتعارض تاريخ الوفاة المطبوع مع خبر وفاة الأم في طفولته، ويظل تعيين السنة الصحيحة معلقًا على قيد أو وثيقة مؤرخة.',['saidQabbaniFamilyReview','bobesRidaChildhoodAlwatan']]
+    ]
   },
   {
     id:amina,
