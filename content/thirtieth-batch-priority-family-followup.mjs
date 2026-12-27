@@ -37,6 +37,18 @@ export const familyFollowupSources={
   damascusUniversityGuideConference2010:['دليل جامعة دمشق ٢٠١٠–٢٠١١، ص ٣، مبنى المستشفى الوطني ومركز المؤتمرات',
     'https://www.yumpu.com/en/document/view/35168078/-2011-2010',
     'يعيّن الدليل مركز رضا سعيد للمؤتمرات في مبنى المستشفى الوطني السابق في البرامكة، في سياق سرد تاريخ المدرسة الطبية.'],
+  waficSaidCaravanseraiBiography:['موقع وفيق رضا سعيد، السيرة المهنية وبدايات العمل في لندن',
+    'https://waficsaid.com/about/',
+    'تؤرّخ السيرة بدء التدريب المصرفي في جنيف إلى ١٩٦٣ وتذكر افتتاح مطعمين في لندن سنة ١٩٦٧، أحدهما Caravanserai في كنسينغتون هاي ستريت، وبيعهما سنة ١٩٦٩.'],
+  hollingsworthSaidBrothersLondon:['مارك هولينغزورث، رواية عن عمل وفيق ورفيق سعيد في لندن',
+    'https://markhollingsworth.co.uk/arms-and-the-man/',
+    'يسمّي رفيقًا (Rafic) أخًا لوفيق ويذكر أن وفيقًا ساعده في إدارة مطعم Caravanserai في كنسينغتون. يتعلق وصف عملهما بالإدارة في الرواية الصحفية.'],
+  hollingsworthSaidWeddingDay1969:['مارك هولينغزورث، تاريخ زواج وفيق وروزماري في الرواية الصحفية',
+    'https://markhollingsworth.co.uk/arms-and-the-man/#:~:text=the%20wedding%20took%20place%20on%2014%20June%201969',
+    'تذكر الرواية يوم ١٤ حزيران ١٩٦٩. يقع اليوم داخل الربع الذي يورده فهرس الزواج البريطاني، وتبقى مطابقته مع تاريخ العقد بحاجة إلى صورته.'],
+  guardianSaidBrotherLondon:['ديفيد لي وروب إيفانز، الغارديان، بدايات وفيق سعيد في لندن',
+    'https://www.theguardian.com/uk/2006/nov/29/business.politics',
+    '٢٩ تشرين الثاني ٢٠٠٦. يذكر التقرير أن وفيقًا ساعد أخاه في إدارة مطعم في غرب لندن أواخر الستينيات، ويورد الأخ في هذا الموضع من دون اسمه.'],
   waficSaidOxfordSchoolHistory:['جامعة أكسفورد، تاريخ كلية سعيد لإدارة الأعمال','https://www.sbs.ox.ac.uk/about-us/school/our-history','التسلسل المؤسسي من بدء الدراسة في ١٩٩٦ إلى الانتقال سنة ٢٠٠١ والافتتاح الرسمي سنة ٢٠٠٢.']
 };
 
@@ -82,10 +94,11 @@ export const familyFollowupStudies=[
       ['يسجل المسار سفرًا للتخصص وعودة للعمل في دمشق قبل إدارة المعهد الطبي العربي. وتُعزى صيغة الرتبة وتاريخ الإيفاد إلى الترجمة إلى أن تُتاح شهادة الإيفاد أو وثيقة المشفى.',['ridaSaidParisMedicalTraining','ridaSaidArabEncyclopedia']]
     ]),
   study('rafiq-rida-said-ituni-chemical-engineering-family-record','رفيق بن رضا سعيد بين رواية الأسرة والعمل في الأصبغة',
-    'يجمع شواهد التعريف برفيق وأسرته، مع ضبط حدود المعلومات المنشورة عن دراسته وعمله.',[city],[said,marcel,rafiq,aliya],[
+    'يجمع شواهد التعريف برفيق وأسرته وعمله في الأصبغة، ويقابل روايتَي عمله مع أخيه وفيق في لندن.',[city],[said,marcel,rafiq,aliya,wafic],[
       ['تسمي مراجعة الأسبوع الأدبي رفيقًا من ولدي رضا سعيد ومارسيل. وتذكر مادة الإيتوني في موسوعة الصواف رفيقًا باسم رفيق بن رضا سعيد بين أولاد رضا.',['saidQabbaniFamilyReview','saidItuniFamilyDirectory']],
       ['يسمي نعي الأسرة عمر ابنًا لرفيق ونعمت الأيوبي، ويذكر علياء رفيق سعيد شقيقةً لعمر وزوجةً لأحمد كمال. تصريح النعي يثبت الأخوّة، وتبقى تسمية والدة علياء وتاريخ المصاهرة قيد التحقق.',['saidFamilyAhramNotice2022']],
       ['تنسب مادة الأسرة إلى رفيق دراسة الهندسة الكيميائية في ميونخ وفرانكفورت والعمل في شركات الأصبغة. كما تذكر له صلة إدارية بالشركة المتحدة للتبادل الاقتصادي.',['saidItuniAwqaf','saidItuniFamilyDirectory']],
+      ['يقول مارك هولينغزورث إن وفيقًا ساعد أخاه رفيقًا في إدارة مطعم Caravanserai في كنسينغتون. وتذكر الغارديان عمل وفيق مع أخيه في غرب لندن أواخر الستينيات. وتؤرخ سيرة وفيق المهنية افتتاح المطعم إلى ١٩٦٧. اجتماع الشواهد يرجّح عمل الأخوين في المكان، ويتطلب تحديد الشراكة القانونية سجل المنشأة.',['hollingsworthSaidBrothersLondon','guardianSaidBrotherLondon','waficSaidCaravanseraiBiography']],
       ['ذكر خبر القدس العربي رفيقًا بصفته المتحدث في مؤتمر جسور سنة ٢٠١٣. ويعيّن برنامج المؤتمر وفيق رضا سعيد متحدثًا رئيسيًا، وتوافقه إفادة وفيق عن كلمته. تنسب المشاركة إلى وفيق في الأرشيف.',['alQudsJusoorRafiqName2013','jusoorProgrammeWaficSaid2013','waficSaidJusoorKeynote2013']],
       ['حُفظت معلومات العمل والدراسة منسوبة إلى موسوعة الأسرة، ويظل تاريخ التخرج ودور كل شركة بحاجة إلى سجل دراسي أو تجاري مطبوع. تسمية الأم مستندة إلى مراجعة سيرة رضا.',['saidQabbaniFamilyReview','saidItuniFamilyDirectory']]
     ]),
@@ -109,20 +122,22 @@ export const familyFollowupProfiles=[
       ['صلة علمية مثبتة في بيانات الطبعة','تحيل دراسة المجمع إلى طبعة ٢٠٠٤ من أسرار العربية بتحقيق الأب والابن.',['baytarTwoAsrarEditions']]
     ]},
   {id:rafiq,title:'رفيق بن رضا سعيد الإيتوني في سيرة الأسرة',
-    aliases:['رفيق سعيد','رفيق رضا سعيد','رفيق سعيد الإيتوني','رفيق سعيد الأيتوني','Rafiq Rida Said'],
+    aliases:['رفيق سعيد','رفيق رضا سعيد','رفيق سعيد الإيتوني','رفيق سعيد الأيتوني','Rafiq Rida Said','Rafic Said','Caravanserai'],
     summary:'ملف لرفيق كما يسميه عرض سيرة رضا ومادة الصواف، مع خبر عمله في الصناعات الكيميائية.',
     places:[city],articles:['rafiq-rida-said-ituni-chemical-engineering-family-record'],claims:[
       ['أبوّة في نعي الأسرة وموسوعة الصواف','يسمي النعي رفيقًا والد عمر، ويذكر رضا سعيد جدَّه. وتصرّح مادة الصواف بأن رفيقًا ابن رضا.',['saidFamilyAhramNotice2022','saidItuniFamilyDirectory']],
       ['علياء ومصاهرة كمال','يسمّي نعي عمر شقيقته علياء رفيق سعيد ويذكر زوجها أحمد كمال.',['saidFamilyAhramNotice2022']],
       ['تصويب الاسم في خبر مؤتمر ٢٠١٣','نسب خبر القدس العربي كلمة رئيس مؤسسة سعيد إلى رفيق. ويعيّن برنامج المؤتمر وإفادة المتحدث وفيق رضا سعيد في الواقعة نفسها.',['alQudsJusoorRafiqName2013','jusoorProgrammeWaficSaid2013','waficSaidJusoorKeynote2013']],
       ['أمومة منقولة عن عرض سيرة','يسمّي عرض كتاب صباح قباني مارسيل أمًّا لرفيق.',['saidQabbaniFamilyReview']],
+      ['العمل مع أخيه وفيق في لندن | ثقة متوسطة','يسمّي هولينغزورث رفيقًا في رواية إدارة مطعم Caravanserai بكنسينغتون. وتذكر الغارديان عمل وفيق مع أخيه، وتؤرخ سيرة وفيق افتتاح المطعم إلى ١٩٦٧. بقي تحديد صفة الشراكة وتاريخ بداية رفيق في المطعم بحاجة إلى دليل تجاري.',['hollingsworthSaidBrothersLondon','guardianSaidBrotherLondon','waficSaidCaravanseraiBiography']],
       ['مسار عمل منقول عن موسوعة الأسرة','تنسب إليه مادة الإيتوني دراسة الهندسة الكيميائية والعمل في الأصبغة.',['saidItuniAwqaf','saidItuniFamilyDirectory']]
     ]},
   {id:wafic,title:'وفيق بن رضا سعيد في سجلات التعليم والمؤسسات',
     aliases:['وفيق سعيد','وفيق بن رضا سعيد','وفيق سعيد الإيتوني','Wafic Saïd','Wafic Said'],
     summary:'ملف يجمع تصريح وفيق عن والده رضا وتأريخ كلية سعيد في أكسفورد وترميم مبنيين في جامعة دمشق.',
-    places:[city,medical,conference,universityHall],articles:['wafic-said-oxford-business-school-damascus-education-links'],claims:[
+    places:[city,medical,conference,universityHall],articles:['wafic-said-oxford-business-school-damascus-education-links','rafiq-rida-said-ituni-chemical-engineering-family-record'],claims:[
       ['بنوة مصرّح بها في شهادة منشورة','يصف وفيق رضا سعيد بأنه والده ويعرض أثر تجربته في اختياره دعم التعليم.',['saidFoundationWaficFather']],
+      ['رفيق وفيق في لندن','تؤرّخ سيرة وفيق افتتاح مطعم Caravanserai في كنسينغتون إلى ١٩٦٧، ويسمّي هولينغزورث أخاه رفيقًا في خبر إدارة المطعم. ويتعيّن اشتراكهما في الأب من نعي عمر وإفادة وفيق ومادة الإيتوني.',['waficSaidCaravanseraiBiography','hollingsworthSaidBrothersLondon','saidFamilyAhramNotice2022','saidFoundationWaficFather','sawwafSaidItuniFamilyScan']],
       ['دور موثّق في سجل مؤسسي','تربط جامعة أكسفورد دعم وفيق ببدء عمل كلية سعيد لإدارة الأعمال وتطور مبناها.',['waficSaidOxfordSchoolHistory']],
       ['مبنيان في جامعة دمشق','يذكر موقع وفيق ترميم المستشفى الوطني القديم وافتتاح مركز المؤتمرات فيه سنة ٢٠٠٣. ويوثّق خبر حفل ٢٠١١ تمويله إعادة تأهيل مبنى رئاسة الجامعة ومدرجها، ويورد جانبًا من كلمته.',['waficSaidDamascusDoctorate2005','damascusUniversityGuideConference2010','waficSaidMadrajInauguration2011']]
     ]}

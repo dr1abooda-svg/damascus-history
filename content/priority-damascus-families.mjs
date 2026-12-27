@@ -16,6 +16,8 @@ const hamawi = 'fatima-al-hamawi-midan-household';
 const maqsousa = 'maqsousa-midan-household';
 const textile = 'muhammad-abd-al-rahman-dhul-ghina-maqsousa';
 const abuWalidHouseholds = 'abu-al-walid-dhul-ghina-damascus-iraq-households';
+const azzoBashir = 'azzo-and-muhammad-bashir-dhul-ghina-midan';
+const anisKhalid = 'anis-khalid-dhul-ghina-midan-1942';
 const khankiyya = 'maktab-al-khankiyya-jazmatiyya';
 const mahmudBranches = 'mahmud-muhammad-dhul-ghina-midan-branches';
 const harraMarriage = 'asiriya-dhul-ghina-lakud-harra-marriages';
@@ -163,7 +165,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -194,6 +196,9 @@ export const priorityFamilyRelations=[
   [harraMarriage,'fandi-lakud-and-said-harra-family','يقابل الكتاب خبرَي مريم وعصرية في مدخلي فندي والسعيد من لكود.',['lakudAsriyaMahmudHarra','lakudMaryamMuhammadHilal136','lakudAsiriyaMarriageHarra']],
   [harraMarriage,'fahmi-and-hamdan-dhul-ghina-harra','يذكر كتاب لكود بيوت فهمي وحمدان ذو الغنى في أخبار المصاهرات بالحارّة.',['lakudAishaMuhammadFahmi75','lakudAnaNasirFahmi76','lakudFandiyaHamdan98']],
   [textile,abuWalidHouseholds,'تذكر ترجمة أبي الوليد وطبعة الصوّاف زوجته الشامية وزوجته العراقية وذريته في البلدين.',['dhulGhinaTextileFamilyBio','maqsousaSawwafWaqfeyaPage118']],
+  [zul,azzoBashir,'يسمي تعليق صورة الميدان محمد بشير بن عزو ويظهر اسم عزو في مسودة المشجّر.',['sawwafDhulGhinaMidanPhoto108','dhulGhinaTextileTreeSnapshot2013']],
+  [zul,anisKhalid,'تسمّي صفوف صورة الميدان أنيس بن خالد، وعبد الوهاب وموفّق ابنَي أنيس.',['sawwafDhulGhinaMidanPhoto108']],
+  [azzoBashir,'hanaa-araqsoosi-and-muhammad-dhul-ghina','مقارنة اسم الأب في خبر المصاهرة باسم محمد بشير بن عزو في الصورة.',['araqsoosiSawwafShaghur678','sawwafDhulGhinaMidanPhoto108']],
   [maqsousa,abuWalidHouseholds,'يعين الشاهدان الزوجة الشامية في بيت أبي الوليد ويختلفان في رسم اسم أسرتها.',['dhulGhinaTextileFamilyBio','maqsousaSawwafWaqfeyaPage118']],
   [zul,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa','يذكر الصوّاف بيت محمد عيد في تراجم آل ذو الغنى بالميدان.',['sawwafMuhammadEidDhulGhina124','sawwafDhulGhinaContributor123']],
   [ayman,'safwan-adnan-al-daoudi-qanawat','تنسب حاشية ترجمة صفوان إلى قريبه أيمن، وتبقى درجة القرابة قيد التحقق.',['sawwafDaoudiSafwan14','daoudiSafwanAymanPhoto']],
@@ -297,7 +302,7 @@ export const priorityFamilyStudies=[
     ['تقرأ الصفحة ٦١ من الطبعة الأولى لمذكرات سعيد حوّى كمال الدين مقصوصة، وتصفه بأنه من الميدان. ويعرض الدليل الصناعي صيغة Maqsousa لمنشأة حديثة في الكسوة الشرقية. يثبت الشاهدان تداول الاسم، وتبقى صلة كمال الدين والمنشأة بزوجة أبي الوليد قيد البحث.',['kamalMaqsousaHawwaPrinted1987','kamalMaqsousaHawwaMemoir','maqsousaTextileIndustryDirectory']],
     ['تتفق ترجمة أيمن والطبعة على سفر أبي الوليد إلى العراق سنة ١٩٦٨ للعمل في الصناعات النسيجية وعلى زواجه من عراقية. وتذكران ثمانية أبناء له في الشام من زوجته الدمشقية، وذرية في العراق. بقيت الأسماء الفردية وأمومة كل اسم في البيت العراقي رهن شاهد يسمّي أصحابه.',['dhulGhinaTextileFamilyBio','maqsousaSawwafWaqfeyaPage118']],
     ['يرد في افتتاح الترجمة تسلسل محمد بن عبد الرحمن بن أحمد بن محمود بن محمد ذو الغنى. وتفرد فقرة تالية لعبد الرحمن بن أحمد، والد أبي الوليد، وتصف نشاطه في تجارة الحبوب في خربة غزالة. تُنسب الصلات الأقدم إلى صيغة النسب التي أوردها الكاتب.',['dhulGhinaTextileFamilyBio']],
-    ['ينسب تعليق الصورة الأخيرة المسودة إلى خط أبي الوليد. وتُظهر اللقطة المحفوظة في الأرشيف الشبكي منذ ١ حزيران ٢٠١٣ المشجّر المرسوم وتسميات على الأغصان والأوراق. يعتمد تسلسل الأسماء هنا على نص الترجمة، وتحتاج مقابلته بالأغصان الباهتة نسخة أوضح.',['dhulGhinaTextileFamilyBio','dhulGhinaTextileTreeSnapshot2013']]
+    ['ينسب تعليق الصورة الأخيرة المسودة إلى خط أبي الوليد. وتتيح لقطة ١ حزيران ٢٠١٣ قراءة محمود على الجذع الأيسر وطالب على غصن متصل به وإسماعيل على تفرّع من طالب. ويقع عزو على غصن في النصف الأيمن. تميّز الدراسة مواضع الكتابة في الرسم من ترتيب النسب الوارد في التراجم.',['dhulGhinaTextileFamilyBio','dhulGhinaTextileTreeSnapshot2013','dhulGhinaAbdallahPaternalLinePdf2']]
   ]),
   article('ayesha-dhul-ghina-and-majid-al-shibl-midan','عائشة ذو الغنى وماجد الشبل في شواهد الميدان','modern','يقابل شهادة ماجد عن الميدان بحاشية الصواف وصورة عائلية لتعيين أولاد عائشة وبعض مصاهراتهم.',[midan,city],[zul,shibl],[
     ['تسمي ترجمة محمد علي ذو الغنى ابنته عائشة وتعيّنها بأنها أم ماجد الشبل. وتقدم مقابلة ماجد في عكاظ شاهدًا مستقلاً على نشأته في الميدان وأصل أمه الدمشقي، من دون أن تورد المقابلة اسمها الشخصي.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus']],
@@ -339,6 +344,7 @@ export const priorityFamilyStudies=[
     ['تربط ترجمة الموسوعة العربية رضا سعيد بإدارة المعهد الطبي ثم رئاسة الجامعة السورية سنة ١٩٢٣. ويستعيد وفيق سعيد هذا المسار في نص منشور لدى مؤسسته عن اهتمامه بالتعليم وصلته بجيل والده.',['ridaSaidArabEncyclopedia','saidFoundationWaficFather']],
     ['تؤرخ صفحة المؤسسة إنشاء مؤسسة كريم رضا سعيد الخيرية إلى ١٩٨٢ وبدء المنح إلى ١٩٨٤. وتذكر مادة الصواف سنة ١٩٨١، بينما يؤرخ التقرير المودع لدى سجل الشركات إنشاء المؤسسة السابقة إلى ١٩٨٦. يحتاج اختلاف تاريخ الإنشاء إلى مراجعة وثيقة التأسيس الأولى.',['saidFoundation1982History','saidItuniAwqaf','saidItuniFamilyDirectory','saidFoundationTrustees2025']],
     ['يصرّح وفيق في كلمة التقرير السنوي لسنة ٢٠١٩ بأن روزماري زوجته وأن كريم ابنهما، ويؤرخ تأسيس المؤسسة إحياءً لذكراه سنة ١٩٨٢. يتطابق مدخلا وفيق سعيد وآن ر. تومبسون في فهرس زواج وستمنستر للربع الثاني من ١٩٦٩، المجلد 5e الصفحة 1847.',['waficSaidAnnualReview2019Family','waficSaidGROMarriage1969','annThompsonGROMarriage1969']],
+    ['يضع مارك هولينغزورث يوم زواج وفيق وروزماري في ١٤ حزيران ١٩٦٩. يتوافق اليوم مع الربع المسجّل في فهرس وستمنستر، ويظل مصدر اليوم رواية صحفية إلى حين مقابلة العقد.',['hollingsworthSaidWeddingDay1969','waficSaidGROMarriage1969']],
     ['يصرّح تقرير المؤسسة المودع لدى سجل الشركات البريطاني بأن خالدًا ابن وفيق وروزماري عند ذكر انتقال رئاسة المجلس إليه. ويعيّن تقرير فرساي لعام ٢٠١٢ رشا ابنةً لوفيق كما تذكرها مايا رضا سعيد في شكرها المنشور. وترد في قائمة الأمناء بصفتها نائبة لرئيس المجلس.',['saidFoundationTrustees2025','versaillesSaidWeddingReport2012','mayaSaidMITAcknowledgements2005','saidFoundationTrusteesRoster']]
   ])
 ];
@@ -494,7 +500,7 @@ export const priorityFamilyProfiles=[
     articles:['maqsousa-dhul-ghina-midan-textile-marriage'],
     claims:[
       ['ثقة متوسطة في أبوّة عبد الرحمن','تسمي ترجمة أيمن أبا الوليد محمد بن عبد الرحمن، وتعيّن والده تاجر الحبوب عبد الرحمن بن أحمد أبا عمر.',['dhulGhinaTextileFamilyBio']],
-      ['تسلسل الأجيال واختلاف اسم والد محمود','تقابل الرواية المطبوعة سلسلة عبد الرحمن بن أحمد بن محمود بن محمد في ترجمة أبي الوليد. وتزيد ترجمة عبد الله طالبًا بين محمود ومحمد في سلسلة فيها أحمد بن محمود أيضًا. ويظل الاتصال بين الصيغتين قيد التحقق من نسخة أوضح من المشجّر.',['dhulGhinaTextileFamilyBio','sawwafDhulGhinaBranches116','dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaTextileTreeSnapshot2013']],
+      ['تسلسل الأجيال واختلاف اسم والد محمود','تقابل الرواية المطبوعة سلسلة عبد الرحمن بن أحمد بن محمود بن محمد في ترجمة أبي الوليد. وتزيد ترجمة عبد الله طالبًا بين محمود ومحمد. وفي المسودة المقروءة يقع طالب على غصن جانبي متصل بجزء مكتوب عليه محمود. يبقى تعيين الرجلين وترتيب الأبوة في هذا الموضع قيد التحقق.',['dhulGhinaTextileFamilyBio','sawwafDhulGhinaBranches116','dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaTextileTreeSnapshot2013']],
       ['زوجتان وذرية في الشام والعراق','تذكر ترجمة الأسرة وطبعة الصوّاف زوجته الشامية وثمانية أبناء منها، وزوجته العراقية والذرية هناك. وتختلف الروايتان في اسم أسرة الزوجة الشامية. يسند أيمن بالتحديد لفظ مقصوصة، وفي صورة الصوّاف لفظ القصقص.',['dhulGhinaTextileFamilyBio','maqsousaSawwafWaqfeyaPage118','sawwafDhulGhinaContributor123']]
     ]},
   {id:maqsousa,title:'مقصوصة والقصقص في روايتَي مصاهرة آل ذو الغنى',aliases:['مقصوصة','مقصوصه','آل مقصوصة','القصقص','آل القصقص','كمال الدين مقصوصة','كمال مقصوصة','Maqsousa'],
@@ -577,7 +583,8 @@ export const priorityFamilyEvents=[
   {year:'١٣٥٣ هـ / ١٩٣٤م بحسب الترجمة',label:'محمد علي زلغنه في قائمة الوفد من حي الميدان إلى بدر الدين الحسني',range:[1934,1934],refs:['dhulGhinaAliMidanDelegation1934','dhulGhinaAliFamilyBio','dhulGhinaAbuShaarMidanDelegation'],family:aliDhulGhina},
   {year:'١٣٦٠ هـ بحسب تعقيب الحفيد',label:'ورقة حسابات منسوبة إلى محمد علي ذو الغنى في أرشيف الأسرة',range:[1941,1942],refs:['dhulGhinaAliLedger1941'],family:aliDhulGhina},
   {year:'١٩٥٣م',label:'مشاركة محمد بن سليمان ذو الغنى في تأسيس جمعية ومدرسة في العصرونية بحسب ترجمته',range:[1953,1953],refs:['dhulGhinaSulaymanBio'],article:'aminah-and-muhammad-sulayman-dhul-ghina-two-branches'},
-  {year:'ربع حزيران ١٩٦٩',label:'مدخلا وفيق سعيد وآن ر. تومبسون في فهرس زواج وستمنستر',range:[1969,1969],refs:['waficSaidGROMarriage1969','annThompsonGROMarriage1969'],article:'said-ituni-education-family-foundation-1982'},
+  {year:'١٩٦٧م بحسب سيرة وفيق',label:'افتتاح مطعم Caravanserai في كنسينغتون في سياق عمل رفيق ووفيق سعيد في لندن',range:[1967,1967],refs:['waficSaidCaravanseraiBiography','hollingsworthSaidBrothersLondon','guardianSaidBrotherLondon'],article:'rafiq-rida-said-ituni-chemical-engineering-family-record'},
+  {year:'ربع حزيران ١٩٦٩',label:'زواج وفيق سعيد وروزماري تومبسون في فهرس وستمنستر، ويرد يوم ١٤ حزيران في رواية صحفية',range:[1969,1969],refs:['waficSaidGROMarriage1969','annThompsonGROMarriage1969','hollingsworthSaidWeddingDay1969'],article:'said-ituni-education-family-foundation-1982'},
   {year:'١ تموز ١٩٧٢',label:'نتائج البكالوريا الجزائرية في قصاصة ناديا الداودي',range:[1972,1972],refs:['ahmadDhulGhinaNadiaLetter1972'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
   {year:'١٩٨٢م',label:'تأسيس مؤسسة كريم رضا سعيد بحسب سجلها المؤسسي',range:[1982,1982],refs:['saidFoundation1982History'],article:'said-ituni-education-family-foundation-1982'},
   {year:'١٩ تشرين الأول ٢٠١٣',label:'إلقاء وفيق رضا سعيد كلمة التعليم العالي في مؤتمر جسور بلندن',range:[2013,2013],refs:['jusoorProgrammeWaficSaid2013','waficSaidJusoorKeynote2013'],article:'wafic-said-oxford-business-school-damascus-education-links'}
