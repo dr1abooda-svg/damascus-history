@@ -5,6 +5,9 @@ import { daoudiJerusalemFamilies, daoudiJerusalemSources, daoudiJerusalemProfile
 
 const dhulGhina = 'dhul-ghina-midan-family';
 const badi = 'rabia-and-muhammad-badi-dhul-ghina-midan';
+export const hudaQuwaydar = 'huda-quwaydar-nasuh-dhul-ghina';
+export const quwaydarMidan = 'hasan-abd-al-qadir-quwaydar-midan';
+export const quwaydarArbin = 'ahmad-and-abd-al-qadir-quwaydar-arbin';
 const rabia = 'rabia-sulayman-talib-dhul-ghina-midan';
 const fakahani = 'abdallah-dhul-ghina-nahid-al-fakahani';
 const baytar = 'muhammad-bahja-al-baytar-midan';
@@ -156,6 +159,61 @@ const marriageIndexSourceId = district => 'marcelleParisDistrict'+district+'Inde
 export const additionalParisMarriageIndexes = marriageIndexFolios.map(([district]) => marriageIndexSourceId(district));
 
 export const kinshipSources = {
+  quwaydarTawalbeh115: [
+    'جهاد خليل فلاح الطوالبة، المذهب الشافعي في الأردن، ص ١١٥',
+    'https://aliftaa.jo/Photos/78e48ae7-159f-4e34-9e13-b517e711743e.pdf#page=124',
+    'تصرّح رسالة الجامعة الأردنية لسنة ٢٠٢٠ باسم عبد القادر بن حسن قويدر، وتذكر مولده بدمشق سنة ١٩٤٢، ودراسة أبيه عند علي الدقر وبدر الدين الحسني، وتولّي الابن مسجد القصور وانتقاله إلى عمّان سنة ١٩٨١.'
+  ],
+  quwaydarAbdallahInterview2020: [
+    'جهاد الطوالبة، ص ١١٦، محادثة عبد الله قويدر، ٩ آذار ٢٠٢٠',
+    'https://aliftaa.jo/Photos/78e48ae7-159f-4e34-9e13-b517e711743e.pdf#page=125',
+    'تسمّي الصفحة عبد الله ومحمد قويدر ضمن طلاب عبد القادر، وتحيل حاشية القائمة إلى محادثة هاتفية مع عبد الله. ويعين النعي الجامعي صلة الأبوة.'
+  ],
+  quwaydarWiseObituary2021: [
+    'جامعة العلوم الإسلامية العالمية، نعي عبد القادر قويدر، ٢٣ أيلول ٢٠٢١',
+    'https://www.wise.edu.jo/en/read/9584/',
+    'نعي معاصر صادر عن الجامعة التي عمل فيها ابناه. يصرّح بأن عبد القادر والد عبد الله ومحمد قويدر، ويذكر كلية الفقه الشافعي.'
+  ],
+  quwaydarMidanDeathReport: [
+    'زمان الوصل، خبر وفاة عبد القادر حسن قويدر، ٢٥ أيلول ٢٠٢١',
+    'https://www.zamanalwsl.net/news/article/140163/',
+    'يسمّيه عبد القادر حسن قويدر من حي الميدان، ويذكر وفاته في إسطنبول صباح الخميس وعمرًا تقديريًا يقارب التسعين. وينقل انتساب الأسرة إلى قويدر بن محمد سكرية دون تسمية الأجيال الوسيطة.'
+  ],
+  quwaydarAbdallahZarqaResearch: [
+    'جامعة الزرقاء، بيان الأبحاث المدعومة للعام ٢٠١٦–٢٠١٧، ص ٤',
+    'https://www.zu.edu.jo/ar/deans/researchdeanship/files/2016-2017.pdf#page=4',
+    'يكتب اسم الباحث في كلية الشريعة بصيغة عبد الله عبد القادر حسن قويدر في سجل بحثين.'
+  ],
+  quwaydarMuhammadWiseResearch: [
+    'محمد عبد القادر قويدر، الميزان للدراسات الإسلامية والقانونية، نيسان ٢٠٢٦',
+    'https://journals.wise.edu.jo/ojs2020/index.php/meez/article/download/2586/701/24317#page=1',
+    'تعيّن صفحة البحث اسم المؤلف محمد عبد القادر قويدر في منشور دوري للجامعة، وتُقابَل صيغة الاسم بالنعي الجامعي.'
+  ],
+  quwaydarQusurMosque: [
+    'الإخبارية السورية، مسجد القصور في حي التجارة، ١٣ آب ٢٠٢٦',
+    'https://alikhbariah.com/أوقاف-دمشق-تفتتح-مشروعاً-قرآنياً-مخصص/',
+    'يعيّن خبر افتتاح مشروع مديرية أوقاف دمشق موضع مسجد القصور في حي التجارة.'
+  ],
+  quwaydarArbinReaders191: [
+    'ملتقى كبار القراء، ص ١٩١، ترجمة عبد القادر بن أحمد سليم قويدر',
+    'https://quranpedia.net/book-attachment/25919/83433#page=192',
+    'يسمّيه عبد القادر بن أحمد سليم قويدر من عربيل، ويؤرخ مولده سنة ١٣١٨ هـ، ويذكر تلقيه عن أمّه وأخته وخاله محمد عبدو الحربي.'
+  ],
+  quwaydarAhmadNathr84: [
+    'يوسف المرعشلي، نثر الجواهر والدرر، ج ١، ص ٨٤، أحمد قويدر العربيلي',
+    'https://islamweb.net/pdfbooks/02/001.pdf#page=85',
+    'يسمّيه أحمد بن أحمد سليم قويدر وشقيق عبد القادر شيخ القراء. ويعين محمد عبده الحربي خاله، ويذكر إقراء أمه ودراسته وإمامته في دار الحديث ووفاته في ١٣٩٠ هـ.'
+  ],
+  quwaydarAhmadDarHadith: [
+    'دار الحديث، تاريخ تجديد الدار وتعاقب أئمتها',
+    'https://www.daralhadith.com/maarifat_haqiqyat/tajdeed.htm',
+    'يذكر أحمد قويدر العربيني إمامًا بعد يحيى المكتبي وأسبق من محمد سعيد الهرباوي، ويؤرخ وفاته في ١٣٩٠ هـ.'
+  ],
+  quwaydarAhmadStudentTestimony: [
+    'صلاح كرنبه، شهادة تلميذ عن أحمد قويدر العربيني',
+    'https://majles.alukah.net/archive/index.php/t-60998.html',
+    'يسمّيه الكاتب شيخه أحمد بن أحمد سليم قويدر المعروف بأحمد العربيني وصمادية، ويذكر إمامته في دار الحديث وينقل عن ياسين المالح خبر تقديم بدر الدين له للإمامة.'
+  ],
   ...daoudiJerusalemSources,
   [abdallahDedication]: [
     'عبد الله ذو الغنى، إهداء بخطّه إلى أيمن أحمد ذو الغنى، ص ٢٥ من الملحق',
@@ -1270,10 +1328,34 @@ export const kinshipReview = [
     [[abdallahNotice,'يذكر نعي الأسرة نصوحًا ضمن أشقاء عبد الله'],[rabiaFamilyPdf,'تسمّي الترجمة والدة عبد الله ربيعة وتورد كنيتها أم نصوح']],
     'يصرّح النعي بالأخوّة ويذكر نصوحًا بين أشقاء عبد الله. وتؤيد الترجمة موضعه من البيت بذكر كنية ربيعة.',
     'قيد أسرة يسمّي نصوحًا ووالديه.'),
-  review('dhul-ghina-nasuh-huda-quwaydar','dhul-ghina','نصوح ذو الغنى وهدى قويدر','زواج','medium',[badi],
+  review('dhul-ghina-nasuh-huda-quwaydar','dhul-ghina','نصوح ذو الغنى وهدى قويدر','زواج','medium',[badi,hudaQuwaydar],
     [[abdallahNotice,'تسمية هدى قويدر زوجةً لنصوح في نعي أخيه']],
     'يعيّن الإعلان العائلي المصاهرة ويصرّح باسمَي طرفيها.',
     'عقد يضبط تاريخ الزواج والاسم الكامل لكلّ من الزوجين.'),
+  review('huda-quwaydar-midan-or-arbin-branch','dhul-ghina','فرع هدى قويدر زوجة نصوح ذو الغنى','تعيين فرع','open',[hudaQuwaydar,quwaydarMidan,quwaydarArbin],
+    [[abdallahNotice,'يسمّي الزوجة ولقبها'],['dhulGhinaAliMidanDelegation1934','أسماء من قويدر في وفد الميدان'],['quwaydarArbinReaders191','تعيين بيت عربيلي من اللقب نفسه']],
+    'يعيّن النعي مصاهرة نصوح، ويجتمع رجال من الميدان في قائمة الوفد. وتبقى صلة هدى بأيّ فرع من قويدر رهينة تعيين أبيها.',
+    'نعي عائلي أو عقد زواج يسمّي والد هدى أو يعيّن بيتها.'),
+  review('quwaydar-hasan-abd-al-qadir','dhul-ghina','حسن قويدر وابنه عبد القادر','أبوّة','high',[quwaydarMidan],
+    [['quwaydarTawalbeh115','تصريح باسم الأب في الترجمة'],['quwaydarAbdallahZarqaResearch','الاسم المتسلسل للحفيد في سجل الجامعة'],['quwaydarWiseObituary2021','تعيين عبد الله ابنًا لعبد القادر']],
+    'يتفق تصريح الرسالة باسم الأب مع سلسلة اسم الحفيد والمؤسسة التي تعيّن أباه.'),
+  review('quwaydar-abd-al-qadir-abdallah','dhul-ghina','عبد القادر قويدر وابنه عبد الله','أبوّة','high',[quwaydarMidan],
+    [['quwaydarWiseObituary2021','النعي الجامعي يصرح بالأبوّة'],['quwaydarAbdallahZarqaResearch','سلسلة اسم الباحث'],['quwaydarAbdallahInterview2020','تعيين عبد الله في قائمة الطلبة المحالة إلى محادثته']],
+    'يسمّي النعي عبد الله ابنًا لعبد القادر، وتضبط وثيقة الأبحاث اسمه متبوعًا باسم أبيه وجدّه.'),
+  review('quwaydar-abd-al-qadir-muhammad','dhul-ghina','عبد القادر قويدر وابنه محمد','أبوّة','high',[quwaydarMidan],
+    [['quwaydarWiseObituary2021','تصريح النعي بالأبوّة'],['quwaydarMuhammadWiseResearch','اسم المؤلف محمد عبد القادر قويدر'],['quwaydarAbdallahInterview2020','محمد في قائمة طلاب عبد القادر']],
+    'تتفق تسمية النعي للابن مع اسمه المنشور في مجلة الجامعة.'),
+  review('quwaydar-hasan-midan-delegate-identity','dhul-ghina','حسن قويدر في الوفد وحسن والد عبد القادر','تعيين شخص','open',[quwaydarMidan],
+    [['dhulGhinaAliMidanDelegation1934','حسن قويدر في قائمة الوفد'],['quwaydarTawalbeh115','حسن والد عبد القادر في ترجمة الابن']],
+    'تجعل صلة حسن بالوسط العلمي الدمشقي المقارنة ممكنة. تبقى مطابقة صاحب الاسم في القائمة بوالد عبد القادر بحاجة إلى وثيقة تعيّن الرجل.',
+    'تقييد يضيف اسم الأب أو الصفة إلى أحد المدخلين ويصل بينهما.'),
+  review('quwaydar-arbin-ahmad-abd-al-qadir-brothers','dhul-ghina','أحمد وعبد القادر ابنا أحمد سليم قويدر في عربين','أخوّة','high',[quwaydarArbin],
+    [['quwaydarAhmadNathr84','نص الترجمة يصرّح بأنهما شقيقان'],['quwaydarArbinReaders191','تعيين اسم عبد القادر وأبيه'],['quwaydarAhmadStudentTestimony','تعيين أحمد في شهادة تلميذه']],
+    'تصرّح ترجمة أحمد بأنه شقيق عبد القادر المقرئ وتتفق الشواهد على صيغة اسم الأب.'),
+  review('quwaydar-arbin-muhammad-abdu-al-harbi','dhul-ghina','محمد عبده الحربي خال أحمد وعبد القادر قويدر العربيليين','خؤولة','medium',[quwaydarArbin],
+    [['quwaydarAhmadNathr84','تسمية محمد عبده الحربي خالًا لأحمد'],['quwaydarArbinReaders191','تسمية محمد عبدو الحربي خالًا لعبد القادر']],
+    'تتفق ترجمتا الشقيقين في تسمية خالهما. وتكتب إحداهما عبده والأخرى عبدو.',
+    'قيد أو إجازة مستقلة تضبط صيغة اسم الخال وتسمّي أمّ الشقيقين.'),
   review('badi-rabia-marriage', 'dhul-ghina', 'محمد بديع ذو الغنى وربيعة بنت سليمان', 'زواج', 'medium', [badi,rabia],
     [[abdallahPaternalPdf, 'تعيين نسب محمد بديع من جهة أحمد'],[rabiaFamilyPdf, 'تعيين نسب ربيعة من جهة حسين']],
     'تعيّن الترجمة الوالدين، وتضعهما في بيتين من أسرة الميدان. ويصل عمودا النسب إلى الاسم نفسه، محمود بن طالب بن محمد، في موضع اجتماع الجهتين بحسب رواية الأسرة.',
@@ -2155,6 +2237,47 @@ export const kinshipReview = [
 ];
 
 export const kinshipProfiles = [
+  {
+    id:hudaQuwaydar,
+    title:'هدى قويدر ونصوح ذو الغنى في نعي الأسرة',
+    aliases:['هدى قويدر','نصوح ذو الغنى','نصوح محمد بديع ذو الغنى','آل قويدر','آل ذو الغنى'],
+    summary:'يوثّق الملف تسمية هدى قويدر زوجةً لنصوح في نعي أخيه، ويبيّن ما يلزم لتعيين فرعها.',
+    places:['al-midan'],
+    articles:['dhul-ghina-midan-grain-trade-and-jazmatiyya'],
+    claims:[
+      ['مصاهرة ثابتة في نعي الأسرة | ثقة متوسطة','يسمّي نعي عبد الله ذو الغنى المنشور في بيروت هدى قويدر زوجة شقيقه نصوح. وتذكر ترجمة البيت كنية ربيعة بنت سليمان أم نصوح.', [abdallahNotice,rabiaFamilyPdf]],
+      ['فرع هدى | قيد التحقق','تظهر ثلاثة أسماء من قويدر في قائمة وفد الميدان مع محمد علي ذو الغنى. وتوثّق تراجم القراء بيتًا يحمل الاسم في عربين. ويحتاج تعيين فرع هدى إلى قيد يذكر أباها أو اسم بيتها مفصلًا.', ['dhulGhinaAliMidanDelegation1934','dhulGhinaAbuShaarMidanDelegation','quwaydarArbinReaders191']]
+    ]
+  },
+  {
+    id:quwaydarMidan,
+    title:'حسن وعبد القادر قويدر من الميدان إلى عمّان',
+    aliases:['آل قويدر الميدان','قويدر سكرية','حسن قويدر','عبد القادر بن حسن قويدر','عبد الله عبد القادر حسن قويدر','محمد عبد القادر قويدر','أديب قويدر'],
+    summary:'تصل الرسالة الجامعية ونعي جامعة العلوم الإسلامية العالمية بين حسن وابنه عبد القادر وحفيديه عبد الله ومحمد، وتُراجع أسماء قويدر في وفد الميدان.',
+    places:['al-midan','qusur-mosque-tijara-damascus'],
+    articles:['dhul-ghina-midan-grain-trade-and-jazmatiyya'],
+    claims:[
+      ['أبوّة حسن واسم الأسرة | ثقة عالية','تسمّي رسالة جهاد الطوالبة عبد القادر ابن حسن قويدر وتذكر أن حسنًا أخذ عن علي الدقر وبدر الدين الحسني. ويظهر اسم الجد حسن في سلسلة اسم الحفيد عبد الله في بيان جامعة الزرقاء.', ['quwaydarTawalbeh115','quwaydarAbdallahZarqaResearch','quwaydarWiseObituary2021']],
+      ['الأب والابنان في النعي | ثقة عالية','يسمّي نعي الجامعة عبد الله ومحمد ابني عبد القادر، وتضبط منشورات الجامعتين صيغتَي اسميهما. وتذكرهما رسالة الطوالبة بين تلاميذه بناءً على إحالة إلى محادثة عبد الله.', ['quwaydarWiseObituary2021','quwaydarAbdallahZarqaResearch','quwaydarMuhammadWiseResearch','quwaydarAbdallahInterview2020']],
+      ['الميدان ومسجد القصور ثم عمّان','يسمّي خبر الوفاة الميدان موطن الأسرة بدمشق. وتذكر رسالة الطوالبة تولّي عبد القادر مسجد القصور في دمشق وانتقاله إلى عمّان في ١٩٨١. ويعيّن خبر الأوقاف موقع المسجد في حي التجارة.', ['quwaydarMidanDeathReport','quwaydarTawalbeh115','quwaydarQusurMosque']],
+      ['مولده في مصدرين','تؤرخ رسالة الطوالبة مولده في دمشق بسنة ١٩٤٢. ويذكر خبر الوفاة أنه ناهز التسعين عام ٢٠٢١. وتبقى سنة الميلاد قيد التحقق من قيد ولادة.', ['quwaydarTawalbeh115','quwaydarMidanDeathReport','quwaydarWiseObituary2021']],
+      ['وفد الميدان ورواية الأصل','تسمّي القائمة أديب قويدر وحسن قويدر وقويدر قويدر سكرية، مع محمد علي زلغنه. وينقل خبر وفاة عبد القادر انتساب الأسرة إلى قويدر بن محمد سكرية. تبقى الأجيال الوسيطة ومطابقة حسن الوارد في الوفد بوالد عبد القادر قيد التحقق.', ['dhulGhinaAliMidanDelegation1934','dhulGhinaAbuShaarMidanDelegation','quwaydarMidanDeathReport','quwaydarTawalbeh115']]
+    ]
+  },
+  {
+    id:quwaydarArbin,
+    title:'أحمد وعبد القادر قويدر العربيليان بين عربين ودار الحديث',
+    aliases:['قويدر عربين','قويدر العربيلي','أحمد بن أحمد سليم قويدر','أحمد قويدر العربيني','عبد القادر أحمد سليم قويدر','عبده صمادية','محمد عبده الحربي'],
+    summary:'يوثّق الملف أخوّة أحمد وعبد القادر من بيت أحمد سليم قويدر، وصلتهما بعربين ودار الحديث وبيت الحربي.',
+    places:['arbin-zamalka-rural','al-asruniyeh'],
+    articles:[],
+    claims:[
+      ['الأخوان من بيت أحمد سليم | ثقة عالية','يعيّن نثر الجواهر أحمد بن أحمد سليم قويدر شقيقًا للمقرئ عبد القادر. وتوافقه تسمية عبد القادر في ملتقى كبار القراء، وصيغة اسم أحمد في شهادة تلميذه صلاح كرنبه.', ['quwaydarAhmadNathr84','quwaydarArbinReaders191','quwaydarAhmadStudentTestimony']],
+      ['الأم وخال الشقيقين | ثقة متوسطة','تذكر ترجمة أحمد أنه حفظ القرآن على والدته التي كانت تقرئ بنات عربين. وتذكر ترجمة عبد القادر تلقيه القراءة عن أمّه وأخته الكبرى، وتوافق ترجمة أحمد في تسمية الخال محمد عبده أو عبدو الحربي. يبقى اسم الأم قيد التحقق.', ['quwaydarAhmadNathr84','quwaydarArbinReaders191']],
+      ['دار الحديث الأشرفية','يذكر تاريخ الدار أحمد قويدر إمامًا فيها بعد يحيى المكتبي، ويتلوه محمد سعيد الهرباوي. ويصف شاهد تلميذه صلاح كرنبه صلته بالتدريس والإمامة، وينقل خبر تقديم بدر الدين الحسني له للإمامة.', ['quwaydarAhmadDarHadith','quwaydarAhmadNathr84','quwaydarAhmadStudentTestimony']],
+      ['تمييز المقرئ عن عبد القادر بن حسن','تضع ترجمة عبد القادر بن أحمد سليم مولده في عربين سنة ١٣١٨ هـ. وتعيّن وثائق بيت الميدان عبد القادر بن حسن في جيل لاحق، وتؤرخ نعيه في ٢٠٢١. وتبقى صلة البيتين قيد التوثيق.', ['quwaydarArbinReaders191','quwaydarTawalbeh115','quwaydarWiseObituary2021']]
+    ]
+  },
   ...daoudiJerusalemProfiles,
   {id:diyaMamish, title:'الدكتور ضياء ماميش في صورتَي اللاذقية ١٩٢٦ و١٩٥٥',
     aliases:['ضياء ماميش','الدكتور ضياء ماميش','Diya Mamish','Dhiya Mamish'],

@@ -1,6 +1,6 @@
 import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } from './thirtieth-batch-priority-family-followup.mjs';
 
-import { additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish } from './priority-kinship-review.mjs';
+import { additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish, hudaQuwaydar, quwaydarMidan, quwaydarArbin } from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
 import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarFamilyRelations, wattarEvents } from './wattar-damascus-family.mjs';
 import { hallaqSources, hallaqPlaces, hallaqProfiles, hallaqFamilyGroup, hallaqFamilyRelations, hallaqEvents } from './hallaq-damascus-family.mjs';
@@ -99,7 +99,7 @@ export const priorityFamilySources={
   dhulGhinaAliFamilyBio:['أيمن ذو الغنى، سيرة محمد علي بن حسن ذو الغنى، رابطة العلماء السوريين','https://islamsyria.com/biographies/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%84%D9%8A-%D8%B0%D9%88-%D8%A7%D9%84%D8%BA%D9%86%D9%89','شهادة حفيد عن بيت الميدان وتجارة الجد وأمه وزواجه وأبنائه، مصحوبة بصورة أسرية ونموذج خط.'],
   dhulGhinaAliMidanDelegation1934:['أسماء الوفد من حي الميدان، صورة نشرها أيمن ذو الغنى',
     'https://islamsyria.com/portal/uploads/userfiles/images/%D8%B0%D9%88%20%D8%A7%D9%84%D8%BA%D9%86%D9%891.jpg',
-    'تظهر صيغة محمد علي زلغنه في الصف الرابع من العمود الرابع من اليمين، في صورة أحال ناشرها إلى تاريخ علماء دمشق في القرن الرابع عشر الهجري، ج ٢ ص ٥٩٥. ويسند تعليق الناشر سنة ١٩٣٤ إلى زيارة الوفد للشيخ بدر الدين الحسني.'],
+    'تظهر صيغة محمد علي زلغنه في الصف الرابع من العمود الرابع من اليمين في صورة تاريخ علماء دمشق، ج ٢ ص ٥٩٥. وترد أسماء أديب قويدر وحسن قويدر وقويدر قويدر سكرية، كما في نقل الصوّاف. ويسند تعليق الناشر سنة ١٩٣٤ إلى زيارة الوفد للشيخ بدر الدين الحسني.'],
   dhulGhinaAliLedger1941:['ورقة حسابات محمد علي ذو الغنى، مع تعقيب حفيده أيمن بخط اليد',
     'https://islamsyria.com/portal/uploads/userfiles/images/%D8%B0%D9%88%20%D8%A7%D9%84%D8%BA%D9%86%D9%89%203.jpg',
     'صورة ورقة الحسابات مع تعقيب بالحبر في ذيلها، يعرّف فيه أيمن الورقة بأنها بخط جدّه محمد علي، ويؤرخ كتابتها سنة ١٣٦٠ هـ. ووقّع التعقيب بصيغة أيمن أحمد محمد علي ذو الغنى، مؤرخًا في دمشق في ١٥ شباط ١٩٩٤.'],
@@ -153,6 +153,9 @@ export const priorityFamilySources={
 };
 
 export const priorityFamilyPlaces=[
+  {id:'qusur-mosque-tijara-damascus',title:'مسجد القصور في حي التجارة',aliases:['جامع القصور','مسجد القصور دمشق','حي التجارة'],
+    description:'تذكر رسالة الطوالبة أن عبد القادر بن حسن قويدر تولّى المسجد قبل انتقاله إلى عمّان. ويضع خبر أنشطة أوقاف دمشق المسجد في حي التجارة.',
+    refs:['quwaydarTawalbeh115','quwaydarQusurMosque']},
   ...wattarPlaces,
   ...hallaqPlaces,
   ...daoudiJerusalemPlaces,
@@ -174,12 +177,13 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',asemFamily,hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,hudaQuwaydar,quwaydarMidan,quwaydarArbin,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',asemFamily,hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,saidFather,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',diyaMamish,mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,'muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
 export const priorityFamilyRelations=[
+  [badi,hudaQuwaydar,'تسمية هدى قويدر زوجةً لنصوح شقيق عبد الله في النعي العائلي.',['dhulGhinaAbdallahFamilyObituary2022']],
   [said,saidFather,'تسمّي ترجمتا بوبس وقباني محمد سعيد والدًا لرضا، وتبقى مطابقته بقيود الضباط قيد التحقق.',['saidQabbaniFamilyReview','bobesRidaAcademyLecture','muhammadSaidAleppoSalname32']],
   ['khalil-ali-muradi-sulk-durar','umm-al-khayr-khadija-minini-ahmad-said-muradi','يصرّح محمد خليل بالأخوّة لأحمد السعيد، ويسمّي خديجة زوجة أبيه وأمّ أخيه.',['muradiSulkAhmadBirth','muradiSulkMininiMarriage']],
   ['asem-muhammad-bahja-al-baytar',asemFamily,'تشهد كلمة ندى ومراسلات محمد بهجة المنقولة لصلات بيت عاصم.',['asemBaytarNadaFamilySpeech','asemBaytarShawishLetterAndSiblings']],
@@ -310,11 +314,12 @@ export const priorityFamilyStudies=[
   ]),
 
 
-  article('dhul-ghina-midan-grain-trade-and-jazmatiyya','تجارة آل ذو الغنى من حوران إلى الجزماتية في الميدان','modern','يفصل خبر تجارة محمد علي عن مسار تاجر آخر من الأسرة ويعيّن مواضع العمل.',[midan,jazmatiyya],[zul,aliDhulGhina],[
+  article('dhul-ghina-midan-grain-trade-and-jazmatiyya','تجارة آل ذو الغنى من حوران إلى الجزماتية في الميدان','modern','يفصل خبر تجارة محمد علي عن مسار تاجر آخر من الأسرة ويعيّن مواضع العمل.',[midan,jazmatiyya],[zul,aliDhulGhina,hudaQuwaydar,quwaydarMidan],[
     ['يذكر حفيد محمد علي بن حسن ذو الغنى أنه نشأ في زقاق عبّاس خلف جامع كريم الدين في الميدان الفوقاني، وعمل في الحبوب في بصرى الشام والمسيفرة. وتصف الترجمة انتقال عمله إلى محل في الجزماتية بعد أحداث ١٩٢٥.',['dhulGhinaAliFamilyBio']],
     ['وتذكر ترجمة محمد بن عبد الرحمن أن والده عبد الرحمن بن أحمد كان يتاجر بالحبوب، وتركز نشاطه في خربة غزالة بحوران. يمثّل ورود الأسماء الكاملة في الترجمتين قرينة على أن هذه أخبار تاجرين ومواضع عمل متباينة.',['dhulGhinaAliFamilyBio','dhulGhinaTextileFamilyBio']],
     ['تظهر في ورقة الحسابات أعداد مختصرة، ويتضمن ذيلها بيان أيمن أن الورقة بخط جدّه محمد علي وأن كتابتها في ١٣٦٠ هـ. ويوقّع التعقيب باسمه متبوعًا بأحمد ومحمد علي. تسند الورقة جانبًا من عمل الجد التجاري بحسب تعيين الحفيد.',['dhulGhinaAliLedger1941','dhulGhinaAliFamilyBio']],
     ['تضبط صورة وفد الميدان الصيغة المتداولة محمد علي زلغنه. وفي خبر عبد الله أبو شعر يُذكر اللفظ زلغنة مقرونًا بذو الغنى. شهد الوفد زيارةً إلى بدر الدين الحسني في سياق الخلاف حول الجمعية الغرّاء سنة ١٣٥٣ هـ بحسب الترجمة العائلية.',['dhulGhinaAliMidanDelegation1934','dhulGhinaAbuShaarMidanDelegation','dhulGhinaMidanTijaniyyaTantawi']],
+    ['في قائمة الوفد أيضًا أديب قويدر وحسن قويدر وقويدر قويدر سكرية. وتعيّن وثيقة عائلية لاحقة هدى قويدر زوجةً لنصوح ذو الغنى. ويبقى ضبط فرعها وصلة رجال الوفد بها بحاجة إلى قيد يسمّي أباها.', ['dhulGhinaAliMidanDelegation1934','dhulGhinaAbuShaarMidanDelegation','dhulGhinaAbdallahFamilyObituary2022']],
     ['تحفظ خريطة الأرشيف الميدان والجزماتية بوصفهما موضعَي الدراسة. ويظل تعيين المحلات ومراحل العمل في حوران معتمدًا على عين المكان في الرواية إلى أن تظهر وثائق تجارية أو عقارية.',['dhulGhinaAliFamilyBio','dhulGhinaTextileFamilyBio']]
   ]),
   article('fatima-hamawi-dhul-ghina-1942-family-photo','فاطمة الحموي وبيت ذو الغنى في رواية الأسرة وصورة ١٩٤٢','modern','يربط زواجًا مذكورًا باسمي طرفيه بصورة أسرية مؤرخة عبر صاحب المجموعة.',[midan],[zul,hamawi,aliDhulGhina,'muhammad-asad-and-abu-maruf-dhul-ghina-midan'],[
@@ -623,7 +628,9 @@ export const priorityFamilyEvents=[
   {year:'١٩٦٨م بحسب الرواية',label:'انتقال أبي الوليد ذو الغنى للعمل في النسيج في العراق',range:[1968,1968],refs:['dhulGhinaTextileFamilyBio','maqsousaSawwafWaqfeyaPage118'],family:abuWalidHouseholds},
   {year:'١٨ شباط ١٩٧٩ بحسب إفادة الحفيد',label:'وفاة مقرئ الميدان محمد سليم اللبني في رواية الأسرة',range:[1979,1979],refs:['labaniFamilyDeathDate2013','labaniBarmawiRecitersBiography'],family:labani},
   {year:'٢٥ كانون الثاني ١٩٤٢',label:'صورة آل ذو الغنى في الميدان بحسب بطاقة المجموعة العائلية',range:[1942,1942],refs:['dhulGhinaMidan1942Photo','sawwafDhulGhinaMidanPhoto108','dhulGhinaAliFamilyBio'],article:'fatima-hamawi-dhul-ghina-1942-family-photo'},
-  {year:'١٣٥٣ هـ / ١٩٣٤م بحسب الترجمة',label:'محمد علي زلغنه في قائمة الوفد من حي الميدان إلى بدر الدين الحسني',range:[1934,1934],refs:['dhulGhinaAliMidanDelegation1934','dhulGhinaAliFamilyBio','dhulGhinaAbuShaarMidanDelegation'],family:aliDhulGhina},
+  {year:'١٣٥٣ هـ / ١٩٣٤م بحسب الترجمة',label:'محمد علي زلغنه وأسماء من قويدر في قائمة وفد الميدان إلى بدر الدين الحسني',range:[1934,1934],refs:['dhulGhinaAliMidanDelegation1934','dhulGhinaAliFamilyBio','dhulGhinaAbuShaarMidanDelegation'],family:aliDhulGhina},
+  {year:'١٣٩٠ هـ',label:'وفاة أحمد قويدر العربيلي، إمام دار الحديث بدمشق',range:[1970,1971],refs:['quwaydarAhmadDarHadith','quwaydarAhmadNathr84'],family:quwaydarArbin},
+  {year:'٢٣ أيلول ٢٠٢١م',label:'نشر نعي عبد القادر قويدر في جامعة العلوم الإسلامية العالمية وتسمية ابنيه عبد الله ومحمد',range:[2021,2021],refs:['quwaydarWiseObituary2021'],family:quwaydarMidan},
   {year:'١٣٦٠ هـ بحسب تعقيب الحفيد',label:'ورقة حسابات منسوبة إلى محمد علي ذو الغنى في أرشيف الأسرة',range:[1941,1942],refs:['dhulGhinaAliLedger1941'],family:aliDhulGhina},
   {year:'١٩٥٣م',label:'مشاركة محمد بن سليمان ذو الغنى في تأسيس جمعية ومدرسة في العصرونية بحسب ترجمته',range:[1953,1953],refs:['dhulGhinaSulaymanBio'],article:'aminah-and-muhammad-sulayman-dhul-ghina-two-branches'},
   {year:'١٩٦٧م بحسب سيرة وفيق',label:'افتتاح مطعم Caravanserai في كنسينغتون في سياق عمل رفيق ووفيق سعيد في لندن',range:[1967,1967],refs:['waficSaidCaravanseraiBiography','hollingsworthSaidBrothersLondon','guardianSaidBrotherLondon'],article:'rafiq-rida-said-ituni-chemical-engineering-family-record'},
