@@ -1,7 +1,7 @@
 import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } from './thirtieth-batch-priority-family-followup.mjs';
 
 import {
-  additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish,
+  additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish, jamilMamish, shafiqMamish,
   hudaQuwaydar, quwaydarMidan, quwaydarArbin, wajihDamascus, wajihHouse, umaymaBeirut,
   lakudSubhiya, lakudBaytar, lakudQashshat, qalamounMuadamiyya, haqlaCemetery
 } from './priority-kinship-review.mjs';
@@ -186,7 +186,7 @@ export const priorityFamilyPlaces=[
   {id:rabiaMidan,title:'رقاق العصا في مصطبة سعد الدين بالميدان',aliases:['رقاق العصا','مصطبة سعد الدين','الميدان','مولد عبد الله ذو الغنى'],
     description:'يضع أيمن ذو الغنى مولد عبد الله في رقاق العصا في محلة مصطبة سعد الدين، ويعزو تاريخ الولادة إلى تدوين أبيه. تعيّن البطاقة المحلة بحسب الرواية.',
     refs:['dhulGhinaAbdallahPaternalLinePdf2','midanMastabaSaadArchive']},
-  {id:'latakia-mamish-ituni-family-origin',title:'اللاذقية في سيرة خيرية ماميش',aliases:['اللاذقية','Latakia','خيرية ماميش'],description:'تنسب عروض سيرة رضا سعيد زوجته خيرية ماميش إلى اللاذقية. ومن أرشيف الأسرة صورتا وليمة سنة ١٩٢٦ وجنازة باسم خليل ماميش سنة ١٩٣٦.',refs:['saidQabbaniWatanNotice','mamishLatakiaAlbumJune1926','mamishKhalilFuneral1936']}
+  {id:'latakia-mamish-ituni-family-origin',title:'اللاذقية في سيرة خيرية ماميش',aliases:['اللاذقية','Latakia','خيرية ماميش'],description:'تنسب عروض سيرة رضا سعيد زوجته خيرية ماميش إلى اللاذقية. وتشمل شواهد المدينة صورتَي وليمة ١٩٢٦ وجنازة باسم خليل ماميش، وسجلّ الطبيب ضياء وصورة دار الأزهري بحي القلعة من إصدار شفيق ماميش وجميل عقيلي.',refs:['saidQabbaniWatanNotice','mamishLatakiaAlbumJune1926','mamishKhalilFuneral1936','diyaMamishMidEastMed','shafiqMamishAzhariHouse1922']}
 ];
 
 export const priorityFamilyGroups=[
@@ -194,7 +194,7 @@ export const priorityFamilyGroups=[
   wattarFamilyGroup,
   hallaqFamilyGroup,
   ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,hudaQuwaydar,quwaydarMidan,quwaydarArbin,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,lakudSubhiya,lakudQashshat,lakudBaytar,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',asemFamily,hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,saidFather,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',diyaMamish,mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,wajihDamascus,'muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,saidFather,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',diyaMamish,mamishAzhari,jamilMamish,shafiqMamish,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,wajihDamascus,'muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
@@ -212,7 +212,9 @@ export const priorityFamilyRelations=[
   ...wattarFamilyRelations,
   ...hallaqFamilyRelations,
   ...daoudiJerusalemRelations,
-  [mamishAzhari,diyaMamish,'تسمية الطبيب ضياء ماميش في شرح صورتين من اللاذقية.', ['mamishLatakiaAlbumJune1926','mamishDiyaLatakiaPhoto1955']],
+  [mamishAzhari,diyaMamish,'تسمية الطبيب ضياء ماميش في شرح صورتين من اللاذقية وفي الفهرس الطبي.', ['mamishLatakiaAlbumJune1926','mamishDiyaLatakiaPhoto1955','diyaMamishMidEastMed']],
+  [mamishAzhari,jamilMamish,'يظهر اسم عبد القادر ماميش في قائمة صورة اللاذقية وفي سلسلة جميل. وتبقى المطابقة قيد التحقيق.',['mamishLatakiaAlbumJune1926','jamilMamishJundiBiography']],
+  [mamishAzhari,shafiqMamish,'اسم شفيق في شرح صورة دار محمد مواهب الأزهري، مع بقاء نسبه وصلته بأصحاب الصور الأخرى قيد التحقق.',['shafiqMamishAzhariHouse1922','mamishLatakiaAlbumJune1926']],
   [diyaMamish,'khalil-mamish-latakia-photos','اجتماع الاسمين في صورة ١٩٢٦ مع بقاء وجه القرابة قيد التحقق.', ['mamishLatakiaAlbumJune1926']],
   [baytar,bahaBaytar,'يصرح محمد بهجة باسم أبيه محمد بهاء الدين في ترجمته الذاتية.',['bahjaBaytarOwnLine','bahaBaytarHilyaNephew']],
   [bahija,bahaBaytar,'تسمّي ترجمة عبد الله بهيجة بنت محمد بهاء الدين، وتعينها شقيقة لمحمد بهجة.',['abdallahDhulGhinaFamilyBiography','bahjaBaytarOwnLine']],
@@ -598,6 +600,10 @@ export const priorityFamilyEvents=[
   ...wattarEvents,
   ...hallaqEvents,
   ...daoudiJerusalemEvents,
+  {year:'١٩٢٠م بحسب الفهرس الطبي',label:'درجة الدكتور في الطب لضياء ماميش في بيروت',range:[1920,1920],refs:['diyaMamishMidEastMed','misbahMamishBulletin1947'],family:diyaMamish},
+  {year:'١٩٢٢م بحسب شرح الصورة',label:'إصدار شفيق ماميش وجميل عقيلي صورة دار محمد مواهب الأزهري باللاذقية',range:[1922,1922],refs:['shafiqMamishAzhariHouse1922'],family:shafiqMamish},
+  {year:'١٩٤٧م بحسب الفهرس الطبي',label:'عمل الطبيب ضياء ماميش في اللاذقية',range:[1947,1947],refs:['diyaMamishMidEastMed','misbahMamishBulletin1947'],family:diyaMamish},
+  {year:'١ كانون الأول ١٩٤٨',label:'ورود جميل ماميش في مرسوم منح وسام الاستحقاق السوري رقم ٢٥٤٦',range:[1948,1948],refs:['jamilMamishDecree2546'],family:jamilMamish},
   {year:'١٩٥٥م بحسب شرح الصورة',label:'تسمية الدكتور ضياء ماميش وخيرات ماميش في صورة جماعية من اللاذقية',range:[1955,1955],refs:['mamishDiyaLatakiaPhoto1955'],family:diyaMamish},
   {year:'٢٥ شباط ١٩٥٤',label:'موافقة محافظة دمشق على طلب تأليف جمعية دار الحديث التي وقّع في وثائقها محمد ذو الغنى',range:[1954,1954],refs:['ashrafiyyaAssociationApproval308','ashrafiyyaFoundersSignatures307'],family:muhammadSulayman},
   {year:'أيلول ٢٠٠٣',label:'افتتاح مركز رضا سعيد للمؤتمرات في مبنى المستشفى الوطني القديم بعد ترميمه',range:[2003,2003],refs:['waficSaidDamascusDoctorate2005','damascusUniversityGuideConference2010'],article:'rida-said-namesake-conference-centre-damascus-2025'},
