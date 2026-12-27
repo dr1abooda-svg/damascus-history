@@ -32,6 +32,7 @@ export const ayyubiSaidHistorian = 'muhammad-said-ayyubi-bab-court-historian';
 export const ayyubiSharqSquare = 'sahat-al-ittihad-al-sharq-1916';
 const amina = 'amina-dhul-ghina-midan-and-zahira';
 const muhammadSulayman = 'muhammad-sulayman-dhul-ghina-ashrafiyya';
+export const adnanDhulGhina = 'adnan-dhul-ghina-midan-qudsaya-records';
 const hamawi = 'fatima-al-hamawi-midan-household';
 const hamawiSons = 'muhammad-asad-and-abu-maruf-dhul-ghina-midan';
 const hasiba = 'hasiba-ahmad-qashshat-dhul-ghina-midan';
@@ -166,6 +167,13 @@ const textileBio = 'dhulGhinaTextileFamilyBio';
 const textileTree = 'dhulGhinaTextileTreeSnapshot2013';
 const textilePrint = 'maqsousaSawwafWaqfeyaPage118';
 const maqsousaIndustry = 'maqsousaTextileIndustryDirectory';
+const maqsousaIndustryArabic = 'maqsousaTextileIndustryArabic';
+const maqsousaCourt = 'maqsousaRamziDamascusCourt2025';
+const maqsousaLondon = 'maqsousaLondonDirectorAppointment2008';
+const yasinQudsayaCourt = 'dhulGhinaYasinAdnanQudsayaCourt2025';
+const maherGazette = 'dhulGhinaMaherMuhammadAdilGazette2009';
+const husamBook = 'dhulGhinaHusamAdnanBookCatalogue';
+const husamCitation = 'dhulGhinaHusamAdnanKufaCitation';
 const labaniBarmawi = 'labaniBarmawiRecitersBiography';
 const labaniIbrahim = 'labaniIbrahimAutobiographyKhankiyya';
 const labaniDate = 'labaniFamilyDeathDate2013';
@@ -873,7 +881,42 @@ export const kinshipSources = {
   [maqsousaIndustry]: [
     'الدليل الصناعي السوري، دليل النسيج، مدخل Maqsousa Trading Company',
     'https://industrysy.com/textile/en/company/maqsousa-trading-company',
-    'يعرض الاسم التجاري Maqsousa وعمل الشركة في التنجيد والتبطين والمنتجات النسيجية. والعنوان الظاهر عند المعاينة في الكسوة الشرقية بريف دمشق. يخص القيد المنشأة التجارية الحديثة.'
+    'يعرض الاسم التجاري Maqsousa وعمل الشركة في التنجيد والتبطين والمنتجات النسيجية. وعنوان النسخة المباشرة من الدليل في الكسوة الشرقية بريف دمشق، وهو مطابق للبطاقة العربية.'
+  ],
+  [maqsousaIndustryArabic]: [
+    'الدليل الصناعي السوري، دليل النسيج، شركة مقصوصه التجارية',
+    'https://industrysy.com/textile/ar/company/شركة-مقصوصه-التجارية',
+    'النسخة العربية من القيد نفسه. تسمي المنشأة شركة مقصوصه التجارية، وتضع عنوانها في الكسوة الشرقية بريف دمشق. يرد فيها التنجيد والحشو وخياطة البياضات ضمن الاختصاص.'
+  ],
+  [maqsousaCourt]: [
+    'الثورة، نشرة الإعلانات الرسمية، العدد ١٥١٧، ١٨ تشرين الثاني ٢٠٢٥، ص ١٢',
+    'https://thawra.sy/wp-content/uploads/2025/12/1517_compressed.pdf#page=12',
+    'إعلان المحكمة الشرعية الرابعة بدمشق، القرار ١٦٦١، أساس ١٩٣٤، مؤرخ في ٩ تشرين الثاني ٢٠٢٥. يرد فيه اسم محمد عادل مقصوصة بن رمزي، ويختصر في صدر الإعلان إلى عادل مقصوصة عند ذكر التركة.'
+  ],
+  [maqsousaLondon]: [
+    'سجل الشركات البريطاني، استمارة 288a، تعيين مدير لشركة SBS of London Ltd',
+    'https://find-and-update.company-information.service.gov.uk/company/06748321/filing-history/MjAyMzYyMDEwNGFkaXF6a2N4/document?format=pdf&download=0',
+    'الرقم 06748321. تسمي صورة الاستمارة Mohamad Maksousa مديرًا اعتبارًا من ٣١ كانون الأول ٢٠٠٨. يخص القيد صيغة الاسم والدور في الشركة، ويظل تعيين الاسم العربي الكامل بحاجة إلى وثيقة تصل بين الرسمين.'
+  ],
+  [yasinQudsayaCourt]: [
+    'الثورة، نشرة الإعلانات الرسمية، العدد ١٥١٨، ١٩ تشرين الثاني ٢٠٢٥، ص ٩',
+    'https://thawra.sy/wp-content/uploads/2025/12/1518.pdf#page=9',
+    'إعلان محكمة البداية المدنية الثانية في قدسيا، أساس ٢٦٢ لعام ٢٠٢٥. ترد فيه الصيغة الصريحة محمد ياسين بن عدنان ذو الغنى.'
+  ],
+  [maherGazette]: [
+    'الجريدة الرسمية السورية، الجزء الثاني، العدد ٥١ لسنة ٢٠٠٩، ص ١٠١٣، القرار ١٠٨٦',
+    'https://odd.syria-report.com/wp-content/uploads/2021/03/2009-12-31-Issue51-Part2.pdf#page=16',
+    'القرار مؤرخ في ٩ تشرين الثاني ٢٠٠٩. تقرأ صورة الصفحة ماهر ذو الغنى ابن محمد عادل. يقرأ الفهرس النصي لنفس السطر عدنان بدل عادل، والقراءة المعتمدة مأخوذة من الصورة.'
+  ],
+  [husamBook]: [
+    'مكتبة نور، بطاقة فلسفة التوافق في تحليل أسواق المال العالمية والعربية',
+    'https://www.noor-book.com/book/review/558659',
+    'تفهرس البطاقة اسم المؤلف بصيغة حسام عدنان ذو الغنى. يفيد القيد في ضبط صيغة الاسم المنشورة، ويبقى إسناد الاسم الأوسط إلى الأب بحاجة إلى شاهد صريح.'
+  ],
+  [husamCitation]: [
+    'مجلة كلية التربية للبنات للعلوم الإنسانية، جامعة الكوفة، العدد ٢٣، قائمة مراجع دراسة سوق العراق للأوراق المالية',
+    'https://iasj.rdd.edu.iq/journals/uploads/2024/12/25/07d4be43916110ee55e75f9511a44bf3.pdf#page=24',
+    'تحيل قائمة المراجع إلى كتاب فلسفة التوافق في تحليل أسواق المال العالمية والعربية لحسام عدنان ذو الغنى، دار التوفيق بدمشق.'
   ],
   [labaniBarmawi]: [
     'إلياس البرماوي، إمتاع الفضلاء بتراجم القراء، ترجمة محمد سليم اللبني',
@@ -1781,6 +1824,17 @@ export const kinshipReview = [
     [[sulaymanBio, 'تسمية الزوجة في ترجمة كتبها ابن أخيها'], ['sawwafDhulGhinaFamilyScan', 'مادة الأسرة تعيّن أمينة زوجة محمد بن سليمان']],
     'تعيّن ترجمة محمد بن سليمان أمينة بنت محمد علي بن حسن زوجةً له. وتسميها مادة الصواف زوجةً له في موضع آخر.',
     'عقد يعيّن تاريخ الزواج أو صورة من وثائق البيت تحمل الاسمين.'),
+  review('dhul-ghina-adnan-muhammad-amina-kunyas', 'dhul-ghina', 'عدنان في كنيتَي محمد بن سليمان وأمينة ذو الغنى', 'أبوّة وأمومة', 'limited', [adnanDhulGhina, muhammadSulayman, amina],
+    [[sulaymanBio,'أيمن يسمّي محمدًا أبا عدنان، ويصرح في الترجمة نفسها بزواجه من أمينة'],[aliBio,'أيمن يذكر أمينة بنت محمد علي بكنية أم عدنان في ترجمة أبيها']],
+    'اجتماع الكنيتين عند الزوجين قرينة على عدنان في بيتهما. تعود الروايتان إلى كاتب واحد، ويرد عدنان فيهما في الكنية، ويبقى اسمه الكامل وتعيين والديه في قيد مستقل قيد البحث.',
+    'نعي أو تقييد عائلي يسمّي عدنان بن محمد بن سليمان ويعيّن أمّه.'),
+  review('dhul-ghina-yasin-adnan-qudsaya-father', 'dhul-ghina', 'محمد ياسين بن عدنان ذو الغنى في قيد قدسيا', 'أبوّة', 'high', [adnanDhulGhina],
+    [[yasinQudsayaCourt,'صيغة بن عدنان صريحة في الإعلان القضائي المصوّر']],
+    'يثبت الإعلان اسم الأب لمحمد ياسين. يبقى موضع عدنان من الفروع المعروفة مسألة مستقلة.'),
+  review('dhul-ghina-adnan-qudsaya-midan-identity', 'dhul-ghina', 'مطابقة عدنان والد محمد ياسين بعدنان المذكور في كنيتَي بيت الميدان', 'مطابقة هوية', 'open', [adnanDhulGhina, muhammadSulayman, amina],
+    [[yasinQudsayaCourt,'يسمي عدنان أبًا لمحمد ياسين'],[sulaymanBio,'كنية أبي عدنان لمحمد بن سليمان'],[aliBio,'كنية أم عدنان لأمينة بنت محمد علي']],
+    'يتفق اسم عدنان في الشواهد. يبقى جمع القيد القضائي وكنيتَي الزوجين في عمود نسب واحد بحاجة إلى اسم جدّ أو وثيقة عائلية.',
+    'قيد أو نعي يعيّن عدنان والد محمد ياسين ابنًا لمحمد بن سليمان، أو يسمّي والديه بما يحدّد فرعه.'),
   review('ali-fatima-hamawi', 'dhul-ghina', 'محمد علي ذو الغنى وفاطمة الحموي', 'زواج', 'medium', [aliDhulGhina, ayman, hamawi],
     [[aliBio, 'الحفيد يسمي الزوجة'], ['dhulGhinaMidan1942Photo', 'قرينة على المجموعة وتاريخ الصورة وفق إسناد الناشر']],
     'يسمي الحفيد جدته فاطمة الحموي زوجةً لمحمد علي بن حسن. تُقرأ الصورة العائلية مع شرح صاحبها.',
@@ -1952,9 +2006,16 @@ export const kinshipReview = [
     'يسمّي الصوّاف تاجر الحبوب محمود بن محمد، ويوافق ذلك ظاهر سيرة أبي الوليد. وتضع ترجمة أخرى لأَيمن طالبًا واسطةً بين محمود ومحمد. بقي تعيين الأب المباشر في الفرع الوارد في ترجمة أبي الوليد قيد التحقق.',
     'قيد مؤرخ يعيّن محمودًا ووالده، أو أصل مشجّر أبي الوليد بقراءة واضحة لأسماء هذا الفرع.'),
   review('maqsousa-midan-marriage', 'dhul-ghina', 'أسرة زوجة محمد بن عبد الرحمن ذو الغنى بين مقصوصة والقصقص', 'زواج', 'open', [maqsousa, textile, abuWalidHouseholds],
-    [[textileBio,'ترجمة ٢٠١٢ تسمي آل مقصوصة'],[textilePrint,'صورة الصفحة ١١٨ تقرأ آل القصقص'],['sawwafDhulGhinaContributor123','الصوّاف يذكر دراسة أيمن مصدرًا لصفحات الأعلام'],['kamalMaqsousaHawwaPrinted1987','صورة الصفحة ٦١ تقرأ مقصوصة وتذكر الميدان'],[maqsousaIndustry,'صيغة Maqsousa في مدخل منشأة حديثة بريف دمشق']],
-    'تثبت صورة كتاب الصوّاف لفظ القصقص في الموضع الذي تسمي فيه ترجمة أيمن أسرة مقصوصة. وينسب الصوّاف صفحات الأعلام إلى دراسة زوّده بها أيمن. وتؤيد الطبعة الأولى من شهادة حوّى تداول مقصوصة في الميدان. يبقى تعيين بيت الزوجة في وثيقة معاصرة قيد البحث.',
+    [[textileBio,'ترجمة ٢٠١٢ تسمي آل مقصوصة'],[textilePrint,'صورة الصفحة ١١٨ تقرأ آل القصقص'],['sawwafDhulGhinaContributor123','الصوّاف يذكر دراسة أيمن مصدرًا لصفحات الأعلام'],['kamalMaqsousaHawwaPrinted1987','صورة الصفحة ٦١ تقرأ مقصوصة وتذكر الميدان'],[maqsousaCourt,'الإعلان القضائي يضبط رسم مقصوصة في اسم محمد عادل'],[maqsousaIndustryArabic,'بطاقة المنشأة الحديثة تقرأ مقصوصه']],
+    'تثبت صورة كتاب الصوّاف لفظ القصقص في الموضع الذي تسمي فيه ترجمة أيمن أسرة مقصوصة. وينسب الصوّاف صفحات الأعلام إلى دراسة زوّده بها أيمن. وتشهد المذكرات والإعلان القضائي على تداول رسم مقصوصة. يبقى تعيين بيت زوجة أبي الوليد في وثيقة معاصرة قيد البحث.',
     'عقد أو شهادة مستقلة تسمّي الزوجة وأباها وتضبط رسم الأسرة.'),
+  review('maqsousa-muhammad-adil-ramzi-father', 'dhul-ghina', 'محمد عادل مقصوصة وأبوه رمزي', 'أبوّة', 'high', [maqsousa],
+    [[maqsousaCourt,'يسمّي النص المصوّر محمد عادل مقصوصة بن رمزي ويختصر اسمه إلى عادل مقصوصة في صدر الإعلان']],
+    'يسمّي الإعلان رمزي أبًا لمحمد عادل. ويخص إثبات الأبوة هذا الشخص، وتبقى صلته ببيت زوجة أبي الوليد قيد البحث.'),
+  review('maqsousa-muhammad-adil-london-name-match', 'dhul-ghina', 'مطابقة محمد عادل مقصوصة باسم Mohamad Maksousa في لندن', 'مطابقة هوية', 'open', [maqsousa],
+    [[maqsousaCourt,'محمد عادل مقصوصة بن رمزي، ويرد ذكر لندن في القيد'],[maqsousaLondon,'يسمّي نموذج التعيين Mohamad Maksousa ويردّ تاريخ الدور إلى سنة ٢٠٠٨']],
+    'يتفق الرسم التقريبي للاسم الأول واللقب، وترد لندن في الوثيقتين. يتوقف تعيين الهوية على شاهد يربط اسم عادل أو اسم الأب في السجل القضائي بالشخص المسمّى في قيد الشركة.',
+    'وثيقة تجارية أو عائلية منشورة تجمع الرسم العربي واللاتيني وتعيّن الاسم الكامل.'),
   review('dhul-ghina-umar-saeed-samer','dhul-ghina','عمر سعيد بن خليل ذو الغنى وابنه سامر','أبوّة','medium',[dhulGhina],
     [['dhulGhinaAbuWalidMuhajirinCaption2008','يسمي أيمن في التعليق عمر سعيد بن خليل وولده سامر، ويؤرخ المناسبة في صيف ٢٠٠٨']],
     'يعتمد تعيين الأب والابن على التعليق المنشور بقلم أحد المشاركين في المناسبة. تبقى درجة قرابتهما بأبي الوليد مفتوحة.',
@@ -3209,7 +3270,8 @@ export const kinshipProfiles = [
     articles:['amina-dhul-ghina-abu-ayyub-zahira-learning-circle'],
     claims:[
       ['ثقة متوسطة في تعيين الوالدين','تضع ترجمة محمد علي أمينة بين أولاده من فاطمة الحموي. وتؤيد ترجمة محمد بن سليمان اسم الأب.',['dhulGhinaAliFamilyBio','dhulGhinaSulaymanBio']],
-      ['ثقة متوسطة في المصاهرة','يسمي أيمن ذو الغنى عمته أمينة زوجة لمحمد بن سليمان في ترجمته له.',['dhulGhinaSulaymanBio']]
+      ['ثقة متوسطة في المصاهرة','يسمي أيمن ذو الغنى عمته أمينة زوجة لمحمد بن سليمان في ترجمته له.',['dhulGhinaSulaymanBio']],
+      ['كنية أم عدنان','يسمّيها أيمن أم عدنان في ترجمة أبيها، ويسمّي زوجها أبا عدنان في ترجمته له. تبقى أمومتها لعدنان بحاجة إلى وثيقة تعيّن الابن بالاسم.',['dhulGhinaAliFamilyBio','dhulGhinaSulaymanBio']]
     ]
   },
   {
