@@ -13,6 +13,9 @@ const said = 'muhammad-said-qasim-hallaq-qasimi';
 const jamal = 'jamal-al-din-hallaq-qasimi';
 const zafir = 'zafir-jamal-al-din-qasimi';
 const qasimChildren = 'qasim-hallaq-children-damascus';
+const ahmadQasimi = 'ahmad-muhammad-qasimi-hallaq-awqaf';
+const hassanMosque = 'hassan-mosque-qasr-al-hajjaj';
+const newAqsabMosque = 'jdid-mosque-aqsab';
 const saidChildren = 'muhammad-said-qasimi-children-damascus';
 const khayr = 'muhammad-qasim-khayr-al-din-al-qasimi';
 const salah = 'salah-al-din-yusuf-al-qasimi';
@@ -70,6 +73,15 @@ const ajmiZafir = 'hallaqAjmiZafir139';
 const ajmiAbdRahman = 'hallaqAjmiAbdAlRahman171';
 const ajmiMuhammad = 'hallaqAjmiMuhammad173';
 const ajmiMuhammadChildren = 'hallaqAjmiMuhammadChildren175';
+const ajmiAhmad183 = 'hallaqAjmiAhmad183';
+const ajmiAhmad184 = 'hallaqAjmiAhmad184';
+const ajmiAhmad186 = 'hallaqAjmiAhmad186';
+const ahmadIjaza = 'hallaqAhmadSibiniIjaza187';
+const ahmadTatimma = 'hallaqAhmadTatimmatAlam61';
+const ahmadDecree = 'hallaqAhmadAwqafDecree43';
+const newAqsabAwqaf = 'hallaqJdidAqsabAwqaf';
+const newAqsabShihabi = 'hallaqJdidAqsabShihabi';
+const hassanEncyclopedia = 'hallaqHassanMosqueArabicEncyclopedia';
 const ajmiAbdGhani = 'hallaqAjmiAbdAlGhani188';
 const ajmiBaytQasid = 'hallaqJamalBaytAlQasid199';
 const zafirScan = 'https://archive.org/download/waq110915/110915.pdf#page=';
@@ -451,7 +463,30 @@ export const hallaqSources = {
   [ajmiMuhammadChildren]: ['العجمي، آل القاسمي، ص ١٧٥ و١٨٢، أولاد محمد بن قاسم', ajmiScan+'175',
     'يسمّي أحمد وبديع ومحمد نور الدين أولادًا لمحمد القاسمي. وتعيّن ترجمة أحمد في ص ١٨٢ أباه وتصف نشأته في حي باب الجابية.'],
   hallaqAjmiAhmad182: ['العجمي، آل القاسمي، ص ١٨٢، أحمد بن محمد القاسمي', ajmiScan+'182',
-    'يعيّن والده محمد القاسمي ويذكر مولده في محلة قصر الحجاج بحي باب الجابية وتعلّمه عند أبيه.'],
+    'يعيّن والده محمد القاسمي ومكان مولده في محلة قصر الحجاج بحي باب الجابية. يؤرخ المولد بغرّة محرم ١٣١٥ هـ، ويذكر مكتب عنبر والكلية الصلاحية بالقدس وشهادتها سنة ١٣٣٤ هـ.'],
+  [ajmiAhmad183]: ['العجمي، آل القاسمي، ص ١٨٣، دراسة أحمد وخطّه وعمله في المعارف', ajmiScan+'183',
+    'يذكر تلقيه الخط عن حسين البغجاتي ويوسف رسا أفندي، ويسمّي بهجة البيطار من زملائه في المعارف. وينقل رواية وصية محمد القاسمي لابنه أحمد بإعمار مسجد حسان.'],
+  [ajmiAhmad184]: ['العجمي، آل القاسمي، ص ١٨٤، جامع حسان ومسار أحمد في الأوقاف', ajmiScan+'184',
+    'يصف تولّيه الترميم والإمامة والخطابة في حسان، وتعريب سجلات الأوقاف من التركية، وانتقاله من أوقاف دمشق إلى حلب ثم إلى الإدارة العامة. يذكر تقاعده سنة ١٣٧٧ هـ.'],
+  [ajmiAhmad186]: ['العجمي، آل القاسمي، ص ١٨٦، أولاد أحمد ووفاته', ajmiScan+'186',
+    'يسمّي أربعة أبناء لأحمد ويذكر ثلاث بنات دون أسماء. ويقول إنه قرأ تاريخ الوفاة على لوحة القبر. يذكر في مصادر الترجمة لقاء ابن عم أحمد، محمد بن عبد الغني القاسمي.'],
+  [ahmadIjaza]: ['صورة إجازة أحمد بن محمد القاسمي لمحمد معتز السبيني، في آل القاسمي، ص ١٨٧', ajmiScan+'187',
+    'تنشر الصفحة صورة الإجازة بخط أحمد بحسب تعليق العجمي، وتسمي صاحبها والشيخ الذي أجازه. الشاهد على التعليم والخط، ويُقرأ مع ذكر السبيني بين التلاميذ في ص ١٨٦.'],
+  [ahmadTatimma]: ['محمد خير رمضان يوسف، تتمة الأعلام، ج ١، ص ٦١، أحمد محمد القاسمي',
+    'https://alkitabdar.com/wp-content/uploads/tatimmat1_yusuf_2002.pdf#page=61',
+    'تثبت صورة الصفحة صيغة أحمد بن محمد بن قاسم بن صالح الحلاق، وتعاقب الوظائف وإمامته حسان بعد أبيه. يطبع رأس الترجمة ١٣١٢ هـ و١٨٩٦م للمولد، ويورد المتن الوفاة في ١٢ صفر الموافق ٣١ تموز من سنة ١٩٩٣.'],
+  [ahmadDecree]: ['التاريخ السوري المعاصر، ملخص مرسوم تعيين أحمد القاسمي رقم ٤٣',
+    'https://syrmh.com/2022/05/12/مرسوم-تعيين-أحمد-القاسمي-مديراً-عاماً/',
+    'ينقل الملخص أن المرسوم الصادر في ٦ نيسان ١٩٤٩ سمّى أحمد القاسمي بصفته مدير أوقاف حلب وعيّنه مديرًا عامًا للأوقاف. المرجع ملخص منشور، وتبقى صورة المرسوم مطلوبة.'],
+  [newAqsabAwqaf]: ['مديرية أوقاف دمشق، مسجد الجديد في العمارة البرانية',
+    'https://awqaf-damas.com/PrintArticle.php?id=1422',
+    'يضع المسجد على امتداد شارع الملك فيصل، في المحضر الوقفي ٤٨٥ بمحلة مسجد الأقصاب. ينقل مدخل أسعد طلس رقم ٦٠، ص ٢٠٥، ويصف لوحة المحراب التي تذكر أحمد القاسمي وتجديد سنة ١٣٥٩ هـ.'],
+  [newAqsabShihabi]: ['قتيبة الشهابي، معجم دمشق التاريخي، الجامع الجديد (٢)',
+    'https://lib.rafed.net/view.php?b_id=2777&page=19&type=c_fbook',
+    'يعيّن الجامع المعلّق في حي مسجد الأقصاب على الطريق العام، ويؤرخ إنشاءه على أطلال مسجد أقدم بسنة ١٩٤٠م.'],
+  [hassanEncyclopedia]: ['موسوعة الآثار في سورية، جامع حسّان',
+    'https://arab-ency.com.sy/archeology/details/170453/2027',
+    'تضع الجامع خارج السور قرب باب الجابية، عند تقاطع شارع قصر الحجاج مع الزقاق المؤدي إلى دار القرآن الصابونية، وتنشر مسقطه ووصفه المعماري.'],
   [ajmiAbdGhani]: ['العجمي، آل القاسمي، ص ١٨٨–١٩١، عبد الغني وابناه', ajmiScan+'188',
     'ينقل العجمي كلام جمال الدين عن عمّه عبد الغني، ويصرّح بلقائه ابنه محمد. وتسمّي ص ١٨٩ منيرًا ومحمدًا، وتفرد ص ١٩١ ترجمة لمحمد بن عبد الغني.'],
   hallaqAjmiMuhammadAbdAlGhani191: ['العجمي، آل القاسمي، ص ١٩١، محمد بن عبد الغني القاسمي', ajmiScan+'191',
@@ -578,6 +613,12 @@ export const hallaqSources = {
 };
 
 export const hallaqPlaces = [
+  {id:hassanMosque,title:'جامع حسّان في قصر الحجاج',aliases:['مسجد حسّان','جامع حسان باب الجابية','شارع قصر الحجاج'],
+    description:'يقع عند الزقاق المؤدي إلى دار القرآن الصابونية من شارع قصر الحجاج. تولّى أحمد الحلاق القاسمي إمامته وخطابته خلفًا لأبيه محمد وفق الترجمتين.',
+    refs:[hassanEncyclopedia,ajmiAhmad184,ahmadTatimma]},
+  {id:newAqsabMosque,title:'مسجد الجديد في محلة الأقصاب',aliases:['الجامع الجديد بالأقصاب','مسجد الجديد العمارة البرانية','مسجد الجديد شارع الملك فيصل'],
+    description:'مسجد على امتداد شارع الملك فيصل في العمارة البرانية، في المحضر الوقفي ٤٨٥. تؤرخ مديرية الأوقاف تجديده بإدارة أحمد القاسمي سنة ١٣٥٩ هـ.',
+    refs:[newAqsabAwqaf,newAqsabShihabi]},
   {id:minbar,title:'جامع المنبر في داريا',aliases:['مسجد المنبر','حارة جامع المنبر','مدخل سوق عجم'],
     description:'تذكر ترجمة حبيب الحلاق أنه تولّى الإمامة والخطابة هنا قبل انتقاله إلى جامع طه. وتضع تغطية محلية حارة الجامع عند مدخل سوق عجم.',
     refs:[habibBiography,minbarMemory,minbarLocation]},
@@ -608,9 +649,10 @@ export const hallaqProfiles = [
   profile(hub, 'أسرة الحلاق في دمشق وبيوت الاسم',
     'دليل لبيوت الحلاق في دمشق ومحيطها، يضم الحلاق القاسمي والناسخ علي بن بكري وبيت خضر في سجلات المحاكم وأُسر داريا ودير عطية والزجّاجين والحكواتية والتجّار.',
     ['آل الحلاق','الحلاق','الحلّاق','الحلاّق','Hallaq','Hallak','al-Hallaq','الحلاق القاسمي','الحلاق الزجاج'],
-    ['damascus', sinaniyya, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm, 'bab-tuma', 'bab-al-barid', 'kafr-souseh', deirAtiyah, jewishQuarter, hallaqCourtyard, fridayMarket, darayya, minbar, taha], [], [
+    ['damascus', sinaniyya, hassanMosque, newAqsabMosque, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm, 'bab-tuma', 'bab-al-barid', 'kafr-souseh', deirAtiyah, jewishQuarter, hallaqCourtyard, fridayMarket, darayya, minbar, taha], [], [
       ['علي بن بكري الحلاق الناسخ', 'تسمّيه أوصاف ثلاثة مخطوطات بين ١١٧٦ و١١٩١ هـ، وتضيف طبعة من فهرس الظاهرية اسم درويش إلى سلسلة اسمه. تبقى صلته بالقاسميين وبابن بدير قيد التحقق.', [scribeAzhar,scribeCambridge,scribeQuran]],
       ['بيت الحلاق القاسمي', 'يسمي جمال الدين في شرف الأسباط جدّه قاسمًا، وزوجة جدّه عائشة من بيت الدسوقي، ويعيّن ابنهما محمد سعيد أبًا له. يطابق الزركلي اسم قاسم بن صالح بن إسماعيل الحلاق وموضعه من الأسرة.', [asbatAisha, asbatSaid, qasimAlam]],
+      ['فرع محمد بن قاسم وأوقاف دمشق', 'خلف أحمد أباه محمدًا في إمامة جامع حسّان وخطابته. وتصل شهادة لوحة مسجد الجديد في محلة الأقصاب بين اسمه وتجديده، فيما يعيّن ملخص مرسوم ١٩٤٩ انتقاله من إدارة أوقاف حلب إلى الإدارة العامة.', [ajmiAhmad184,ahmadTatimma,newAqsabAwqaf,ahmadDecree]],
       ['بيت مصطفى بن علي الحلاق', 'تذكر ترجمة معاصرة عمل الجدّ في الحلاقة والحمّام، وتجارة أبيه بالتبغ، وتدريس مصطفى في القنوات وعمله في وكالة الدعاوى. يثبت القاسمي صحبته ويذكر مجلس العنابة، وتظل درجة القرابة بينهما قيد التحقق.', [mustafaTabaqat,mustafaTeaching,mustafaMeeting,mustafaCousinReport]],
       ['رواية بيت المبيّض', 'ينسب سامي مبيّض ظهور اللقب إلى انتقال أحد أفراد بيت الحلاق إلى تبييض الأواني. وتظهر في إعلان عربي مبيّض في سوق الخجا سنتا ١٩٣٦ و١٩٣٧. تبقى مطابقة الفرع التجاري بصاحب الرواية عن تغيّر اللقب رهن قيد أقدم.', [moubayedAccount,moubayedAdvertisement,moubayedDirectory]],
       ['القاسمية السعيدية', 'خصّ جمال الدين ذرّية والده محمد سعيد بهذه التسمية، وذكر في الحاشية ثلاث زوجات أخريات للجد قاسم وفروعًا أخرى له. وفي ترجمة حسن جبينة عيّن شقيقته عائشة وذكر دوره في زواجها من قاسم.', [asbatBranches, asbatSaid, asbatHasan]],
@@ -760,12 +802,26 @@ export const hallaqProfiles = [
   profile(qasimChildren, 'أبناء قاسم الحلاق وبناته وفروع القاسمي',
     'تجمع الصفحة أسماء أولاد قاسم من الجيل الأول، وتصل فروع محمد وعبد الغني بسِيَر أبنائهما وشهاداتها.',
     ['أولاد قاسم الحلاق','عبد الرحمن بن قاسم القاسمي','محمد بن قاسم القاسمي','عبد الغني بن قاسم القاسمي','آسية القاسمي','ميمونة القاسمي','عائشة بنت قاسم الحلاق','أحمد بن محمد القاسمي','بديع القاسمي','محمد نور الدين القاسمي','منير القاسمي','محمد بن عبد الغني القاسمي'],
-    ['damascus','bab-jabiya',sinaniyya], [], [
+    ['damascus','bab-jabiya',sinaniyya,hassanMosque], [], [
       ['الأبناء الأربعة', 'تسمّي قائمة العجمي محمد سعيد وعبد الرحمن ومحمدًا وعبد الغني. وفي النقل عن مسودة تعطير المشام يصرح جمال الدين بأن عبد الرحمن ومحمدًا وعبد الغني إخوة أبيه لأبيه.', [ajmiQasimChildren, ajmiAbdRahman]],
-      ['الأبناء الذين أعقبوا', 'يسمّي الشطي سعيدًا ومحمدًا وعبد الغني بين الأبناء الذين أعقبوا. ويعيّن محمدًا والدًا لأحمد القاسمي، ويذكر أن أحمد كان مدير أوقاف دمشق وقت كتابة تعقيبه سنة ١٣٦٣ هـ.', [qasimShattiChildren,'hallaqAjmiAhmad182']],
+      ['الأبناء الذين أعقبوا', 'يسمّي الشطي سعيدًا ومحمدًا وعبد الغني بين الأبناء الذين أعقبوا. ويعيّن محمدًا والدًا لأحمد القاسمي، ويذكر أحمد بصفة مدير أوقاف دمشق في تعقيبه.', [qasimShattiChildren,'hallaqAjmiAhmad182']],
       ['البنات الثلاث', 'تسمّي القائمة آسية وميمونة وعائشة. عائشة هنا بنت قاسم، وعائشة الدسوقية زوجته وأم محمد سعيد. ويبقى تعيين أمهات البنات الثلاث في بطاقاتهن مفتوحًا.', [ajmiQasimChildren, asbatSaid, asbatBranches]],
       ['محمد وفرعه عند باب الجابية', 'تذكر ترجمة محمد بن قاسم خطبته وإمامته في جامع حسان. ويصرّح جمال الدين بأن والده محمد سعيد سلّم الخطابة لأخيه لأبيه محمد. ويسمّي العجمي من أولاده أحمد وبديعًا ومحمد نور الدين.', [ajmiMuhammad, 'hallaqBaytQasidHassan201', ajmiMuhammadChildren, 'hallaqAjmiAhmad182']],
       ['عبد الغني وابناه', 'يسمّي العجمي منيرًا ومحمدًا ابنين لعبد الغني ويذكر أن له بنات. صاحب ترجمة ص ١٩١ محمد بن عبد الغني، بينما صاحب ترجمة ص ١٧٣ عمّه محمد بن قاسم.', [ajmiAbdGhani, 'hallaqAjmiMuhammadAbdAlGhani191']]
+    ]),
+  profile(ahmadQasimi, 'أحمد بن محمد الحلاق القاسمي وأوقاف دمشق',
+    'يتتبع الملف فرع محمد بن قاسم من جامع حسّان إلى إدارة الأوقاف، ويقابل سجل الأسرة بصورة إجازة أحمد وشواهد ترميم المساجد والتعيين الرسمي.',
+    ['أحمد القاسمي','أحمد محمد القاسمي','أحمد بن محمد بن قاسم بن صالح الحلاق','أحمد الحلاق القاسمي','مدير أوقاف دمشق','أحمد القاسمي مدير أوقاف حلب'],
+    ['damascus','bab-jabiya',hassanMosque,newAqsabMosque,'maqbarat-bab-saghir'], ['jdid-mosque-distinct-names-and-1797-layer'], [
+      ['من بيت محمد بن قاسم | ثقة عالية', 'يتفق الشطي والعجمي وتتمة الأعلام على أن أحمد ابن محمد بن قاسم الحلاق. وبما أن محمدًا ومحمد سعيد ابنا قاسم، فأحمد وجمال الدين ابنا عم. ويذكر العجمي لقاءه محمد بن عبد الغني، ابن عم أحمد ومن مصادر ترجمته.', [qasimShattiChildren,'hallaqAjmiAhmad182',ahmadTatimma,ajmiAbdRahman,ajmiAhmad186]],
+      ['مولده في محلة قصر الحجاج | تاريخ مختلف فيه', 'يضع العجمي ولادته في محلة قصر الحجاج بحي باب الجابية في غرّة محرّم ١٣١٥ هـ. وتطبع تتمة الأعلام ١٣١٢ هـ و١٨٩٦م في رأس الترجمة. تبقى سنة الميلاد قيد التحقق من قيد ولادة أو تقييد عائلي معاصر.', ['hallaqAjmiAhmad182',ahmadTatimma]],
+      ['من مكتب عنبر إلى القدس والمعارف', 'يذكر العجمي دراسته في مكتب عنبر ثم الكلية الصلاحية بالقدس، وحصوله على شهادتها سنة ١٣٣٤ هـ. ويذكر انتقاله من الجندية إلى التعليم، ويعدّ الشيخ بهجة البيطار من زملائه في المعارف.', ['hallaqAjmiAhmad182',ajmiAhmad183,ahmadTatimma]],
+      ['جامع حسّان وتعاقب الأجيال', 'تذكر ترجمة محمد بن قاسم تولّيه خطابة الجامع بعد أخيه لأبيه محمد سعيد. وتذكر ترجمة أحمد في تتمة الأعلام أنه خلف أباه محمدًا في الإمامة والخطابة والتدريس. ويروي العجمي ترميم أحمد المسجد قبل تولّيه الإمامة فيه.', ['hallaqBaytQasidHassan201',ajmiMuhammad,ajmiAhmad183,ajmiAhmad184,ahmadTatimma,hassanEncyclopedia]],
+      ['أوقاف دمشق وحلب والإدارة العامة', 'تذكر تتمة الأعلام تعيينه مفتشًا عام ١٣٣٧ هـ، ومديرًا لأوقاف الشام سنة ١٣٥٦ هـ، ثم مديرًا لأوقاف حلب سنة ١٣٦٣ هـ. ويؤرخ ملخص المرسوم رقم ٤٣ تعيينه مديرًا عامًا للأوقاف في ٦ نيسان ١٩٤٩. وتبقى صورة المرسوم مطلوبة للمقابلة. ويذكر العجمي تعريبه السجلات الوقفية من التركية وتقاعده عام ١٣٧٧ هـ.', [ahmadTatimma,ahmadDecree,ajmiAhmad184]],
+      ['تجديد مسجد الجديد بالأقصاب', 'تسمّي بطاقة مديرية الأوقاف أحمد القاسمي في وصف لوحة المحراب، وتؤرخ التجديد بسنة ١٣٥٩ هـ. ويوافقها الشهابي في تعيين المسجد في محلة الأقصاب ويؤرخ بناءه الجديد بسنة ١٩٤٠م.', [newAqsabAwqaf,newAqsabShihabi]],
+      ['الخط والإجازة', 'يسمّي العجمي حسين البغجاتي ويوسف رسا أفندي من أساتذة أحمد في الخط. وينشر صورة إجازة أحمد لتلميذه محمد معتز السبيني، ويصفها بأنها بخط أحمد في أواخر عمره.', [ajmiAhmad183,ajmiAhmad186,ahmadIjaza]],
+      ['أبناؤه وبناته | ثقة متوسطة', 'يسمّي العجمي محمد كمال الدين وماجدًا وصالحًا وحامدًا من أولاده، ويذكر ثلاث بنات دون أسماء. وتبقى أسماء البنات واسم أمّ الأولاد أو أسماء أمّهاتهم قيد التوثيق.', [ajmiAhmad186]],
+      ['الوفاة والدفن', 'يقول العجمي إنه قرأ على لوحة القبر تاريخ ١٢ صفر ١٤١٤ هـ. وتقابله تتمة الأعلام بالسبت ٣١ تموز ١٩٩٣م. ويذكر المصدران الصلاة عليه في جامع لالا باشا والدفن في مقبرة الباب الصغير.', [ajmiAhmad186,ahmadTatimma]]
     ]),
   profile(saidChildren, 'أولاد محمد سعيد بن قاسم الحلاق في قيد الأسرة وإجازة الغزّي',
     'تقابل الصفحة تقييدات المواليد المنقولة عن محمد سعيد بإجازة حسين الغزّي وتعيّن الأخوة في الفرع السعيدي.',
@@ -908,7 +964,7 @@ export const hallaqProfiles = [
 ];
 
 export const hallaqFamilyGroup = ['آل الحلاق في دمشق والبيوت المرتبطة بهم',
-  [hub, aliBakri, qasim, mustafa, aliMustafa, aisha, hasan, saidiyya, qasimChildren, said, saidChildren, jamal, khayr, salah, zafir,
+  [hub, aliBakri, qasim, mustafa, aliMustafa, aisha, hasan, saidiyya, qasimChildren, ahmadQasimi, said, saidChildren, jamal, khayr, salah, zafir,
     jamalChildren, fatimaAbuQura, abdAlGhaniAbuQura, munira, ghabbra, budayri, ibnHashish, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, habib, khidr, yahyaKashk, moubayed]];
 export const hallaqTrack = ['hallaq','آل الحلاق في دمشق والبيوت المرتبطة بهم',hub];
 
@@ -936,6 +992,9 @@ export const hallaqFamilyRelations = [
   [said,jamal,'يسمي جمال الدين محمد سعيد أباه، ويجمعهما قاموس الصناعات الشامية.',[asbatSaid,dictionary]],
   [jamal,zafir,'ظافر ابن جمال الدين ومؤلف سيرته بحسب ترجمته وفهرس نتاجه.',[zafirBio,zafirEntry]],
   [qasim,qasimChildren,'تفصّل قائمة العجمي أسماء أربعة أبناء وثلاث بنات لقاسم الحلاق.',[ajmiQasimChildren,ajmiAbdRahman]],
+  [qasimChildren,ahmadQasimi,'أحمد ابن محمد بن قاسم الحلاق، وخلف أباه في إمامة جامع حسّان وخطابته.',[qasimShattiChildren,ajmiAhmad184,ahmadTatimma]],
+  [jamal,ahmadQasimi,'أبوا أحمد وجمال الدين أخوان من جهة أبيهما قاسم الحلاق.',[qasimShattiChildren,ajmiAbdRahman,ahmadTatimma]],
+  [ahmadQasimi,'muhammad-bahja-al-baytar-midan','يذكر العجمي زمالة أحمد وبهجة البيطار في المعارف.',[ajmiAhmad183]],
   [said,saidChildren,'يسمّي قيد الأسرة وإجازة الغزّي أولاد محمد سعيد بن قاسم.',[ajmiSaidChildren,ghazziIjaza]],
   [saidChildren,khayr,'محمد قاسم خير الدين ابن محمد سعيد وأخو جمال الدين في قيد المولد وإجازة الغزّي.',[ajmiKhayr,ghazziIjaza]],
   [saidChildren,salah,'صلاح الدين يوسف ابن محمد سعيد، وذكر ظافر أن جمال الدين كفله بعد وفاة الأب.',[ghazziIjaza,ajmiSalah]],
@@ -1124,9 +1183,6 @@ export const hallaqReview = [
   review('hallaq-qasim-abd-al-ghani','قاسم الحلاق وابنه عبد الغني','أبوّة','high',[qasim,qasimChildren],
     [[ajmiAbdRahman,'النص عن أعمام جمال الدين'],[ajmiAbdGhani,'نقل جمال الدين عن عمه وشهادة محمد بن عبد الغني'],[ajmiQasimChildren,'الاسم في قائمة أبناء قاسم'],[qasimShattiChildren,'عبد الغني بين أبناء قاسم الذين أعقبوا عند الشطي']],
     'يضع نقل جمال الدين عبد الغني في جيل أعمامه، ويطابقه اسم عبد الغني في قائمة أبناء قاسم.'),
-  review('hallaq-qasim-muhammad-ahmad-awqaf','محمد بن قاسم الحلاق وابنه أحمد القاسمي','أبوّة','high',[qasimChildren,qasim],
-    [[qasimShattiChildren,'الشطي يعيّن أحمد ابن محمد ويذكر عمل أحمد في مديرية أوقاف دمشق'],['hallaqAjmiAhmad182','ترجمة أحمد تعيّن أباه محمدًا وتذكر تلقيه العلم عنه']],
-    'تتفق ترجمتا أحمد ونص الشطي المعاصر له على أن أباه محمد بن قاسم الحلاق.'),
   review('hallaq-qasim-asiya','قاسم الحلاق وابنته آسية','أبوّة','medium',[qasim,qasimChildren],
     [[ajmiQasimChildren,'آسية في القائمة المسماة لبنات قاسم']],
     'يسمّي العجمي آسية بنتًا لقاسم. وتحتاج تسمية أمها إلى شاهد.','قيد أو ترجمة أسرية مستقلة تسمّيها مع والديها.'),
@@ -1139,9 +1195,16 @@ export const hallaqReview = [
   review('hallaq-said-paternal-brothers','محمد سعيد وإخوته لأبيه عبد الرحمن ومحمد وعبد الغني','أخوّة','high',[said,qasimChildren],
     [[ajmiAbdRahman,'نص جمال الدين يصف أعمامه الثلاثة بإخوة أبيه لأبيه'],[ajmiQasimChildren,'قائمة الأسماء الأربعة في جيل أبناء قاسم'],[asbatSaid,'محمد سعيد ابن عائشة الوحيد من قاسم']],
     'ترد جهة الأخوّة صراحةً في نقل كلام جمال الدين، وتضبط القائمة أسماء أبناء قاسم.','قيد يسمّي أمهات عبد الرحمن ومحمد وعبد الغني.'),
-  review('hallaq-muhammad-qasim-ahmad','محمد بن قاسم الحلاق وابنه أحمد','أبوّة','medium',[qasimChildren],
-    [[ajmiMuhammadChildren,'أحمد في قائمة أبناء محمد بن قاسم'],['hallaqAjmiAhmad182','نسبة أحمد وتعلمه في كنف أبيه']],
-    'تسمّي ترجمة أحمد والده محمد القاسمي، وهو محمد بن قاسم في ترجمة الأب وقائمة أبنائه.','قيد مستقل يورد اسم أحمد وأبيه وجدّه.'),
+  review('hallaq-muhammad-qasim-ahmad','محمد بن قاسم الحلاق وابنه أحمد القاسمي','أبوّة','high',[qasimChildren,qasim,ahmadQasimi],
+    [[qasimShattiChildren,'الشطي يعيّن أحمد ابن محمد ويذكر عمله في أوقاف دمشق'],[ajmiMuhammadChildren,'أحمد في قائمة أبناء محمد بن قاسم'],['hallaqAjmiAhmad182','ترجمة أحمد وتعلّمه على أبيه'],[ahmadTatimma,'صيغة الاسم التي تعيّن الأب والجد والجد الأعلى']],
+    'يتفق نص الشطي المعاصر لأحمد مع ترجمتَيه في تعيين محمد بن قاسم الحلاق أبًا له.'),
+  review('hallaq-ahmad-and-jamal-paternal-cousins','أحمد وجمال الدين القاسمي ابنا عم','قرابة عائلية','high',[ahmadQasimi,jamal,qasimChildren],
+    [[qasimShattiChildren,'أحمد ابن محمد وأبوه أخو محمد سعيد من جهة قاسم'],[ajmiAbdRahman,'جمال الدين يعيّن محمدًا عمّه وأخا أبيه لأبيه'],[asbatSaid,'محمد سعيد والد جمال الدين وابن قاسم']],
+    'تلتقي السلسلتان عند قاسم الحلاق، جدّ أحمد من ابنه محمد وجدّ جمال الدين من ابنه محمد سعيد.'),
+  review('hallaq-ahmad-qasimi-children','أبناء أحمد بن محمد الحلاق القاسمي وبناته','أبوّة','medium',[ahmadQasimi],
+    [[ajmiAhmad186,'يسمّي محمد كمال الدين وماجدًا وصالحًا وحامدًا، ويذكر ثلاث بنات دون أسماء']],
+    'تعتمد أسماء الأبناء وعدد البنات على قائمة واحدة منشورة في ترجمة أحمد.',
+    'نعي عائلي أو قيد يسمّي البنات ويؤيد أسماء الأبناء ويعين أمّهم أو أمّهاتهم.'),
   review('hallaq-muhammad-qasim-badi-nur','محمد بن قاسم الحلاق وابناه بديع ومحمد نور الدين','أبوّة','medium',[qasimChildren],
     [[ajmiMuhammadChildren,'يسمّي كتاب العجمي الولدين ضمن قائمة ثلاثة أبناء']],
     'يرد بديع ومحمد نور الدين في قائمة أبناء محمد بن قاسم بصفتهما أخوين لأحمد.','تراجم أو وثيقة مستقلة يسمّي كل منها الابن وأباه.'),
@@ -1246,6 +1309,9 @@ export const hallaqReview = [
 ];
 
 export const hallaqEvents = [
+  {year:'١٣٥٩ هـ / ١٩٤٠م بحسب الشهابي', label:'تجديد مسجد الجديد في محلة الأقصاب في عهد إدارة أحمد القاسمي لأوقاف دمشق', range:[1940,1941], refs:[newAqsabAwqaf,newAqsabShihabi], family:ahmadQasimi},
+  {year:'٦ نيسان ١٩٤٩م', label:'تعيين أحمد القاسمي مديرًا عامًا للأوقاف بحسب ملخص المرسوم ٤٣', range:[1949,1949], refs:[ahmadDecree,ahmadTatimma], family:ahmadQasimi},
+  {year:'٣١ تموز ١٩٩٣م', label:'وفاة أحمد بن محمد الحلاق القاسمي ودفنه في مقبرة الباب الصغير', range:[1993,1993], refs:[ajmiAhmad186,ahmadTatimma], family:ahmadQasimi},
   {year:'١١٧٦ هـ', label:'نسخ علي بن بكري الحلاق حاشية الشيراني بحسب فهرس مخطوطات الأزهر', range:[1762,1763], refs:[scribeAzhar], family:aliBakri},
   {year:'١١٨٣ هـ', label:'فراغ علي الحلاق من نسخ الجلد الثاني من تاريخ دمشق في نسخة كمبردج', range:[1769,1770], refs:[scribeCambridge], family:aliBakri},
   {year:'١١٩١ هـ', label:'نسخ علي الحلاق مصحف الظاهرية رقم ٢٧٢', range:[1777,1778], refs:[scribeQuran,scribeKhaymi], family:aliBakri},

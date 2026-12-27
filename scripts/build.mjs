@@ -506,9 +506,10 @@ const outerDistrictRoutes = [
   ['المهاجرون والعفيف',['muhajirin-tram-district','nazim-pasha-muhajirin-villa','mustafa-abed-muhajirin-palace','faysal-afif-residence','nayrabayn-garden-muhajirin','dakk-al-bab-mosque-sites']],
   ['ركن الدين وأبو جرش',['rukn-al-din-damascus','rukniyya-madrasa','nahhas-bridge-rukn-al-din','dubajiyya-tomb-abu-jarash','ibn-najda-tomb-abu-jarash']],
   ['الميدان',['bab-al-musalla-midan','midan-tahtani-map-sector','midan-fawqani-map-sector','araq-silahdar-tomb-midan','tanbak-mosque-haqla','daqqaq-mosque-qubaybat','manjak-mosque-midan']],
-  ['ساروجة والأقصاب',['souk-sarouja-damascus','aqsab-mosque-north-of-walls','hammam-jowzeh-sarouja','khaled-al-azm-house-sarouja','abd-al-rahman-yusuf-house-sarouja']]
+  ['باب الجابية',['bab-jabiya','hassan-mosque-qasr-al-hajjaj']],
+  ['ساروجة والأقصاب',['souk-sarouja-damascus','aqsab-mosque-north-of-walls','jdid-mosque-aqsab','hammam-jowzeh-sarouja','khaled-al-azm-house-sarouja','abd-al-rahman-yusuf-house-sarouja']]
 ];
-const outerDistrictGuide = '<details class="section" id="outside-walls-places"><summary>دليل المهاجرين وركن الدين والميدان وساروجة</summary>'+
+const outerDistrictGuide = '<details class="section" id="outside-walls-places"><summary>دليل الأحياء خارج السور</summary>'+
   '<p>'+link('atlas.html#damascus-historic-plans','أسماء الأحياء على خريطتي ١٩٣٩ و١٩٤٢')+' · '+link('library.html#outside-walls-documents','سجلات الدور والطرق خارج السور')+'</p>'+
   outerDistrictRoutes.map(([title,ids])=>'<section><h3>'+safe(title)+'</h3><ul>'+ids.map(id=>
     '<li>'+link('atlas.html?place='+id+'&layer=hillside#place-'+id,by(places,id).title)+'</li>'

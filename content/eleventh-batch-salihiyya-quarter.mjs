@@ -106,11 +106,12 @@ export const salihiyyaQuarterStudies = [
     ['يحفظ النعيمي عن ابن قاضي شهبة تمام عمارة الخواجا إبراهيم الإسعردي في ذي الحجة ٨١٧هـ. ويورد خبر وفاته في ٨٢٦هـ ودفنه بالتربة، ويصف أنشطة قرآنية ووظائف في المؤسسة.',['nuaymiIsirdiyyaSchool']],
     ['يفيد وضع التاريخين إلى جانب الخبرين في تخليص الدليل من الالتباس بين عمارة المدرسة ووفاة صاحبها. ويلزم مصدر مستقل لتأريخ تبدل استعمال موضعها في القرون اللاحقة.',['nuaymiIsirdiyyaSchool','shihabiIsirdiyyaSchool']]
   ]),
-  study('jdid-mosque-distinct-names-and-1797-layer','الجامع الجديد في الصالحية وتمييز طبقات بنائه','ottoman',architecture,'يميز البحث اسم الجامع وموقعه ويعين مرحلة التجديد العثمانية ضمن مجمّع أقدم.',['jdid-mosque-salihiyya','ismat-khatun-tomb-salihiyya','jaharkasiyya-madrasa','muqaddamiyya-barraniyya-salihiyya'],[
+  study('jdid-mosque-distinct-names-and-1797-layer','الجامع الجديد في الصالحية وتمييز طبقات بنائه','ottoman',architecture,'يميز البحث اسم الجامع وموقعه ويعين مرحلة التجديد العثمانية ضمن مجمّع أقدم.',['jdid-mosque-salihiyya','ismat-khatun-tomb-salihiyya','jaharkasiyya-madrasa','muqaddamiyya-barraniyya-salihiyya','jdid-mosque-aqsab'],[
     ['يقع جامع الجديد وفق موسوعة الآثار على جادة ابن المقدّم في نطاق الشركسية، شمال الحمام وجنوب المدرسة الجهاركسية. ويضع الشهابي الاسم في مداخل متعددة، منها جامع آخر في مسجد الأقصاب.',['jdidMosqueArchitecture','shihabiJdidMosqueAliases']],
     ['يضم الوصف المعماري مسجدًا صغيرًا في الزاوية الجنوبية الشرقية جُدد سنة ١٢١٢هـ، وتُذكر تربة عصمة الدين ضمن المجمّع. تفيد مقارنة مساحتي الوصف في إسناد كل مرحلة زمنية إلى عنصرها.',['jdidMosqueArchitecture','shihabiKhatuniyyaTomb']],
-    ['ينسب المعجم توسعة إلى عهد المماليك ويذكر التاجر سليمان بن حسن العقيري. تُقرأ التوسعة إلى جانب بناء التربة وخبر تجديد المسجد الصغير لتحديد طور كل عنصر عند قراءة أثره.',['shihabiJdidMosqueAliases','jdidMosqueArchitecture']]
-  ]),
+    ['ينسب المعجم توسعة إلى عهد المماليك ويذكر التاجر سليمان بن حسن العقيري. تُقرأ التوسعة إلى جانب بناء التربة وخبر تجديد المسجد الصغير لتحديد طور كل عنصر عند قراءة أثره.',['shihabiJdidMosqueAliases','jdidMosqueArchitecture']],
+    ['للمسجد الذي يحمل الاسم نفسه في محلة الأقصاب بطاقة وقفية مستقلة على امتداد شارع الملك فيصل. تؤرخ البطاقة تجديده سنة ١٣٥٩ هـ في عهد مدير أوقاف دمشق أحمد بن محمد الحلاق القاسمي.',['hallaqJdidAqsabAwqaf','hallaqJdidAqsabShihabi']]
+  ],{families:['ahmad-muhammad-qasimi-hallaq-awqaf']}),
   study('ismat-khatun-tomb-versus-inner-school','عصمة الدين خاتون بين تربة الصالحية ووقفها داخل السور','medieval','العائلات والأعلام','تقارن الدراسة موضع الدفن بموضع المدرسة وبأسماء نساء حملن لقب خاتون.',['ismat-khatun-tomb-salihiyya','jdid-mosque-salihiyya','atabakiyya-madrasa','old-city'],[
     ['يسمي الذهبي عصمة الدين بنت الأمير معين الدين أنر ويذكر ارتباطها بنور الدين ثم صلاح الدين. ويعزو إليها وقف مدرسة عند حجر الذهب ويحدد دفنها في تربة عند قاسيون.',['dhahabiIsmatKhatunBiography']],
     ['تؤرخ موسوعة الآثار منشأة التربة سنة ٥٧٧هـ، ويسجل الشهابي انتقالها لاحقًا في السياق المعماري لجامع الجديد. ويميز بين عصمة الدين وتركان خاتون المذكورة في ملف المدرسة الأتابكية.',['jdidMosqueArchitecture','shihabiKhatuniyyaTomb']],

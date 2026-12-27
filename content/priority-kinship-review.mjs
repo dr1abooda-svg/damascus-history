@@ -1120,9 +1120,6 @@ const review = (id, track, title, type, grade, profiles, evidence, reading, miss
   ({id, track, title, type, grade, profiles, evidence, reading, missing});
 
 export const kinshipReview = [
-  review('baytar-bahja-father-asem','dhul-ghina','محمد بهجة البيطار وابنه عاصم','أبوّة','high',[baytar,asem,asemFamily],
-    [['asemBaytarShawishLetterAndSiblings','نقل رسالة محمد بهجة التي يسمي فيها عاصمًا ابنه'], ['asemBaytarOwnAccount','عاصم يعيّن أباه في سيرته'], ['asemBaytarNadaFamilySpeech','تقرأ ندى اسمي أبيها وجدّها في التأبين']],
-    'تتفق رواية الابن وكلمة الحفيدة مع العبارة التي ينقلها الشاويش من رسالة الأب.'),
   review('baytar-bahja-father-yasar','dhul-ghina','محمد بهجة البيطار وابنه يسار','أبوّة','high',[baytar,asemFamily],
     [['yasarBaytarAthariFamilyMemoir','يصرّح بأن يسارًا ابن محمد بهجة البيطار'], ['asemBaytarShawishLetterAndSiblings','يعيّن يسارًا أخًا لعاصم ويعيّن أبا عاصم']],
     'يسمّي يسار الأثري يسار البيطار ابنًا لمحمد بهجة البيطار، وتوافقه شهادة الشاويش عن بيت عاصم.'),
@@ -1714,9 +1711,9 @@ export const kinshipReview = [
     [['sawwafDhulGhinaFamilyScan', 'الحاشية تسمي شكران وزوجها'], ['shiblShubayliFamily2015','الشبيلي يذكر زواجها من أحد أبناء العمومة']],
     'تورد الحاشية شكران بنت عائشة زوجةً لإبراهيم الشبل. ويذكر الشبيلي زواجها من أحد أبناء عمومتها. ويبقى الاسم الكامل للزوج قيد التعيين.',
     'سجل للزواج أو إفادة مستقلة تميّز طرفيه بالاسم الكامل.'),
-  review('asem-bahja-baytar', 'dhul-ghina', 'محمد بهجة البيطار وابنه عاصم', 'أبوّة', 'high', [baytar, asem],
-    [['asemBaytarOwnAccount', 'تصريح الابن بهوية والده'], ['asemBaytarAcademyLife', 'سجل المجمع يعيّن الأب والابن']],
-    'يتفق تصريح عاصم عن والده مع سجل مجمع اللغة العربية. ويوثق فهرس المجمع اشتراكهما في تحقيق أسرار العربية.',
+  review('asem-bahja-baytar', 'dhul-ghina', 'محمد بهجة البيطار وابنه عاصم', 'أبوّة', 'high', [baytar, asem, asemFamily],
+    [['asemBaytarOwnAccount', 'تصريح الابن بهوية والده'], ['asemBaytarAcademyLife', 'سجل المجمع يعيّن الأب والابن'], ['asemBaytarShawishLetterAndSiblings','نقل رسالة محمد بهجة التي يسمي فيها عاصمًا ابنه'], ['asemBaytarNadaFamilySpeech','تسمّي ندى أباها وجدها في التأبين']],
+    'يتفق تصريح عاصم عن والده مع سجل مجمع اللغة العربية وكلمة ندى والعبارة المنقولة من رسالة الأب.',
     ''),
   review('rida-said-ottoman-roster-identity', 'said', 'رضا سعيد في سجل خريجي مدرسة الطب العثمانية', 'تعيين شخص', 'high', [said],
     [['ridaSaidOttomanMedicalRoster174','الاسم الكامل والاختصاص ومستشفى دمشق وباريس'],['ridaSaidOttomanMedicalCohort179','عنوان الدفعة ١٣١٩ واسم توفيق سالم'],['ridaSaidOttomanCohortTevfik','قرينة مستقلة على تخرج توفيق سالم سنة ١٩٠٣'],['rizaFederalBulletin166','الاسم والاختصاص في القرار الرسمي لسنة ١٩٢٣']],
