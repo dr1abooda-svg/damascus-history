@@ -22,6 +22,7 @@ const harraMarriage = 'asiriya-dhul-ghina-lakud-harra-marriages';
 const rasha = 'rasha-wafic-said-foundation';
 const shibl = 'al-shibl-ayesha-dhul-ghina-damascus';
 const badi = 'rabia-and-muhammad-badi-dhul-ghina-midan';
+const muhammadSulayman = 'muhammad-sulayman-dhul-ghina-ashrafiyya';
 const rabia = 'rabia-sulayman-talib-dhul-ghina-midan';
 const fakahani = 'abdallah-dhul-ghina-nahid-al-fakahani';
 const rabiaMidan = 'ruqaq-al-asa-mastabat-saad-al-din';
@@ -99,8 +100,8 @@ export const priorityFamilySources={
     'https://s2.ketabonline.com/uploads/2020/04/2363160530731955240.pdf#page=33',
     'شهادة مشارك في سجال الجمعية الغرّاء، ص ٣٣–٣٧. تذكر مقالة معاصرة في رمضان ١٣٥٣ هـ وتصف رسالة مؤرخة في ٢١ ربيع الأول ١٣٥٣ هـ. تساند ضبط زمن الخلاف، وترد قائمة الوفد في مصدرها المصوّر.'],
   dhulGhinaMidan1942Photo:['ويكيميديا كومنز، بطاقة صورة أسرة ذو الغنى في الميدان','https://commons.wikimedia.org/wiki/File%3A%D8%A3%D8%B3%D8%B1%D8%A9_%D8%B0%D9%88_%D8%A7%D9%84%D8%BA%D9%86%D9%89_%D8%A8%D8%AF%D9%85%D8%B4%D9%82_%D8%B3%D9%86%D8%A9_1942%D9%85.jpg','صورة من مجموعة العائلة، يؤرخها الناشر في ٢٥ كانون الثاني ١٩٤٢. تُقرأ مع شرح صاحب المجموعة في ترجمة الجد.'],
-  dhulGhinaTextileFamilyBio:['أيمن ذو الغنى، سيرة محمد بن عبد الرحمن ذو الغنى، رابطة أدباء الشام','https://www.odabasham.net/%D8%AA%D8%B1%D8%A7%D8%AC%D9%85/26087-%D8%A7%D9%84%D8%AD%D8%A7%D8%AC-%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%91%D9%8E%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%B0%D9%88-%D8%A7%D9%84','ترجمة عائلية منشورة في ٢١ تموز ٢٠١٢. تسرد في مطلعها نسب أبي الوليد وتسمّي والده تاجر الحبوب. وتذكر مصاهرته لآل مقصوصة والعمل في التريكو. يصف تعليق الصورة الأخيرة صفحةً من مسودة مشجّره بخط يده.'],
-  dhulGhinaSulaymanBio:['رابطة أدباء الشام، ترجمة محمد بن سليمان ذو الغنى','https://www.odabasham.net/%D8%AA%D8%B1%D8%A7%D8%AC%D9%85/29200-%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D9%85%D9%88%D8%AC%D9%8E%D8%B2%D8%A9-%D9%84%D9%84%D8%B4%D9%8A%D8%AE-%D8%A7%D9%84%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9-%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86-%D8%B0%D9%88%D8%A7%D9%84','ترجمة تسمي الفرع وتذكر دور محمد بن سليمان في تأسيس جمعية ومدرسة في العصرونية.'],
+  dhulGhinaTextileFamilyBio:['أيمن ذو الغنى، سيرة محمد بن عبد الرحمن ذو الغنى، نسخة تاجيبيديا','https://www.tagepedia.org/Entry.aspx?id=1010928&lang=ar','إعادة نشر ترجمة رابطة أدباء الشام المؤرّخة في ٢١ تموز ٢٠١٢. تسرد نسب أبي الوليد وتذكر والده ومصاهرته لآل مقصوصة والعمل في التريكو. وتنقل تعليق الصورة الذي ينسب خط المسودة إلى أبي الوليد.'],
+  dhulGhinaSulaymanBio:['أيمن ذو الغنى، ترجمة محمد بن سليمان ذو الغنى، شبكة الألوكة','https://www.alukah.net/ab_manahej/2/39647/','نشر المؤلف ترجمته هنا في ٢٧ آذار ٢٠١٢. تعيّن نسب محمد وزوجته أمينة، وتذكر دوره في جمعية دار الحديث بالعصرونية، وتصف صورته مع والده سليمان.'],
   shiblFirstPersonDamascus:['عكاظ، مقابلة مع ماجد الشبل عن نشأته واسمه','https://www.okaz.com.sa/article/277901','يتحدث الشبل عن طفولته في الميدان وأصلي والديه واختلاف الاسم الرسمي واسم الشهرة.'],
   shiblMidanUneyzahBiography:['الوطن السعودية، سيرة ماجد الشبل وجذوره العائلية','https://www.alwatan.com.sa/article/301659','خبر ٢٠١٦ يسمي محمد عبد الله محمد الشبل ويصف انتقال جده من عنيزة إلى دمشق.'],
   shiblBirthRiyadhBio:['الرياض، مسيرة ماجد الشبل بين دمشق والإعلام السعودي','https://www.alriyadh.com/1502682','يؤرخ التقرير الولادة تقريبًا في منتصف الأربعينيات، مع تسمية دمشق مقرًا للأسرة في ذلك الوقت.'],
@@ -162,7 +163,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -179,6 +180,8 @@ export const priorityFamilyRelations=[
   [aliDhulGhina,hasiba,'يعيّن الحفيد حسيبة بنت أحمد قشّاط أمًّا لمحمد علي بن حسن.',['dhulGhinaAliFamilyBio']],
   [aliDhulGhina,farra,'يذكر حفيد محمد علي أنه عهد إلى محمد الفرّا بالشهادة والنظر على وصيّته.',['dhulGhinaAliFamilyBio']],
   [labani,farra,'تذكر ترجمة محمد سليم اللبني تلمذة محمد الفرّا عليه ومصاهرته له.',['labaniMidanReciterFamilyBiography','labaniBarmawiRecitersBiography']],
+  ['amina-dhul-ghina-midan-and-zahira',muhammadSulayman,'يسمي أيمن عمّته أمينة زوجةً لمحمد بن سليمان في ترجمته له.',['dhulGhinaSulaymanBio']],
+  [rabia,muhammadSulayman,'تذكر ترجمة عبد الله أن ربيعة ومحمدًا أخوان من جهة والدهما سليمان.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaSulaymanBio']],
   [hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','تسمّي ترجمة محمد علي ابنيه من فاطمة الحموي، ويظهر أسعد بن محمد علي في تعليق صورة الميدان.',['dhulGhinaAliFamilyBio','sawwafDhulGhinaMidanPhoto108']],
   [aliDhulGhina,ayman,'يسمّي أيمن جدّه محمد علي في التعقيب الموقّع على ورقة الحسابات.',['dhulGhinaAliLedger1941']],
   [badi,rabia,'تسمّي ترجمة عبد الله ربيعة بنت سليمان أمًّا له وتعين نسبه في الجهتين.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahPaternalLinePdf2']],
@@ -301,7 +304,7 @@ export const priorityFamilyStudies=[
     ['يصف أيمن ذو الغنى في بطاقة صورة مؤرخة في ١١ آب ٢٠١٣ المربّي أحمد ذو الغنى بأنه خال ماجد الشبل. وتعين ترجمة محمد علي وحاشية الصواف عائشةَ حلقة الوصل بينهما.',['ahmadMajidFamilyPortrait2013','dhulGhinaAliFamilyBio','sawwafDhulGhinaFamilyScan']],
     ['قال الشبل إن والده سماه محمدًا على اسم الجد لأبيه، بينما اختارت له والدته اسم ماجد. وتسميه سيرة الوطن السعودية محمد عبد الله محمد الشبل، وتذكر أن جده غادر عنيزة إلى الشام مع العقيلات.',['shiblFirstPersonDamascus','shiblMidanUneyzahBiography']],
     ['يذكر علي الطنطاوي آل الشبل بين الأسر النجدية في دمشق. ويورد حساب عبد اللطيف الموسى البحر اسم حمد الحماد الشبل في معاملة بعنيزة في جمادى الآخرة ١٣١٣ هـ. بقي ربط حمد وطريق سفره ببيت عبد الله بن محمد قيد البحث.',['shiblTantawiDamascusFamilies266','shiblOnizahQafilahTradeAccount']],
-    ['تنقل موسوعة محمد سليمان الطيب عن عبد الله بن يوسف الشبل قولَه إن سليمان بن عبد الله بن عبد المحسن، شيخ العقيلات في الشام، كان جدّ والد ماجد. وتبقى مقابلة الأسماء في الأجيال الوسيطة بسجلات مستقلة قيد البحث.',['shiblAlTayyibTribalEncyclopedia','shiblFirstPersonDamascus']],
+    ['نقرأ في الجانب الأيسر من مشجّر الشبل والشبيلي الموقّع حتى ١ شوال ١٤١٧ هـ تتابع سليمان ثم محمد ثم عبد الله. ويتفرّع عن عبد الله محمد وعاطف وبشار في هذا الموضع. تنقل موسوعة الطيب أن جدّ عبد الله هو شيخ العقيلات سليمان بن عبد الله بن عبد المحسن. يوافق المشجّر على الاسم الأول ويبقى تعيين أبي سليمان ومطابقته بشيخ العقيلات بحاجة إلى وثيقة مستقلة.',['shiblFamilyTree1417','shiblAlTayyibTribalEncyclopedia','shiblFirstPersonDamascus']],
     ['يسمّي عبد الرحمن الشبيلي إخوة ماجد وأخواته، ويذكر زواج ماجدة وشكران من أبناء عمومتهما. وتعيّن حاشية الصوّاف الزوجين باسمَي عبد الرحمن وإبراهيم، وتبقى حاجة إلى شاهد مستقل على كل تعيين.',['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan']],
     ['تسمي حاشية الصواف عاطفًا وغالبًا وبشارًا من أولاد عائشة. ويسمّيهم أيمن ذو الغنى في وصف صورة التقطها سنة ٢٠١٣ مع أبيه أحمد. وفي تغطية الرياض سنة ٢٠١٠ يرد بشار بوصفه شقيق ماجد.',['sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013','shiblBasharRiyadh2010']],
     ['تذكر حاشية ص ١٢١ من مادة ذو الغنى أيضًا زيجات رحاب وماجدة وشكران الشبل، وزواج بشار من هدى التقي. ويظهر صياح المصري، زوج رحاب بحسب الحاشية، في وصف الصورة العائلية بصفة الصهر.',['sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013']],
@@ -388,6 +391,15 @@ export const priorityFamilyProfiles=[
       ['بيت عبد الله في الميدان','تصرّح ترجمة أيمن باسم أبيه محمد بديع بن عبد الهادي، وتعين محلة مصطبة سعد الدين موضعًا لولادته، وتسمّي ربيعة بنت سليمان أمًّا له.',['dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaRabiaMaternalLinePdf11']],
       ['زواج محفوظ في رواية الأسرة','يذكر الكاتب زواج عبد الله من ناهد بنت محمد الفاكهاني في مطلع ٢٠٠٤، ويسمّي خليل الميس في خبر تولّيه عقد القران. ويبقى تعيين يوم العقد ومكانه مرتبطًا بصورته.',['dhulGhinaRabiaMaternalLinePdf11']],
       ['بيروت في ترجمة ناهد','يذكر المؤلف أن ناهد ولدت في بيروت، ويصف دراستها اللغة العربية والإنكليزية وعملها في التعليم والتحرير. ويبقى تعيين فرع والدها محمد من آل الفاكهاني قيد البحث.',['dhulGhinaRabiaMaternalLinePdf11']]
+    ]},
+  {id:muhammadSulayman,title:'محمد بن سليمان ذو الغنى وأمينة في الميدان',
+    aliases:['محمد بن سليمان ذو الغنى','محمد سليمان ذو الغنى','محمد ذو الغنى','أبو عدنان','سليمان بن حسين ذو الغنى','أمينة بنت محمد علي','دار الحديث الأشرفية'],
+    summary:'تصل البطاقة محمدًا بأبيه سليمان وزوجته أمينة، وتقابل اسمه في الرواية العائلية بقائمة المؤسسين وتواقيعهم.',
+    places:[midan,tawjih,'al-asruniyeh'],articles:['dhul-ghina-tawjih-institute-parttime-and-membership','ashrafiyya-association-signatories-rankusi-dhul-ghina-1953'],claims:[
+      ['بيت سليمان والمصاهرة مع أمينة','يسمّي أيمن في الترجمة محمد بن سليمان بن حسين ويعيّن أمينة بنت محمد علي بن حسن زوجةً له. ويسمّي تعليق صورة ١٩٤٢ محمدًا ابن سليمان في صف الجلوس. وتذكر ترجمة ربيعة أختَه لأبيه.',['dhulGhinaSulaymanBio','sawwafDhulGhinaMidanPhoto108','dhulGhinaRabiaMaternalLinePdf11']],
+      ['الاسم والتوقيع في نظام الجمعية','يضع بند المؤسسين في ص ٣٠٢ اسم محمد ذو الغنى. وفي ص ٣٠٧ صورة توقيع تحت الاسم نفسه. وتعيّن الترجمة العائلية صاحب الصلة بمحمد بن سليمان.',['ashrafiyyaFoundersList302','ashrafiyyaFoundersSignatures307','dhulGhinaSulaymanBio']],
+      ['العصرونية والتوجيه الإسلامي','يضع النظام مقر جمعية دار الحديث في مدرسة دار الحديث بسوق العصرونية. وتذكر ترجمة محمد طلبه العلم في قسم غير المتفرغين بمعهد التوجيه. ويذكر ابن حسن حبنكة آل ذو الغنى بين الأسر التي ساندت مشاريع والده.',['ashrafiyyaAssociationStatutes301','dhulGhinaSulaymanBio','habannakaDhulGhinaSupport169']],
+      ['موافقة المحافظة في ١٩٥٤','ينشر الحافظ صورة كتاب المحافظة المؤرخ في ٢٥ شباط ١٩٥٤ بقبول طلب تأليف الجمعية وطلب نشر الإعلان. وتعود بداية التأسيس في ترجمة الأسرة إلى ١٩٥٣.',['ashrafiyyaAssociationApproval308','dhulGhinaSulaymanBio']]
     ]},
   {id:farra,title:'محمد الفرّا في الميدان وصلته ببيتي اللبني وذو الغنى',
     aliases:['محمد الفرا','محمد الفرّا','الشيخ محمد الفرا','آل الفرا دمشق','صهر محمد سليم اللبني','ناظر وصية محمد علي ذو الغنى','Muhammad al-Farra'],
@@ -507,7 +519,8 @@ export const priorityFamilyProfiles=[
       ['اسم الأم في شهادة الأسرة','يسمي أيمن ذو الغنى عائشة بنت محمد علي ذو الغنى أمًّا لماجد. ويصف أحمد بصفة خال ماجد في بطاقة صورة ١١ آب ٢٠١٣. ويذكر ماجد في مقابلة أصل والدته الدمشقي.',['dhulGhinaAliFamilyBio','ahmadMajidFamilyPortrait2013','shiblFirstPersonDamascus']],
       ['الإخوة والأخوات وذرية سمر','تسمّي شهادة عبد الرحمن الشبيلي ثلاثة إخوة وثلاث أخوات لماجد. ويذكر ماجد في مقابلته ابنته سمر وحفيده ماجد. وتتصل هذه الشواهد بملف أسرة الجوهرجي وملف إخوة ماجد.',['shiblShubayliFamily2015','shiblOkazDaughterAndGrandson','majidJawharjiGrandfatherVoice2016']],
       ['سيرة صحافية ومقابلة شخصية','تسجل مصادر الشبل اسمه الرسمي محمد عبد الله محمد الشبل واسم الشهرة ماجد. وتصف انتقال أسرته من القصيم إلى دمشق. ويقول ماجد إن أباه عبد الله سمّاه محمدًا باسم جدّه.',['shiblMidanUneyzahBiography','shiblFirstPersonDamascus','sawwafDhulGhinaFamilyScan']],
-      ['ثقة محدودة في تعيين جدّ والد ماجد','تنقل موسوعة الطيب عن عبد الله بن يوسف الشبل تسمية سليمان بن عبد الله بن عبد المحسن جدًّا لوالد ماجد. ويظل وصل سلسلة الأسماء إلى سليمان بحاجة إلى سجل مستقل.',['shiblAlTayyibTribalEncyclopedia']]
+      ['سليمان بنسب المشجّر | ثقة متوسطة في صلته بمحمد','يضع مشجّر عبد الرحمن بن سليمان الشبيلي محمداً بين سليمان وعبد الله في الفرع الواقع يسار الجذع. وتؤيد شهادة ماجد الطرف الأقرب من السلسلة بتسمية أبيه عبد الله وجدّه محمدًا.',['shiblFamilyTree1417','shiblFirstPersonDamascus']],
+      ['تعيين سليمان شيخ العقيلات | ثقة محدودة','يسمّي النقل عن عبد الله بن يوسف الشبل سليمان بن عبد الله بن عبد المحسن. ويعضد المشجّر اسم سليمان في ذلك الجيل، بينما يبقى التحقق من اسم أبيه ومطابقته بشيخ العقيلات قيد البحث.',['shiblAlTayyibTribalEncyclopedia','shiblFamilyTree1417']]
     ]}
 ];
 
@@ -515,6 +528,9 @@ export const priorityFamilyEvents=[
   ...araqsoosiEvents,
   ...wattarEvents,
   ...hallaqEvents,
+  {year:'٢٥ شباط ١٩٥٤',label:'موافقة محافظة دمشق على طلب تأليف جمعية دار الحديث التي وقّع في وثائقها محمد ذو الغنى',range:[1954,1954],refs:['ashrafiyyaAssociationApproval308','ashrafiyyaFoundersSignatures307'],family:muhammadSulayman},
+  {year:'أيلول ٢٠٠٣',label:'افتتاح مركز رضا سعيد للمؤتمرات في مبنى المستشفى الوطني القديم بعد ترميمه',range:[2003,2003],refs:['waficSaidDamascusDoctorate2005','damascusUniversityGuideConference2010'],article:'rida-said-namesake-conference-centre-damascus-2025'},
+  {year:'٢٧ شباط ٢٠١١',label:'افتتاح مبنى رئاسة جامعة دمشق ومدرجها بعد ترميم موّله وفيق رضا سعيد',range:[2011,2011],refs:['waficSaidMadrajInauguration2011'],article:'wafic-said-oxford-business-school-damascus-education-links'},
   {year:'١ تموز ١٩٤٢ بحسب الحفيد',label:'وفاة محمد علي ذو الغنى ودفنه في مقبرة بوابة الله في الميدان',range:[1942,1942],refs:['dhulGhinaAliFamilyBio','bawwabaCemeteryMidanGuide'],family:aliDhulGhina},
   {year:'١٩٦٣م',label:'ذكر محمد الفرّا في توقيعات شهادة معهد التوجيه الإسلامي بحسب إفادة محمد رجب النعيمي',range:[1963,1963],refs:['farraNuaimiCertificate1963','farraHabannakaMemoir121'],family:farra},
   {year:'آب ١٩٨١',label:'أديب ورياض الداودي في قائمة الوفد السوري إلى مؤتمر قانون البحار في جنيف',range:[1981,1981],refs:['daoudiRiadAdibDelegation'],family:'adib-hashim-daoudi-damascus-diplomacy'},

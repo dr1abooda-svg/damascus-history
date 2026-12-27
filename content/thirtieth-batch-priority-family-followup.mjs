@@ -9,6 +9,8 @@ const marcel='marcel-and-rida-said-ituni';
 const rafiq='rafiq-rida-said-ituni';
 const aliya='aliya-rafiq-said-and-ahmad-kamal';
 const wafic='wafic-rida-said-education-damascus-oxford';
+const conference='rida-said-university-conference-center';
+const universityHall='rida-said-university-hall-cultural-use';
 const family='العائلات والأعلام';
 
 export const familyFollowupSources={
@@ -26,6 +28,15 @@ export const familyFollowupSources={
   ridaSaidOttomanCohortTevfik:['جامعة إسطنبول، ترجمة توفيق سالم في تاريخ كلية الطب','https://nek.istanbul.edu.tr/ekos/KITAP/ekt0000152.pdf#page=1563','تؤرخ تخرج توفيق سالم، الوارد اسمه في دفعة ١٣١٩، إلى سنة ١٩٠٣. يفيد التطابق في تعيين التقويم الرومي.'],
   ridaSaidOttomanEarlierNamesake220:['رضا تحسين، مرآة مكتب طبيّة شاهانه، قيد رضا أفندي، ص ٢٢٠','https://archive.org/download/mirtimektebitibb00tasiuoft/mirtimektebitibb00tasiuoft.pdf#page=9','يورد مطبوع ١٣٢٢ اسم رضا أفندي في دفعة ١٣١٧ بوصفه طبيب أمراض جلدية في دمشق. لا يورد القيد لقب سعيد.'],
   ridaSaidMemorialResearch1945:['عبد الله السليمان، دور الأدباء والشعراء والمثقفين السوريين، ص ٢٤٠','https://iicss.iq/files/investigations/3sek2xwaj6.pdf#page=6','ينقل خبر كلمة الدكتور أسعد الحكيم في تأبين رضا سعيد سنة ١٩٤٥، ويحيل إلى ص ٣٢١ من كتاب عدنان تكريتي جامعة دمشق وتعريب العلوم.'],
+  waficSaidDamascusDoctorate2005:['موقع وفيق رضا سعيد، خبر الدكتوراه الفخرية وافتتاح مركز المؤتمرات',
+    'https://waficsaid.com/wafic-said-receives-honorary-doctorate-from-the-university-of-damascus/',
+    'ينسب ترميم مبنى المستشفى الوطني القديم إلى وفيق إحياءً لذكرى أبيه رضا. ويؤرخ افتتاح مركز المؤتمرات في المبنى إلى أيلول ٢٠٠٣ وتسليم الدكتوراه الفخرية إلى نيسان ٢٠٠٥.'],
+  waficSaidMadrajInauguration2011:['موقع وفيق رضا سعيد، كلمة افتتاح مبنى رئاسة الجامعة ومدرجها',
+    'https://waficsaid.com/wafic-sa%D1%97d-speaks-at-the-inauguration-ceremony-for-the-al-madraj-building-damascus-university/',
+    'يؤرخ حفل إعادة افتتاح مبنى الرئاسة والمدرج إلى ٢٧ شباط ٢٠١١. يذكر إشادة رئيس الوزراء بتمويل وفيق للترميم، وينقل من كلمة وفيق في الحفل.'],
+  damascusUniversityGuideConference2010:['دليل جامعة دمشق ٢٠١٠–٢٠١١، ص ٣، مبنى المستشفى الوطني ومركز المؤتمرات',
+    'https://www.yumpu.com/en/document/view/35168078/-2011-2010',
+    'يعيّن الدليل مركز رضا سعيد للمؤتمرات في مبنى المستشفى الوطني السابق في البرامكة، في سياق سرد تاريخ المدرسة الطبية.'],
   waficSaidOxfordSchoolHistory:['جامعة أكسفورد، تاريخ كلية سعيد لإدارة الأعمال','https://www.sbs.ox.ac.uk/about-us/school/our-history','التسلسل المؤسسي من بدء الدراسة في ١٩٩٦ إلى الانتقال سنة ٢٠٠١ والافتتاح الرسمي سنة ٢٠٠٢.']
 };
 
@@ -79,9 +90,11 @@ export const familyFollowupStudies=[
       ['حُفظت معلومات العمل والدراسة منسوبة إلى موسوعة الأسرة، ويظل تاريخ التخرج ودور كل شركة بحاجة إلى سجل دراسي أو تجاري مطبوع. تسمية الأم مستندة إلى مراجعة سيرة رضا.',['saidQabbaniFamilyReview','saidItuniFamilyDirectory']]
     ]),
   study('wafic-said-oxford-business-school-damascus-education-links','وفيق سعيد في سجل تأسيس كلية سعيد بأكسفورد',
-    'يقابل شهادة وفيق عن والده بالتواريخ التي تنشرها المؤسسة الأكاديمية.',[city,medical],[said,wafic],[
+    'يقابل شهادة وفيق عن والده بمصادر عمله في أكسفورد وترميم مبنيين في جامعة دمشق.',[city,medical,conference,universityHall],[said,wafic],[
       ['يذكر وفيق سعيد أثر مسيرة والده رضا في التعليم الجامعي بدمشق. وتثبت هذه الإفادة، المنشورة بصيغة المتكلم، تعيين الأب في سياق اهتمام الابن بالتعليم.',['saidFoundationWaficFather']],
       ['تؤرخ كلية سعيد لإدارة الأعمال بداية عملها وأول دفعة ماجستير لإدارة الأعمال في أكسفورد إلى ١٩٩٦، وتربط تأسيسها بدعم وفيق سعيد. وتضع انتقالها إلى مبناها في بارك إند ستريت سنة ٢٠٠١، وافتتاحه الرسمي في ٢٩ نيسان ٢٠٠٢.',['waficSaidOxfordSchoolHistory']],
+      ['ينسب خبر الدكتوراه الفخرية لوفيق ترميم مبنى المستشفى الوطني القديم تكريمًا لوالده، ويؤرخ افتتاح مركز رضا سعيد للمؤتمرات فيه في أيلول ٢٠٠٣. ويعيّن دليل الجامعة المبنى في البرامكة.',['waficSaidDamascusDoctorate2005','damascusUniversityGuideConference2010']],
+      ['يؤرخ خبر حفل مبنى رئاسة الجامعة ومدرجها إعادة افتتاحه في ٢٧ شباط ٢٠١١، وينقل من كلمة وفيق عن التعليم العالي وعن والده. ويذكر أن ناجي عطري افتتح المبنى وأشاد بتمويل وفيق لأعمال الترميم.',['waficSaidMadrajInauguration2011']],
       ['في ١٩ تشرين الأول ٢٠١٣ يعيّن برنامج مؤتمر جسور في لندن وفيق رضا سعيد متحدثًا رئيسيًا بصفته رئيس مؤسسة سعيد، وتذكر إفادته أن موضوع كلمته كان التعليم العالي السوري.',['jusoorProgrammeWaficSaid2013','waficSaidJusoorKeynote2013']],
       ['يضع الأرشيف سجل أكسفورد ضمن أعمال وفيق في الخارج، مع إحالة إلى مؤسسة كريم رضا سعيد وبرنامجها للمنح. يتميّز كل تاريخ باسم الجهة وحدثه الموثق لديها.',['waficSaidOxfordSchoolHistory','saidFoundation1982History']]
     ])
@@ -107,9 +120,10 @@ export const familyFollowupProfiles=[
     ]},
   {id:wafic,title:'وفيق بن رضا سعيد في سجلات التعليم والمؤسسات',
     aliases:['وفيق سعيد','وفيق بن رضا سعيد','وفيق سعيد الإيتوني','Wafic Saïd','Wafic Said'],
-    summary:'ملف يجمع تصريح وفيق عن والده رضا مع تأريخ كلية سعيد في أكسفورد.',
-    places:[city,medical],articles:['wafic-said-oxford-business-school-damascus-education-links'],claims:[
+    summary:'ملف يجمع تصريح وفيق عن والده رضا وتأريخ كلية سعيد في أكسفورد وترميم مبنيين في جامعة دمشق.',
+    places:[city,medical,conference,universityHall],articles:['wafic-said-oxford-business-school-damascus-education-links'],claims:[
       ['بنوة مصرّح بها في شهادة منشورة','يصف وفيق رضا سعيد بأنه والده ويعرض أثر تجربته في اختياره دعم التعليم.',['saidFoundationWaficFather']],
-      ['دور موثّق في سجل مؤسسي','تربط جامعة أكسفورد دعم وفيق ببدء عمل كلية سعيد لإدارة الأعمال وتطور مبناها.',['waficSaidOxfordSchoolHistory']]
+      ['دور موثّق في سجل مؤسسي','تربط جامعة أكسفورد دعم وفيق ببدء عمل كلية سعيد لإدارة الأعمال وتطور مبناها.',['waficSaidOxfordSchoolHistory']],
+      ['مبنيان في جامعة دمشق','يذكر موقع وفيق ترميم المستشفى الوطني القديم وافتتاح مركز المؤتمرات فيه سنة ٢٠٠٣. ويوثّق خبر حفل ٢٠١١ تمويله إعادة تأهيل مبنى رئاسة الجامعة ومدرجها، ويورد جانبًا من كلمته.',['waficSaidDamascusDoctorate2005','damascusUniversityGuideConference2010','waficSaidMadrajInauguration2011']]
     ]}
 ];
