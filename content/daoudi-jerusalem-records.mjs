@@ -2,15 +2,39 @@ export const daoudiJerusalemFamilies = {
   dajani: 'ahmad-arafa-ishaq-dajani-jerusalem',
   abuAlHuda: 'amina-and-abu-al-huda-daoudi-jerusalem',
   sulayman: 'abdallah-abu-al-suud-daoudi-jerusalem-estate',
+  sulaymanTaha: 'sulayman-taha-dajani-sons-jerusalem',
+  husaynTaha: 'husayn-ali-taha-daoudi-dajani-jerusalem',
   shams: 'shams-al-din-muhammad-dawud-daoudi-damascus'
 };
 
-const {dajani, abuAlHuda, sulayman, shams} = daoudiJerusalemFamilies;
+const {dajani, abuAlHuda, sulayman, sulaymanTaha, husaynTaha, shams} = daoudiJerusalemFamilies;
 const shrine = 'maqam-dawud-jerusalem-dajani';
 const qou = 'https://www.qou.edu/ar/sciResearch/pdf/book/recordsOfTheOttomanJerusalemLegalCourtRecord_173_p1.pdf#page=';
 const muhibbi4 = 'https://upload.wikimedia.org/wikisource/ar/f/fe/%D8%A3%D8%B9%D9%8A%D8%A7%D9%86_%D8%A7%D9%84%D9%82%D8%B1%D9%86_%D8%A7%D9%84%D8%AD%D8%A7%D8%AF%D9%8A_%D8%B9%D8%B4%D8%B14.pdf#page=';
+const engelhardt = 'https://doi.org/10.1353/mns.2025.a974089';
 
 export const daoudiJerusalemSources = {
+  dajaniSulaymanTahaCourt1825: ['محمد ماجد الحزماوي، العادة المعتادة على الأديرة المسيحية في القدس، ص ٢٢، الأسطر ١٨–٢٠',
+    'https://political-encyclopedia.org/library/10483/download#page=23',
+    'ملخصات سجل محكمة القدس ٣٠٩، ص ٥٥–٥٦، في ١٥ ذي الحجة ١٢٤٠ هـ، وص ٧٠، في سلخ المحرّم ١٢٤١ هـ. يسمي الصف ١٨ أحمد وعثمان وخليل أولاد سليمان طه الدجاني، ويسجّل الصف ١٩ أبا السعود الداودي. ويظهر في صورة الصف ٢٠ درويش وأحمد وسلمان وخليل أولاد طه الدجاني.' ],
+  dajaniSulaymanTahaCourt1826: ['محمد ماجد الحزماوي، العادة المعتادة على الأديرة المسيحية في القدس، ص ٢٢، السطر ٢١',
+    'https://political-encyclopedia.org/library/10483/download#page=23',
+    'ملخّص سجل محكمة القدس ٣١٠، ص ١٤٧، في ١٥ المحرّم ١٢٤٢ هـ، يذكر درويش وداود وأحمد وعثمان وخليل أولاد سليمان طه الدجاني في فراغ يوسف قاسم جمال الدين عن شمعين كل شهر.' ],
+  dajaniSulaymanTahaCourt1827: ['محمد ماجد الحزماوي، العادة المعتادة على الأديرة المسيحية في القدس، ص ١٠، السطر ٢٩',
+    'https://political-encyclopedia.org/library/10483/download#page=11',
+    'ملخّص سجل محكمة القدس ٣١٢، ص ١٥، في أواخر ربيع الآخر ١٢٤٣ هـ، يسمّي درويش وأحمد وعثمان وخليل أولاد سليمان طه، في معاملة مع حسين محمود الدجاني.' ],
+  daoudiAliTahaOwnership1852: ['فنسنت إنغلهارت، Manuscript Studies، المجلد ١٠، العدد ٢، ص ٤٠٤، الحاشية ٤٥',
+    engelhardt,
+    'تحيل الحاشية إلى تقييد علي طه الداودي الدجاني سنة ١٢٦٨ هـ في AP Ar. 202، الورقة ١أ، وإلى AP Ar. 165، الورقة ٢أ. وتحيل كذلك إلى تقييد حسين طه الداودي بن الحاج علي الديجاني سنة ١٢٧٨ هـ في AP Ar. 214، الورقة ١أ.' ],
+  daoudiHusaynOwnership1866: ['فنسنت إنغلهارت، ملحق قيود تملّك حسين طه، AP Ar. 218، الورقة ١أ',
+    engelhardt,
+    'ينشر الملحق قراءة تقييد غرة رجب ١٢٨٣ هـ في بلوغ المرام في شرح ديباجة شرح القطر لابن هشام، وفيه الاسمان بالرسم الدوودي الديجاني. كما يورد قيد AP Ar. 214، الورقة ١أ بصيغة الداودي وحدها، بتاريخ جمادى الأولى ١٢٩٠ هـ.' ],
+  daoudiHusaynOwnership1873: ['فنسنت إنغلهارت، صورة تقييد تملّك حسين طه، ص ٤٠٥، الشكل ١، AP Ar. 137، الورقة ١أ',
+    engelhardt,
+    'ينشر المقال صورة تقييد الشراء من حسن الشهابي المؤرخ في ٧ صفر ١٢٩٠ هـ. يقرأ التعليق الاسمين الداودي والديجاني معًا، ويذكر الملحق نص التقييد.' ],
+  daoudiHusaynSanctuary475: ['فنسنت إنغلهارت، وصف أوراق AP Ar. 475 وAP Ar. 185، ص ٤٠٤، الحاشيتان ٤٦ و٤٧',
+    engelhardt,
+    'ينقل المقال وصف حسين الداودي الدجاني بالمقيم في حرم حضرة سيدنا داود في AP Ar. 475، الورقة ١٧ب، ويحيل إلى وصفه نفسه بخادم سيدنا داود في AP Ar. 185، الورقة ١أ.' ],
   dajaniJerusalemCover1558: ['إبراهيم ربايعة، سجل محكمة القدس ٣٥، ح ٥ ص ٢٢٧، نشرة إرسيكا ص ١٠٤–١٠٥',
     'https://openaccess.ircica.org/server/api/core/bitstreams/cc782ee8-5691-48a8-8c85-3297e4698151/content#page=118',
     'ملخص تنفيذ الأمر بالكسوة وتسليمها للشيخ أحمد الدجاني بصفته ناظر المقام في ٢١ ربيع الآخر ٩٦٥ هـ.'],
@@ -74,6 +98,23 @@ export const daoudiJerusalemPlaces = [
 ];
 
 export const daoudiJerusalemProfiles = [
+  {id:sulaymanTaha, title:'سليمان طه الدجاني وأبناؤه في سجلات القدس ١٨٢٥–١٨٢٧',
+    aliases:['سليمان طه الدجاني','درويش بن سليمان طه الدجاني','داود بن سليمان طه الدجاني','أحمد بن سليمان طه الدجاني','عثمان بن سليمان طه الدجاني','خليل بن سليمان طه الدجاني','سلمان الدجاني','أبو السعود الداودي'],
+    summary:'تسمّي ملخصات معاملات من سجلات القدس ٣٠٩ و٣١٠ و٣١٢ خمسة أولاد لسليمان طه الدجاني، وتتيح مقابلة صيغ الأبوة بين القيود.',
+    places:[shrine], articles:[], claims:[
+      ['سجل ٣٠٩ | اختلاف القائمة في معاملتين سنة ١٨٢٥', 'يعيّن ملخص حجّة ذي الحجة أحمد وعثمان وخليل أولادًا لسليمان طه. وفي صورة صفّ معاملة سلخ محرّم تظهر صيغة أولاد طه الدجاني وترد أسماء درويش وأحمد وسلمان وخليل. يتطلب تعيين سلمان ومقابلة الاسمين الرجوع إلى صورة حجة ص ٧٠.', ['dajaniSulaymanTahaCourt1825']],
+      ['سجلّا ٣١٠ و٣١٢ | قائمتان في ١٨٢٦ و١٨٢٧', 'يجمع ملخص حجة ١٥ محرّم ١٢٤٢ هـ درويش وداود وأحمد وعثمان وخليل تحت اسم أبيهم سليمان طه الدجاني. وتكرر حجة ١٢٤٣ هـ تسمية أربعة منهم بثقة عالية، وتبقى أبوّة داود بدرجة متوسطة إلى أن يعضدها قيد ثانٍ أو صورة الحجة.', ['dajaniSulaymanTahaCourt1826','dajaniSulaymanTahaCourt1827']],
+      ['أبو السعود الداودي في السجل نفسه', 'خصّص الجدول لأبي السعود الداودي صفًّا يجاور معاملة أحمد وعثمان وخليل، مع المتنازل نفسه والتاريخ والصفحتين. تظل درجة القرابة قيد البحث، ويلزم شاهد يسمّي الأب أو يصرح بالصلة.', ['dajaniSulaymanTahaCourt1825']]
+    ]},
+  {id:husaynTaha, title:'حسين طه بن علي الداودي الدجاني في تقييدات التملّك بالقدس',
+    aliases:['حسين طه الداودي','حسين طه الدجاني','حسين طه الدوودي الديجاني','حسين طاه الداودي','علي طه الداودي الدجاني','الحاج علي الديجاني','Husayn Taha al-Dajani'],
+    summary:'تجمع الصفحة شواهد موثّقة على استعمال الداودي والدجاني في اسم مالك المخطوطات نفسه، وتراجع تقييد اسم الأب ومحل الإقامة.',
+    places:[shrine], articles:[], claims:[
+      ['علي والد حسين | ثقة متوسطة', 'ينقل إنغلهارت اسم علي طه الداودي الدجاني في تقييد سنة ١٢٦٨ هـ، ويورد صيغة حسين طه الداودي بن الحاج علي الديجاني عن الورقة ١أ من AP Ar. 214 مع سنة ١٢٧٨ هـ. وفي الملحق يرد من الورقة نفسها نقل باسم حسين وتاريخ جمادى الأولى ١٢٩٠ هـ دون اسم الأب. تحتاج القراءتان إلى المقابلة بصورة الورقة.', ['daoudiAliTahaOwnership1852','daoudiHusaynOwnership1866']],
+      ['الداودي والدجاني في الاسم نفسه | ثقة عالية', 'تجمع قراءة قيد غرة رجب ١٢٨٣ هـ الصيغتين في اسم حسين طه. ويعيد قيد شرائه من حسن الشهابي في ٧ صفر ١٢٩٠ هـ الجمع بينهما. اختلاف الرسم بين الدوودي والداودي وبين الديجاني والدجاني محفوظ في الإحالات.', ['daoudiHusaynOwnership1866','daoudiHusaynOwnership1873']],
+      ['مقام داود بالقدس', 'يذكر نقل النص الإقامة في حرم المقام، ويورد قيد آخر وصف خدمة المقام. يساعد الموضع والاسم على تعيين صاحب الكتب في القدس في النصف الثاني من القرن التاسع عشر.', ['daoudiHusaynSanctuary475','daoudiHusaynOwnership1873']],
+      ['الصلة بفروع دمشق | قيد التحقق', 'تثبت القيود استعمال اللقبين لدى هذا البيت في القدس. تبقى سلسلة القرابة إلى بيت الداودي في دمشق وإلى أولاد سليمان طه بحاجة إلى وثائق تصل الأجيال المعينة.', ['daoudiAliTahaOwnership1852','dajaniSulaymanTahaCourt1826','daoudiMarwaFamilyEssay']]
+    ]},
   {id:dajani, title:'أحمد وعرفة وإسحاق الدجاني في سجلات القدس',
     aliases:['أحمد الدجاني','عرفة بن أحمد الدجاني','إسحاق بن عرفة الدجاني','صالح الدجاني','أبو الفتح بن صالح الدجاني','Dajani'],
     summary:'يصل الملف بين قيد كسوة مقام داود سنة ١٥٥٨ ووكالة القراء والخدم سنة ١٦٢٦، ويقابل أسماء الأسرة بترجمة عرفة عند المحبي.',
@@ -114,6 +155,37 @@ const review = (id, title, type, grade, profiles, evidence, reading, missing = '
   ({id, track:'dhul-ghina', title, type, grade, profiles, evidence, reading, missing});
 
 export const daoudiJerusalemReview = [
+  review('dajani-sulayman-taha-ahmad','سليمان طه الدجاني وابنه أحمد','أبوّة','high',[sulaymanTaha],
+    [['dajaniSulaymanTahaCourt1825','يسمي ملخص ص ٥٥–٥٦ من سجل ٣٠٩ أحمد من الأولاد'], ['dajaniSulaymanTahaCourt1826','يتكرر في ملخص سجل ٣١٠'], ['dajaniSulaymanTahaCourt1827','يتكرر في ملخص سجل ٣١٢']],
+    'يتكرر اسم أحمد في ثلاثة ملخصات تنسبه إلى سليمان طه.'),
+  review('dajani-sulayman-taha-khalil','سليمان طه الدجاني وابنه خليل','أبوّة','high',[sulaymanTaha],
+    [['dajaniSulaymanTahaCourt1825','يسمي ملخص ص ٥٥–٥٦ من سجل ٣٠٩ خليلًا من الأولاد'], ['dajaniSulaymanTahaCourt1826','يتكرر في ملخص سجل ٣١٠'], ['dajaniSulaymanTahaCourt1827','يتكرر في ملخص سجل ٣١٢']],
+    'يتكرر اسم خليل في ثلاثة ملخصات تنسبه إلى سليمان طه.'),
+  review('dajani-sulayman-taha-uthman','سليمان طه الدجاني وابنه عثمان','أبوّة','high',[sulaymanTaha],
+    [['dajaniSulaymanTahaCourt1825','يذكره ملخص ١٥ ذي الحجة ١٢٤٠ هـ'], ['dajaniSulaymanTahaCourt1826','يذكره ملخص ١٥ محرّم ١٢٤٢ هـ']],
+    'يذكره ملخصان من سجلين مختلفين من أولاد سليمان طه.'),
+  review('dajani-sulayman-taha-darwish','سليمان طه الدجاني وابنه درويش','أبوّة','high',[sulaymanTaha],
+    [['dajaniSulaymanTahaCourt1826','يذكره ملخص سجل ٣١٠'], ['dajaniSulaymanTahaCourt1827','يعيد ملخص سجل ٣١٢ ذكره']],
+    'يذكره ملخصان من سجلين مختلفين من أولاد سليمان طه.'),
+  review('dajani-sulayman-taha-dawud','سليمان طه الدجاني وابنه داود','أبوّة','medium',[sulaymanTaha],
+    [['dajaniSulaymanTahaCourt1826','يضم ملخص المعاملة داود إلى قائمة أولاد سليمان طه']],
+    'يعين الملخص داود ابنًا لسليمان طه من شاهد واحد.',
+    'صورة حجة السجل ٣١٠، ص ١٤٧، أو معاملة مستقلة تصرّح بالصلة.'),
+  review('dajani-sulayman-taha-abu-saud','صلة أبي السعود الداودي بأولاد سليمان طه الدجاني','قرابة محتملة','open',[sulaymanTaha],
+    [['dajaniSulaymanTahaCourt1825','تاريخ وصفحات ومتَنازل واحد في صفين متجاورين']],
+    'تجمع المعاملتين صلة بيوسف قاسم جمال الدين. وتظل قرابة أبي السعود بالأولاد قيد البحث.',
+    'حجة تسمّي أبا السعود بأبيه أو تعيّن صلته بأحد أولاد سليمان طه.'),
+  review('daoudi-husayn-ali-taha','الحاج علي طه الداودي الدجاني وابنه حسين','أبوّة','medium',[husaynTaha],
+    [['daoudiAliTahaOwnership1852','صيغة الأب في تقييد حسين ويؤيدها اسم علي طه في تقييد مستقل'], ['daoudiHusaynOwnership1866','يورد الملحق لحسين صيغة أخرى للاسم في الورقة نفسها']],
+    'ترجح قراءة الحاشية أبوّة الحاج علي لحسين. وتحمل قراءة الملحق من الورقة نفسها صيغة اسم مختصرة بتاريخ آخر.',
+    'صورة الورقة ١أ من AP Ar. 214 لتمييز القيود ومراجعة تعيين الأب وتاريخ الكتابة.'),
+  review('daoudi-husayn-two-surnames','الداودي والدجاني في توقيع حسين طه','تعيين شخص','high',[husaynTaha],
+    [['daoudiHusaynOwnership1866','تجتمع النسبتان في نص تقييد ١٢٨٣ هـ'], ['daoudiHusaynOwnership1873','صورة قيد ١٢٩٠ هـ المنشورة وتعليقها تؤيدان الاستعمال نفسه']],
+    'تتعاضد قراءتان لتقييدين مختلفين على اجتماع النسبتين في تسمية حسين طه لنفسه.'),
+  review('daoudi-husayn-damascus-and-dajani-sulayman','صلة بيت حسين طه بأولاد سليمان طه وبفرع الداودي في دمشق','تعيين فرع','open',[husaynTaha,sulaymanTaha,'marwa-daoudi-amal-khartabil-family'],
+    [['daoudiAliTahaOwnership1852','تقييدا علي وحسين بالقدس'], ['dajaniSulaymanTahaCourt1826','قائمة أولاد سليمان طه في القدس'], ['daoudiMarwaFamilyEssay','رواية المنشأ المقدسي من الأسرة الدمشقية']],
+    'تعيّن الأوراق بيت علي وحسين وبيت سليمان طه في القدس. وتبقى الصلات عبر الأجيال بين البيتين والفرع الدمشقي قيد التحقق.',
+    'حجج عائلية أو سجلات مدنية تسمي أفرادًا من الأجيال الوسيطة وتربطهم بالأسماء المعينة.'),
   review('dajani-ahmad-arafa', 'أحمد الدجاني وابنه عرفة', 'أبوّة', 'high', [dajani],
     [['dajaniAgencyIrcica112','تسلسل اسم إسحاق في ملخص الوكالة'],['dajaniArafaMuhibbi','اسم عرفة وأبيه في ترجمته']],
     'يتفق القيد والترجمة على أن عرفة ابن أحمد الدجاني.'),
@@ -181,6 +253,9 @@ export const daoudiJerusalemReview = [
 ];
 
 export const daoudiJerusalemRelations = [
+  [dajani,sulaymanTaha,'يضيف ملف سليمان طه جيلًا من الدجانيين في سجلات القدس بالقرن التاسع عشر.', ['dajaniSulaymanTahaCourt1826','dajaniAgencyIrcica112']],
+  [sulaymanTaha,husaynTaha,'تُقارن الأسماء الواردة في السجلات بقيود التملّك في القدس، ودرجة القرابة قيد التحقق.', ['dajaniSulaymanTahaCourt1826','daoudiAliTahaOwnership1852']],
+  [husaynTaha,'marwa-daoudi-amal-khartabil-family','يُقرأ استعمال اللقبين في مخطوطات القدس إلى جانب الرواية الدمشقية عن المنشأ المقدسي.', ['daoudiHusaynOwnership1866','daoudiMarwaFamilyEssay']],
   ['marwa-daoudi-amal-khartabil-family',dajani,'رواية مروة عن القدس في مقابلة مع مراجع تاريخية عن الدجاني، مع بقاء نسب فرعها قيد التحقق.', ['daoudiMarwaFamilyEssay','dajaniAgencyIrcica112']],
   [dajani,abuAlHuda,'تُقارن كنية أبي الهدى واسم سليمان بين مقدمة تحقيق هداية المبتدي وحجج القدس.', ['dajaniAbuAlHudaEdition','daoudiAmnaReleaseIrcica136']],
   [abuAlHuda,sulayman,'مقارنة سليمان الداودي في حجج ١٦٤٦ و١٦٧١ مع بقاء تعيينه قيد التحقق.', ['daoudiAmnaReleaseIrcica136','daoudiAbdallahEstate173']],
@@ -188,6 +263,9 @@ export const daoudiJerusalemRelations = [
 ];
 
 export const daoudiJerusalemEvents = [
+  {year:'١٥ محرّم ١٢٤٢ هـ',range:[1826,1826],label:'تسمية خمسة أولاد لسليمان طه الدجاني في ملخّص سجل محكمة القدس',refs:['dajaniSulaymanTahaCourt1826'],family:sulaymanTaha},
+  {year:'غرة رجب ١٢٨٣ هـ',range:[1866,1866],label:'ورود لقبي الداودي والدجاني في قيد تملّك حسين طه',refs:['daoudiHusaynOwnership1866'],family:husaynTaha},
+  {year:'٧ صفر ١٢٩٠ هـ',range:[1873,1873],label:'تقييد شراء حسين طه الداودي الدجاني مخطوطًا من حسن الشهابي',refs:['daoudiHusaynOwnership1873'],family:husaynTaha},
   {year:'٢١ ربيع الآخر ٩٦٥ هـ',range:[1558,1558],label:'تسليم كسوة مقام داود إلى ناظر المقام أحمد الدجاني',refs:['dajaniJerusalemCover1558'],family:dajani},
   {year:'٢٧ رمضان ١٠٠٢ هـ',range:[1594,1594],label:'ختم السيرة في الجامع الأموي في تقييد محمد بن داود الذي نقله المحبي',refs:['daoudiShamsMuhibbiUmayyad'],family:shams},
   {year:'١٠ ربيع الأول ١٠٣٦ هـ',range:[1626,1626],label:'ظهور إسحاق بن عرفة بن أحمد الدجاني في وكالة قراء مقام داود وخدمه',refs:['dajaniAgencyIrcica112'],family:dajani},
