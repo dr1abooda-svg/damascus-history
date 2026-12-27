@@ -35,6 +35,9 @@ const abdAlGhaniAbuQura = 'abd-al-ghani-muhammad-abu-qura-sinaniyya';
 const moubayed = 'arabi-marwan-moubayed-damascus';
 const munira = 'munira-qasimi-hasan-barakat-rifai';
 const budayri = 'ahmad-budayri-hallaq-damascus';
+const budayriFamily = 'budayri-hallaq-household-damascus';
+const jibawiBrothers = 'yahya-ibrahim-yusuf-jibawi-shaghur';
+const jibawiFamily = 'al-saadi-jibawi';
 const ibnHashish = 'ahmad-hallaq-ibn-hashish-bab-al-barid';
 const glass = 'hallaq-qazzaz-glass-family';
 const muhammad = 'muhammad-khalid-mustafa-hallaq-glass';
@@ -239,6 +242,16 @@ const lexterApplication = 'hallaqLexterJordanApplication131342';
 const lexterAssignment = 'hallaqLexterJordanAssignment131342';
 const budayriApprenticeship = 'hallaqSajdiIbnBudayrApprenticeship';
 const budayriHousehold = 'hallaqBudayriHousehold1155';
+const budayriOwnership = 'hallaqBudayriWetzstein745Ownership';
+const budayriMother = 'hallaqBudayriMotherShawwal1155';
+const budayriMustafa = 'hallaqBudayriMustafaZaynab1165';
+const budayriSajdiChildren = 'hallaqBudayriSajdiChildren71';
+const budayriMuhammad = 'hallaqBudayriMuhammadPantic40';
+const budayriBirthReading = 'hallaqBudayriBualuanBirth';
+const jibawiArrival = 'hallaqBudayriYahyaJibawi1165';
+const jibawiObituary = 'hallaqBudayriIbrahimJibawi1170';
+const jibawiCourt = 'hallaqJibawiBrothersCourt1136';
+const jibawiMuradi = 'hallaqIbrahimJibawiMuradi';
 const budayriBeatty = 'hallaqChesterBeatty3551Part2';
 const budayriHashishReading = 'hallaqSajdiIbnHashishReading';
 const tawfiqInterview = 'hallaqTawfiqDarunaAuthorInterview2019';
@@ -483,6 +496,36 @@ export const hallaqSources = {
   [budayriHousehold]: ['أحمد بن بدير الحلاق، حوادث دمشق اليومية، تنقيح محمد سعيد القاسمي، حوادث ١١٥٥ هـ',
     'https://www.dhadproject.org/books/ahmad-budayri-hawadith-dimashq/1',
     'يذكر الراوي مولودة سماها أهل البيت صالحة في غرة رجب، وشراء منزل في محلة التعديل. وينقل النص في رمضان رثاء الحاج أحمد بن حشيش وتصريح ابن بدير بتعلّم الحلاقة منه.'],
+  [budayriOwnership]: ['دانا سجدي، صورة قيد تملّك ابن بدير، اللوحة ١٧٥ والحاشية ٣',
+    'https://www.academia.edu/34398382/Chained_Orality_Authority_and_History_in_Blair_and_Bloom_eds_By_the_Pen_',
+    'تعرّف الدراسة القيد في هامش رسالة «ذكر إسلام أمير المؤمنين ابن الخطاب» بالورقة ٣٢ظ من مخطوط مكتبة برلين Wetzstein II 745. تنشر صورته في اللوحة ١٧٥ وتقرأ فيه صيغة أحمد الحلاق ابن بدير، التي تنسبها إلى يده.'],
+  [budayriMother]: ['أحمد بن بدير، حوادث دمشق اليومية، وفاة والدته في حادي عشر شوال ١١٥٥ هـ',
+    'https://dhadproject.org/books/ahmad-budayri-hawadith-dimashq/1#:~:text=توفيت%20والدتي',
+    'خبر بصيغة المتكلم في تنقيح القاسمي، في الفقرة ٧٠ من طبعة ضاد، يعيّن ليلة السبت حادي عشر شوال ويذكر صلاة الأم وأورادها دون التصريح باسمها.'],
+  [budayriMustafa]: ['أحمد بن بدير، حوادث دمشق اليومية، زيارة السيدة زينب مع مصطفى سنة ١١٦٥ هـ',
+    'https://dhadproject.org/books/ahmad-budayri-hawadith-dimashq/8#:~:text=ومعي%20ولدي%20مصطفى',
+    'يقول أحمد في رواية زيارته للمقام «ومعي ولدي مصطفى». وتذكر الفقرة ٢٠ من الجزء الثامن أعمال أسعد باشا العظم في المقام ومباشرة مصطفى بك أعمال الحمام.'],
+  [budayriSajdiChildren]: ['دانا سجدي، حلاق دمشق، ص ٧١–٧٢، الأسرة في قراءة مخطوط اليوميات',
+    'https://dokumen.pub/the-barber-of-damascus-nouveau-literacy-in-the-eighteenth-century-ottoman-levant-9780804788281.html',
+    'تحصر الدراسة في هذا الموضع من اليوميات خبر أم وابنة وابنين. وتسمّي محمدًا في سياق تلقي أبيه أدعيةً من المقّار، ومصطفى في زيارتين مع أبيه إلى السيدة زينب. وتناقش في فصل تنقيح اليوميات حذف خبر وفاة محمد.'],
+  [budayriMuhammad]: ['نيكولا بانتيتش، الدين في يوميات ابن بدير، ص ٤٠، قراءة الورقتين ٢٤ظ–٢٥و بحسب ترقيم الباحث',
+    'https://www.scribd.com/document/383494370/YSU-ARABIC-STUDIES-JOURNAL-8-pdf',
+    'في دراسة منشورة ضمن مجلة الدراسات العربية في جامعة يريفان، يقرأ المؤلف في مخطوط تشستر بيتي خبر وفاة ابن المؤرخ محمد المهدي زمن طاعون ١٧٤٤، في سن الرابعة عشرة بحسب الدراسة. وينقل تفسير الأب لاختياره لقب السيّد للابن.'],
+  [budayriBirthReading]: ['حياة العيد بوعلوان، البديري الحلاق وحوادث دمشق اليومية، ص ٢ والحاشية ٣',
+    'https://www.researchgate.net/publication/291639438_al_Budayri_al_Hallaq_and_his_Hawadith_Dimashq_al_Yawmiyyah',
+    'تقرأ الباحثة خبر صالحة بوصفها ابنة المؤرخ وتحيل إلى ص ١٨ من طبعة اليوميات. وتذكر الأم كذلك، مع الإحالة إلى ص ٣٨–٣٩.'],
+  [jibawiArrival]: ['أحمد بن بدير، حوادث دمشق اليومية، ورود يحيى الجباوي إلى دمشق سنة ١١٦٥ هـ',
+    'https://dhadproject.org/books/ahmad-budayri-hawadith-dimashq/8#:~:text=ومعها%20نسيبنا',
+    'يسمي يحيى أفندي الجباوي شيخ السعدية في الديار المصرية ويدعوه «نسيبنا»، ويصفه بأخي الشيخ إبراهيم الجباوي الشاغوري من أبيه. يضع وصوله مع خزنة مصر في اليوم التالي لخبر ٢٢ محرم.'],
+  [jibawiObituary]: ['أحمد بن بدير، حوادث دمشق اليومية، نعي إبراهيم الجباوي في حوادث ١١٧٠ هـ',
+    'https://dhadproject.org/books/ahmad-budayri-hawadith-dimashq/9#:~:text=توفي%20شيخنا%20الشيخ%20إبراهيم%20الجباوي',
+    'ينعيه المؤرخ بلفظ «شيخنا»، ويذكر توليته للجامع الأموي ودفنه عند الشيخ حسن الجباوي. ورد النعي في الفقرة ٢٩ دون يوم رقمي من الشهر.'],
+  [jibawiCourt]: ['هاني سكرية، نقل قيد آل السعدي الجباوي في محكمة دمشق، ١١٣٦ هـ',
+    'https://syrmh.com/2017/09/22/الباحث-هاني-سكرية-سلسلة-عائلات-دمشقية/',
+    'يذكر نشر القيد دعوى يحيى بن يوسف بن عبد الباقي السعدي على إبراهيم الجباوي السعدي بشأن الوقف الموروث في الشاغور البراني، وينقل وصف إبراهيم بشقيق يحيى.'],
+  [jibawiMuradi]: ['محمد خليل المرادي، سلك الدرر، ترجمة أبي الوفاء إبراهيم الجباوي الشاغوري',
+    'https://arabic-books.amuslim.org/التاريخ/Web/9607/001.htm#:~:text=إبراهيم%20المكنى%20بأبي%20الوفا',
+    'يسمي المرادي أبا الوفاء إبراهيم بن يوسف بن عبد الباقي، المعروف بابن سعد الدين الشاغوري. ويصف إقامته في الشاغور البراني وتوليه وقف الجامع الأموي.'],
   [budayriBeatty]: ['فهرس تشستر بيتي للمخطوطات العربية، المجلد الثالث، ص ٢٤، ‏Ar. 3551/2',
     'https://chesterbeatty.ie/assets/uploads/2021/11/A-Handlist-of-the-Arabic-Manuscripts-Vol-3-Ar-3251-3750.pdf#page=27',
     'يفهرس حوادث دمشق الشام اليومية في الأوراق ٢٤–١١٨ من المجموع، وينسبها إلى شهاب الدين أحمد بن بدير الحلاق الدمشقي الشافعي. يعدّ النسخة بخط المؤلف ويورد المدى ١١٥٤–١١٧٦ هـ.'],
@@ -893,6 +936,7 @@ export const hallaqProfiles = [
       ['بيت خضر الحلاق في محلّة اليهود', 'تسمّي ثلاثة قيود إسحاق ثم ابنه يحيى ثم حفيده خضرًا، وتعيّن إسحاق ويحيى ولدين لخضر. ويذكر عقد الإيجار سوق الجمعة، كما تسجّل وكالة سنة ١٩٠٢ مبلغًا لابنه يحيى على وقف القطان.', [khidrLease,ishaqCourt,yahyaAgency]],
       ['أسماء متفرقة في القيود', 'ترد دار حسن الحلاق في حدود عقار، وسليمان بن روفائيل الحلاق في اتفاق لغسّالي القماش، وعبد القادر بن محمد بن حسين الحلاق بين أهل الخبرة في قسمة دار. تبقى صلات هؤلاء ببيت خضر وبالبيوت المعروفة قيد البحث.', [hasanCourtyard,sulaymanCloth,abdAlQadirExpert]],
       ['الحلاقة في باب البريد', 'يسمّي ابن بدير أحمد الحلاق ابن حشيش أستاذه في الصنعة. وتذكر قراءة المخطوط دكان المعلّم في باب البريد. ويذكر ابن بدير في حوادث ١١٥٥ هـ مولودة سُمّيت صالحة وشراء البيت في محلة التعديل.', [budayriHousehold,budayriApprenticeship]],
+      ['أهل بيت ابن بدير وآل الجباوي', 'يُقرأ اسم أبي المؤرخ في قيد تملّك من مخطوط برلين. ويسمّي المؤرخ مصطفى ابنًا له في نص اليوميات. ويصف يحيى أفندي الجباوي بلفظ «نسيبنا»، وتوضح مراجعة الوقف هوية يحيى وأخيه إبراهيم، فيما يبقى وجه القرابة أو المصاهرة قيد البحث.', [budayriOwnership,budayriMustafa,jibawiArrival,jibawiCourt]],
       ['تعاون تعليمي في كفرسوسة', 'تورد تغطية ورشة في شباط ٢٠٢٦ اسم إيمان الحلاق بصفتها مدرّبة واسم رغداء أحمد ذو الغنى بصفتها معدّة البرنامج. وتبقى صلات النسب والمصاهرة بآل ذو الغنى وسعيد الإيتوني والعرقسوسي والوتار قيد البحث.', [dhulGhinaWorkshop]]
     ]),
   profile(aliBakri, 'علي بن بكري الحلاق الدمشقي وبيت الناسخ',
@@ -1212,12 +1256,31 @@ export const hallaqProfiles = [
   profile(budayri, 'أحمد البديري الحلاق ويوميات دمشق العثمانية',
     'يراجع الملف اسم صاحب اليوميات وأسرته وتلمذته في باب البريد، ويقابل فهرس مخطوطة دبلن بتنقيح محمد سعيد الحلاق القاسمي.',
     ['أحمد البديري الحلاق','أحمد بن بدير','البديري الحلاّق','شهاب الدين البديري','حوادث دمشق اليومية','صالحة في يوميات البديري','محلة التعديل'],
-    ['al-midan','azm-palace-damascus','bab-al-barid'], [], [
+    ['al-midan','azm-palace-damascus','bab-al-barid','qanawat','sayyida-zaynab-shrine-complex'], [], [
+      ['اسم الأب في قيد تملّك برلين', 'تقرأ دانا سجدي على هامش مخطوط برلين Wetzstein II 745 اسم أحمد الحلاق ابن بدير. وتوافق الصيغة اسم المؤرخ في صدر تنقيح اليوميات وفهرس نسخة دبلن. تبقى سيرة بُدير واسم والده بحاجة إلى قيد يسمّيهما.', [budayriOwnership,budayriHousehold,budayriBeatty]],
       ['مهن الأسرة', 'تضع الموسوعة العربية أسرته في القبيبات بالميدان، وتذكر توارث الحلاقة والعمل قرب قصر العظم. وتورد دانا سجدي في دراستها للمخطوطة أن والده وعمه وأبناء عمه اشتغلوا في نقل الأحمال. يبقى ضبط مهنة الأب مرتبطًا بمقابلة نص الورقة الأصلية.', [budayriBio, budayriManuscript, budayriApprenticeship]],
       ['صالحة وبيت محلة التعديل | ثقة متوسطة في الأبوّة', 'يذكر ابن بدير في غرة رجب ١١٥٥ هـ مولودة سمّاها أهل بيته صالحة بعد شراء منزل في محلة التعديل. تدعم صيغة المتكلم ترجيح أنها ابنته، ويبقى قيد النسب الصريح واسم الأم قيد البحث.', [budayriHousehold]],
       ['معلم الحلاقة في باب البريد | ثقة عالية للتلمذة', 'يصرّح ابن بدير في رثائه بأنه تعلم صنعة الحلاقة من أحمد ابن حشيش. وتضع دانا سجدي دكان المعلم في باب البريد اعتمادًا على النسخة السابقة للتنقيح.', [budayriHousehold,budayriApprenticeship]],
       ['مسار النص', 'تسجّل طبعة ١٩٥٩ البديري جامعًا، والقاسمي منقّحًا، وأحمد عزت عبد الكريم محقّقًا. ويفهرس تشستر بيتي نسخة دبلن برقم Ar. 3551/2، الأوراق ٢٤–١١٨، بعنوان حوادث دمشق الشام اليومية. يصف الفهرس النسخة بأنها بخط المؤلف، وتتحفظ دانا سجدي على الجزم بذلك. يورد الفهرس نهاية المدى في ١١٧٦ هـ، ويورد عنوان الطبعة ١١٧٥ هـ.', [dailyEdition,budayriBeatty,budayriHashishReading]],
-      ['القرابة المحتملة', 'يبقى تعيين والد البديري وجدّه ووجود صلة أسرية ببيت القاسمي قيد البحث. وتثبت المراجع المتاحة صلة انتقال النص من مؤلفه إلى منقّحه في جيلين متباعدين.', [budayriBio, dailyEdition, qasimAlam]]
+      ['الأسرة في اليوميات', 'يؤرّخ المؤرخ وفاة أمه ويصرّح باسم ابنه مصطفى. وتسمي دراستان لمخطوط دبلن ابنه محمدًا، وتعيّن إحداهما لقب المهدي في خبر رثائه. أما صلته ببيت القاسمي فتظل بحثًا مفتوحًا، وتثبت طبعة ١٩٥٩ انتقال اليوميات من مؤلفها إلى منقّحها.', [budayriMother,budayriMustafa,budayriSajdiChildren,budayriMuhammad,dailyEdition]]
+    ]),
+  profile(budayriFamily, 'أهل بيت أحمد بن بدير الحلاق في يوميات دمشق',
+    'يقابل الملف قيد التملّك في مخطوط برلين بخبر الأم والذرية في نص اليوميات وقراءات نسخة دبلن.',
+    ['أهل بيت ابن بدير','بُدير والد أحمد الحلاق','والدة أحمد البديري','صالحة بنت أحمد بن بدير','مصطفى بن أحمد بن بدير','محمد المهدي بن أحمد بن بدير','أولاد البديري الحلاق'],
+    ['damascus','qanawat','sayyida-zaynab-shrine-complex'], [], [
+      ['بُدير في صيغة اسم أحمد | ثقة عالية', 'تتفق قراءة قيد التملّك في برلين مع اسم صاحب اليوميات في صدر التنقيح وفهرس مخطوطة دبلن. وتعطي اللوحة ١٧٥ موضع القيد المصوّر في الورقة ٣٢ظ من مخطوط برلين.', [budayriOwnership,budayriHousehold,budayriBeatty]],
+      ['الأم | ثقة عالية في الصلة', 'دوّن أحمد وفاة والدته ليلة السبت حادي عشر شوال ١١٥٥ هـ ووصف جانبًا من عبادتها. يعرف الأرشيف صلتها بالمؤرخ من روايته، ويظل اسمها قيد البحث.', [budayriMother,budayriBirthReading]],
+      ['صالحة | ثقة متوسطة', 'سجّل أحمد مولودةً سُمّيت صالحة في غرة رجب ١١٥٥ هـ، بعد شراء منزله في محلة التعديل. تدعم صيغة المتكلم وقراءة حياة العيد بوعلوان تعيينها ابنةً له، مع بقاء اسم الأم قيد البحث.', [budayriHousehold,budayriBirthReading]],
+      ['مصطفى | ثقة عالية', 'سمّاه أحمد ابنه صراحةً حين روى زيارته مقام السيدة زينب في حوادث ١١٦٥ هـ. وترصد دراسة مخطوط دبلن زيارتين رافق فيهما مصطفى أباه. ومصطفى بك المذكور في وصف البناء شخص آخر في الخبر نفسه.', [budayriMustafa,budayriSajdiChildren]],
+      ['محمد المهدي | ثقة متوسطة', 'تسمّي دانا سجدي ابن المؤرخ محمدًا وتعدّ خبر وفاته من المواد التي غابت في التنقيح. ويقرأ نيكولا بانتيتش رثاءه في المخطوط باسم محمد المهدي في طاعون ١٧٤٤. تشترك القراءتان في أصل خطي واحد، واسم أم محمد قيد البحث.', [budayriSajdiChildren,budayriMuhammad,budayriBeatty]]
+    ]),
+  profile(jibawiBrothers, 'يحيى وإبراهيم ابنا يوسف الجباوي بين الشاغور ومصر',
+    'يقابل الملف وصف الأخوّة في يوميات أحمد بن بدير بنقل قيد وقف الشاغور البراني وترجمة المرادي.',
+    ['يحيى أفندي الجباوي','يحيى بن يوسف بن عبد الباقي السعدي','إبراهيم الجباوي الشاغوري','أبو الوفاء إبراهيم الجباوي','إبراهيم بن يوسف بن عبد الباقي الجباوي','الجباوي السعدي في مصر','زاوية الجباوي في الشاغور البراني'],
+    ['damascus',shaghur,'ummayad-mosque'], [], [
+      ['الأخوان واسم أبيهما | ثقة عالية', 'يورد هاني سكرية دعوى في قيد ١١٣٦ هـ تسمّي يحيى بن يوسف وتصف إبراهيم بشقيقه. يصف ابن بدير الأخوّة بأنها من الأب، ويعيّن المرادي يوسف بن عبد الباقي والدًا لإبراهيم أيضًا. تبقى الأم المشتركة غير محسومة حتى يُراجع أصل القيد أو يظهر شاهد يسمّيها.', [jibawiCourt,jibawiArrival,jibawiMuradi]],
+      ['الشاغور البراني والديار المصرية', 'يضع القيد زاوية إبراهيم والنظر على وقف أجداده في الشاغور البراني. وتذكر يوميات ١١٦٥ هـ ابنَ يوسف الآخر يحيى شيخًا للسعدية في الديار المصرية، وتؤرخ وصوله إلى دمشق مع خزنة مصر.', [jibawiCourt,jibawiArrival,jibawiMuradi]],
+      ['صلتا الأخوين بابن بدير', 'يقول ابن بدير «نسيبنا» في خبر يحيى، ويقول «شيخنا» في نعي إبراهيم الذي يذكر توليته للجامع الأموي. تبقى الصلة العائلية التي يشير إليها وصف يحيى محدودة الثقة، ووجهها وأسماء من يصلون البيتين قيد البحث.', [jibawiArrival,jibawiObituary,jibawiCourt]]
     ]),
   profile(ibnHashish, 'أحمد الحلاق ابن حشيش، معلّم ابن بدير في باب البريد',
     'تجمع الصفحة خبر ابن بدير عن معلّمه في الحلاقة وقراءة مخطوطته، وتراجع سؤال القرابة مع سليمان ابن حشيش الحكواتي.',
@@ -1278,7 +1341,7 @@ export const hallaqProfiles = [
 
 export const hallaqFamilyGroup = ['آل الحلاق في دمشق والبيوت المرتبطة بهم',
   [hub, sanjari, aliBakri, qasim, qasimiAncestors, mustafa, aliMustafa, aisha, hasan, ahmadJubayna, fatimaDasuqi, muhammadDasuqi, salihDasuqi, saidiyya, qasimChildren, ahmadQasimi, said, saidChildren, fatimaQasimi, khalilAzm, jamal, khayr, salah, zafir,
-    jamalChildren, fatimaAbuQura, abdAlGhaniAbuQura, munira, ghabbra, budayri, ibnHashish, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, habib, khidr, yahyaKashk, moubayed]];
+    jamalChildren, fatimaAbuQura, abdAlGhaniAbuQura, munira, ghabbra, budayri, budayriFamily, jibawiBrothers, ibnHashish, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, habib, khidr, yahyaKashk, moubayed]];
 export const hallaqTrack = ['hallaq','آل الحلاق في دمشق والبيوت المرتبطة بهم',hub];
 
 export const hallaqFamilyRelations = [
@@ -1335,6 +1398,9 @@ export const hallaqFamilyRelations = [
   [zafir,munira,'يصف ظافر كبرى بنات والده بأنها شقيقته ويسمّيها نقل قيد العقد.',[zafirChildren,zafirMuniraDiary]],
   [jamal,ghabbra,'نظمية ابنة جمال الدين وأم سميح الغبرة بحسب شهادة سميح وبطاقة إهدائه.',[ghabbraTestimony,ghabbraDedication]],
   [hub,budayri,'ذكر أقدم للحلاقة في اليوميات، وخبر صالحة وبيت محلة التعديل.',[budayriHousehold,budayriBeatty]],
+  [budayri,budayriFamily,'قيد تملّك باسم أحمد بن بدير، وأخبار والدته ومصطفى ومحمد وصالحة في قراءة اليوميات.',[budayriOwnership,budayriMother,budayriMustafa,budayriSajdiChildren]],
+  [budayriFamily,jibawiBrothers,'وصف ابن بدير يحيى الجباوي بلفظ «نسيبنا» في خبر وصوله إلى دمشق. وجه الصلة قيد البحث.',[jibawiArrival,jibawiCourt]],
+  [jibawiBrothers,jibawiFamily,'يجمع الأرشيف قيودًا من بيوت الجباوي في دمشق. ويحتاج تعيين صلة الأخوين بأبي جبر المذكور في جرد التركات إلى قيد يسمّيها.',[jibawiCourt,'ifpoMobility']],
   [budayri,ibnHashish,'أحمد ابن حشيش معلّم ابن بدير في الحلاقة بحسب شهادة ابن بدير في اليوميات.',[budayriHousehold,budayriApprenticeship]],
   [budayri,said,'صلة نصية بين مؤلف حوادث دمشق اليومية ومنقّحها تثبتها صفحة عنوان طبعة ١٩٥٩.',[daily,dailyEdition]],
   [glass,ahmad,'شهادة أحمد عن القرابة من جهة والدته وانتقال معرفة الزجاج بين البيتين.',[maternalGlass,glassAP]],
@@ -1718,10 +1784,34 @@ export const hallaqReview = [
     [[rashidName,'يرد الاسم الثلاثي رشيد سعيد الحلاق في حاشية الهيئة العامة السورية للكتاب'],[rashidEarlyInterview,'تحدث رشيد عن وفاة أبيه في طفولته من غير أن يسمّيه'],[shadiConsent,'يسمّي شادي والده رشيدًا ويقف عند هذا الجيل']],
     'يرجّح الاسم الثلاثي أن سعيدًا اسم الأب. يبقى ضبط اسم والد رشيد وأسرته مفتوحًا حتى يظهر نص يصرّح بالأبوّة.',
     'شاهد عائلي أو سجل مدني أو نعي يذكر الاسم بصيغة رشيد بن سعيد ويعيّن جيل الأب.'),
-  review('hallaq-budayri-saliha','أحمد بن بدير الحلاق والمولودة صالحة','أبوّة','medium',[budayri],
-    [[budayriHousehold,'ذكر ابن بدير مولودة في بيته في غرة رجب ١١٥٥ هـ وذكر تسميتها صالحة']],
-    'يرجّح سياق الخبر بصيغة المتكلم وصلة المولودة ببيته أنها ابنته. تحمل القراءة هنا على نص التنقيح المتاح.',
+  review('hallaq-budayri-budayr-ahmad','بُدير وابنه أحمد الحلاق صاحب اليوميات','أبوّة','high',[budayri,budayriFamily],
+    [[budayriOwnership,'تقرأ دراسة قيد تملّك برلين صيغة أحمد الحلاق ابن بدير'],[budayriHousehold,'يسمي صدر التنقيح صاحب اليوميات شهاب الدين أحمد بن بدير'],[budayriBeatty,'يفهرس نسخة دبلن باسم شهاب الدين أحمد بن بدير الحلاق']],
+    'يحفظ القيد في مخطوط برلين صيغة الاسم في وثيقة تملّك مستقلة عن رواية اليوميات. وتوافقها نسختا اليوميات في تعيين اسم الأب.'),
+  review('hallaq-budayri-mother','أحمد بن بدير الحلاق ووالدته','أمومة','high',[budayri,budayriFamily],
+    [[budayriMother,'يقول أحمد إن والدته توفيت ليلة السبت حادي عشر شوال ١١٥٥ هـ'],[budayriBirthReading,'تحدد الدراسة خبر وفاة أمه في طبعة اليوميات']],
+    'يصرّح المؤرخ بالأمومة عند تدوين الوفاة. يبقى اسم الوالدة قيد البحث.'),
+  review('hallaq-budayri-mustafa','أحمد بن بدير الحلاق وابنه مصطفى','أبوّة','high',[budayri,budayriFamily],
+    [[budayriMustafa,'يسمّي أحمد مصطفى ابنه في خبر زيارتهما مقام السيدة زينب'],[budayriSajdiChildren,'تذكر دراسة مخطوط دبلن زيارتين لمصطفى مع والده']],
+    'لغة المؤلف صريحة في الأبوّة، وتوافق قراءةُ المخطوط الاسمَ الذي بقي في رواية التنقيح.'),
+  review('hallaq-budayri-muhammad-mahdi','أحمد بن بدير الحلاق وابنه محمد المهدي','أبوّة','medium',[budayri,budayriFamily],
+    [[budayriSajdiChildren,'تسمّي سجدي محمدًا ابنًا لأحمد وتذكر رثاءه فيما غاب في التنقيح'],[budayriMuhammad,'يقرأ بانتيتش الاسم بصيغة محمد المهدي في خبر وفاته']],
+    'تتفق دراستان على صلة الأب بالابن، وترجعان إلى مخطوطة واحدة من اليوميات. يصف بانتيتش ورود لقب السيّد في خبر التسمية.',
+    'مقابلة صورة ورقتَي الخبر في مخطوط دبلن لتدقيق صيغ الاسم والتاريخ ووجه ورود اللقب.'),
+  review('hallaq-budayri-saliha','أحمد بن بدير الحلاق والمولودة صالحة','أبوّة','medium',[budayri,budayriFamily],
+    [[budayriHousehold,'ذكر ابن بدير مولودة في بيته في غرة رجب ١١٥٥ هـ وذكر تسميتها صالحة'],[budayriBirthReading,'تقرأ بوعلوان خبر صالحة بوصفها ابنةً للمؤرخ']],
+    'يرجّح سياق الخبر بصيغة المتكلم وصلة المولودة ببيته أنها ابنته. تتناول الدراسة نص التنقيح نفسه.',
     'لفظ صريح في المخطوط أو قيد عائلي يسمّي صالحة ابنةً لأحمد بن بدير ويعيّن أمّها.'),
+  review('hallaq-jibawi-yahya-ibrahim-brothers','يحيى الجباوي وإبراهيم الجباوي الشاغوري','أخوّة من جهة الأب','high',[jibawiBrothers,jibawiFamily],
+    [[jibawiArrival,'يصف ابن بدير يحيى بأنه أخو إبراهيم من أبيه'],[jibawiCourt,'ينقل سكرية أن يحيى أقام دعوى على شقيقه إبراهيم في وقف بالشاغور']],
+    'تتفق اليوميات ونقل القيد على الأخوّة من جهة الأب. ويبقى تعيين الأم المشتركة قيد التحقق لاختلاف صيغة الوصف.',
+    'صورة قيد المحكمة أو وثيقة تسمي والدتي يحيى وإبراهيم.'),
+  review('hallaq-jibawi-yusuf-yahya-ibrahim','يوسف بن عبد الباقي السعدي وابناه يحيى وإبراهيم','أبوّة','high',[jibawiBrothers,jibawiFamily],
+    [[jibawiCourt,'يسمّي نقل القيد يحيى بن يوسف بن عبد الباقي'],[jibawiMuradi,'يسمي المرادي إبراهيم بن يوسف بن عبد الباقي الشاغوري'],[jibawiArrival,'يربط ابن بدير الرجلين صراحة بالأخوّة من الأب']],
+    'تعيّن المصادر يوسف بن عبد الباقي أبًا للأخوين المعروفين في دمشق وضمن الشبكة السعدية.'),
+  review('hallaq-budayri-jibawi-affinity','وصف يحيى الجباوي بالنسيب في يوميات أحمد بن بدير','قرابة أو مصاهرة','limited',[budayri,budayriFamily,jibawiBrothers],
+    [[jibawiArrival,'يقول أحمد «نسيبنا» عند ذكر وصول يحيى الجباوي من مصر'],[jibawiCourt,'يعيّن القيد فرع يحيى وإبراهيم في الشاغور من جهة الأب'],[jibawiObituary,'يرد وصف شيخنا في نعي إبراهيم أخي يحيى']],
+    'ورد وصف النسيب على لسان ابن بدير. وتعيّن المقابلة هوية يحيى، وتظل طريقة اتصال البيتين غير محسومة.',
+    'عقد زواج أو حجة عائلية أو نص آخر من يوميات ابن بدير يصرّح بوجه الصلة بين البيتين.'),
   review('hallaq-ibn-hashish-budayri-kinship','صلة بيت ابن حشيش ببيت أحمد بن بدير','قرابة عائلية','open',[budayri,ibnHashish],
     [[budayriHousehold,'يصف ابن بدير أحمد ابن حشيش بمعلّمه في الحلاقة'],[budayriHashishReading,'تنقل قراءة المخطوط استعمال لفظ الأب والمعلّم في رثاء سليمان الحكواتي']],
     'تثبت الشهادة صلة التلمذة، وتحتمل ألفاظ رثاء سليمان معنى الرعاية والتربية. تبقى قرابة أحمد وسليمان وصلتهما الأسرية بابن بدير قيد التحقق.',
@@ -1755,7 +1845,13 @@ export const hallaqEvents = [
   {year:'١١٧٦ هـ', label:'نسخ علي بن بكري الحلاق حاشية الشيراني بحسب فهرس مخطوطات الأزهر', range:[1762,1763], refs:[scribeAzhar], family:aliBakri},
   {year:'١١٨٣ هـ', label:'فراغ علي الحلاق من نسخ الجلد الثاني من تاريخ دمشق المحفوظ برقم Add. 2927', range:[1769,1770], refs:[scribeBrowne,scribeCambridge], family:aliBakri},
   {year:'١١٩١ هـ', label:'نسخ علي الحلاق مصحف الظاهرية رقم ٢٧٢', range:[1777,1778], refs:[scribeQuran,scribeKhaymi], family:aliBakri},
-  {year:'غرة رجب ١١٥٥ هـ', label:'ذكر المولودة صالحة في يوميات أحمد بن بدير بعد شراء البيت في محلة التعديل', range:[1742,1742], refs:[budayriHousehold], family:budayri},
+  {year:'١١٣٦ هـ', label:'دعوى يحيى الجباوي على أخيه إبراهيم بشأن وقف في الشاغور البراني بحسب نقل القيد', range:[1723,1724], refs:[jibawiCourt], family:jibawiBrothers},
+  {year:'غرة رجب ١١٥٥ هـ', label:'ذكر المولودة صالحة في يوميات أحمد بن بدير بعد شراء البيت في محلة التعديل', range:[1742,1742], refs:[budayriHousehold,budayriBirthReading], family:budayriFamily},
+  {year:'١١ شوال ١١٥٥ هـ', label:'وفاة والدة أحمد بن بدير بحسب شهادته في اليوميات', range:[1742,1742], refs:[budayriMother], family:budayriFamily},
+  {year:'١٧٤٤م بحسب قراءة المخطوط', label:'وفاة محمد المهدي ابن أحمد بن بدير في طاعون دمشق', range:[1744,1744], refs:[budayriMuhammad,budayriSajdiChildren], family:budayriFamily},
+  {year:'٢٣ محرم ١١٦٥ هـ بحسب سياق اليوميات', label:'وصول يحيى الجباوي شيخ السعدية في مصر إلى دمشق', range:[1751,1751], refs:[jibawiArrival], family:jibawiBrothers},
+  {year:'١١٦٥ هـ', label:'زيارة أحمد بن بدير مقام السيدة زينب برفقة ابنه مصطفى', range:[1752,1752], refs:[budayriMustafa,budayriSajdiChildren], family:budayriFamily},
+  {year:'١١٧٠ هـ', label:'نعي إبراهيم الجباوي الشاغوري متولي الجامع الأموي في يوميات ابن بدير', range:[1756,1757], refs:[jibawiObituary,jibawiMuradi], family:jibawiBrothers},
   {year:'٢٣ رمضان ١١٥٥ هـ بحسب موضع الخبر في التنقيح', label:'وفاة أحمد ابن حشيش معلّم ابن بدير في الحلاقة', range:[1742,1742], refs:[budayriHousehold,budayriApprenticeship], family:ibnHashish},
   {year:'١٣٣٢ هـ', label:'ولادة حبيب بن عمر الحلاق في دار والده بداريا بحسب ترجمة تلميذه', range:[1913,1914], refs:[habibBiography], family:habib},
   {year:'١٢ ربيع الأول ١٤٠٧ هـ بحسب متن الترجمة', label:'وفاة حبيب الحلاق في داريا ودفنه في المقبرة الشمالية', range:[1986,1986], refs:[habibBiography,habibCalendar,habibSupplement], family:habib},
