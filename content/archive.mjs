@@ -1,4 +1,5 @@
 import { expandedArticles, expandedSources, additionalPlaces } from './first-batch.mjs';
+import { daoudiJerusalemFamilies } from './daoudi-jerusalem-records.mjs';
 import { completionStudies, completionSources, completionPlaces, completionFamilies, completionEvents } from './first-batch-completion.mjs';
 import { secondStudies, secondSources, secondPlaces, secondFamilies, secondEvents } from './second-batch.mjs';
 import { streetsStudies, streetsSources, streetsPlaces, streetsFamilies, streetsEvents } from './second-batch-streets.mjs';
@@ -516,8 +517,9 @@ export const articles = [
   article('umayyad-mosque','الجامع الأموي وأثره في نسيج المدينة','early','الآثار والعمارة','تحفظ بنية الجامع شواهد على تحوّل الموضع واستمرار استعماله في قلب المدينة.',['old-city','damascus'],[
     ['يحدد آرك نت المنشأة الأموية في موضع حمل استعمالات دينية سابقة. تفيد قراءة سجل البناء في تعيين طبقات معمارية مختلفة بدل وضع تاريخ واحد لجميع بقايا الموضع.', ['mosque']],
     ['تجعل مساحة الصحن وقاعة الصلاة والزخارف موقع المبنى ذا أثر يتجاوز حدود العقار. يساعد الوصف المعماري في فهم العناصر التي تعود إلى البناء الإسلامي المبكر ومواضع الشواهد الباقية.', ['mosque']],
-    ['تضع اليونسكو الجامع في قلب القيمة التراثية لدمشق القديمة. وعند تتبع أثره في الجوار تُراجع الشواهد التي تخص الأسواق والأوقاف ومداخل المبنى في كل فترة على حدة.', ['unesco','mosque']]
-  ]),
+    ['تضع اليونسكو الجامع في قلب القيمة التراثية لدمشق القديمة. وعند تتبع أثره في الجوار تُراجع الشواهد التي تخص الأسواق والأوقاف ومداخل المبنى في كل فترة على حدة.', ['unesco','mosque']],
+    ['يحفظ المحبي تقييدًا عن خط محمد بن داود الداودي القدسي لختم السيرة بالجامع الأموي في ٢٧ رمضان ١٠٠٢ هـ. ويربط تقييد المجلس بين تاريخ حلقات القراءة في الجامع وحضور هذا المدرّس في دمشق.', ['daoudiShamsMuhibbiUmayyad','daoudiShamsMuhibbiAtabakiyya']]
+  ],{families:[daoudiJerusalemFamilies.shams]}),
   article('nuri-hospital','البيمارستان النوري ومراحل توسّعه','medieval','النقل والخدمات والصحة','يمكن قراءة البيمارستان من خلال مرحلتي إنشاء وتوسعة ووظيفته الطبية والتعليمية.',['old-city'],[
     ['تضع بطاقة آرك نت البيمارستان إلى الجنوب الغربي من الجامع الأموي، وتنسب البناء الأساس إلى نور الدين محمود بن زنكي سنة ٥٤٨هـ / ١١٥٤م.', ['hospital']],
     ['تذكر البطاقة توسعة سنة ١٢٤٢ مرتبطة بطبيب. تسجّل هذه التوسعة حدثًا مستقلًا لأن المبنى استمر في أداء وظائفه خلال أكثر من مرحلة تاريخية.', ['hospital']],

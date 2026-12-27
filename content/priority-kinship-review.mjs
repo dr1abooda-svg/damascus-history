@@ -1,6 +1,7 @@
 import { araqsoosiTrack, araqsoosiReview } from './araqsoosi-damascus-family.mjs';
 import { wattarTrack, wattarReview } from './wattar-damascus-family.mjs';
 import { hallaqTrack, hallaqReview } from './hallaq-damascus-family.mjs';
+import { daoudiJerusalemFamilies, daoudiJerusalemSources, daoudiJerusalemProfiles, daoudiJerusalemReview } from './daoudi-jerusalem-records.mjs';
 
 const dhulGhina = 'dhul-ghina-midan-family';
 const badi = 'rabia-and-muhammad-badi-dhul-ghina-midan';
@@ -53,6 +54,7 @@ const khaled = 'khaled-wafic-said-foundation';
 const rasha = 'rasha-wafic-said-foundation';
 const mamish = 'khayriya-mamish-said-ituni';
 const khalil = 'khalil-mamish-latakia-photos';
+export const diyaMamish = 'diya-mamish-latakia-photographs';
 const misbah = 'misbah-mamish-latakia-pharmacy';
 const khayrat = 'muhammad-khayrat-mamish-latakia-scouts';
 const mamishAzhari = 'omar-mamish-majd-al-din-azhari-latakia-archive';
@@ -148,6 +150,7 @@ const marriageIndexSourceId = district => 'marcelleParisDistrict'+district+'Inde
 export const additionalParisMarriageIndexes = marriageIndexFolios.map(([district]) => marriageIndexSourceId(district));
 
 export const kinshipSources = {
+  ...daoudiJerusalemSources,
   [abdallahDedication]: [
     'عبد الله ذو الغنى، إهداء بخطّه إلى أيمن أحمد ذو الغنى، ص ٢٥ من الملحق',
     'https://www.alukah.net/Books/Files/Book_14861/BookFile/tarjamat_alshaykh.pdf#page=26',
@@ -938,6 +941,11 @@ export const kinshipSources = {
     'https://syrmh.com/2019/05/01/25432/',
     '٢٨ حزيران ١٩٢٦، منزل مجد الدين أزهري. تذكر القائمة خليل ماميش في الموضع ٢٥، وضياء ماميش في ٢٦، ومصباح ماميش في ٤١، وعبد القادر ماميش في الموضع الأول.'
   ],
+  mamishDiyaLatakiaPhoto1955: [
+    'مضر كنعان، صورة جماعية مؤرخة بسنة ١٩٥٥ من اللاذقية، التاريخ السوري المعاصر',
+    'https://syrmh.com/2026/11/04/أعضاء-محفل-الإخلاص-الماسوني-في-مدينة/',
+    'الصورة من مقتنيات رامي علي منزلجي بحسب الناشر. يورد مضر كنعان في شرحها الدكتور ضياء ماميش وخيرات ماميش.'
+  ],
   mamishKhalilFuneral1936: [
     'أرشيف عمر ماميش، صورة جنازة خليل ماميش في اللاذقية',
     'https://syrmh.com/2026/05/04/جنازة-خليل-ماميش-في-اللاذقية-عام-1936م/',
@@ -1097,6 +1105,7 @@ export const kinshipReview = [
   ...araqsoosiReview,
   ...wattarReview,
   ...hallaqReview,
+  ...daoudiJerusalemReview,
   review('abd-al-hadi-bahija', 'dhul-ghina', 'عبد الهادي ذو الغنى وبهيجة البيطار', 'زواج', 'medium', [bahija, badi, baytar],
     [[abdallahBio, 'التصريح بالزواج في قسم «أسرته»'], ['sawwafDhulGhinaBranches117', 'تسمية عبد الهادي وزوجته بهيجة في الطبعة المطبوعة']],
     'يسمّي أيمن ذو الغنى عبد الهادي بن أحمد زوجًا لبهيجة بنت محمد بهاء الدين البيطار، في ترجمته لحفيدهما عبد الله.',
@@ -1321,9 +1330,9 @@ export const kinshipReview = [
     [['sawwafDaoudiRashad15','النص يعيّن الأخوين ويسمّيهما في خبر المطبعة الجديدة']],
     'تسمّي موسوعة الصواف محمدًا أخًا لرشاد، وتذكر اشتراكهما في المطبعة الجديدة. نُسبت ترجمتاهما في الحواشي إلى مرجعين مختلفين.',
     'صفحة عنوان أو سجل تجاري يسمّي الأخوين والوالد معًا.'),
-  review('daoudi-dajani-jerusalem-origin', 'dhul-ghina', 'بيت أديب الداودي ورواية الانتساب إلى الدجاني في القدس', 'تعيين فرع', 'open', [adibDaoudi,marwaDaoudi],
-    [['daoudiMarwaFamilyEssay','رواية الحفيدة عن أسلاف أبيها وانتقالهم من القدس إلى دمشق'],['daoudiDajaniWaqfRegister40','فهرس حجج سنة ٩٦٨ هـ عن وقف السلطان سليمان لأحمد الدجاني'],['daoudiDajaniMuqarnas','قراءة للوقف العثماني تؤرخ القرار بسنة ١٥٤٩']],
-    'توثّق الإحالات صلة أحمد الدجاني بمقام داود في العهد العثماني. وتبقى رواية ردّ فرع أديب إلى الدجاني وتعيين تاريخ انتقال أسلافه قيد التحقق.',
+  review('daoudi-dajani-jerusalem-origin', 'dhul-ghina', 'بيت أديب الداودي ورواية الانتساب إلى الدجاني في القدس', 'تعيين فرع', 'open', [adibDaoudi,marwaDaoudi,daoudiJerusalemFamilies.dajani],
+    [['daoudiMarwaFamilyEssay','رواية الحفيدة عن أسلاف أبيها وانتقالهم من القدس إلى دمشق'],['daoudiDajaniWaqfRegister40','فهرس حجج سنة ٩٦٨ هـ عن وقف السلطان سليمان لأحمد الدجاني'],['dajaniAgencyIrcica112','ثلاثة أجيال مسمّاة من الدجاني في وكالة المقام سنة ١٦٢٦'],['daoudiAmnaReleaseIrcica136','ذكر بيت أبي الهدى وآمنة الداودي في وثيقة ١٦٤٦'],['daoudiShamsMuhibbiUmayyad','شاهد على حضور رجل من الداودي القدسيين بدمشق سنة ١٠٠٢ هـ']],
+    'تُعين المصادر أسرًا تاريخية من الدجاني والداودي، وتثبت حضور شمس الدين الداودي القدسي في دمشق. تبقى صلة فرع أديب بهذه الأسماء وتاريخ انتقال أسلافه قيد التحقق.',
     'سلسلة موثقة من الحجج أو المشجرات تربط أفرادًا مسمّين بين البيت الدمشقي والدجاني في القدس.'),
   review('ahmad-rami', 'dhul-ghina', 'أحمد ذو الغنى وابنه رامي', 'أبوّة', 'high', [ahmadNadia, ayman],
     [['dhulGhinaSonsPhoto2015', 'وصف الصورة العائلية يسمّي رامي بين أبناء أحمد'], ['ramiDhulGhinaRawaaSignature2021', 'الابن يوقع باسمه واسم والده']],
@@ -1692,6 +1701,14 @@ export const kinshipReview = [
     [['saidQabbaniWatanNotice', 'عرض السيرة يذكر اسم الزوجة وسنة ١٩٢٥'], [bookReview, 'قراءة الاسم كاملًا في الصفحة المطبوعة']],
     'تؤرخ الوطن زواج خيرية ماميش سنة ١٩٢٥ في عرضها للسيرة. وصيغة الاسم في الصفحة المطبوعة من الأسبوع الأدبي هي خيرية خليل ماميش.',
     'قيد العقد والاسم الكامل للزوجة ورقم القيد.'),
+  review('mamish-diya-1926-1955', 'said', 'تعيين الدكتور ضياء ماميش في صورتَي اللاذقية', 'تعيين الشخص', 'medium', [diyaMamish,khalil,khayrat],
+    [['mamishLatakiaAlbumJune1926','قائمة الوليمة تذكر الدكتور ضياء ماميش باسمِه وصفته'],['mamishDiyaLatakiaPhoto1955','شرح الصورة الثانية يورد الاسم والصفة في المدينة نفسها']],
+    'يتوافق اسم ضياء ولقبه المهني في صورتين من اللاذقية تفصل بينهما نحو ثلاثة عقود. ويظل ضبط الاسم الكامل في سجل مهني مطلوبًا.',
+    'قيد طبي أو تخرّج يثبت الاسم الكامل ومسار عمله في اللاذقية.'),
+  review('mamish-diya-khalil-khayriya', 'said', 'صلة ضياء ماميش بخليل وخيرية ماميش', 'قرابة عائلية', 'open', [diyaMamish,khalil,mamish],
+    [['mamishLatakiaAlbumJune1926','قائمة الوليمة تذكر خليلًا وضياء'],[bookReview,'عرض السيرة يورد اسم خيرية خليل ماميش'],['mamishDiyaLatakiaPhoto1955','شرح الصورة الثانية يذكر الدكتور ضياء ماميش']],
+    'تعيّن المصادر أسماء الثلاثة في شواهدهم، ويبقى اسم والد ضياء ووجه القرابة بين هؤلاء قيد البحث.',
+    'قيد مدني أو نعي عائلي يسمّي ضياء مع والده أو مع خليل أو خيرية وصفة كل منهم.'),
   review('khayriya-khalil-mamish', 'said', 'خيرية ماميش وخليل ماميش في صورتَي اللاذقية', 'تعيين الأب', 'open', [mamish, khalil],
     [[bookReview, 'اسم خيرية خليل ماميش في عرض السيرة'], ['mamishLatakiaAlbumJune1926', 'تسمية خليل ماميش في قائمة الصورة رقم ٢٥'], ['mamishKhalilFuneral1936', 'تعليق صورة الجنازة يحدد الاسم والسنة'], ['mamishLatakiaCivilInventory', 'مرجع أرشيفي لملف مستندات الحالة المدنية']],
     'تظهر صيغة خيرية خليل ماميش في الأسبوع الأدبي. وتسمّي قائمة الوليمة خليل ماميش في اللاذقية سنة ١٩٢٦، ويؤرخ تعليق صورة من المجموعة نفسها جنازةً باسمه سنة ١٩٣٦. يضيّق تاريخ الجنازة نطاق البحث عن سجل وفاة أو حصر إرث يسمّي أولاده.',
@@ -1976,6 +1993,15 @@ export const kinshipReview = [
 ];
 
 export const kinshipProfiles = [
+  ...daoudiJerusalemProfiles,
+  {id:diyaMamish, title:'الدكتور ضياء ماميش في صورتَي اللاذقية ١٩٢٦ و١٩٥٥',
+    aliases:['ضياء ماميش','الدكتور ضياء ماميش','Diya Mamish','Dhiya Mamish'],
+    summary:'تقابل البطاقة تسمية ضياء ماميش في شرح صورتين ملتقطتين في اللاذقية، وتُبقي تعيين صلته ببيت خيرية ماميش قيد التحقق.',
+    places:['latakia-mamish-ituni-family-origin'], articles:[], claims:[
+      ['وليمة سنة ١٩٢٦','تسمّي قائمة الوليمة الدكتور ضياء ماميش في الموضع ٢٦ وخليل ماميش في الموضع ٢٥. وتحفظ القائمة كذلك اسمي عبد القادر ومصباح ماميش.', ['mamishLatakiaAlbumJune1926']],
+      ['صورة سنة ١٩٥٥','يسمّي مضر كنعان الدكتور ضياء ماميش وخيرات ماميش في شرح صورة من مقتنيات رامي علي منزلجي. توافق الاسم والصفة والمدينة يرجح مطابقة ضياء في الصورتين بدرجة متوسطة.', ['mamishDiyaLatakiaPhoto1955','mamishLatakiaAlbumJune1926']],
+      ['تعيين النسب','يظهر ضياء بجوار خليل في قائمة ١٩٢٦، ويظهر مع خيرات في قائمة ١٩٥٥. يبقى تعيين والده وصلته بخليل وخيرية رهن سجل أو شهادة عائلية تسمّي الأطراف.', ['mamishLatakiaAlbumJune1926','mamishDiyaLatakiaPhoto1955','mamishLatakiaCivilInventory']]
+    ]},
   {
     id:shiblSiblings,
     title:'إخوة ماجد الشبل وأخواته من بيت عائشة ذو الغنى',
@@ -2052,7 +2078,7 @@ export const kinshipProfiles = [
     claims:[
       ['تصريح الابنة','تذكر مروة أباها أديب الداودي وأمها أمل خرطبيل الداودي في شكر كتابها عن جذور النزاع السوري. ويؤيد نعي ٢٠٠٧ مصاهرة الوالدين ويذكر مروة في الأسرة.', ['daoudiMarwaCambridge','daoudiWadiaNotice2007']],
       ['من طبريا إلى بيروت','تضع شهادة مروة بيت والدتها في طبريا، وتسمّي جدها الطبيب أديب خرطبيل وجدتها وديعة قدورة وتذكر مدن إقامة الأسرة. وفي النص الإنجليزي تعود وفاة ٢٠٠٧ إلى الجدة، وهو ما يوافق إعلان الأسرة.', ['daoudiMarwaFamilyEssay','daoudiWadiaNotice2007','daoudiMarwaFamilyEssayArabic']],
-      ['رواية القدس في جهة الأب','تنقل مروة رواية ردّ أسلافها من جهة أبيها إلى الدجاني وربط الاسم بمقام داود في القدس. يثبت فهرس حجج القرن السادس عشر صلة أحمد الدجاني بالمقام، ويبقى تسلسل الأجيال إلى فرع أديب قيد التحقق.', ['daoudiMarwaFamilyEssay','daoudiDajaniWaqfRegister40','daoudiDajaniMuqarnas']]
+      ['رواية القدس في جهة الأب','تنقل مروة رواية ردّ أسلافها من جهة أبيها إلى الدجاني وربط الاسم بمقام داود في القدس. وتسمّي وثائق القرنين السادس عشر والسابع عشر رجالًا من الدجاني والداودي، ويثبت تقييد عند المحبي وجود محمد بن داود الداودي القدسي في دمشق سنة ١٠٠٢ هـ. يبقى تسلسل الأجيال إلى فرع أديب قيد التحقق.', ['daoudiMarwaFamilyEssay','daoudiDajaniWaqfRegister40','dajaniAgencyIrcica112','daoudiShamsMuhibbiUmayyad']]
     ]
   },
   {

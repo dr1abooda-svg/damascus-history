@@ -1,9 +1,10 @@
 import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } from './thirtieth-batch-priority-family-followup.mjs';
 
-import { additionalParisMarriageIndexes, kinshipSources, kinshipProfiles } from './priority-kinship-review.mjs';
+import { additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish } from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
 import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarFamilyRelations, wattarEvents } from './wattar-damascus-family.mjs';
 import { hallaqSources, hallaqPlaces, hallaqProfiles, hallaqFamilyGroup, hallaqFamilyRelations, hallaqEvents } from './hallaq-damascus-family.mjs';
+import { daoudiJerusalemFamilies, daoudiJerusalemPlaces, daoudiJerusalemRelations, daoudiJerusalemEvents } from './daoudi-jerusalem-records.mjs';
 
 const zul = 'dhul-ghina-midan-family';
 const bahija = 'bahija-al-baytar-and-abd-al-hadi-dhul-ghina';
@@ -151,6 +152,7 @@ export const priorityFamilySources={
 export const priorityFamilyPlaces=[
   ...wattarPlaces,
   ...hallaqPlaces,
+  ...daoudiJerusalemPlaces,
   {id:bawwabaCemetery,title:'مقبرة بوابة الله في الميدان',aliases:['مقبرة البوابة','مقبرة بوابة الميدان','مدفن محمد علي ذو الغنى','مدفن محمد سليم اللبني'],
     description:'تسمي ترجمتا محمد علي ذو الغنى والمقرئ محمد سليم اللبني مقبرة البوابة موضعًا للدفن. تُظهر الخرائط الحديثة قسمين من المقبرة قرب ساحة البوابة وإطفاء الميدان. يحتاج تعيين موضع كل قبر إلى شاهد ميداني أو سجل دفن.',
     refs:['dhulGhinaAliFamilyBio','labaniBarmawiRecitersBiography','bawwabaCemeteryMidanGuide','bawwabaCemeteryNorthMap','bawwabaCemeterySouthMap']},
@@ -169,8 +171,8 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',diyaMamish,mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
@@ -178,6 +180,9 @@ export const priorityFamilyRelations=[
   ...araqsoosiFamilyRelations,
   ...wattarFamilyRelations,
   ...hallaqFamilyRelations,
+  ...daoudiJerusalemRelations,
+  [mamishAzhari,diyaMamish,'تسمية الطبيب ضياء ماميش في شرح صورتين من اللاذقية.', ['mamishLatakiaAlbumJune1926','mamishDiyaLatakiaPhoto1955']],
+  [diyaMamish,'khalil-mamish-latakia-photos','اجتماع الاسمين في صورة ١٩٢٦ مع بقاء وجه القرابة قيد التحقق.', ['mamishLatakiaAlbumJune1926']],
   [baytar,bahaBaytar,'يصرح محمد بهجة باسم أبيه محمد بهاء الدين في ترجمته الذاتية.',['bahjaBaytarOwnLine','bahaBaytarHilyaNephew']],
   [bahija,bahaBaytar,'تسمّي ترجمة عبد الله بهيجة بنت محمد بهاء الدين، وتعينها شقيقة لمحمد بهجة.',['abdallahDhulGhinaFamilyBiography','bahjaBaytarOwnLine']],
   [aliya,'omar-rafiq-said-ahram-notice','يصف نعي الأسرة عمر بأنه شقيق علياء رفيق سعيد.',['saidFamilyAhramNotice2022']],
@@ -545,6 +550,8 @@ export const priorityFamilyEvents=[
   ...araqsoosiEvents,
   ...wattarEvents,
   ...hallaqEvents,
+  ...daoudiJerusalemEvents,
+  {year:'١٩٥٥م بحسب شرح الصورة',label:'تسمية الدكتور ضياء ماميش وخيرات ماميش في صورة جماعية من اللاذقية',range:[1955,1955],refs:['mamishDiyaLatakiaPhoto1955'],family:diyaMamish},
   {year:'٢٥ شباط ١٩٥٤',label:'موافقة محافظة دمشق على طلب تأليف جمعية دار الحديث التي وقّع في وثائقها محمد ذو الغنى',range:[1954,1954],refs:['ashrafiyyaAssociationApproval308','ashrafiyyaFoundersSignatures307'],family:muhammadSulayman},
   {year:'أيلول ٢٠٠٣',label:'افتتاح مركز رضا سعيد للمؤتمرات في مبنى المستشفى الوطني القديم بعد ترميمه',range:[2003,2003],refs:['waficSaidDamascusDoctorate2005','damascusUniversityGuideConference2010'],article:'rida-said-namesake-conference-centre-damascus-2025'},
   {year:'٢٧ شباط ٢٠١١',label:'افتتاح مبنى رئاسة جامعة دمشق ومدرجها بعد ترميم موّله وفيق رضا سعيد',range:[2011,2011],refs:['waficSaidMadrajInauguration2011'],article:'wafic-said-oxford-business-school-damascus-education-links'},
