@@ -1,6 +1,7 @@
 import { damascusCourtBook } from './fourteenth-batch-watermills.mjs';
 
 const hub = 'hallaq-damascus-family';
+const aliBakri = 'ali-bakri-hallaq-damascus-scribe';
 const qasim = 'qasim-salih-hallaq-qasimi';
 const mustafa = 'mustafa-ali-qasim-hallaq-damascus';
 const aliMustafa = 'ali-qasim-hallaq-father-of-mustafa';
@@ -186,10 +187,26 @@ const minbarLocation = 'hallaqDarayyaMinbarAjmStreet';
 const tahaMemory = 'hallaqDarayyaTahaStreetMemory';
 const tahaEndowment = 'hallaqDarayyaTahaAwqaf2025';
 const saqqaMemory = 'hallaqHabibSaqqaSyrianMemory';
+const scribeAzhar = 'hallaqAliBakriAzhar1176';
+const scribeCambridge = 'hallaqAliBakriCambridge1183';
+const scribeQuran = 'hallaqAliBakriZahiriyya272';
+const scribeKhaymi = 'hallaqAliBakriKhaymi272';
 
 const courtEdition = 'أكرم حسن العلبي، يهود الشام في العصر العثماني، ';
 
 export const hallaqSources = {
+  [scribeAzhar]: ['الفهرس الشامل للمخطوطات العربية الإسلامية، المجاميع، ص ٣٣٧، المدخل ٤٤٤٣٤',
+    'https://bibliography.mk.iq/files/b5d0944dc8b200f7.pdf#page=337',
+    'يصف حاشية محمد الشيراني على شرح العصام على السمرقندية، ويعيّن الناسخ علي بن بكري الحلاق الدمشقي وسنة النسخ ١١٧٦ هـ. رقم الحفظ ٧١٦ مجاميع، ٣٤٧٦٣ حليم، الرسالة الأولى، الأوراق ١–٣٢. يحيل إلى فهرس الأزهر ٤/٣٧٥.'],
+  [scribeCambridge]: ['ابن عساكر، تاريخ مدينة دمشق، مقدّمة صلاح الدين المنجّد، ص ٤٧–٤٨',
+    'https://mc.dlib.nyu.edu/files/books/columbia_aco003115/columbia_aco003115_lo.pdf#page=68',
+    'يذكر المحقّق إثبات اسم علي بن بكري الحلاق الدمشقي في آخر الجلد الثاني من نسخة كمبردج، وأن نسخ هذا الجلد تمّ في ١١٨٣ هـ. الرابط إلى صورة المقدّمة المطبوعة التي تصف قيد الفراغ.'],
+  [scribeQuran]: ['عزة حسن، فهرس مخطوطات دار الكتب الظاهرية، علوم القرآن، ص ٥، المصحف ٢٧٢',
+    'https://mc.dlib.nyu.edu/files/books/columbia_aco002814/columbia_aco002814_lo.pdf#page=23',
+    'تُظهر صورة الفهرس المطبوع الاسم «علي بن بكري الحلاق بن درويش الدمشقي» والسنة ١١٩١ هـ. وصفه الفهرس في ٢٤٩ ورقة و١٧ سطرًا في الصفحة، بخط نسخ وأسماء سور بالحمرة. الصفحة صورة الفهرس المطبوع، وتبقى صورة خاتمة المصحف مطلوبة.'],
+  [scribeKhaymi]: ['صلاح محمد الخيمي، فهارس علوم القرآن الكريم لمخطوطات دار الكتب الظاهرية، ص ٧، المصحف ٢٧٢',
+    'https://usul.ai/ar/t/fihris-zahiriyya-culum-quran/6',
+    'يعيد تعيين المصحف برقم ٢٧٢ و٢٤٩ ورقة، ويورد اسم الناسخ بصيغة مختصرة وسنة النسخ ١١٩١ هـ. ويصف قيد وقف مصطفى الخوام على ذريته سنة ١٢٩٠ هـ. يصف الفهرسان المصحف نفسه.'],
   [habibBiography]: ['الحافظ وأباظة، تاريخ علماء دمشق، ج ٣، ص ٥٠١، ترجمة حبيب الحلاق',
     'https://aljam3.com/ar/48341/84719/501',
     'صورة الصفحة من طبعة المستدرك. تصرّح بتسلسل حبيب بن عمر بن يوسف بن محمد، وتعين دار والده في داريا مكانًا لمولده. ينسب المؤلفان مادة الترجمة إلى تلميذه عبد الأكرم السقا.'],
@@ -589,9 +606,10 @@ const profile = (id, title, summary, aliases, places, articles, claims) =>
 
 export const hallaqProfiles = [
   profile(hub, 'أسرة الحلاق في دمشق وبيوت الاسم',
-    'دليل لبيوت الحلاق في دمشق ومحيطها، يضم الحلاق القاسمي وبيت خضر في سجلات المحاكم وأُسر داريا ودير عطية، إلى جانب الزجّاجين والحكواتية وتجار الدقّاقين وصنّاع بيت سحم.',
+    'دليل لبيوت الحلاق في دمشق ومحيطها، يضم الحلاق القاسمي والناسخ علي بن بكري وبيت خضر في سجلات المحاكم وأُسر داريا ودير عطية والزجّاجين والحكواتية والتجّار.',
     ['آل الحلاق','الحلاق','الحلّاق','الحلاّق','Hallaq','Hallak','al-Hallaq','الحلاق القاسمي','الحلاق الزجاج'],
     ['damascus', sinaniyya, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm, 'bab-tuma', 'bab-al-barid', 'kafr-souseh', deirAtiyah, jewishQuarter, hallaqCourtyard, fridayMarket, darayya, minbar, taha], [], [
+      ['علي بن بكري الحلاق الناسخ', 'تسمّيه أوصاف ثلاثة مخطوطات بين ١١٧٦ و١١٩١ هـ، وتضيف طبعة من فهرس الظاهرية اسم درويش إلى سلسلة اسمه. تبقى صلته بالقاسميين وبابن بدير قيد التحقق.', [scribeAzhar,scribeCambridge,scribeQuran]],
       ['بيت الحلاق القاسمي', 'يسمي جمال الدين في شرف الأسباط جدّه قاسمًا، وزوجة جدّه عائشة من بيت الدسوقي، ويعيّن ابنهما محمد سعيد أبًا له. يطابق الزركلي اسم قاسم بن صالح بن إسماعيل الحلاق وموضعه من الأسرة.', [asbatAisha, asbatSaid, qasimAlam]],
       ['بيت مصطفى بن علي الحلاق', 'تذكر ترجمة معاصرة عمل الجدّ في الحلاقة والحمّام، وتجارة أبيه بالتبغ، وتدريس مصطفى في القنوات وعمله في وكالة الدعاوى. يثبت القاسمي صحبته ويذكر مجلس العنابة، وتظل درجة القرابة بينهما قيد التحقق.', [mustafaTabaqat,mustafaTeaching,mustafaMeeting,mustafaCousinReport]],
       ['رواية بيت المبيّض', 'ينسب سامي مبيّض ظهور اللقب إلى انتقال أحد أفراد بيت الحلاق إلى تبييض الأواني. وتظهر في إعلان عربي مبيّض في سوق الخجا سنتا ١٩٣٦ و١٩٣٧. تبقى مطابقة الفرع التجاري بصاحب الرواية عن تغيّر اللقب رهن قيد أقدم.', [moubayedAccount,moubayedAdvertisement,moubayedDirectory]],
@@ -607,6 +625,16 @@ export const hallaqProfiles = [
       ['أسماء متفرقة في القيود', 'ترد دار حسن الحلاق في حدود عقار، وسليمان بن روفائيل الحلاق في اتفاق لغسّالي القماش، وعبد القادر بن محمد بن حسين الحلاق بين أهل الخبرة في قسمة دار. تبقى صلات هؤلاء ببيت خضر وبالبيوت المعروفة قيد البحث.', [hasanCourtyard,sulaymanCloth,abdAlQadirExpert]],
       ['الحلاقة في باب البريد', 'يسمّي ابن بدير أحمد الحلاق ابن حشيش أستاذه في الصنعة. وتذكر قراءة المخطوط دكان المعلّم في باب البريد. ويذكر ابن بدير في حوادث ١١٥٥ هـ مولودة سُمّيت صالحة وشراء البيت في محلة التعديل.', [budayriHousehold,budayriApprenticeship]],
       ['تعاون تعليمي في كفرسوسة', 'تورد تغطية ورشة في شباط ٢٠٢٦ اسم إيمان الحلاق بصفتها مدرّبة واسم رغداء أحمد ذو الغنى بصفتها معدّة البرنامج. وتبقى صلات النسب والمصاهرة بآل ذو الغنى وسعيد الإيتوني والعرقسوسي والوتار قيد البحث.', [dhulGhinaWorkshop]]
+    ]),
+  profile(aliBakri, 'علي بن بكري الحلاق الدمشقي وبيت الناسخ',
+    'تتبع الصفحة ثلاثة شواهد على عمل الناسخ بين ١١٧٦ و١١٩١ هـ، وتراجع دلالة اسمي بكري ودرويش في وصف مصحف الظاهرية رقم ٢٧٢.',
+    ['علي بن بكري الحلاق','علي بن بكري الحلاق الدمشقي','علي بن بكري الحلاق بن درويش الدمشقي','بكري الحلاق','درويش الحلاق','Ali ibn Bakri al-Hallaq'],
+    ['damascus','zahiriyya-library'], ['ali-qasim-ibn-asakir-authorship-hearing'], [
+      ['١١٧٦ هـ | حاشية بلاغية في فهرس الأزهر', 'ترد أقدم سنة في الشواهد الثلاثة في وصف حاشية الشيراني على شرح العصام على السمرقندية. يسمي الوصف علي بن بكري الحلاق الدمشقي، ويعيّن الأوراق ١–٣٢ في المجموع الذي يحمل رقم ٣٤٧٦٣ حليم.', [scribeAzhar]],
+      ['١١٨٣ هـ | الجلد الثاني من تاريخ مدينة دمشق', 'يذكر صلاح الدين المنجّد أن اسم الناسخ مثبت في آخر الجلد الثاني من نسخة كمبردج وأنه فرغ منه سنة ١١٨٣ هـ. تميّز المقدّمة بين عمل علي الحلاق وبين تأليف ابن عساكر، وتعيّن مكان الاسم في المخطوط.', [scribeCambridge]],
+      ['١١٩١ هـ | مصحف الظاهرية', 'تُظهر الصفحة المطبوعة من الفهرس اسم علي بن بكري الحلاق بن درويش الدمشقي وتاريخ النسخ. رقم الحفظ ٢٧٢ في فهارس الظاهرية. ويضيف الخيمي ذكر قيد وقف مصطفى الخوام على ذريته سنة ١٢٩٠ هـ، بعد النسخ بنحو قرن هجري. القيد شاهد على تاريخ المصحف وتداوله، وقرابة الخوام بالناسخ تحتاج إلى وثيقة مستقلة.', [scribeQuran,scribeKhaymi]],
+      ['بكري ودرويش | درجتان من الثقة', 'تتفق أوصاف المخطوطات الثلاثة على اسم الأب بكري، بدرجة ثقة عالية. وتدعم الصيغة الأطول في فهرس المصحف قراءة درويش جدًّا لعلي، بدرجة متوسطة حتى تُقابل بخاتمة المصحف أو بشاهد مستقل.', [scribeAzhar,scribeCambridge,scribeQuran,scribeKhaymi]],
+      ['الموضع وصلة البيوت الأخرى', 'تصف الشواهد عليًا بالدمشقي، وتظهر الظاهرية على الخريطة بوصفها جهة الفهرسة التاريخية للمصحف. لا تعيّن المصادر المذكورة دار الناسخ أو موضع النسخ. تبقى صلة بيته بقاسم بن صالح الحلاق أو بأحمد بن بدير قيد التحقق.', [scribeQuran,qasimAlam,budayriApprenticeship]]
     ]),
   profile(habib, 'بيت حبيب بن عمر بن يوسف الحلاق في داريا',
     'أربعة أجيال سمّاها عبد الأكرم السقا في ترجمة أستاذه. تتتبّع الصفحة انتقال حبيب من بيت والده في داريا إلى مجالس العلم بدمشق ثم عودته للخطابة في داريا.',
@@ -880,11 +908,12 @@ export const hallaqProfiles = [
 ];
 
 export const hallaqFamilyGroup = ['آل الحلاق في دمشق والبيوت المرتبطة بهم',
-  [hub, qasim, mustafa, aliMustafa, aisha, hasan, saidiyya, qasimChildren, said, saidChildren, jamal, khayr, salah, zafir,
+  [hub, aliBakri, qasim, mustafa, aliMustafa, aisha, hasan, saidiyya, qasimChildren, said, saidChildren, jamal, khayr, salah, zafir,
     jamalChildren, fatimaAbuQura, abdAlGhaniAbuQura, munira, ghabbra, budayri, ibnHashish, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, habib, khidr, yahyaKashk, moubayed]];
 export const hallaqTrack = ['hallaq','آل الحلاق في دمشق والبيوت المرتبطة بهم',hub];
 
 export const hallaqFamilyRelations = [
+  [hub,aliBakri,'يظهر اللقب في ثلاثة أوصاف لعمل علي بن بكري الدمشقي في القرن الثامن عشر.',[scribeAzhar,scribeCambridge,scribeQuran]],
   [hub,qasim,'تعيين قاسم بن صالح الحلاق في بيت القاسمي في شهادة حفيده.',[qasimScan,asbatAisha]],
   [hub,mustafa,'ترجمة جمال الدين لمصطفى الحلاق وأسرته، ومجلسهما في جامع العنابة.',[mustafaTabaqat,mustafaMeeting]],
   [mustafa,aliMustafa,'تسمية علي أبًا لمصطفى وذكر حرفته في الترجمة المعاصرة.',[mustafaTabaqat]],
@@ -927,6 +956,17 @@ const review = (id, title, type, grade, profiles, evidence, reading, missing = '
   ({id, track:hallaqTrack[0], title, type, grade, profiles, evidence, reading, missing});
 
 export const hallaqReview = [
+  review('hallaq-scribe-bakri-ali','بكري الحلاق وابنه علي الناسخ','أبوّة','high',[aliBakri],
+    [[scribeAzhar,'يسمي وصف الحاشية علي بن بكري في ١١٧٦ هـ'],[scribeCambridge,'يعيد وصف قيد آخر الجلد الثاني الاسم نفسه في ١١٨٣ هـ'],[scribeQuran,'تكرر صيغة اسم الأب في فهرس مصحف ١١٩١ هـ']],
+    'تتطابق صيغة علي بن بكري الحلاق الدمشقي في أوصاف ثلاث نسخ مختلفة ومتقاربة زمنيًا.'),
+  review('hallaq-scribe-darwish-bakri','درويش في سلسلة بكري الحلاق وابنه علي','أبوّة','medium',[aliBakri],
+    [[scribeQuran,'تظهر الصيغة المطوّلة بعد لقب الحلاق في صورة الفهرس'],[scribeKhaymi,'يورد فهرس المصحف نفسه الصيغة المختصرة']],
+    'تدعم عبارة علي بن بكري الحلاق بن درويش قراءة درويش أبًا لبكري وجدًّا لعلي. وردت زيادة درويش في وصف مطبوع واحد للمصحف.',
+    'صورة خاتمة المصحف رقم ٢٧٢ أو وثيقة مستقلة تسمّي درويش في سلسلة الناسخ.'),
+  review('hallaq-scribe-qasimi-budayri-connection','صلة بيت علي الناسخ بالقاسميين أو بابن بدير','تعيين فرع','open',[hub,aliBakri,qasim,budayri],
+    [[scribeQuran,'صيغة اسم الناسخ وأبيه ودرويش'],[qasimAlam,'سلسلة قاسم بن صالح بن إسماعيل الحلاق'],[budayriApprenticeship,'تعيين أحمد بن بدير واسم أستاذه في الحلاقة']],
+    'تحفظ الشواهد أسماء متمايزة في بيوت أو سياقات متفرقة من تاريخ دمشق. تبقى القرابة والمصاهرة بينها قيد التحقق.',
+    'قيد تركة أو زواج أو إجازة عائلية يعيّن طرفي الصلة أو يصل أحد البيوت بالآخر عبر جيل معلوم.'),
   review('hallaq-darayya-umar-habib','عمر الحلاق وابنه حبيب في داريا','أبوّة','medium',[habib],
     [[habibBiography,'تسمي الترجمة عمر أبًا لحبيب وتذكر مولده في دار والده'],[habibSupplement,'ينقل الاسم المختصر عن الترجمة']],
     'نسبت الطبعة الترجمة إلى تلميذ حبيب، ويوافق مختصرها على اسم الأب. يعتمد المختصر على الترجمة المطبوعة.',
@@ -1206,6 +1246,9 @@ export const hallaqReview = [
 ];
 
 export const hallaqEvents = [
+  {year:'١١٧٦ هـ', label:'نسخ علي بن بكري الحلاق حاشية الشيراني بحسب فهرس مخطوطات الأزهر', range:[1762,1763], refs:[scribeAzhar], family:aliBakri},
+  {year:'١١٨٣ هـ', label:'فراغ علي الحلاق من نسخ الجلد الثاني من تاريخ دمشق في نسخة كمبردج', range:[1769,1770], refs:[scribeCambridge], family:aliBakri},
+  {year:'١١٩١ هـ', label:'نسخ علي الحلاق مصحف الظاهرية رقم ٢٧٢', range:[1777,1778], refs:[scribeQuran,scribeKhaymi], family:aliBakri},
   {year:'غرة رجب ١١٥٥ هـ', label:'ذكر المولودة صالحة في يوميات أحمد بن بدير بعد شراء البيت في محلة التعديل', range:[1742,1742], refs:[budayriHousehold], family:budayri},
   {year:'٢٣ رمضان ١١٥٥ هـ بحسب موضع الخبر في التنقيح', label:'وفاة أحمد ابن حشيش معلّم ابن بدير في الحلاقة', range:[1742,1742], refs:[budayriHousehold,budayriApprenticeship], family:ibnHashish},
   {year:'١٣٣٢ هـ', label:'ولادة حبيب بن عمر الحلاق في دار والده بداريا بحسب ترجمة تلميذه', range:[1913,1914], refs:[habibBiography], family:habib},
