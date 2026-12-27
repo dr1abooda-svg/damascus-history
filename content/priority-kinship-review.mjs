@@ -24,6 +24,8 @@ const ayyubiHouse = 'ata-ayyubi-children-and-said-affinity';
 const amina = 'amina-dhul-ghina-midan-and-zahira';
 const hamawi = 'fatima-al-hamawi-midan-household';
 const hamawiSons = 'muhammad-asad-and-abu-maruf-dhul-ghina-midan';
+const hasiba = 'hasiba-ahmad-qashshat-dhul-ghina-midan';
+const farra = 'muhammad-al-farra-labani-dhul-ghina-midan';
 const labani = 'salim-and-muhammad-al-labani-midan';
 const maqsousa = 'maqsousa-midan-household';
 const textile = 'muhammad-abd-al-rahman-dhul-ghina-maqsousa';
@@ -955,6 +957,16 @@ export const kinshipSources = {
     'https://www.nationaalarchief.nl/onderzoeken/archief/2.05.300/invnr/106',
     'المجموعة 2.05.300، الملف ١٠٦ للفترة ١٩١٧–١٩٢٩. يضم شؤون الحالة المدنية والتركات وقوائم للرعايا ونقل المحفوظات في ١٩٢٠. تصفه بطاقة الأرشيف بأنه ملف ورقي ولا تعرض صورًا من داخله.'
   ],
+  marcelleDamasFrenchRegistration1914: [
+    'الأرشيف الدبلوماسي الفرنسي في نانت، قيد الفرنسيين في دمشق سنة ١٩١٤، 189PO/1/86',
+    'https://archivesdiplomatiques.diplomatie.gouv.fr/media/e62a7840-4c03-4ea3-9dca-54a9e0b56e1a.pdf#page=9',
+    'يفهرس سجل قيد الفرنسيين من الرقم ١ إلى ٦٦ بين ٢ كانون الثاني و١٨ أيلول ١٩١٤. وتحيل الحاشية ١٢ إلى ملف القنصلية الإسبانية للفترة ١٩١٨–١٩٢٢. الإحالة إلى وصف الحفظ.'
+  ],
+  marcelleDamasSpanishProtection1918: [
+    'الأرشيف الدبلوماسي الفرنسي في نانت، قيود القنصلية الإسبانية في دمشق، 189PO/1/94',
+    'https://archivesdiplomatiques.diplomatie.gouv.fr/ark:/14366/nkd8f5qzsc9t',
+    'يضم الملف قيودًا مرقّمة من ١ إلى ٥٢١ بين ١ آذار ١٩١٨ و١٦ شباط ١٩٢٢ مع صور تعريفية ووثائق مرفقة في بعض القيود. يذكر الجرد رعايا فرنسيين إلى جانب المشمولين بالحماية الفرنسية، ويبيّن أن القائمة الملحقة تخص المسجلين من شمال أفريقيا. المتاح في الصفحة هو وصف المجموعة.'
+  ],
   saidKabbaniTakwinReview: [
     'التاريخ السوري المعاصر، قراءة فصل التكوين من سيرة رضا سعيد',
     'https://syrmh.com/2019/05/04/25086/',
@@ -1194,10 +1206,18 @@ export const kinshipReview = [
     [['dhulGhinaSonsPhoto2015', 'وصف الصورة العائلية يسمّي رامي بين أبناء أحمد'], ['ramiDhulGhinaRawaaSignature2021', 'الابن يوقع باسمه واسم والده']],
     'يعيّن وصف صورة ٢٠١٥ رامي ابنًا لأحمد. ويطابق ذلك اسم رامي أحمد ذو الغنى الذي يوقّع به مقالاته.',
     ''),
-  review('ali-hasiba-qashshat', 'dhul-ghina', 'حسيبة ذو الغنى ومحمد علي بن حسن', 'أمومة', 'medium', [aliDhulGhina, ayman],
+  review('ali-hasiba-qashshat', 'dhul-ghina', 'حسيبة ذو الغنى ومحمد علي بن حسن', 'أمومة', 'medium', [aliDhulGhina, ayman, hasiba],
     [[aliBio, 'تسمية الأم ووالدها في النص']],
     'ينسب أيمن ذو الغنى جدّه لأبيه محمد علي إلى حسيبة بنت أحمد ذو الغنى المعروف بقشّاط من جهة الأم.',
     'سجل نفوس أو حجة تركة لتعيين فرع حسيبة.'),
+  review('qashshat-ahmad-hasiba-father','dhul-ghina','أحمد قشّاط وابنته حسيبة ذو الغنى','أبوّة','medium',[hasiba,aliDhulGhina],
+    [[aliBio,'يصرح الحفيد بأن أمّ جدّه حسيبة بنت أحمد ذو الغنى المعروف بقشّاط']],
+    'تعيّن ترجمة الحفيد أبوة أحمد لحسيبة. وتقف سلسلة حسيبة في هذه الترجمة عند اسم أبيها.',
+    'قيد يسمّي حسيبة وأباها وجدّها.'),
+  review('qashshat-hasiba-ahmad-branch-identity','dhul-ghina','تعيين أحمد والد حسيبة في فرع قشّاط','تعيين شخص','open',[hasiba,mahmudBranches],
+    [[aliBio,'اسم أحمد قشّاط في نسب حسيبة'],['sawwafDhulGhinaBranches117','أحمد بن محمد قشّاط وأحمد بن محمود في جيلين']],
+    'تصرّح الترجمة بلقب والد حسيبة. ويسمّي الصواف أحمد بن محمد قشّاط في باب السريجة وأحمد بن محمود في جيل تالٍ. يحتاج تعيين والد حسيبة في أحد الموضعين إلى اسم جدّها.',
+    'قيد تركة أو نفوس يجمع حسيبة وأباها ويسمّي جدّها من أبيها.'),
   review('labani-abdallah-aunt', 'dhul-ghina', 'محمد اللبني وخالة عبد الله ذو الغنى', 'زواج', 'medium', [badi, labani],
     [[abdallahBio, 'شهادة تسمي الزوج وتعيّن وجه المصاهرة'], ['labaniMidanReciterFamilyBiography', 'تعريف والد الزوج المقرئ محمد سليم']],
     'تسمي الرواية محمد بن سليم اللبني زوجًا لخالة عبد الله. وهي صلة عبر بيت أم عبد الله ربيعة.',
@@ -1210,9 +1230,9 @@ export const kinshipReview = [
     [[abdallahBio,'الكاتب يسمي محمدًا ابن مقرئ الميدان سليم اللبني'],['labaniMidanReciterFamilyBiography','تعيين المقرئ بصيغة اسمه الكامل'],[labaniBarmawi,'ضبط صيغة محمد سليم بن أحمد اللبني']],
     'يصرح خبر المصاهرة باسم محمد بن سليم اللبني، وتعين ترجمتا المقرئ اسم سليم الكامل ودوره في الميدان.',
     'قيد عائلي ثانٍ يسمّي الأب والابن معًا.'),
-  review('labani-muhammad-farra-affinity','dhul-ghina','محمد الفرا والمقرئ محمد سليم اللبني','مصاهرة','limited',[labani],
-    [['labaniMidanReciterFamilyBiography','يصف أيمن محمد الفرا بأنه تلميذ للمقرئ وصهر له']],
-    'يصرح المصدر بصلة المصاهرة والتلمذة. بقي اتجاه المصاهرة واسم الزوجة رهن شاهد يسمّيهما.',
+  review('labani-muhammad-farra-affinity','dhul-ghina','محمد الفرا والمقرئ محمد سليم اللبني','مصاهرة','limited',[labani,farra],
+    [['labaniMidanReciterFamilyBiography','يصف أيمن محمد الفرا بأنه تلميذ للمقرئ وصهر له'],[labaniBarmawi,'يسمّي محمد الفرا في تلاميذ المقرئ'],['farraHabannakaMemoir120','تعيين الشيخ محمد الفرا في الميدان وذكر عمله في معهد التوجيه']],
+    'يذكر أيمن المصاهرة والتلمذة، وتؤيد ترجمة البرماوي التلمذة. وتوثق سيرة أسرة حبنكة أدوار الفرا في معهد الميدان. بقي اتجاه المصاهرة واسم الزوجة رهن شاهد يسمّيهما.',
     'عقد أو شهادة مباشرة تحدد وجه المصاهرة وأطرافها.'),
   review('abd-al-rahman-muhammad-dhul-ghina', 'dhul-ghina', 'عبد الرحمن بن أحمد ذو الغنى وابنه محمد', 'أبوّة', 'medium', [textile, maqsousa, mahmudBranches],
     [[textileBio, 'السيرة العائلية تصرّح باسم الأب وتفرد له فقرة'], ['sawwafDhulGhinaTextile118', 'تسمية محمد في ولدَي عبد الرحمن'], ['sawwafDhulGhinaMidanPhoto108', 'الفصل بين موضعَي الأب والابن في الصورة المؤرخة']],
@@ -1484,9 +1504,9 @@ export const kinshipReview = [
   review('rida-marcel', 'said', 'رضا سعيد ومارسيل أولييه', 'زواج', 'limited', [said, marcel],
     [[bobesPaper, 'المؤلف يسمّي الزوجة ويذكر باريس'], [bookReview, 'عرض سيرة صباح قباني'], ['saidKabbaniTakwinReview', 'قراءة أخرى لفصل التكوين'], ['saidParisMarriageTables', 'دليل فهارس الزواج في باريس'], ['saidParisMarriageNameIndex', 'فحص جزئي للدائرتين الأولى والثانية باسم Said'], ['marcelleParisFourthMarriageTable', 'فحص موضع Ollier في فهرس الدائرة الرابعة'], ['marcelleParisFifthMarriageTable', 'اللوحة ٦ من فهرس الدائرة الخامسة'], ['marcelleParisSixthMarriageTable', 'اللوحة ١٥ من فهرس الدائرة السادسة'], ['mariaOllierLeroyMarriageParis1910','أصل العقد ٣١٠ يعيّن زوج Maria Ollier'], ['marieClemenceOllierBionazMarriageParis1908','أصل العقد ١٠٩٨ يعيّن زوج Marie Clémence Ollier'], ['marcelleOliveJanuary1909Register','مقابلة مدخل Olive بعقود الدائرة السادسة'], ['marcelleParisDistrict13Index','مدخل Marcelle Léonie Olivier الموجود في الفهرس'], ['marcelleOlivierJuly1909Register','العقدان المتجاوران من ٢٩ و٣١ تموز'], ['marcelleOlivierJuly1908Register','عقود ٣٠ تموز من السنة السابقة'], ['marcelleConstantinopleCivilRegisters', 'تعيين أرقام مجلدات الحالة المدنية القنصلية في إسطنبول'], ['marcelleAleppoConsularInventory', 'تحديد فجوة سنة ١٩١٨ في السجل الفرنسي'], ['marcelleDutchAleppoInventory', 'دليل ملف حلب للفترة ١٩٠٠–١٩١٩'], ['marcelleDutchFrenchCivilInventory', 'دليل ملفات الحالة المدنية والمصالح الفرنسية']],
     'يسمي أحمد بوبس الصيدلانية مارسيل أولييه زوجةً لرضا في باريس، وتذكر مراجعة سيرة صباح قباني الزواج من مارسيل. توسّع فحص مواضع الألقاب الفرنسية المحتملة في جداول ١٩٠٣–١٩١٢ إلى الدوائر العشرين. عيّنت العقود زوجَي Maria Ollier وMarie Clémence Ollier، وبقيت مطابقة مدخلَي Marcelle Léonie Olivier وMarcelle Marie Olive بعقدٍ يسمّي الطرفين قيد البحث.',
-    'تهجئة اسم مارسيل في وثيقة فرنسية، وبلدية تسجيل الزواج، ورقم العقد. ويبقى تبليغ وفاتها في حلب بحاجة إلى معاينة ملفَّي حلب ٦٣٤ والمصالح الفرنسية ١٠٦، المعروض وصفهما في فهرس الأرشيف الهولندي.'),
+    'تهجئة اسم مارسيل في وثيقة فرنسية، وبلدية تسجيل الزواج، ورقم العقد. ويمكن تتبّع الاسم في سجل دمشق 189PO/1/86 لعام ١٩١٤. ويتطلب البحث عن وفاتها في حلب مطالعة ملفَّي حلب ٦٣٤ والمصالح الفرنسية ١٠٦ في الأرشيف الهولندي.'),
   review('eugenie-marcelle-grandmother', 'said', 'أوجيني جدّة مارسيل أولييه في رواية أحمد بوبس', 'جدّة', 'limited', [marcel],
-    [[bobesPaper, 'نص المحاضرة يسمّي أوجيني ويصفها بالجدّة']],
+    [[bobesPaper, 'نص المحاضرة يسمّي أوجيني ويصفها بالجدّة'],['marcelleDamasSpanishProtection1918','وصف ملف القنصلية الإسبانية للبحث عن الصيغة الفرنسية للاسم']],
     'يسمّي بوبس أوجيني جدّة لمارسيل في خبر عودة الزوجين من باريس إلى إسطنبول، ويذكر مرافقتها الأسرة في الرحلة إلى حلب.',
     'اللقب الفرنسي الكامل لأوجيني، واسم الوالد أو الوالدة الذي يصلها بمارسيل، وقيد أسري مستقل.'),
   review('marcel-adnan', 'said', 'مارسيل وعدنان رضا سعيد', 'أمومة', 'limited', [marcel, adnan],
@@ -2176,6 +2196,18 @@ export const kinshipProfiles = [
     articles:[],
     claims:[['ثقة عالية في الأمومة، تصريح منشور','يسمي النعي نعمت أمًّا لعمر ويذكر رفيقًا أبًا له.',[aq]],
       ['ثقة متوسطة في تعيين الأب','تضع ترجمة تميم مردم بك نعمت بين أبناء رئيس الحكومة عطا الأيوبي، ويوافقها النعي في عدة أسماء من البيت.',[aq,'ataAyyubiMardamFamilyAccount']]]
+  },
+  {
+    id:hasiba,
+    title:'حسيبة بنت أحمد قشّاط، أم محمد علي ذو الغنى',
+    aliases:['حسيبة ذو الغنى','حسيبة قشّاط','حسيبة قشاط','حسيبة بنت أحمد ذو الغنى','أم محمد علي بن حسن'],
+    summary:'تجمع البطاقة ما صرّح به حفيد محمد علي عن اسم أمّه واسم أبيها، وتقابل رواية فرع قشّاط المكتوبة.',
+    places:['al-midan','bab-al-sreija'],
+    articles:[],
+    claims:[
+      ['الأب والابن | ثقة متوسطة','تسمّي ترجمة أيمن حسيبة بنت أحمد ذو الغنى قشّاط أمًّا لجدّه محمد علي بن حسن. ويؤيد تعليق صورة الميدان اسم الأب حسن في نسب محمد علي. ترجع تسمية الأم وأبيها إلى الترجمة العائلية.',[aliBio,'sawwafDhulGhinaMidanPhoto108']],
+      ['تعيين فرع الأب | قيد التحقق','تذكر موسوعة الصوّاف أحمد بن محمد قشّاط في باب السريجة، وتذكر أحمد بن محمود في جيل تالٍ. يحتاج تعيين والد حسيبة إلى اسم جدّها لأبيها أو قيد يعيّن فرعها.',['sawwafDhulGhinaBranches116','sawwafDhulGhinaBranches117',aliBio]]
+    ]
   },
   {
     id:hamawiSons,

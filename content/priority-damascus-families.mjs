@@ -29,6 +29,10 @@ const baytar = 'muhammad-bahja-al-baytar-midan';
 const bahaBaytar = 'muhammad-baha-al-din-abd-al-ghani-al-baytar';
 const aliya = 'aliya-rafiq-said-and-ahmad-kamal';
 const labani = 'salim-and-muhammad-al-labani-midan';
+const farra = 'muhammad-al-farra-labani-dhul-ghina-midan';
+const hasiba = 'hasiba-ahmad-qashshat-dhul-ghina-midan';
+const bawwabaCemetery = 'bawwabat-allah-midan-cemetery';
+const tawjih = 'damascus-tawjih-islamic-institute';
 const marcel = 'marcel-and-rida-said-ituni';
 const dalati = 'bahira-and-said-al-dalati-damascus';
 const bayhum = 'nazik-al-abid-and-muhammad-jamil-bayhum';
@@ -42,6 +46,27 @@ const medical = 'damascus-arab-medical-institute-ghuraba-1919';
 const city = 'damascus';
 
 export const priorityFamilySources={
+  farraHabannakaMemoir120:['عبد الرحمن حبنكة، الوالد الداعية المربي، ص ١٢٠، محمد الفرّا',
+    'https://aljam3.com/ar/47753/83688/120',
+    'صورة صفحة الطبعة الأولى، ٢٠٠٢. يسمّي ابن حسن حبنكة محمد الفرّا ضمن الدفعة الثانية لأبيه، ويذكر مسؤوليته عن تموين طلاب معهد التوجيه، واشتغاله بالإمامة والخطابة والتدريس في دائرة الفتوى.'],
+  farraHabannakaMemoir121:['عبد الرحمن حبنكة، الوالد الداعية المربي، ص ١٢١، متابعة ترجمة محمد الفرّا',
+    'https://aljam3.com/ar/47753/83688/121',
+    'تكمل الصفحة ترجمة الشيخ وتذكر تولّيه المراقبة العامة في المعهد وإلقاء الدروس في بعض الصفوف والحلقات ومشاركته في لجان بناء المساجد.'],
+  farraMamoGrammar738:['عبد العزيز الخطيب، غرر الشام، ج ٢، ص ٧٣٨، ترجمة محمد مصطفى مامو',
+    'https://www.abdalaziz-alkhatib.com/uploads/blog_files/1602517639988688.pdf#page=111',
+    'تذكر الترجمة محمد الفرّا بين مدرسي معهد التوجيه الإسلامي وتعيّن النحو مادةً كان يدرّسها لمحمد مصطفى مامو.'],
+  farraNuaimiCertificate1963:['محمد رجب النعيمي، إفادة عن شهادته في معهد التوجيه سنة ١٩٦٣',
+    'https://islamsyria.com/biographies/الشيخ-محمد-رجب-النعيمي',
+    'يذكر النعيمي بصيغة المتكلم حصوله على شهادة متفوقي المعهد سنة ١٩٦٣، ويسمي الشيخ محمد الفرّا في عداد الموقّعين عليها. المعروض شهادة الراوي النصية.'],
+  bawwabaCemeteryMidanGuide:['نسيم الشام، حي الميدان ومقابره',
+    'https://www.naseemalsham.com/subjects/view/al_midan',
+    'يذكر مقبرة بوابة الميدان ضمن أربع مقابر، إلى جانب الحقلة والجورة والأربعين، ويضع بوابة الله عند المخرج الجنوبي للميدان.'],
+  bawwabaCemeteryNorthMap:['مقبرة بوابة الله بالميدان ١، المضلع 204137590',
+    'https://mapcarta.com/ar/W204137590',
+    'تسمية حديثة من بيانات OpenStreetMap للمضلع الشمالي من المقبرة قرب إطفاء الميدان.'],
+  bawwabaCemeterySouthMap:['مقبرة بوابة الله بالميدان ٢، المضلع 28843903',
+    'https://mapcarta.com/W28843903',
+    'تسمية حديثة من بيانات OpenStreetMap للمضلع الجنوبي قرب ساحة البوابة.'],
   ...familyFollowupSources,
   ...kinshipSources,
   ...araqsoosiSources,
@@ -119,6 +144,9 @@ export const priorityFamilySources={
 export const priorityFamilyPlaces=[
   ...wattarPlaces,
   ...hallaqPlaces,
+  {id:bawwabaCemetery,title:'مقبرة بوابة الله في الميدان',aliases:['مقبرة البوابة','مقبرة بوابة الميدان','مدفن محمد علي ذو الغنى','مدفن محمد سليم اللبني'],
+    description:'تسمي ترجمتا محمد علي ذو الغنى والمقرئ محمد سليم اللبني مقبرة البوابة موضعًا للدفن. تُظهر الخرائط الحديثة قسمين من المقبرة قرب ساحة البوابة وإطفاء الميدان. يحتاج تعيين موضع كل قبر إلى شاهد ميداني أو سجل دفن.',
+    refs:['dhulGhinaAliFamilyBio','labaniBarmawiRecitersBiography','bawwabaCemeteryMidanGuide','bawwabaCemeteryNorthMap','bawwabaCemeterySouthMap']},
   {id:'ata-ayyubi-palace-afif',title:'قصر عطا الأيوبي في العفيف',aliases:['قصر عطا الأيوبي','دار عطا الأيوبي','قصر الأيوبي في منطقة نوري باشا','العفيف'],description:'يضع التقرير القصر في جوار قصر نوري باشا بمنطقة العفيف، ويؤرخ بناءه سنة ١٩٢٨ وينسب تصميمه إلى فرناندو دي أراندا. يدل الجوار على المنطقة العامة للقصر، ويبقى تعيين العقار بحاجة إلى مخطط أو سجل بناء.',refs:['ayyubiAfifPalace','ayyubiSyrmhAtaPersonalNames']},
   {id:khankiyya,title:'مكتب الخانكية في الجزماتية',aliases:['مكتب الخانكية','كتّاب الخانكية','جامع التينبية','سليم اللبني','محمد الخليل الإبراهيم'],description:'يضع محمد الطيب الإبراهيم مكتب الخانكية في الجزماتية بجوار جامع التينبية، ويذكر أن أباه محمد الخليل تسلّمه من المقرئ سليم اللبني. يحدد دليل الأوقاف موقع الجامع، وتبقى قطعة المكتب غير معيّنة.',refs:['labaniIbrahimAutobiographyKhankiyya','labaniTinabiyyaAwqafDirectory']},
   {id:'wiqayat-al-abnaa-midan',title:'مدرسة وقاية الأبناء في الميدان',aliases:['وقاية الأبناء','مدرسة الغرّاء في الميدان','مدرسة وقاية الأبناء قرب الجزماتية'],description:'تضع مادة ذو الغنى المدرسة في الميدان الوسطاني قرب الجزماتية، وتذكر مساندة محمد عيد بن سعيد لطلابها. ويعيّن بيان الجمعية الغرّاء المدرسة ضمن مؤسساتها التاريخية في الحي.',refs:['sawwafMuhammadEidDhulGhina124','gharraaWiqayatSchoolStatement','habannakaWiqayatSchoolBiography']},
@@ -134,7 +162,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',labani,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra','muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda']],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -148,6 +176,9 @@ export const priorityFamilyRelations=[
   [aliya,'omar-rafiq-said-ahram-notice','يصف نعي الأسرة عمر بأنه شقيق علياء رفيق سعيد.',['saidFamilyAhramNotice2022']],
   [zul,aliDhulGhina,'ترد صيغة زلغنه في قائمة وفد الميدان، ويسمّي الحفيد محمد علي بن حسن في الترجمة وتعقيب دفتر الحسابات.',['dhulGhinaAliMidanDelegation1934','dhulGhinaAliLedger1941','dhulGhinaAliFamilyBio']],
   [aliDhulGhina,hamawi,'يعيّن الحفيد فاطمة الحموي زوجةً لمحمد علي بن حسن وأمًّا لأولاده الخمسة.',['dhulGhinaAliFamilyBio']],
+  [aliDhulGhina,hasiba,'يعيّن الحفيد حسيبة بنت أحمد قشّاط أمًّا لمحمد علي بن حسن.',['dhulGhinaAliFamilyBio']],
+  [aliDhulGhina,farra,'يذكر حفيد محمد علي أنه عهد إلى محمد الفرّا بالشهادة والنظر على وصيّته.',['dhulGhinaAliFamilyBio']],
+  [labani,farra,'تذكر ترجمة محمد سليم اللبني تلمذة محمد الفرّا عليه ومصاهرته له.',['labaniMidanReciterFamilyBiography','labaniBarmawiRecitersBiography']],
   [hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','تسمّي ترجمة محمد علي ابنيه من فاطمة الحموي، ويظهر أسعد بن محمد علي في تعليق صورة الميدان.',['dhulGhinaAliFamilyBio','sawwafDhulGhinaMidanPhoto108']],
   [aliDhulGhina,ayman,'يسمّي أيمن جدّه محمد علي في التعقيب الموقّع على ورقة الحسابات.',['dhulGhinaAliLedger1941']],
   [badi,rabia,'تسمّي ترجمة عبد الله ربيعة بنت سليمان أمًّا له وتعين نسبه في الجهتين.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahPaternalLinePdf2']],
@@ -195,10 +226,11 @@ export const priorityFamilyStudies=[
     ['يعيّن سجل مجمع اللغة العربية والموسوعة العربية محمد بهجة باسمه ومساره العلمي. يخبر سجل المجمع أنه تولى الخطابة في جامع القاعة ثم الدقاق، وعمل في مدرسة الميدان الابتدائية منذ ١٩٢١.',['baytarDamascusAcademyCentenary','baytarArabicEncyclopediaFamily']],
     ['في ترجمته الذاتية يسمي محمد بهجة أباه محمد بهاء الدين وجدّه عبد الغني. وفي حلية البشر يصف عبد الرزاق بهاء الدين بأنه ابن أخيه عبد الغني. تثبت هذه المقابلة عمود الأب عند محمد بهجة، وتظل تسمية بهيجة في هذا العمود مستندة إلى الشهادة العائلية.',['bahjaBaytarOwnLine','bahaBaytarHilyaNephew','abdallahDhulGhinaFamilyBiography']]
   ]),
-  article('abdallah-dhul-ghina-muhammad-al-labani-affinity','صلة عبد الله ذو الغنى ببيت اللبني في الميدان','modern','يفحص خبر زواج خالة عبد الله من محمد بن سليم اللبني، ويعيّن والده ومكتب الخانكية في الجزماتية.',[midan,khankiyya],[zul,badi,labani],[
+  article('abdallah-dhul-ghina-muhammad-al-labani-affinity','صلة عبد الله ذو الغنى ببيت اللبني في الميدان','modern','يفحص خبر زواج خالة عبد الله من محمد بن سليم اللبني، ويعيّن والده ومكتب الخانكية في الجزماتية.',[midan,khankiyya,tawjih,bawwabaCemetery],[zul,badi,labani,farra],[
     ['يسمي أيمن ذو الغنى محمدًا ابن مقرئ الميدان سليم اللبني، ويعرّفه في ترجمة عبد الله بن محمد بديع بأنه زوج خالته. تبقى تسمية الخالة وتاريخ العقد قيد البحث؛ القدر المروي صراحة هو نوع القرابة واسم الزوج.',['abdallahDhulGhinaFamilyBiography']],
     ['تستعمل ترجمة أخرى بقلم الكاتب نفسه اسم «محمد سليم اللبني» للمقرئ، وتذكر إجازته عن محمد سليم الحلواني وعمله في إقراء أهل الميدان وإصلاح الساعات. لذلك تعيّن البطاقة المقرئ باسمه الكامل، وتسمّي ابنه بصيغة «محمد بن سليم» حين تعرض المصاهرة.',['labaniMidanReciterFamilyBiography','abdallahDhulGhinaFamilyBiography']],
-    ['يسمّي البرماوي أحمد اللبني والد المقرئ محمد سليم وأول من علّمه القراءة. وفي سيرة محمد الطيب الإبراهيم، المكتوبة بخطه، خبر تسلّم والده محمد الخليل مكتب الخانكية من سليم اللبني قرب جامع التينبية. وتبقى هوية خالة عبد الله في رواية المصاهرة بحاجة إلى شاهد يسمّيها.',['labaniBarmawiRecitersBiography','labaniIbrahimAutobiographyKhankiyya','labaniTinabiyyaAwqafDirectory','abdallahDhulGhinaFamilyBiography']]
+    ['يسمّي البرماوي أحمد اللبني والد المقرئ محمد سليم وأول من علّمه القراءة. وفي سيرة محمد الطيب الإبراهيم، المكتوبة بخطه، خبر تسلّم والده محمد الخليل مكتب الخانكية من سليم اللبني قرب جامع التينبية. وتبقى هوية خالة عبد الله في رواية المصاهرة بحاجة إلى شاهد يسمّيها.',['labaniBarmawiRecitersBiography','labaniIbrahimAutobiographyKhankiyya','labaniTinabiyyaAwqafDirectory','abdallahDhulGhinaFamilyBiography']],
+    ['يذكر أيمن ذو الغنى مصاهرة أخرى للبيت، إذ يصف محمد الفرّا بتلميذ محمد سليم اللبني وصهره. وتذكر سيرة حسن حبنكة الفرّا في طلابه وفي إدارة معهد التوجيه، ويعيّن أحد تلاميذ المعهد اسمه على شهادة سنة ١٩٦٣. بقي وجه مصاهرته للبني قيد البحث.',['labaniMidanReciterFamilyBiography','labaniBarmawiRecitersBiography','farraHabannakaMemoir120','farraNuaimiCertificate1963']]
   ]),
   article('ahmad-dhul-ghina-science-classroom-and-textbooks','أحمد بن محمد علي ذو الغنى من كلية العلوم إلى كتب الفيزياء','modern','يتتبع دراسة أحمد وعمله المدرسي وتأليف الكتب وما تسنده شهادة ابنه.',[midan,city],[zul,ayman,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus'],[
     ['تعيّن حاشية مادة الداودي أيمنَ ولدًا لناديا. ويوقّع شقيقها نزار إهداءً إلى أيمن بصفة خاله في ٢٢ شباط ١٩٨٩. وتعيّن صورة عائلية سنة ٢٠١٥ رامي بين أولاد أحمد، ويظهر اسمه الكامل في مجلة رواء.',['sawwafDaoudiFamilyScan','nizarDaoudiDedication1989','dhulGhinaSonsPhoto2015','ramiDhulGhinaRawaaSignature2021']],
@@ -218,7 +250,8 @@ export const priorityFamilyStudies=[
     ['لا يظهر اسم مارسيل في الموضع الأبجدي للصيغ المحتملة في قائمة متدرّبي الصيدلة بالمستشفيات الباريسية حتى ١٩٠٧. ويضع دليل الأرشيف الوطني ملفات الطلبة وسجلات الامتحان في مجموعة أخرى يمكن الرجوع إليها للتحقق من الاسم والمهنة.',['marcelleParisPharmacyInterns1908','marcelleParisPharmacyArchives']],
     ['يخص مدخل Olivier في صفحة الحرف O من معجم صيادلة باريس أوجين جوزف أوليفييه. وأمكن تعيين محفوظات المسابقة والتعيين في مستشفيات باريس بأرقامها ومددها. تعذّرت معاينة نتائج البحث الاسمي في البوابة، وبقي قيد دراسة مارسيل أو مزاولتها في باريس قيد البحث.',['marcelleParisPharmacyDebarre1925','marcelleParisHospitalNominationArchive']],
     ['تتيح أرقام مجلدات القنصلية الفرنسية في القسطنطينية تعيين سجلات الولادة والزواج وإعلاناته عند مراجعة خبر انتقال الأسرة. ويقتصر المتاح من ملفَّي حلب والمصالح الفرنسية في الأرشيف الهولندي على وصفهما في الفهرس.',['marcelleConstantinopleCivilRegisters','marcelleDutchAleppoInventory','marcelleDutchFrenchCivilInventory']],
-    ['ترد سنة ١٩١٣ ضمن سنوات نسخ السجل القنصلي الفرنسي لدمشق تحت الرقم 486QO/77/1، وهي سنة ميلاد عدنان في قائمة الخريجين. ويبيّن فهرس نانت أن قنصلية إسبانيا حررت الأحوال المدنية للفرنسيين في دمشق من ١٩١٤ إلى مطلع آذار ١٩٢٢. يحدّد الدليلان مسار البحث ويبقى قيد الولادة نفسه مطلوبًا.',['saidAdnanMedicalGraduates1939','saidDamascusConsularCopies1913','saidDamascusConsularPrimata56EC']]
+    ['ترد سنة ١٩١٣ ضمن سنوات نسخ السجل القنصلي الفرنسي لدمشق تحت الرقم 486QO/77/1، وهي سنة ميلاد عدنان في قائمة الخريجين. ويبيّن فهرس نانت أن قنصلية إسبانيا حررت الأحوال المدنية للفرنسيين في دمشق من ١٩١٤ إلى مطلع آذار ١٩٢٢. يحدّد الدليلان مسار البحث ويبقى قيد الولادة نفسه مطلوبًا.',['saidAdnanMedicalGraduates1939','saidDamascusConsularCopies1913','saidDamascusConsularPrimata56EC']],
+    ['تعيّن محفوظات نانت مسارًا للبحث عن رسم اسم مارسيل بالفرنسية. يشمل سجل قيد الفرنسيين في دمشق ٦٦ قيدًا سنة ١٩١٤، ويضم ملف القنصلية الإسبانية ٥٢١ قيدًا من آذار ١٩١٨ مع صور تعريفية وبعض المرفقات. ويحصر دليل الحفظ قائمة الأسماء الملحقة في المسجلين من شمال أفريقيا. الإحالتان إلى وصف المجموعتين، وقيد مارسيل بعينه قيد البحث.',['marcelleDamasFrenchRegistration1914','marcelleDamasSpanishProtection1918']]
   ]),
   article('adnan-rida-said-ophthalmology-book-1961','عدنان رضا سعيد وجوزيف قنوح في فهرس أمراض العين سنة ١٩٦١','modern','يصل قيد التخرج بقيد كتاب جامعي ويحدد دور كل اسم في بطاقة النشر.',[medical,city],[said,adnan,'rida-adnan-said-ophthalmology'],[
     ['يثبت المدخل ١١٦ من فهرس مطبوعات جامعة دمشق صدور الجزء الثاني من «الوجيز في أمراض العين» سنة ١٩٦١، ويسمي عدنان رضا سعيد مؤلفًا وجوزيف قنوح بصفة المساعدة.',['adnanSaidEyeBookUniversityCatalogue']],
@@ -331,11 +364,12 @@ export const priorityFamilyProfiles=[
   {id:labani,title:'بيت اللبني في الميدان ومصاهرته لآل ذو الغنى',
     aliases:['آل اللبني','اللبني','أحمد اللبني','محمد سليم بن أحمد اللبني','محمد سليم اللبني','سليم اللبني','محمد بن سليم اللبني','محمد الفرا','Al-Labani'],
     summary:'ملف لثلاثة أجيال من اللبني في الميدان، ومكتب الخانكية، والمصاهرة التي وردت في ترجمة عبد الله ذو الغنى.',
-    places:[midan,khankiyya],articles:['abdallah-dhul-ghina-muhammad-al-labani-affinity'],claims:[
+    places:[midan,khankiyya,bawwabaCemetery],articles:['abdallah-dhul-ghina-muhammad-al-labani-affinity'],claims:[
       ['مصاهرة مذكورة في رواية عائلية','يصف صاحب ترجمة عبد الله ذو الغنى محمد بن سليم اللبني بأنه زوج خالة عبد الله.',['abdallahDhulGhinaFamilyBiography']],
       ['اسم الأب وأجيال البيت','يسمّي البرماوي المقرئ محمد سليم بن أحمد اللبني ويذكر حفظه على أبيه أحمد. ثم تسمّي رواية المصاهرة محمدًا ابنَ المقرئ وزوجًا لخالة عبد الله.',['labaniBarmawiRecitersBiography','abdallahDhulGhinaFamilyBiography']],
       ['مكتب الخانكية في شاهد مكتوب','يذكر محمد الطيب الإبراهيم في سيرته أن والده محمد الخليل تسلّم مكتب الخانكية في الجزماتية من سليم اللبني. وتضع السيرة المكتب بجوار جامع التينبية، الذي يُعيّنه دليل الأوقاف في الميدان.',['labaniIbrahimAutobiographyKhankiyya','labaniTinabiyyaAwqafDirectory']],
-      ['التعليم والمصاهرة مع محمد الفرا','يذكر أيمن في ترجمة محمد سليم إجازته من محمد سليم الحلواني، ويصف محمد الفرا بتلميذه وصهره. بقي تعيين وجه هذه المصاهرة واسم الزوجة قيد البحث.',['labaniMidanReciterFamilyBiography']],
+      ['التعليم والمصاهرة مع محمد الفرا','يذكر أيمن في ترجمة محمد سليم إجازته من محمد سليم الحلواني، ويصف محمد الفرا بتلميذه وصهره. ويسمي البرماوي الفرّا في تلاميذ اللبني. بقي تعيين وجه هذه المصاهرة واسم الزوجة قيد البحث.',['labaniMidanReciterFamilyBiography','labaniBarmawiRecitersBiography','farraHabannakaMemoir120']],
+      ['موضع الدفن','يذكر البرماوي الصلاة على المقرئ في جامع منجك ودفنه في مقبرة بوابة الله. تتعيّن المقبرة بالاسم والحي في الدليل، ويبقى موضع القبر بحاجة إلى شاهد.',['labaniBarmawiRecitersBiography','bawwabaCemeteryMidanGuide']],
       ['تاريخ الوفاة في الروايتين','تذكر ترجمة البرماوي ١٤٠٠ هـ. وينقل أيمن عن حفيد المقرئ تاريخ ١٨ شباط ١٩٧٩. يحفظ الخط الزمني التاريخ المفصل بوصفه رواية الأسرة.',['labaniBarmawiRecitersBiography','labaniFamilyDeathDate2013','labaniMidanReciterFamilyBiography']]
     ]},
   {id:rabia,title:'ربيعة بنت سليمان وعمودا نسب بيت عبد الله ذو الغنى',
@@ -355,6 +389,15 @@ export const priorityFamilyProfiles=[
       ['زواج محفوظ في رواية الأسرة','يذكر الكاتب زواج عبد الله من ناهد بنت محمد الفاكهاني في مطلع ٢٠٠٤، ويسمّي خليل الميس في خبر تولّيه عقد القران. ويبقى تعيين يوم العقد ومكانه مرتبطًا بصورته.',['dhulGhinaRabiaMaternalLinePdf11']],
       ['بيروت في ترجمة ناهد','يذكر المؤلف أن ناهد ولدت في بيروت، ويصف دراستها اللغة العربية والإنكليزية وعملها في التعليم والتحرير. ويبقى تعيين فرع والدها محمد من آل الفاكهاني قيد البحث.',['dhulGhinaRabiaMaternalLinePdf11']]
     ]},
+  {id:farra,title:'محمد الفرّا في الميدان وصلته ببيتي اللبني وذو الغنى',
+    aliases:['محمد الفرا','محمد الفرّا','الشيخ محمد الفرا','آل الفرا دمشق','صهر محمد سليم اللبني','ناظر وصية محمد علي ذو الغنى','Muhammad al-Farra'],
+    summary:'يقابل أخبار التلمذة والمصاهرة والوصية بشواهد على التدريس في معهد التوجيه الإسلامي بدمشق.',
+    places:[midan,tawjih],articles:['abdallah-dhul-ghina-muhammad-al-labani-affinity'],claims:[
+      ['القراءة والمصاهرة','يسمّي البرماوي الفرّا بين تلاميذ محمد سليم اللبني مع حسين خطاب ومحمد كريم راجح. ويصفه أيمن ذو الغنى أيضًا بالصهر. يبقى خبر المصاهرة محدود الثقة، واسم الزوجة قيد البحث.',['labaniBarmawiRecitersBiography','labaniMidanReciterFamilyBiography']],
+      ['معهد التوجيه الإسلامي','يضعه ابن حسن حبنكة بين طلاب الدفعة الثانية، ويذكر مسؤوليته عن التموين والإطعام ثم المراقبة العامة، وتدريسه في بعض الصفوف. وتعيّن ترجمة محمد مصطفى مامو مادة النحو.',['farraHabannakaMemoir120','farraHabannakaMemoir121','farraMamoGrammar738']],
+      ['شهادة أحد الطلاب سنة ١٩٦٣','يذكر محمد رجب النعيمي محمد الفرا ضمن الموقّعين على شهادة تفوقه في معهد التوجيه. وتبين روايته دور الشهادة في حياة صاحبها.',['farraNuaimiCertificate1963']],
+      ['وصية محمد علي ذو الغنى','يذكر حفيد محمد علي أن جدّه عهد إلى الفرّا بالشهادة والنظر على وصيته. يبقى تاريخ الوصية ونصها بحاجة إلى أصل الوثيقة.',['dhulGhinaAliFamilyBio']]
+    ]},
   {id:marcel,title:'مارسيل أولييه في بيت رضا سعيد الإيتوني',
     aliases:['مارسيل','مارسيل أولييه','مارسيل زوجة رضا سعيد','مارسيل أم عدنان ورفيق','أوجيني جدّة مارسيل','Marcel','Marcelle'],
     summary:'تقابل رسم الاسم عند أحمد بوبس بخبر الأمومة في عرض سيرة قباني وبنتائج فحص مواضع الألقاب القريبة في فهارس باريس.',
@@ -368,7 +411,8 @@ export const priorityFamilyProfiles=[
       ['محاضر المسابقة والتعيين','يفهرس أرشيف المستشفيات محاضر التعيين 679 FOSS وسجلات المسابقة 761 FOSS 10–28. وفي معجم مزاولي الصيدلة بباريس يظهر في موضع Olivier اسم أوجين جوزف. بقي الوصول إلى نتيجة اسمية لملف مارسيل غير متاح أثناء المراجعة.',['marcelleParisHospitalNominationArchive','marcelleParisPharmacyDebarre1925']],
       ['سجلات قنصلية للفترة','يفهرس أرشيف نانت مجلدات الولادة وإعلانات الزواج في القسطنطينية حول فترة الانتقال التي ذكرها بوبس. وتعرض بطاقتا الأرشيف الهولندي وصف ملف حلب وملف المصالح الفرنسية من دون صور الوثائق.',['marcelleConstantinopleCivilRegisters','marcelleDutchAleppoInventory','marcelleDutchFrenchCivilInventory']],
       ['رحلة حلب في نص بوبس','يذكر بوبس وفاة مارسيل ودفنها في حلب، وإقامة جدّتها أوجيني وعدنان في فندق بارون. ويضع العرض الصحفي خبر الوفاة في سنة ١٩١٨، ولا يذكر بوبس يوم الوفاة في نص المحاضرة.',['bobesRidaAcademyLecture','saidMarriageBobesReading']],
-      ['موضع البحث عن ولادة عدنان','يدرج فهرس النسخ القنصلية الفرنسية لدمشق سنة ١٩١٣، سنة ولادة عدنان في قائمة الخريجين. ويصف فهرس الأصول تولّي قنصلية إسبانيا أحوال الفرنسيين خلال السنوات التالية.',['saidAdnanMedicalGraduates1939','saidDamascusConsularCopies1913','saidDamascusConsularPrimata56EC']]
+      ['موضع البحث عن ولادة عدنان','يدرج فهرس النسخ القنصلية الفرنسية لدمشق سنة ١٩١٣، سنة ولادة عدنان في قائمة الخريجين. ويصف فهرس الأصول تولّي قنصلية إسبانيا أحوال الفرنسيين خلال السنوات التالية.',['saidAdnanMedicalGraduates1939','saidDamascusConsularCopies1913','saidDamascusConsularPrimata56EC']],
+      ['موضع البحث عن رسم الاسم الفرنسي','يفهرس أرشيف نانت سجل الفرنسيين في دمشق لأوائل ١٩١٤، وملف قيود القنصلية الإسبانية من آذار ١٩١٨. يذكر الوصف وجود صورة تعريفية لكل قيد في الملف الثاني وبعض الوثائق المرفقة. يتطلب التحقق من ورود اسمَي مارسيل وأوجيني معاينة أصل السجل.',['marcelleDamasFrenchRegistration1914','marcelleDamasSpanishProtection1918']]
     ]},
   {id:dalati,title:'بهيرة وسعيد الدالاتي وصلتهما بآل القوتلي',
     aliases:['آل الدالاتي','بيت الدالاتي','الدالاتي','بهيرة الدالاتي','سعيد الدالاتي','Dalati'],
@@ -421,14 +465,15 @@ export const priorityFamilyProfiles=[
   {id:aliDhulGhina,title:'محمد علي بن حسن ذو الغنى في وفد الميدان ودفتر الحسابات',
     aliases:['محمد علي ذو الغنى','محمد علي زلغنة','محمد علي زلغنه','أبو أسعد ذو الغنى','محمد علي بن حسن بن محمود ذو الغنى'],
     summary:'ملف يجمع اسم تاجر الميدان في قائمة وفد ١٩٣٤ وورقة من حساباته وشواهد أسرته من قشّاط والحموي والشبل.',
-    places:[midan,jazmatiyya,'busra-dhul-ghina-grain-market','musayfira-dhul-ghina-grain-shop'],
+    places:[midan,jazmatiyya,'busra-dhul-ghina-grain-market','musayfira-dhul-ghina-grain-shop',bawwabaCemetery],
     articles:['dhul-ghina-midan-grain-trade-and-jazmatiyya','fatima-hamawi-dhul-ghina-1942-family-photo','dhul-ghina-busra-and-musayfira-two-grain-shops'],
     claims:[
       ['الاسم في قائمة الوفد','ترد صيغة محمد علي زلغنه في الصف الرابع من العمود الرابع من اليمين. ويعيّنه حفيده عضوًا في وفد حي الميدان الذي قابل بدر الدين الحسني سنة ١٩٣٤. ويجمع الصوّاف لقبَي زلغنة وذو الغنى في الحاشية التي تسمي أعضاء الوفد.',['dhulGhinaAliMidanDelegation1934','dhulGhinaAbuShaarMidanDelegation','dhulGhinaAliFamilyBio']],
       ['دفتر الحسابات وتوقيع الحفيد','ينسب أيمن في تعقيب خطي مؤرخ في شباط ١٩٩٤ ورقة حسابات من سنة ١٣٦٠ هـ إلى جدّه محمد علي، ويوقّع بصيغة أيمن أحمد محمد علي ذو الغنى. يتفق التعقيب مع تسمية الأب والجد في ترجمته العائلية.',['dhulGhinaAliLedger1941','dhulGhinaAliFamilyBio']],
       ['الأب والأم | ثقة متوسطة','تسمي ترجمة الحفيد والتسمية المطبوعة للصورة محمد علي بن حسن. وتذكر ترجمة الحفيد حسيبة بنت أحمد ذو الغنى، المعروف بقشّاط، أمًّا له.',['sawwafDhulGhinaTextile118','sawwafDhulGhinaMidanPhoto108','dhulGhinaAliFamilyBio']],
       ['فاطمة الحموي والأولاد | ثقة متوسطة في المصاهرة','يسمّي الحفيد فاطمة الحموي زوجته، ويذكر بين أولادهما عائشة ومحمد أسعد وأمينة ومحمدًا المكنّى بأبي معروف وأحمد والد صاحب الترجمة. وتصل عائشة إلى آل الشبل، وأمينة إلى بيت محمد بن سليمان ذو الغنى.',['dhulGhinaAliFamilyBio','sawwafDhulGhinaFamilyScan','dhulGhinaSulaymanBio']],
-      ['مواضع العمل','ترجع معرفة محلَّي الحبوب في بصرى الشام والمسيفرة ومحل الجزماتية إلى رواية الحفيد. وتضيء ورقة الحسابات جانبًا من عمله في أواخر حياته، ويبقى تعيين المحال على مستوى الموضع العام.',['dhulGhinaAliFamilyBio','dhulGhinaAliLedger1941']]
+      ['مواضع العمل','ترجع معرفة محلَّي الحبوب في بصرى الشام والمسيفرة ومحل الجزماتية إلى رواية الحفيد. وتضيء ورقة الحسابات جانبًا من عمله في أواخر حياته، ويبقى تعيين المحال على مستوى الموضع العام.',['dhulGhinaAliFamilyBio','dhulGhinaAliLedger1941']],
+      ['الوصية والدفن','يسمّي الحفيد محمد الفرّا شاهدًا وناظرًا على وصيّة جدّه، ويؤرخ الوفاة إلى ١ تموز ١٩٤٢ في دمشق، والدفن إلى مقبرة البوابة في الميدان. يتحدد موضع الدفن على مستوى المقبرة.',['dhulGhinaAliFamilyBio','bawwabaCemeteryMidanGuide']]
     ]},
   {id:textile,title:'محمد بن عبد الرحمن ذو الغنى ومصاهرة الميدان',
     aliases:['محمد بن عبد الرحمن ذو الغنى','أبو الوليد ذو الغنى','الحاج المعمّر محمد ذو الغنى','عبد الرحمن بن أحمد ذو الغنى','أبو عمر ذو الغنى','محمود ذو الغنى'],
@@ -470,6 +515,8 @@ export const priorityFamilyEvents=[
   ...araqsoosiEvents,
   ...wattarEvents,
   ...hallaqEvents,
+  {year:'١ تموز ١٩٤٢ بحسب الحفيد',label:'وفاة محمد علي ذو الغنى ودفنه في مقبرة بوابة الله في الميدان',range:[1942,1942],refs:['dhulGhinaAliFamilyBio','bawwabaCemeteryMidanGuide'],family:aliDhulGhina},
+  {year:'١٩٦٣م',label:'ذكر محمد الفرّا في توقيعات شهادة معهد التوجيه الإسلامي بحسب إفادة محمد رجب النعيمي',range:[1963,1963],refs:['farraNuaimiCertificate1963','farraHabannakaMemoir121'],family:farra},
   {year:'آب ١٩٨١',label:'أديب ورياض الداودي في قائمة الوفد السوري إلى مؤتمر قانون البحار في جنيف',range:[1981,1981],refs:['daoudiRiadAdibDelegation'],family:'adib-hashim-daoudi-damascus-diplomacy'},
   {year:'١٩٧٩ و١٩٨١',label:'مشاركة وديعة قدورة خرطبيل في دورتين للمجلس الوطني الفلسطيني في دمشق',range:[1979,1981],refs:['daoudiWadiaPalquest'],family:'wadia-qaddura-adib-khartabil-and-daoudi'},
   {year:'٢٠٠٢م',label:'بدء رئاسة رياض الداودي للجامعة الافتراضية السورية وفق السيرة المودعة لدى الأمم المتحدة',range:[2002,2002],refs:['daoudiRiadUNCurriculum2006'],family:'riad-rashad-daoudi-damascus'},
