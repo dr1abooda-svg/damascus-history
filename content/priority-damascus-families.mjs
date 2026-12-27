@@ -5,7 +5,7 @@ import {
   shiblHammadBranch, shiblHamad, shubayliSulayman, shahaAssafi, shiblBasraTrade, shiblExileRoute, assafiBaghdadZubayr,
   hudaQuwaydar, quwaydarMidan, quwaydarArbin, wajihDamascus, wajihHouse, umaymaBeirut,
   ayyubiEarlyHouse, ayyubiKhalilSharq, ayyubiSaidHistorian, ayyubiSharqSquare,
-  lakudSubhiya, lakudBaytar, lakudQashshat, qalamounMuadamiyya, haqlaCemetery, adnanDhulGhina, ayyubiDoumaHouse
+  lakudSubhiya, lakudBaytar, lakudQashshat, qalamounMuadamiyya, haqlaCemetery, adnanDhulGhina, ayyubiDoumaHouse, nizar
 } from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
 import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarFamilyRelations, wattarEvents } from './wattar-damascus-family.mjs';
@@ -713,6 +713,9 @@ export const priorityFamilyEvents=[
   {year:'١ شباط ١٩٥٠',label:'كتاب استقالة خيرات ماميش من مفوضية كشاف اللاذقية بحسب نص الخبر',range:[1950,1950],refs:['khayratMamishResignation1950','khayratMamishKhabarIssue1950'],family:'muhammad-khayrat-mamish-latakia-scouts'},
   {year:'١٩٣٦م',label:'جنازة خليل ماميش في اللاذقية بحسب تعليق الصورة العائلية',range:[1936,1936],refs:['mamishKhalilFuneral1936'],article:'khayriya-mamish-rida-said-marriage-1925'},
   {year:'٢٢ شباط ١٩٨٩',label:'إهداء نزار الداودي بخطّه إلى ابن أخته أيمن ذو الغنى',range:[1989,1989],refs:['nizarDaoudiDedication1989'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
+  {year:'١٩٧٩–١٩٨٧م بحسب الترجمة',label:'عمل نزار الداودي في صحيفة تشرين وتحريره باب ما وراء الخبر',range:[1979,1987],refs:['sawwafDaoudiFamilyScan','nizarDaoudiMiddleBiographies203'],family:nizar},
+  {year:'حزيران ١٩٨٩ بحسب وصف الصورة',label:'صورة نزار الداودي مع محمود الزعبي وفاروق الشرع في طهران',range:[1989,1989],refs:['nizarDaoudiTehranPhoto1989'],family:nizar},
+  {year:'٢٤ آب ٢٠٠٥ بحسب الأوسط',label:'وفاة نزار ياسين الداودي في تأريخ محمد خير رمضان يوسف',range:[2005,2005],refs:['nizarDaoudiMiddleBiographies203','sawwafDaoudiFamilyScan'],family:nizar},
   {year:'١٩٣٨–١٩٣٩م',label:'إدراج عدنان بن رضا سعيد الأيتوني في قائمة خريجي الطب',range:[1938,1939],refs:['saidAdnanMedicalGraduates1939'],article:'adnan-rida-said-ituni-medical-graduates-1939'},
   {year:'١٩٦٨م بحسب الرواية',label:'انتقال أبي الوليد ذو الغنى للعمل في النسيج في العراق',range:[1968,1968],refs:['dhulGhinaTextileFamilyBio','maqsousaSawwafWaqfeyaPage118'],family:abuWalidHouseholds},
   {year:'١٨ تشرين الثاني ٢٠٢٥',label:'ورود اسم محمد عادل مقصوصة بن رمزي في إعلان قضائي من دمشق',range:[2025,2025],refs:['maqsousaRamziDamascusCourt2025'],family:maqsousa},
