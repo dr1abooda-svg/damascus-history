@@ -21,6 +21,11 @@ export const familyFollowupSources={
   fijehWaterOwnersFirstBoardRida:['سجل مطبوع لمشروع عين الفيجة، نقابة ملاكي المياه','https://mc.dlib.nyu.edu/files/books/aub_aco003589/aub_aco003589_hi.pdf#page=52','ص ٤٥–٤٦ المطبوعة. يورد الأسماء ويصرح بحلول رضا سعيد محل شكري القوتلي بعد سفره.'],
   fijehWaterEstablishmentArabica:['الموسوعة العربية للباحثين، مؤسسة مياه عين الفيجة','https://arabica.dohainstitute.org/pages/ain-alfijeh-water-establishment.aspx','مدخل عن الامتياز وتكوين مجلس إدارة المشروع عام ١٩٢٤.'],
   ridaSaidParisMedicalTraining:['التاريخ السوري المعاصر، ترجمة رضا سعيد','https://syrmh.com/2019/05/04/رضا-سعيد/','قسم التكوين الطبي. يذكر أوتيل ديو ومدة الإيفاد ١٩٠٨–١٩٠٩ وعودة رضا إلى دمشق في ١٩١١.'],
+  ridaSaidOttomanMedicalRoster174:['رضا تحسين، مرآة مكتب طبيّة، الكتاب الثاني، ص ١٧٤','https://archive.org/download/mirtimektebiibby02tasnuoft/mirtimektebiibby02tasnuoft.pdf#page=105','في مطبوع تفهرسه مكتبة جامعة تورنتو بسنة ١٩١٢، يظهر رضا سعيد أفندي برتبة قول أغاسي طبيب عيون في المستشفى المركزي بدمشق، مع ذكر إتمام تحصيله في باريس.'],
+  ridaSaidOttomanMedicalCohort179:['رضا تحسين، مرآة مكتب طبيّة، الكتاب الثاني، ص ١٧٩','https://archive.org/download/mirtimektebiibby02tasnuoft/mirtimektebiibby02tasnuoft.pdf#page=100','يبدأ في الصفحة تعداد أطباء دفعة ١٣١٩ ويذكر من زملائها توفيق سالم أفندي. تتتابع الدفعة نحو الصفحات ذات الأرقام الأصغر في المطبوعة.'],
+  ridaSaidOttomanCohortTevfik:['جامعة إسطنبول، ترجمة توفيق سالم في تاريخ كلية الطب','https://nek.istanbul.edu.tr/ekos/KITAP/ekt0000152.pdf#page=1563','تؤرخ تخرج توفيق سالم، الوارد اسمه في دفعة ١٣١٩، إلى سنة ١٩٠٣. يفيد التطابق في تعيين التقويم الرومي.'],
+  ridaSaidOttomanEarlierNamesake220:['رضا تحسين، مرآة مكتب طبيّة شاهانه، قيد رضا أفندي، ص ٢٢٠','https://archive.org/download/mirtimektebitibb00tasiuoft/mirtimektebitibb00tasiuoft.pdf#page=9','يورد مطبوع ١٣٢٢ اسم رضا أفندي في دفعة ١٣١٧ بوصفه طبيب أمراض جلدية في دمشق. لا يورد القيد لقب سعيد.'],
+  ridaSaidMemorialResearch1945:['عبد الله السليمان، دور الأدباء والشعراء والمثقفين السوريين، ص ٢٤٠','https://iicss.iq/files/investigations/3sek2xwaj6.pdf#page=6','ينقل خبر كلمة الدكتور أسعد الحكيم في تأبين رضا سعيد سنة ١٩٤٥، ويحيل إلى ص ٣٢١ من كتاب عدنان تكريتي جامعة دمشق وتعريب العلوم.'],
   waficSaidOxfordSchoolHistory:['جامعة أكسفورد، تاريخ كلية سعيد لإدارة الأعمال','https://www.sbs.ox.ac.uk/about-us/school/our-history','التسلسل المؤسسي من بدء الدراسة في ١٩٩٦ إلى الانتقال سنة ٢٠٠١ والافتتاح الرسمي سنة ٢٠٠٢.']
 };
 
@@ -59,6 +64,8 @@ export const familyFollowupStudies=[
     ]),
   study('rida-said-paris-hotel-dieu-and-damascus-return-1911','رضا سعيد بين أوتيل ديو والعودة إلى طب العيون في دمشق',
     'يقابل مراحل الدراسة في باريس والعودة إلى المشفى العسكري مع ما تسنده المصادر المؤرخة.',[city,medical],[said],[
+      ['يسمّي السجل العثماني رضا سعيد أفندي في ص ١٧٤ ويضعه برتبة قول أغاسي طبيبَ عيون في المستشفى المركزي بدمشق، ويذكر إتمام تحصيله في باريس. يبدأ تعداد دفعته في ص ١٧٩ تحت سنة ١٣١٩ الرومية، الموافقة لنحو ١٩٠٣–١٩٠٤. ويقوّي ورود زميله توفيق سالم فيها ترجيح ١٩٠٣، وهي سنة تخرّج توفيق في سجل جامعة إسطنبول.',['ridaSaidOttomanMedicalRoster174','ridaSaidOttomanMedicalCohort179','ridaSaidOttomanCohortTevfik']],
+      ['يرد في مطبوع أقدم اسم مماثل بصيغة رضا أفندي وحدها، لطبيب أمراض جلدية من دفعة ١٣١٧. يقوم تعيين رضا سعيد في هذه الدراسة على القيد الذي يجمع الاسم الكامل وطب العيون وباريس.',['ridaSaidOttomanEarlierNamesake220','ridaSaidOttomanMedicalRoster174']],
       ['يضع عرض الأسبوع الأدبي مرحلة التخصص العملي في قسم أمراض العين في أوتيل ديو بباريس بدءًا من ١٩٠٩. وتضع ترجمة التاريخ السوري المعاصر الإيفاد في نطاق ١٩٠٨–١٩٠٩.',['saidQabbaniFamilyReview','ridaSaidParisMedicalTraining']],
       ['تذكر الترجمة نيل رتبة «مونيتور» في الطب العيني سنة ١٩١١ ثم العودة إلى دمشق والعمل في المستشفى العسكري المركزي. ويوافق عرضٌ صحفي آخر على سنة العودة ومجال التخصص.',['ridaSaidParisMedicalTraining','saidMarriageBobesReading']],
       ['يسجل المسار سفرًا للتخصص وعودة للعمل في دمشق قبل إدارة المعهد الطبي العربي. وتُعزى صيغة الرتبة وتاريخ الإيفاد إلى الترجمة إلى أن تُتاح شهادة الإيفاد أو وثيقة المشفى.',['ridaSaidParisMedicalTraining','ridaSaidArabEncyclopedia']]

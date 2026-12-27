@@ -29,6 +29,10 @@ const industry = 'abd-al-qadir-hallaq-sons-bayt-sahm';
 const akram = 'muhammad-akram-hallaq-mishkat-trade';
 const tawfiq = 'tawfiq-hallaq-deir-atiyah-bab-tuma';
 const khidr = 'khidr-yahya-ishaq-hallaq-damascus';
+const habib = 'habib-umar-yusuf-hallaq-darayya';
+const darayya = 'darayya';
+const minbar = 'minbar-mosque-darayya';
+const taha = 'taha-mosque-darayya';
 const jewishQuarter = 'haret-al-yahud-damascus';
 const hallaqCourtyard = 'hawsh-al-hallaq-jewish-quarter';
 const fridayMarket = 'friday-market-hallaq-jewish-quarter';
@@ -152,10 +156,46 @@ const abdAlQadirExpert = 'hallaqAbdAlQadirExpert1309';
 const courtyardCalendar = 'hallaqCourtRajab1227Calendar';
 const orwaPress = 'hallaqOrwaEnab239';
 const tawfiqPublisher = 'hallaqTawfiqRaminaProfile';
+const habibBiography = 'hallaqHabibUlmaDamascus501';
+const habibIndex = 'hallaqHabibUlmaIndex594';
+const habibSupplement = 'hallaqHabibTatimmatAlam126';
+const habibCalendar = 'hallaqHabibDeathCalendar1407';
+const minbarMemory = 'hallaqDarayyaMinbarSharabji';
+const minbarLocation = 'hallaqDarayyaMinbarAjmStreet';
+const tahaMemory = 'hallaqDarayyaTahaStreetMemory';
+const tahaEndowment = 'hallaqDarayyaTahaAwqaf2025';
+const saqqaMemory = 'hallaqHabibSaqqaSyrianMemory';
 
 const courtEdition = 'أكرم حسن العلبي، يهود الشام في العصر العثماني، ';
 
 export const hallaqSources = {
+  [habibBiography]: ['الحافظ وأباظة، تاريخ علماء دمشق، ج ٣، ص ٥٠١، ترجمة حبيب الحلاق',
+    'https://aljam3.com/ar/48341/84719/501',
+    'صورة الصفحة من طبعة المستدرك. تصرّح بتسلسل حبيب بن عمر بن يوسف بن محمد، وتعين دار والده في داريا مكانًا لمولده. ينسب المؤلفان مادة الترجمة إلى تلميذه عبد الأكرم السقا.'],
+  [habibIndex]: ['الحافظ وأباظة، فهرس تاريخ علماء دمشق، ج ٣، ص ٥٩٤',
+    'https://aljam3.com/ar/48341/84719/594',
+    'يدرج حبيب بن عمر حلاق ويحيل إلى ترجمة ج ٣، ص ٥٠١، ويورد سنة الوفاة ١٤٠٧ هـ. الفهرس من الطبعة نفسها.'],
+  [habibSupplement]: ['محمد خير رمضان يوسف، تتمة الأعلام، ج ١، ص ١٢٦، حبيب عمر الحلاق',
+    'https://alkitabdar.com/wp-content/uploads/tatimmat1_yusuf_2002.pdf#page=126',
+    'يورد الاسم مختصرًا وسنة الميلاد وتسلسل الخطابة، ويحيل في آخر الترجمة إلى تاريخ علماء دمشق.'],
+  [habibCalendar]: ['أم القرى، صدر العدد المؤرخ في ١٢ ربيع الأول ١٤٠٧ هـ',
+    'https://saudiarchive.org/es/documents/3127/pages/43130',
+    'تؤرّخ ترويسة العدد يوم الجمعة ١٢ ربيع الأول ١٤٠٧ هـ بالموافق ١٤ تشرين الثاني ١٩٨٦. الشاهد لمقابلة التاريخين.'],
+  [minbarMemory]: ['عنب بلدي داريا، شهادة علي الشربجي عن داريا في الثلاثينيات والأربعينيات',
+    'https://daraya.enabbaladi.net/في-ذاكرة-الشيخ-علي-الشربجي-ملامح-داريا/amp/',
+    'يسمّي الراوي حبيب الحلاق خطيبًا لجامع المنبر في شهادته عن عمران داريا ومساجدها في الثلاثينيات والأربعينيات.'],
+  [minbarLocation]: ['عنب بلدي داريا، حارة جامع المنبر ومدخل سوق عجم',
+    'https://daraya.enabbaladi.net/دهان-ورمل-على-شوارع-داريا-بعد-تزفيتها/',
+    'يضع التقرير حارة جامع المنبر عند مدخل سوق عجم في وصف ميداني معاصر.'],
+  [tahaMemory]: ['الذاكرة السورية، شهادة شفوية عن بدايات الحراك السلمي في داريا',
+    'https://syrianmemory.org/testimonials/audio/658aad79706a1b00016a38f4',
+    'يعيّن الراوي جامع طه في شارع الثورة، قرب جامع العباس وسوق عجم في وصفه لداريا عام ٢٠١١.'],
+  [tahaEndowment]: ['مديرية أوقاف ريف دمشق، إعلان وقف جامع طه في داريا الغربية، الثورة، ص ٢٢',
+    'https://thawra.sy/wp-content/uploads/2025/12/العدد-رقم-21-لصحيفة-الثورة-السورية.pdf#page=22',
+    'يذكر إعلان شعبة أوقاف داريا عقارًا تابعًا لوقف جامع طه في داريا الغربية. رقم العقار الوارد يخص الوقف المعلن.'],
+  [saqqaMemory]: ['الذاكرة السورية، بطاقة عبد الأكرم السقا',
+    'https://syrianmemory.org/archive/figures/6585563a6f0f2d0001c2d918',
+    'يعيّن المترجم له من داريا، ويذكر تولّيه إمامة جامع المنبر ثم جامع أنس بن مالك.'],
   [khidrLease]: [courtEdition+'القيد ٢٤٦، ص ٢٧٦',
     damascusCourtBook+'#page=277',
     'نشر القيد المؤرخ في ٢١ جمادى الأولى ١٣١١ هـ، السجل ١٠١٧، الورقة ٣١. يسمّي خضر بن يحيى بن إسحاق الحلاق مستأجر أرض دارين بسوق الجمعة في محلة اليهود، من وقف الشيخ محمد القطان.'],
@@ -440,6 +480,12 @@ export const hallaqSources = {
 };
 
 export const hallaqPlaces = [
+  {id:minbar,title:'جامع المنبر في داريا',aliases:['مسجد المنبر','حارة جامع المنبر','مدخل سوق عجم'],
+    description:'تذكر ترجمة حبيب الحلاق أنه تولّى الإمامة والخطابة هنا قبل انتقاله إلى جامع طه. وتضع تغطية محلية حارة الجامع عند مدخل سوق عجم.',
+    refs:[habibBiography,minbarMemory,minbarLocation]},
+  {id:taha,title:'جامع طه في داريا الغربية',aliases:['مسجد طه','وقف جامع طه','جامع طه شارع الثورة'],
+    description:'تذكر ترجمة حبيب الحلاق أنه بقي إمامًا وخطيبًا هنا حتى وفاته. وتضع شهادة محلية الجامع في شارع الثورة قرب جامع العباس، ويذكر إعلان للأوقاف وقف الجامع في داريا الغربية.',
+    refs:[habibBiography,tahaMemory,tahaEndowment]},
   {id:hallaqCourtyard,title:'حوش الحلاق في محلة اليهود',aliases:['حوش الحلاق','دار حسن الحلاق'],
     description:'تحيل معاملة بيع في ٥ رجب ١٢٢٧ هـ إلى حوش الحلاق، وتضع دار حسن الحلاق على الحد القبلي للعقار المباع. تعيين الموضع على مستوى المحلة، ويحتاج ضبط موقعه الحالي إلى مقابلة حدود العقار مع خريطة تاريخية.',
     refs:[hasanCourtyard,courtyardCalendar,'farhiQuarterSurvey']},
@@ -462,9 +508,9 @@ const profile = (id, title, summary, aliases, places, articles, claims) =>
 
 export const hallaqProfiles = [
   profile(hub, 'أسرة الحلاق في دمشق وبيوت الاسم',
-    'دليل لبيوت الحلاق في دمشق ومحيطها، من القاسمي والدسوقي وبيت خضر في سجلات المحاكم إلى الزجّاجين والحكواتية وتجارة الدقّاقين وصناعة بيت سحم ودار توفيق الحلاق في باب توما.',
+    'دليل لبيوت الحلاق في دمشق ومحيطها، من القاسمي والدسوقي وبيت خضر في سجلات المحاكم إلى بيت حبيب الحلاق في داريا والزجّاجين والحكواتية وتجار الدقّاقين وصنّاع بيت سحم.',
     ['آل الحلاق','الحلاق','الحلّاق','الحلاّق','Hallaq','Hallak','al-Hallaq','الحلاق القاسمي','الحلاق الزجاج'],
-    ['damascus', sinaniyya, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm, 'bab-tuma', deirAtiyah, jewishQuarter, hallaqCourtyard, fridayMarket], [], [
+    ['damascus', sinaniyya, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm, 'bab-tuma', deirAtiyah, jewishQuarter, hallaqCourtyard, fridayMarket, darayya, minbar, taha], [], [
       ['بيت الحلاق القاسمي', 'يسمي جمال الدين في شرف الأسباط جدّه قاسمًا، وزوجة جدّه عائشة من بيت الدسوقي، ويعيّن ابنهما محمد سعيد أبًا له. يطابق الزركلي اسم قاسم بن صالح بن إسماعيل الحلاق وموضعه من الأسرة.', [asbatAisha, asbatSaid, qasimAlam]],
       ['بيت مصطفى بن علي الحلاق', 'تذكر ترجمة معاصرة عمل الجدّ في الحلاقة والحمّام، وتجارة أبيه بالتبغ، وتدريس مصطفى في القنوات وعمله في وكالة الدعاوى. يثبت القاسمي صحبته ويذكر مجلس العنابة، وتظل درجة القرابة بينهما قيد التحقق.', [mustafaTabaqat,mustafaTeaching,mustafaMeeting,mustafaCousinReport]],
       ['رواية بيت المبيض', 'يروي سامي مبيض أن هذا الاسم أطلق على فرع من الحلاق بعد انتقاله إلى تبييض الأواني. وتبقى أسماء المعنيين والفرع الأصلي قيد البحث.', [moubayedAccount]],
@@ -475,9 +521,20 @@ export const hallaqProfiles = [
       ['تجار الدقاقين وصنّاع بيت سحم', 'يروي محمد الحلاق عمل أربعة أجيال في التجارة وافتتاح معمل صابون النجاح. وتسمّي الدلائل المهنية منشأة عبد القادر الحلاق وأولاده في بيت سحم باسم الشركة المتحدة. تظل القرابة بين البيتين قيد التحقق.', [merchantsInterview,merchantsPrint,industryDirectory,industryMedical]],
       ['محمد أكرم الحلاق والمشكاة', 'يصف محمد أكرم بدايته في تجارة المواد الغذائية في البزورية. ويعيّن سجل المنتجات مؤسسته التجارية باسم المشكاة، وتذكر نشرة العلامات الأردنية انتقال ملكية علامة لكستر إلى مؤسسته بوثيقة تنازل مؤرخة في ٢٠٢٢.', [akramInterview,akramGs1,lexterApplication,lexterAssignment]],
       ['دار توفيق الحلاق في باب توما', 'يروي توفيق طفولته في دير عطية ثم دمشق، ويعيّن دار أسرته في باب توما. وترد دير عطية أيضًا في رواية الصوّاف عن أسلاف القاسميين. يبقى تعيين الصلة بين البيتين مفتوحًا.', [tawfiqInterview,tawfiqCv,qasimScan]],
+      ['بيت حبيب الحلاق في داريا', 'تنقل ترجمة كتبها تلميذه عبد الأكرم السقا تسلسل حبيب بن عمر بن يوسف بن محمد الحلاق. وتذكر دراسته في دمشق ثم توليه الخطابة في جامعي المنبر وطه في داريا. تبقى صلة بيته ببيوت لقب الحلاق الأخرى قيد التحقق.', [habibBiography,habibIndex]],
       ['بيت خضر الحلاق في محلّة اليهود', 'تسمّي ثلاثة قيود إسحاق ثم ابنه يحيى ثم حفيده خضرًا، وتعيّن إسحاق ويحيى ولدين لخضر. ويذكر عقد الإيجار سوق الجمعة، كما تسجّل وكالة سنة ١٩٠٢ مبلغًا لابنه يحيى على وقف القطان.', [khidrLease,ishaqCourt,yahyaAgency]],
       ['أسماء متفرقة في القيود', 'ترد دار حسن الحلاق في حدود عقار، وسليمان بن روفائيل الحلاق في اتفاق لغسّالي القماش، وعبد القادر بن محمد بن حسين الحلاق بين أهل الخبرة في قسمة دار. تبقى صلات هؤلاء ببيت خضر وبالبيوت المعروفة قيد البحث.', [hasanCourtyard,sulaymanCloth,abdAlQadirExpert]],
       ['مشترك اللقب', 'تظهر الحلاقة مهنةً في ترجمة المؤرخ أحمد البديري. وتظهر صيغة الحلاق في بيت قاسم وأبنائه، وفي بيوت صنعت الزجاج وأدت الحكواتي. يبقى ربط هذه البيوت أو ربطها بآل ذو الغنى وسعيد الإيتوني والعرقسوسي والوتار رهن وثيقة تسمّي أطراف الصلة.', [budayriBio, qasimAlam, maternalGlass, rashidAP, merchantsInterview, industryDirectory]]
+    ]),
+  profile(habib, 'بيت حبيب بن عمر بن يوسف الحلاق في داريا',
+    'أربعة أجيال سمّاها عبد الأكرم السقا في ترجمة أستاذه. تتتبّع الصفحة انتقال حبيب من بيت والده في داريا إلى مجالس العلم بدمشق ثم عودته للخطابة في داريا.',
+    ['حبيب الحلاق','حبيب عمر الحلاق','حبيب بن عمر بن يوسف بن محمد الحلاق','عمر بن يوسف الحلاق','يوسف بن محمد الحلاق','الحلاق داريا','Habib Umar al-Hallaq'],
+    [darayya,'damascus',minbar,taha], [], [
+      ['أربعة أجيال | ثقة متوسطة', 'تقرأ ص ٥٠١ في الاسم حبيب بن عمر بن يوسف بن محمد الحلاق. ويذكر تلميذه ولادته بدار والده في داريا سنة ١٣٣٢ هـ. تعود سلسلة الأسماء إلى شهادة التلميذ، وتحتاج إلى مقابلة بقيود مستقلة.', [habibBiography,habibIndex,habibSupplement]],
+      ['مجالس حبيب في دمشق', 'درس على علي الدقر وهاشم الخطيب ومحمد الواوي، وحضر مجلس بدر الدين الحسني. وكانت أكثر دراسته على محمد الهاشمي في جامع النورية وفي بيته بحسب الترجمة. تذكر الصفحة صلته بالطريقة الشاذلية الدرقاوية.', [habibBiography]],
+      ['العمل والإمامة في داريا', 'عمل في الزراعة، وعُيّن إمامًا وخطيبًا في جامع المنبر ثم انتقل إلى جامع طه، وبقي فيه حتى وفاته. وتؤيد شهادة علي الشربجي خطابة حبيب في المنبر. وتذكر ترجمة تلميذه السقا أنه تولّى إمامة المنبر كذلك. تبقى تواريخ تولّيهما وتحديد ترتيب الأئمة رهن وثائق الأوقاف.', [habibBiography,minbarMemory,saqqaMemory,tahaEndowment]],
+      ['الوفاة ومكان الدفن', 'تؤرخ خاتمة الترجمة الوفاة في داره بداريا في ١٢ ربيع الأول ١٤٠٧ هـ، وتذكر دفنه في المقبرة الشمالية. يقابل اليوم الهجري نحو ١٤ تشرين الثاني ١٩٨٦، بينما يطبع عنوان الترجمة وتتمة الأعلام سنة ١٩٨٧. يبقى ضبط اليوم الميلادي المحلي وموضع القبر رهن وثيقة من داريا.', [habibBiography,habibCalendar,habibSupplement]],
+      ['صلة البيوت الأخرى | قيد التحقق', 'تنتهي سلسلة داريا المسماة بمحمد. يحتاج ربطه بالحلاق القاسمي أو ببيت توفيق الحلاق من دير عطية إلى شاهد يسمّي طرفي القرابة أو المصاهرة.', [habibBiography,asbatBranches,tawfiqCv]]
     ]),
   profile(khidr, 'بيت خضر الحلاق في سجلات محلة اليهود بدمشق',
     'تسمي قيود دمشق في ١٨٩٣ و١٩٠٢ أربعة أجيال من بيت الحلاق في محلة اليهود، وتحدد عمل إسحاق في الصياغة، ومعاملتين لخضر على وقف القطان.',
@@ -701,7 +758,7 @@ export const hallaqProfiles = [
 
 export const hallaqFamilyGroup = ['آل الحلاق في دمشق والبيوت المرتبطة بهم',
   [hub, qasim, mustafa, aliMustafa, aisha, hasan, saidiyya, qasimChildren, said, saidChildren, jamal, khayr, salah, zafir,
-    jamalChildren, fatimaAbuQura, munira, ghabbra, budayri, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, khidr]];
+    jamalChildren, fatimaAbuQura, munira, ghabbra, budayri, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, habib, khidr]];
 export const hallaqTrack = ['hallaq','آل الحلاق في دمشق والبيوت المرتبطة بهم',hub];
 
 export const hallaqFamilyRelations = [
@@ -714,6 +771,7 @@ export const hallaqFamilyRelations = [
   [hub,industry,'منشأة عبد القادر الحلاق وأولاده في بيت سحم في دليلين مهنيين.',[industryDirectory,industryMedical]],
   [hub,akram,'شهادة محمد أكرم عن البزورية وقيد مؤسسته التجارية في دليل المنتجات ونشرة العلامات.',[akramInterview,akramGs1,lexterAssignment]],
   [hub,tawfiq,'يوثّق الملف بيت توفيق الحلاق وإقامته بين دير عطية وباب توما بحسب روايته المنشورة.',[tawfiqInterview,tawfiqCv]],
+  [hub,habib,'تسمّي ترجمة حبيب الحلاق في داريا والده عمر وجدّه يوسف وجدّ أبيه محمد.',[habibBiography,habibIndex]],
   [hub,khidr,'تسمّي ثلاثة قيود من محاكم دمشق أربعة أجيال في بيت خضر الحلاق بمحلة اليهود.',[khidrLease,ishaqCourt,yahyaAgency]],
   [industry,akram,'التعريف المهني يسمّيه ابن عبد القادر ويذكر صلته بالشركة المتحدة.',[industryAkram,industryDirectory]],
   [hub,saidiyya,'يخصّ جمال الدين اسم القاسمية السعيدية بذرّية والده محمد سعيد.',[asbatBranches,asbatSaid]],
@@ -741,6 +799,22 @@ const review = (id, title, type, grade, profiles, evidence, reading, missing = '
   ({id, track:hallaqTrack[0], title, type, grade, profiles, evidence, reading, missing});
 
 export const hallaqReview = [
+  review('hallaq-darayya-umar-habib','عمر الحلاق وابنه حبيب في داريا','أبوّة','medium',[habib],
+    [[habibBiography,'تسمي الترجمة عمر أبًا لحبيب وتذكر مولده في دار والده'],[habibSupplement,'ينقل الاسم المختصر عن الترجمة']],
+    'نسبت الطبعة الترجمة إلى تلميذ حبيب، ويوافق مختصرها على اسم الأب. يعتمد المختصر على الترجمة المطبوعة.',
+    'قيد عائلي أو وثيقة من داريا تسمّي عمر وحبيبًا معًا.'),
+  review('hallaq-darayya-yusuf-umar','يوسف الحلاق وابنه عمر في داريا','أبوّة','medium',[habib],
+    [[habibBiography,'صيغة النسب تورد عمر بن يوسف']],
+    'تعيّن الترجمة يوسف أبًا لعمر وجدًّا لحبيب في سلسلة مكتوبة من أربعة أجيال.',
+    'قيد مستقل يسمّي عمر ووالده يوسف.'),
+  review('hallaq-darayya-muhammad-yusuf','محمد الحلاق وابنه يوسف في سلسلة حبيب','أبوّة','medium',[habib],
+    [[habibBiography,'صيغة النسب تورد يوسف بن محمد']],
+    'تعيّن الترجمة محمدًا أبًا ليوسف. ويظل موطن محمد وتاريخ حياته قيد التحقق.',
+    'قيد يسمّي محمدًا ويوسف ويعيّن مكان الأسرة في ذلك الجيل.'),
+  review('hallaq-darayya-qasimi-tawfiq-connection','صلة بيت الحلاق في داريا بالقاسميين أو ببيت توفيق الحلاق','تعيين فرع','open',[hub,habib,qasim,tawfiq],
+    [[habibBiography,'تسلسل بيت حبيب وولادته في داريا'],[asbatBranches,'فروع بيت قاسم الحلاق في شهادة حفيده'],[tawfiqCv,'ذكر دير عطية في سيرة توفيق']],
+    'تتعيّن ثلاثة بيوت بمصادرها. يبقى احتمال القرابة أو المصاهرة بينها قيد التحقق.',
+    'وثيقة أو شهادة مسماة تصل فردين محددين عبر جيل معلوم أو عقد مصاهرة.'),
   review('hallaq-ishaq-yahya-elder','إسحاق الحلاق وابنه يحيى جدّ الصائغ','أبوّة','high',[khidr],
     [[khidrLease,'يسمي المستأجر خضر بن يحيى بن إسحاق الحلاق'],[yahyaAgency,'تتكرر سلسلة الاسم في وكالة بمحكمة البزورية الكبرى']],
     'يتفق عقد الإجارة والوكالة على تسمية إسحاق أبا يحيى وجدّ خضر.'),
@@ -962,6 +1036,8 @@ export const hallaqReview = [
 ];
 
 export const hallaqEvents = [
+  {year:'١٣٣٢ هـ', label:'ولادة حبيب بن عمر الحلاق في دار والده بداريا بحسب ترجمة تلميذه', range:[1913,1914], refs:[habibBiography], family:habib},
+  {year:'١٢ ربيع الأول ١٤٠٧ هـ بحسب متن الترجمة', label:'وفاة حبيب الحلاق في داريا ودفنه في المقبرة الشمالية', range:[1986,1986], refs:[habibBiography,habibCalendar,habibSupplement], family:habib},
   {year:'٥ رجب ١٢٢٧ هـ', label:'ذكر حوش الحلاق ودار حسن الحلاق في عقد بيع داخل محلة اليهود', range:[1812,1812], refs:[hasanCourtyard,courtyardCalendar], family:hub},
   {year:'١٨ محرم ١٢٣٨ هـ', label:'ورود سليمان بن روفائيل الحلاق في اتفاق غسّالي القماش بدمشق', range:[1822,1822], refs:[sulaymanCloth], family:hub},
   {year:'١٨٩٣م', label:'ورود إسحاق الحلاق الصائغ وإجارة خضر دارين في قيدين بدمشق', range:[1893,1893], refs:[ishaqCourt,khidrLease], family:khidr},
