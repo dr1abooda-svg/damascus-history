@@ -11,6 +11,9 @@ const aliMustafa = 'ali-qasim-hallaq-father-of-mustafa';
 const anaba = 'anaba-mosque-bab-sreija';
 const aisha = 'aisha-fatima-dasuqi-qasim-hallaq';
 const hasan = 'hasan-ahmad-jubayna-dasuqi';
+const fatimaDasuqi = 'fatima-muhammad-dasuqi-jubayna';
+const muhammadDasuqi = 'muhammad-muhammad-yahya-dasuqi-damascus';
+const salihDasuqi = 'salih-muhammad-dasuqi-damascus';
 const saidiyya = 'hallaq-qasimi-saidiyya-household';
 const said = 'muhammad-said-qasim-hallaq-qasimi';
 const jamal = 'jamal-al-din-hallaq-qasimi';
@@ -122,6 +125,15 @@ const qasimScan = 'hallaqSawwafQasimi75';
 const talloScan = 'hallaqSawwafTallo472';
 const asbatBranches = 'hallaqQasimiAsbatBranches63';
 const asbatHasan = 'hallaqQasimiAsbatHasan80';
+const asbatMuhammad = 'hallaqQasimiAsbatMuhammad69';
+const asbatMuhammadLife = 'hallaqQasimiAsbatMuhammad74';
+const asbatMuhammadMemoir = 'hallaqQasimiAsbatMuhammad75';
+const asbatSalih = 'hallaqQasimiAsbatSalih76';
+const asbatSalihMosques = 'hallaqQasimiAsbatSalih77';
+const asbatDasuqiChain = 'hallaqQasimiAsbatDasuqiChain86';
+const dahlawiMuhammad = 'hallaqDahlawiMuhammadDasuqi665';
+const dahlawiSalih = 'hallaqDahlawiSalihDasuqi668';
+const dahlawiSalihMosques = 'hallaqDahlawiSalihDasuqi475';
 const jamalAutobiography = 'hallaqJamalAutobiographyTafsir';
 const bitarSaid = 'hallaqBitarHilyatSaid';
 const budayriManuscript = 'hallaqSajdiIbnBudayrManuscript';
@@ -610,6 +622,27 @@ export const hallaqSources = {
     'حاشية المؤلف في طبعة دمشق سنة ١٣٣١ هـ. يشرح تسمية السعيدية نسبة إلى والده محمد سعيد، ويذكر أربع زوجات لقاسم وثلاثًا لهنّ عقب، من بينهنّ عائشة.'],
   [asbatHasan]: ['جمال الدين القاسمي، شرف الأسباط، ص ٨٠، الحسن وشقيقته عائشة', asbatScan+'88',
     'تتمة ترجمة حسن بن أحمد جبينة. يذكر المؤلف أن حسنًا زوّج شقيقته عائشة للشيخ قاسم، ويؤرخ تولي قاسم إمامة السنانية سنة ١٢٧٩ هـ وانتقال حسن إلى إمامة جامع حسان.'],
+  [asbatMuhammad]: ['جمال الدين القاسمي، شرف الأسباط، ص ٦٩–٧٠، أول ترجمة محمد الدسوقي', asbatScan+'77',
+    'تسمّي بداية الترجمة محمدًا بن محمد الدسوقي. وتتابع الصفحة التالية اسمه في صدر سلسلة النسب.'],
+  [asbatMuhammadLife]: ['جمال الدين القاسمي، شرف الأسباط، ص ٧٤، إمامة محمد الدسوقي ورحلة حجّه', asbatScan+'82',
+    'ينسب إليه الإمامة بعد أبيه في جامع حسان ظاهر باب الجابية، ويذكر وفاته بمنزلة هديّة في طريق الحج سنة ١٢٤١ هـ. ويبدأ في الصفحة نفسها نقل مقاطع من مجموعة رآها بخط محمد.'],
+  [asbatMuhammadMemoir]: ['جمال الدين القاسمي، شرف الأسباط، ص ٧٥، نقل عن مجموعة محمد الدسوقي', asbatScan+'83',
+    'ينقل القاسمي حديث محمد بصيغة المتكلم عن قراءته على أبيه. ويسمّي القاسمي الأب في التعليق محمد بن يحيى الدسوقي.'],
+  [asbatSalih]: ['جمال الدين القاسمي، شرف الأسباط، ص ٧٦، نسب صالح الدسوقي', asbatScan+'84',
+    'يسمّيه صالح بن محمد بن محمد بن يحيى ويصفه بخال جدّته لأبيه. ويذكر أنه رأى بخط صالح ما يدل على إجازة محمد الكزبري له سنة ١٢٢١ هـ.'],
+  [asbatSalihMosques]: ['جمال الدين القاسمي، شرف الأسباط، ص ٧٧–٧٨، وظائف صالح الدسوقي ووفاته', asbatScan+'85',
+    'تطبع الصفحة سنة ١٢٣٩ هـ لإمامة صالح للشافعية في السنانية، وتذكر خطبته في جامع حسان بعد أبيه. وفي ص ٧٨ خبر وفاته في مكة ودفنه في المعلاة سنة ١٢٤٦ هـ وتعليم قاسم الحلاق.'],
+  [asbatDasuqiChain]: ['جمال الدين القاسمي، شرف الأسباط، ص ٨٦، سند رواية مؤلفات إبراهيم الدسوقي', asbatScan+'94',
+    'يروي جمال الدين عن أبيه محمد سعيد عن جدّه قاسم الحلاق عن أستاذه صالح، ثم عن محمد والد صالح، ومحمد جدّه، ويحيى. ويفيد صدر السند أيضًا في تعيين وظائف هؤلاء في السنانية وحسان.'],
+  [dahlawiMuhammad]: ['عبد الستار الدهلوي، الأزهار الطيبة النشر، ج ٢، ص ٤٧٢–٤٧٣، الترجمة ٦٦٥',
+    'https://www.tadween.sa/documents/researchDatabase/4980i5mnvx.pdf#page=479',
+    'يترجم لمحمد بن محمد بن يحيى الدسوقي الدمشقي ويذكر تدريسه في جامع حسان ووفاته بمنزلة هديّة سنة ١٢٤١ هـ. الرابط إلى تحقيق صلاح الدين الصواف.'],
+  [dahlawiSalih]: ['عبد الستار الدهلوي، الأزهار الطيبة النشر، ج ٢، ص ٤٧٤، الترجمة ٦٦٨',
+    'https://www.tadween.sa/documents/researchDatabase/4980i5mnvx.pdf#page=481',
+    'يعطي رأس الترجمة اسم صالح بن محمد بن محمد بن يحيى الدسوقي. تحيل حاشية التحقيق إلى البيطار والشطي وغيرهما.'],
+  [dahlawiSalihMosques]: ['عبد الستار الدهلوي، الأزهار الطيبة النشر، ج ٢، ص ٤٧٥، تتمة ترجمة صالح الدسوقي',
+    'https://www.tadween.sa/documents/researchDatabase/4980i5mnvx.pdf#page=482',
+    'تذكر الترجمة السليمانية في خبر الإمامة سنة ١٢٣٩ هـ، وحسان في خبر الخطابة، ومكة في خبر الوفاة والدفن سنة ١٢٤٦ هـ. وتشير الحاشية إلى نسختين من رسالة صالح في الظاهرية برقمَي ١٠٧٧٣ و١١٠٣٨.'],
   [jamalAutobiography]: ['محاسن التأويل، المقدمة، ترجمة جمال الدين القاسمي بخطّه كما نقلها ابنه ظافر',
     'https://shamela.org/gen/a4bbfb7f2159f7ba39f8cb60aa719468_gen.pdf#page=120',
     'ينقل المحقّق صيغة تعريف المؤلف بنفسه من كتاب ظافر، ويذكر أحمد جبينة والد عائشة، وحسن بن أحمد جبينة خال محمد سعيد. وينقل قول جمال الدين عن مولده في دار أبيه بظاهر باب الجابية.'],
@@ -739,7 +772,7 @@ export const hallaqProfiles = [
     ['damascus', midanHasa, sinaniyya, hassanMosque, newAqsabMosque, anaba, shaghur, babSharqi, nawfara, daqqaqin, baytSahm, 'bab-tuma', 'bab-al-barid', 'kafr-souseh', deirAtiyah, jewishQuarter, hallaqCourtyard, fridayMarket, darayya, minbar, taha], [], [
       ['محمد شاه الحلاق وبيت السنجاري', 'يسمّيه ابن طولون محمد شاه بن قاسم الحلاق، ويذكر شهرته ببيت السنجاري في خبر بميدان الحصى سنة ٩١٠ هـ. تبقى صلته بالبيوت اللاحقة قيد التحقق.', [sanjariIbnTulun,sanjariIbnTulunEdition]],
       ['علي بن بكري الحلاق الناسخ', 'تسمّيه أوصاف ثلاثة مخطوطات بين ١١٧٦ و١١٩١ هـ. يعيّن فهرس كامبريدج رقم حفظ الجلد الثاني من تاريخ ابن عساكر، وتفتح صورة خاتمة من الظاهرية سنة ١١٦٠ هـ مجالًا لمقارنة الخط والاسم. تبقى صلته بالقاسميين وبابن بدير قيد التحقق.', [scribeAzhar,scribeBrowne,scribeQuran,scribePoetryColophon]],
-      ['بيت الحلاق القاسمي', 'يسمي جمال الدين في شرف الأسباط جدّه قاسمًا، وزوجة جدّه عائشة من بيت الدسوقي، ويعيّن ابنهما محمد سعيد أبًا له. يطابق الزركلي اسم قاسم بن صالح بن إسماعيل الحلاق وموضعه من الأسرة.', [asbatAisha, asbatSaid, qasimAlam]],
+      ['بيت الحلاق القاسمي ومصاهرة الدسوقي', 'يسمي جمال الدين جده قاسمًا وزوجته عائشة بنت فاطمة بنت محمد الدسوقي، ويعيّن ابنهما محمد سعيد أبًا له. ويذكر أن صالح بن محمد الدسوقي كان أستاذ قاسم وخال عائشة. وتصل هذه الشهادات صلات الأسرة بجامعي حسان والسنانية.', [asbatAisha,asbatSaid,asbatSalih,asbatDasuqiChain]],
       ['بيت بكر ودير عطية', 'تسمّي رواية أحمد القاسمي المدونة سنة ١٤٠٧ هـ أبا بكر قاسم بن عمر في دير عطية وتذكر أخاه محمدًا. ويتيح نص محمد سعيد عن والده قاسم الحلاق تتبّع أسماء هذا الفرع حتى أبي بكر والد إسماعيل. تربط المصادر المتأخرة بين أبي بكر والد إسماعيل وأبي بكر قاسم بواسطة محمد أمين بدرجة ثقة محدودة.', [qasimSonBiography,ahmadAncestry,ahmadAncestryAttribution,qasimiAncestryArticle]],
       ['فرع محمد بن قاسم وأوقاف دمشق', 'خلف أحمد أباه محمدًا في إمامة جامع حسّان وخطابته. وتوثق لوحة مسجد الجديد تجديده في عهده، وتثبت مقدمة مجموعة الأوقاف أنه كان يدير أوقاف حلب في ١٩٤٧. وتؤيد ترجمتان تسمية أخويه وأبنائه الأربعة.', [ajmiAhmad184,newAqsabAwqaf,halabAwqafPreface,ghurarSons,ajmiAhmad186]],
       ['بيت مصطفى بن علي الحلاق', 'تذكر ترجمة معاصرة عمل الجدّ في الحلاقة والحمّام، وتجارة أبيه بالتبغ، وتدريس مصطفى في القنوات وعمله في وكالة الدعاوى. يثبت القاسمي صحبته ويذكر مجلس العنابة، وتظل درجة القرابة بينهما قيد التحقق.', [mustafaTabaqat,mustafaTeaching,mustafaMeeting,mustafaCousinReport]],
@@ -827,6 +860,7 @@ export const hallaqProfiles = [
       ['اختلاف سنة الميلاد', 'يروي محمد سعيد أن والده ولد سنة ١٢٢١ هـ، وهي السنة التي اعتمدها الأعلام أيضًا. وينقل روض البشر عن تعطير المشام سنة ١٢٢٣ هـ. ويذكر الشطي الوفاة في ختام شعبان ١٢٨٤ هـ والدفن في باب الصغير.', [qasimSonBirth,qasimAlam,qasimShattiBirth,qasimShattiChildren]],
       ['صالح وإسماعيل وأبو بكر', 'تتفق ترجمتا محمد سعيد وجمال الدين على قاسم بن صالح بن إسماعيل بن أبي بكر. ويورد ظافر نص جمال الدين في باب نسبه. تبقى الحاجة إلى قيد يعود إلى زمن صالح وأبيه إسماعيل.', [qasimSonBiography,zafirAncestry,bitarSaid,qasimShattiBirth]],
       ['الحلاقة والتعليم', 'يذكر نص روض البشر تكسب قاسم بالحلاقة في حداثته، ثم توليه إمامة جامع حسان وخطابته وتدريسه. ويؤرخ تعيينه لإمامة الشافعية في السنانية سنة ١٢٧٩ هـ. ودوّن حفيده حلقات القراءة في السنانية.', [qasimShattiBirth,qasimShattiMosques,qasimCommentary]],
+      ['صلة التلمذة ببيت الدسوقي', 'يذكر جمال الدين ملازمة قاسم لصالح الدسوقي وقراءته على أبيه محمد في الحديث والفروع. ويورد في سند رواية مؤلفات إبراهيم الدسوقي أسماء جده قاسم وأستاذه صالح ووالد صالح محمد.', [asbatAisha,asbatDasuqiChain]],
       ['إجازات دمشق والمدينة والأزهر', 'نشر العجمي نصوص إجازة الكزبري في ١٢٥٢ هـ، والصاوي في الحرم النبوي سنة ١٢٦٦ هـ، والباجوري ومصطفى المبلّط في الأزهر سنة ١٢٧٠ هـ. ويصف فهرس خزانة التراث إجازة صادرة عن قاسم إلى يحيى بن سرور الطحّان الدالاتي برقم الحفظ ٠٩٧٥٧-٤.', [qasimKuzbariDate,qasimSawiIjaza,qasimBajuriIjaza,qasimMuballatIjaza,qasimDalatiCatalog]],
       ['المصاهرة والأسرة', 'يصرّح جمال الدين بأن قاسمًا تزوج جدته عائشة سنة ١٢٥٨ هـ وأن محمد سعيد ابنهما. ويورد الصوّاف رواية قدوم أسلاف بيت القاسمي من بغداد إلى دير عطية. تتطلب مراجعة كل حلقة من النسب الأبعد سجلات أقدم تسمي أصحابها.', [asbatAisha, asbatSaid, qasimScan]]
     ]),
@@ -854,7 +888,32 @@ export const hallaqProfiles = [
       ['اسم الزوجة وسنة الزواج', 'يصرّح جمال الدين في شرف الأسباط بأن جدّه قاسمًا تزوج جدته عائشة سنة ١٢٥٨ هـ. ويسمّي والدتها فاطمة وجدها لأمها محمد الدسوقي.', [asbatAisha, asbatSaid]],
       ['الأمومة والذاكرة العائلية', 'يذكر المؤلف أن محمد سعيد هو الابن الوحيد لجدّته عائشة. وترد أسماؤهم في النسخة المطبوعة من إثبات النسب المنقول عن دار النقابة بالقاهرة. ويذكر المؤلف حسن بن أحمد بن عبد القادر جبينة الدسوقي، ابن فاطمة، بوصفه خال أبيه محمد سعيد.', [asbatSaid, asbatAttestation]],
       ['الأب والأخ', 'تصرّح مقدمة محاسن التأويل بأن عائشة بنت أحمد جبينة. ويصف شرف الأسباط عائشة بأنها شقيقة حسن ويعيّن أباه أحمد بن عبد القادر. وتورد وثيقة النقابة أسماء جهة الأم.', [jamalAutobiography, asbatSaid, asbatHasan, asbatAttestation]],
-      ['أرسلان التلّو في رواية أخرى', 'تعدّ موسوعة الصواف أرسلان التلو وقاسم الحلاق صهرين لبيت الدسوقي، وتصف الزوجتين بأنهما حفيدتا صالح. يحدد الحفيد عائشة بنت فاطمة بنت محمد الدسوقي الذي ترجم قبله بوصفه والد صالح. يبقى اسم زوجة أرسلان ووجه قرابتها الدقيق قيد التحقق.', [talloScan, asbatAisha, asbatSaid]]
+      ['أرسلان التلّو في رواية أخرى', 'تعدّ موسوعة الصوّاف أرسلان التلّو وقاسم الحلاق صهرين لبيت الدسوقي، وتصف الزوجتين بأنهما حفيدتا صالح. ويحدد الحفيد عائشة بنت فاطمة بنت محمد الدسوقي، ويصف صالحًا بخال عائشة. تبقى هوية زوجة أرسلان ووجه صلتها ببيت الدسوقي قيد التحقق.', [talloScan,asbatAisha,asbatSaid,asbatSalih]]
+    ]),
+  profile(fatimaDasuqi, 'فاطمة بنت محمد الدسوقي، جدّة محمد سعيد الحلاق',
+    'تتبع الصفحة صلة فاطمة بمحمد الدسوقي وولديها عائشة وحسن جبينة في طبعة شرف الأسباط الدمشقية.',
+    ['فاطمة الدسوقية','فاطمة بنت محمد الدسوقي','أم عائشة جبينة','أم حسن الدسوقي','جدة محمد سعيد القاسمي'],
+    ['damascus'], [], [
+      ['الأب والذرية | ثقة عالية', 'تسميها طبعة ١٣٣١ هـ فاطمة بنت محمد الدسوقي وأم عائشة زوجة قاسم الحلاق، وتذكر أن حسن بن أحمد جبينة ابنها. ويعين المؤلف حسنًا خالًا لوالده محمد سعيد، فتتضح صلة فاطمة به جدّةً لأمّه.', [asbatAisha,asbatSaid,asbatHasan,asbatAttestation]],
+      ['صلة صالح الدسوقي | ثقة متوسطة', 'يصف جمال الدين صالح بن محمد الدسوقي بخال جدّته لأبيه عائشة، ويسمّي محمدًا أبًا لصالح وفاطمة. تثبت هذه القراءة اشتراكهما في الأب بدرجة متوسطة، وتبقى أمهما أو أماهما قيد البحث.', [asbatSalih,asbatAisha,asbatSaid,dahlawiSalih]],
+      ['المصاهرة في الجيل التالي', 'يؤرّخ القاسمي زواج ابنتها عائشة من جدّه قاسم الحلاق في ١٢٥٨ هـ. وينقل في ترجمة حسن دوره في تزويج شقيقته. وتحتاج تواريخ فاطمة إلى قيد معاصر يذكرها.', [asbatAisha,asbatHasan]]
+    ]),
+  profile(muhammadDasuqi, 'محمد بن محمد بن يحيى الدسوقي، إمام جامع حسان',
+    'ملف لجدّ عائشة جبينة من جهة أمها، يضبط اسمه ويميّزه عن والده الذي حمل الاسم نفسه وعمل في الجامع ذاته.',
+    ['محمد الدسوقي الدمشقي','محمد بن محمد بن يحيى الدسوقي','والد فاطمة الدسوقية','والد صالح الدسوقي','جد عائشة جبينة'],
+    [hassanMosque,'damascus'], [], [
+      ['تعيين الاسمين والأجيال | ثقة عالية', 'يذكر القاسمي محمد بن محمد الدسوقي في صدر الترجمة، ويعين الأب محمد بن يحيى في نقله عن مجموعة الابن. وتوافق ترجمة الدهلوي ضبط الأسماء الثلاثة. وتضع رواية شرف الأسباط فاطمة وصالحًا في ذرية محمد الابن.', [asbatMuhammad,asbatMuhammadMemoir,asbatDasuqiChain,asbatSaid,asbatSalih,dahlawiMuhammad]],
+      ['جامع حسان بظاهر باب الجابية', 'يذكر النص أن محمدًا أمّ في جامع حسان بعد أبيه وخطب ودرّس فيه. ويثبت قيد التلمذة في شرف الأسباط أن قاسم الحلاق قرأ على محمد كما أخذ عن ابنه صالح.', [asbatMuhammadLife,asbatAisha,asbatDasuqiChain,dahlawiMuhammad]],
+      ['الوفاة على طريق الحج', 'تتفق ترجمتا القاسمي والدهلوي على سنة ١٢٤١ هـ ومنزلة هديّة. ويذكر القاسمي حضور خالد النقشبندي احتضاره، ثم ينقل مقتطفًا من مجموعة محمد التي قال إنه رآها بخطه.', [asbatMuhammadLife,asbatMuhammadMemoir,dahlawiMuhammad]]
+    ]),
+  profile(salihDasuqi, 'صالح بن محمد الدسوقي، أستاذ قاسم الحلاق وخال عائشة',
+    'تجمع الصفحة ترجمة صالح في طبعة دمشق سنة ١٣٣١ هـ ومقابلها عند الدهلوي، وتعين صلته ببيت الحلاق بين التلمذة والمصاهرة.',
+    ['صالح الدسوقي','صالح بن محمد بن محمد بن يحيى الدسوقي','خال عائشة جبينة','شيخ قاسم الحلاق','صالح الدسوقي الحسيني'],
+    [hassanMosque,sinaniyya,'damascus'], [], [
+      ['الأب والقرابة | ثقة عالية للأبوّة ومتوسطة للأخوّة', 'يصرح القاسمي والدهلوي باسم أبيه محمد بن محمد بن يحيى. ويسمّي القاسمي صالحًا خالًا لجدّته عائشة بنت فاطمة. تدل المواضع مجتمعة على أخوّة صالح وفاطمة من جهة الأب، وتبقى جهة أمهما قيد البحث.', [asbatSalih,asbatAisha,asbatSaid,dahlawiSalih]],
+      ['صالح وقاسم في سند الرواية', 'يذكر جمال الدين أن جدّه قاسمًا لازم صالحًا وتعلّم منه، ويضعهما في سند رواية مؤلفات إبراهيم الدسوقي. ويعيّن صالحًا بن محمد الدسوقي في الترجمة، وتعيّن إجازة الكزبري أبا قاسم باسم صالح في نص مستقل.', [asbatAisha,asbatDasuqiChain,asbatSalih,qasimKuzbariIjaza]],
+      ['حسان والسنانية وموضع الاختلاف', 'يتفق القاسمي والدهلوي على خطابة صالح في جامع حسان بعد أبيه. وتسمّي طبعة شرف الأسباط السنانية في خبر إمامته سنة ١٢٣٩ هـ، بينما تسمي طبعة الأزهار الطيبة النشر السليمانية. يبقى حسم الفرق رهن قيد تعيين أو وقف.', [asbatSalihMosques,asbatDasuqiChain,dahlawiSalihMosques]],
+      ['آثاره ووفاته', 'تذكر ترجمة القاسمي مجموع خطب ومولدًا ورسالة في أخذ الأجرة على التلاوة. وتشير حاشية تحقيق الدهلوي إلى نسختين من الرسالة في الظاهرية برقمَي ١٠٧٧٣ و١١٠٣٨. ويتفق المتنان على وفاة صالح في مكة ودفنه في المعلاة سنة ١٢٤٦ هـ.', [asbatSalihMosques,asbatAisha,dahlawiSalihMosques]]
     ]),
   profile(hasan, 'حسن بن أحمد جبينة الدسوقي وخؤولة محمد سعيد القاسمي',
     'تعيّن صورة شرف الأسباط صلة حسن جبينة بعائشة ومحمد سعيد القاسمي، وتذكر انتقاله بين جامعي السنانية وحسان.',
@@ -1077,7 +1136,7 @@ export const hallaqProfiles = [
 ];
 
 export const hallaqFamilyGroup = ['آل الحلاق في دمشق والبيوت المرتبطة بهم',
-  [hub, sanjari, aliBakri, qasim, qasimiAncestors, mustafa, aliMustafa, aisha, hasan, saidiyya, qasimChildren, ahmadQasimi, said, saidChildren, jamal, khayr, salah, zafir,
+  [hub, sanjari, aliBakri, qasim, qasimiAncestors, mustafa, aliMustafa, aisha, hasan, fatimaDasuqi, muhammadDasuqi, salihDasuqi, saidiyya, qasimChildren, ahmadQasimi, said, saidChildren, jamal, khayr, salah, zafir,
     jamalChildren, fatimaAbuQura, abdAlGhaniAbuQura, munira, ghabbra, budayri, ibnHashish, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, habib, khidr, yahyaKashk, moubayed]];
 export const hallaqTrack = ['hallaq','آل الحلاق في دمشق والبيوت المرتبطة بهم',hub];
 
@@ -1101,6 +1160,11 @@ export const hallaqFamilyRelations = [
   [industry,akram,'التعريف المهني يسمّيه ابن عبد القادر ويذكر صلته بالشركة المتحدة.',[industryAkram,industryDirectory]],
   [hub,saidiyya,'يخصّ جمال الدين اسم القاسمية السعيدية بذرّية والده محمد سعيد.',[asbatBranches,asbatSaid]],
   [aisha,hasan,'يذكر جمال الدين أن حسنًا زوّج شقيقته عائشة للشيخ قاسم الحلاق.',[asbatSaid,asbatHasan]],
+  [aisha,fatimaDasuqi,'يسمّي جمال الدين فاطمة بنت محمد الدسوقي أمًّا لجدّته عائشة.',[asbatAisha,asbatSaid,asbatAttestation]],
+  [hasan,fatimaDasuqi,'يسمّي جمال الدين حسنًا ابن فاطمة بنت محمد الدسوقي.',[asbatSaid]],
+  [fatimaDasuqi,muhammadDasuqi,'فاطمة ابنة محمد الدسوقي، جدّ عائشة وحسن من جهة الأم.',[asbatAisha,asbatSaid,asbatMuhammad]],
+  [muhammadDasuqi,salihDasuqi,'محمد بن محمد بن يحيى والد صالح، بحسب ترجمتي القاسمي والدهلوي.',[asbatSalih,dahlawiSalih]],
+  [qasim,salihDasuqi,'صلة التلمذة التي يذكرها جمال الدين في ترجمة صالح وفي سند الرواية.',[asbatAisha,asbatDasuqiChain]],
   [saidiyya,said,'صيغة الفرع من اسم محمد سعيد في حاشية شرف الأسباط.',[asbatBranches]],
   [qasim,aisha,'زواج قاسم الحلاق من عائشة سنة ١٢٥٨ هـ بحسب شهادة حفيدهما جمال الدين.',[asbatAisha,asbatSaid]],
   [qasim,said,'يسمي جمال الدين محمد سعيد ابنًا لقاسم، وتوافقه صيغة الاسم في الأعلام.',[asbatSaid,saidAlam]],
@@ -1251,12 +1315,29 @@ export const hallaqReview = [
   review('hallaq-qasim-aisha','قاسم الحلاق وعائشة بنت فاطمة الدسوقية','زواج','high',[qasim,aisha],
     [[asbatAisha,'حفيد الزوجين يسمّيهما ويؤرّخ الزواج'],[asbatSaid,'تتمة اسم عائشة وصلتها بابنها']],
     'يسمي جمال الدين جدته عائشة بنت فاطمة ويؤرخ زواجها من قاسم بسنة ١٢٥٨ هـ. وتتم الصفحة التالية اسم جدّها محمد الدسوقي.'),
-  review('hallaq-aisha-fatima','عائشة الدسوقية وأمها فاطمة','أمومة','high',[aisha],
+  review('hallaq-aisha-fatima','عائشة الدسوقية وأمها فاطمة','أمومة','high',[aisha,fatimaDasuqi],
     [[asbatAisha,'تصريح الحفيد باسم أم جدته'],[asbatAttestation,'ذكر السلسلة في نسخة إثبات النسب المنشورة']],
     'تعطي شهادة جمال الدين عائشة بنت فاطمة، وتوافقها صيغة الإثبات المطبوع في نهاية الكتاب.'),
-  review('hallaq-fatima-muhammad-dasuqi','فاطمة وأبوها محمد الدسوقي','أبوّة','high',[aisha,jamal],
+  review('hallaq-fatima-muhammad-dasuqi','فاطمة وأبوها محمد الدسوقي','أبوّة','high',[fatimaDasuqi,muhammadDasuqi,aisha,jamal],
     [[asbatAisha,'بداية تسمية سلسلة أم عائشة'],[asbatSaid,'تتمة اسم والد فاطمة في أول الصفحة التالية'],[asbatAttestation,'السلسلة المنشورة في وثيقة الإثبات']],
     'يسمّي المؤلف فاطمة بنت محمد الدسوقي، ويعيّن بهذا الاسم جدّ عائشة من جهة أمها. تكرر الصيغة نسخة الإثبات التي أوردها في كتابه.'),
+  review('hallaq-hasan-fatima-dasuqi','حسن بن أحمد جبينة وأمّه فاطمة الدسوقية','أمومة','high',[hasan,fatimaDasuqi],
+    [[asbatSaid,'تسمية حسن ابنًا لفاطمة بنت محمد الدسوقي في ترجمته'],[asbatHasan,'تعيين عائشة شقيقة حسن في تتمة الترجمة']],
+    'يصرّح جمال الدين بأن حسنًا سبط محمد الدسوقي وابن ابنته فاطمة، ويصفه بخال والده محمد سعيد.'),
+  review('hallaq-salih-muhammad-dasuqi','صالح الدسوقي وأبوه محمد بن محمد بن يحيى','أبوّة','high',[salihDasuqi,muhammadDasuqi],
+    [[asbatSalih,'اسم صالح وأبيه وجدّه مع إحالة صريحة إلى ترجمة الأب'],[asbatDasuqiChain,'تعاقب الأسماء في سند الرواية'],[dahlawiSalih,'الصيغة نفسها في رأس الترجمة ٦٦٨']],
+    'تتفق ترجمتا القاسمي والدهلوي في أسماء صالح وأبيه وجدّه. وتصف ترجمة القاسمي دراسته على أبيه في جامع حسان.'),
+  review('hallaq-muhammad-dasuqi-two-generations','محمد الدسوقي المتوفى سنة ١٢٤١ هـ وأبوه محمد بن يحيى','أبوّة','high',[muhammadDasuqi,salihDasuqi],
+    [[asbatMuhammad,'عنوان الترجمة يبدأ بمحمد بن محمد'],[asbatMuhammadMemoir,'رواية الابن عن القراءة على أبيه المسمّى محمد بن يحيى'],[asbatDasuqiChain,'تسمية محمدين متعاقبين قبل يحيى'],[dahlawiMuhammad,'ترجمة محمد بن محمد بن يحيى وذكر موضع وفاته']],
+    'يميّز النقل من مجموعة محمد وسند الرواية بين جيلين متتابعين من بيت واحد، ويؤيد الدهلوي صيغة الاسم الثلاثي للابن.'),
+  review('hallaq-fatima-salih-dasuqi-siblings','فاطمة وصالح ابنا محمد الدسوقي','أخوّة من جهة الأب','medium',[fatimaDasuqi,salihDasuqi,muhammadDasuqi,aisha],
+    [[asbatSalih,'جمال الدين يصف صالحًا بخال جدته لأبيه ويسمّي أباه'],[asbatAisha,'تعيين عائشة حفيدة محمد الدسوقي'],[asbatSaid,'تعيين فاطمة بنت محمد أم عائشة']],
+    'النص العائلي يصرّح بخؤولة صالح لعائشة ويعيّن محمدًا أبًا لصالح وفاطمة في موضعين. اتجاه القرابة واضح في القراءة العائلية، ودرجة الأخوّة من جهة الأم مفتوحة.',
+    'قيد وقف أو تركة يجمع فاطمة وصالحًا باسميهما ويعيّن أمّ كلّ منهما.'),
+  review('hallaq-tallo-dasuqi-affinity','رواية مصاهرة أرسلان التلّو لبيت الدسوقي','مصاهرة','open',[aisha,qasim,fatimaDasuqi,salihDasuqi],
+    [[talloScan,'الصوّاف يروي المصاهرة ويجعل الزوجتين حفيدتي صالح'],[asbatAisha,'شهادة جمال الدين تسمي عائشة حفيدة محمد الدسوقي'],[asbatSaid,'تعيّن فاطمة بنت محمد أمًّا لعائشة'],[asbatSalih,'صالح خال عائشة في ترجمة القاسمي']],
+    'تضبط شهادة الحفيد طرف المصاهرة في بيت قاسم الحلاق. ويبقى اسم زوجة أرسلان التلّو وطريق قرابتها بآل الدسوقي بحاجة إلى شاهد يسمّيها.',
+    'عقد زواج أو قيد تركة أو ترجمة مبكرة من بيت التلّو أو الدسوقي تسمي زوجة أرسلان ووالديها.'),
   review('hallaq-said-muhammad-kuhayla','محمد سعيد القاسمي وخاله حسن بن أحمد جبينة الدسوقي','خؤولة','high',[hasan,aisha,said],
     [[asbatSaid,'الاسم المطبوع حسن الدسوقي، والتصريح بأنه خال والد المؤلف'],[asbatHasan,'يصف حسنًا بالشقيق لجدّته عائشة'],[hasanTabaqat,'التصريح باسم حسن وبخؤولته لمحمد سعيد في الطبقات'],[jamalAutobiography,'تسمّي مقدمة محاسن التأويل حسن جبينة خالًا لمحمد سعيد']],
     'تتفق صورة شرف الأسباط والرواية في محاسن التأويل على حسن بن أحمد بن عبد القادر جبينة الدسوقي خالًا لمحمد سعيد. وفاطمة بنت محمد الدسوقي أمّ حسن وعائشة.'),
@@ -1488,6 +1569,10 @@ export const hallaqEvents = [
   {year:'١٨٩٣م', label:'ورود إسحاق الحلاق الصائغ وإجارة خضر دارين في قيدين بدمشق', range:[1893,1893], refs:[ishaqCourt,khidrLease], family:khidr},
   {year:'١٩٠٢م', label:'تسجيل وكالة خضر الحلاق على مبلغ مرصود لابنه يحيى', range:[1902,1902], refs:[yahyaAgency], family:khidr},
   {year:'١٩٠٨م', label:'ذكر عبد القادر الحلاق ضمن أهل الخبرة في قسمة دار بدمشق', range:[1908,1908], refs:[abdAlQadirExpert], family:hub},
+  {year:'١٢٢١ هـ بحسب نقل القاسمي', label:'إجازة محمد الكزبري لصالح الدسوقي في دمشق', range:[1806,1807], refs:[asbatSalih], family:salihDasuqi},
+  {year:'١٢٣٩ هـ', label:'تولّي صالح الدسوقي الإمامة في دمشق، مع اختلاف الروايتين في اسم الجامع', range:[1823,1824], refs:[asbatSalihMosques,dahlawiSalihMosques], family:salihDasuqi},
+  {year:'١٢٤١ هـ', label:'وفاة محمد بن محمد الدسوقي بمنزلة هديّة على طريق الحج', range:[1825,1826], refs:[asbatMuhammadLife,dahlawiMuhammad], family:muhammadDasuqi},
+  {year:'١٢٤٦ هـ', label:'وفاة صالح بن محمد الدسوقي في مكة ودفنه بالمعلاة بحسب القاسمي والدهلوي', range:[1830,1831], refs:[asbatAisha,dahlawiSalihMosques], family:salihDasuqi},
   {year:'١٢ شوال ١٢٥٢ هـ', label:'إجازة عبد الرحمن الكزبري لقاسم الحلاق في دمشق وذكر والده صالح بصفة المرحوم', range:[1837,1837], refs:[qasimKuzbariIjaza,qasimKuzbariDate], family:qasim},
   {year:'١٢٥٨ هـ', label:'زواج قاسم الحلاق من عائشة بنت فاطمة الدسوقية بحسب شهادة حفيدهما', range:[1842,1843], refs:[asbatAisha,asbatSaid], family:aisha},
   {year:'أوائل محرّم ١٢٥٩ هـ بحسب جمال الدين', label:'مولد محمد سعيد بن قاسم الحلاق في دمشق', range:[1843,1843], refs:[ajmiBaytQasid,bitarSaid,'hallaqSaidAlamEarlierEdition'], family:said},
