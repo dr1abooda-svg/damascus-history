@@ -1,6 +1,6 @@
 import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } from './thirtieth-batch-priority-family-followup.mjs';
 
-import { additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish, hudaQuwaydar, quwaydarMidan, quwaydarArbin } from './priority-kinship-review.mjs';
+import { additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish, hudaQuwaydar, quwaydarMidan, quwaydarArbin, wajihDamascus, wajihHouse, umaymaBeirut } from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
 import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarFamilyRelations, wattarEvents } from './wattar-damascus-family.mjs';
 import { hallaqSources, hallaqPlaces, hallaqProfiles, hallaqFamilyGroup, hallaqFamilyRelations, hallaqEvents } from './hallaq-damascus-family.mjs';
@@ -153,6 +153,12 @@ export const priorityFamilySources={
 };
 
 export const priorityFamilyPlaces=[
+  {id:wajihHouse,title:'دار وجيه بك الأيوبي في ألبوم رحلة ١٩٢٩',aliases:['دار وجيه الأيوبي','حديقة وجيه بك الأيوبي','بيت الأيوبي أوبنهايم','Wedjih Bey el Ejoubi'],
+    description:'تعيّن بطاقة الصورة دمشق موضعًا لدار وجيه بك، وتصفه بين اثنين من أولاده في حديقتها. وتظهر أسرة الأيوبي مع أعضاء البعثة في الصفحة السابقة من الألبوم. يبقى تعيين عنوان الدار وحيّها قيد التحقق.',
+    refs:['wajihAyyubiOppenheimPhoto140','wajihAyyubiOppenheimPhoto139','wajihAyyubiFamilyGardenPhoto']},
+  {id:umaymaBeirut,title:'بيروت والمتن في وثائق أميمة بنت سنية الأيوبي',aliases:['بيروت','المتن','بيت مري','جامع الخاشقجي','أميمة الأيوبي في لبنان'],
+    description:'يسمّي النعي جامع الخاشقجي في بيروت للصلاة على أميمة، وتحدد أمانة السجل العقاري في المتن معاملة باسمها في بيت مري. يشير الموضعان إلى سياق الوثيقتين.',
+    refs:['umaymaWajihAyyubiFamilyNotice2015','umaymaAyyubiMetnRegistry2016']},
   {id:'qusur-mosque-tijara-damascus',title:'مسجد القصور في حي التجارة',aliases:['جامع القصور','مسجد القصور دمشق','حي التجارة'],
     description:'تذكر رسالة الطوالبة أن عبد القادر بن حسن قويدر تولّى المسجد قبل انتقاله إلى عمّان. ويضع خبر أنشطة أوقاف دمشق المسجد في حي التجارة.',
     refs:['quwaydarTawalbeh115','quwaydarQusurMosque']},
@@ -178,7 +184,7 @@ export const priorityFamilyGroups=[
   wattarFamilyGroup,
   hallaqFamilyGroup,
   ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,hudaQuwaydar,quwaydarMidan,quwaydarArbin,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',asemFamily,hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,saidFather,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',diyaMamish,mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,'muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,saidFather,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',diyaMamish,mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,wajihDamascus,'muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
@@ -191,6 +197,7 @@ export const priorityFamilyRelations=[
   ['ahmad-dhul-ghina-and-nadia-daoudi','asem-muhammad-bahja-al-baytar','يسمّي عاصم أحمد ذو الغنى زميله في الصف في ثانوية جودة الهاشمي.',['asemBaytarAhmadSchoolMemoir']],
   ['saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,'يصرّح نعي أميمة بأن سنية عطا بك الأيوبي والدتها.',['umaymaWajihAyyubiFamilyNotice2015']],
   [umaymaAyyubi,'omar-rafiq-said-ahram-notice','أميمة وعمر ابنا الأختين سنية ونعمت بحسب نعيَي الأسرتين.',['umaymaWajihAyyubiFamilyNotice2015','saidFamilyAhramNotice2022']],
+  [umaymaAyyubi,wajihDamascus,'ترد صيغة محمد وجيه في اسم أميمة، وتعيّن الصورة وجيه بك في دمشق. تبقى مطابقة الرجلين قيد التحقق.',['umaymaAyyubiMetnRegistry2016','wajihAyyubiOppenheimPhoto140']],
   ...araqsoosiFamilyRelations,
   ...wattarFamilyRelations,
   ...hallaqFamilyRelations,
@@ -565,9 +572,12 @@ export const priorityFamilyProfiles=[
 ];
 
 export const priorityFamilyEvents=[
+  {year:'١٣ تموز ١٩٢٠ بحسب كشف الخريجين المنقول',label:'ورود وجيه الأيوبي في قائمة خريجي المعهد الحقوقي في دمشق',range:[1920,1920],refs:['wajihAyyubiDamascusLawRoll1920'],family:wajihDamascus},
+  {year:'١٩٢٩ بحسب ألبوم الرحلة',label:'صورتا أسرة الأيوبي ووجيه بك مع طفلين في دمشق في مجموعة أوبنهايم',range:[1929,1929],refs:['wajihAyyubiOppenheimPhoto139','wajihAyyubiOppenheimPhoto140'],family:wajihDamascus},
   {year:'١٩٤٣م بحسب ذكريات عاصم',label:'زمالة عاصم البيطار وأحمد ذو الغنى في صفّ ثانوية جودة الهاشمي بدمشق',range:[1943,1943],refs:['asemBaytarAhmadSchoolMemoir'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
   {year:'٢١ أيلول ٢٠٠٥',label:'كلمة ندى عاصم البيطار عن أبيها وأسرتها في حفل تأبينه بمجمع اللغة العربية بدمشق',range:[2005,2005],refs:['asemBaytarMemorialProgramme2005','asemBaytarNadaFamilySpeech'],family:asemFamily},
   {year:'٢٢ أيلول ٢٠١٥',label:'نشر نعي أميمة الأيوبي في بيروت وإعلان الصلاة عليها في جامع الخاشقجي',range:[2015,2015],refs:['umaymaWajihAyyubiFamilyNotice2015'],family:umaymaAyyubi},
+  {year:'١٦ آذار ٢٠١٦',label:'نشر إعلان أمانة السجل العقاري في المتن وفيه صيغة اسم أميمة محمد وجيه الأيوبي',range:[2016,2016],refs:['umaymaAyyubiMetnRegistry2016'],family:umaymaAyyubi},
   ...araqsoosiEvents,
   ...wattarEvents,
   ...hallaqEvents,
