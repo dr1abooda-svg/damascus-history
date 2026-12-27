@@ -7,7 +7,7 @@ import {
   ayyubiEarlyHouse, ayyubiKhalilSharq, ayyubiSaidHistorian, ayyubiSharqSquare,
   lakudSubhiya, lakudBaytar, lakudQashshat, qalamounMuadamiyya, haqlaCemetery, adnanDhulGhina, ayyubiDoumaHouse, nizar,
   nadiaNasuhAyyubi, nadiaBeirutArt, quwaydarAdibHouse, quwaydarAliHouse, quwaydarMuhammas, ahmadAyman, umaymaBarbir,
-  umarKhalil, khalilTranslator, muhajirinCaption, abuWalidAuthorArticle
+  umarKhalil, khalilTranslator, muhajirinCaption, abuWalidAuthorArticle, olivierPharmacist
 } from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
 import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarFamilyRelations, wattarEvents } from './wattar-damascus-family.mjs';
@@ -221,6 +221,7 @@ export const priorityFamilyGroups=[
 ];
 
 export const priorityFamilyRelations=[
+  [marcel,olivierPharmacist,'مسار تحقيق مفتوح في هوية أوجيني لدى مقابلة رواية بوبس بقيود أسرة صيدلي باريس.',['bobesRidaAcademyLecture','olivierDuclairBirth1873','olivierPerineauMarriage1901']],
   [umaymaAyyubi,umaymaBarbir,'يصرّح نعي الأسرة بأمومة أميمة لرجا وميّا رشاد بربير. وتكرر وثيقتا تأسيس جمعيتين في بيروت اسم ميّا الكامل.',['umaymaWajihAyyubiFamilyNotice2015','barbirMayaRawafed2008','barbirMayaTakreem2018']],
   [ayman,ahmadAyman,'يسمّي أيمن ابنه أحمد في خبره عن مجلس الصبّاغ، ويوافقه أحمد الجدع في رسالة إلى الأب.',['ahmadAymanSabbaghGathering2011','ahmadAymanJadaaLetter']],
   [ahmadAyman,shibl,'يصف المصوّر أحمد بأنه حفيد خال ماجد، ويعيّن الخال في بطاقة صورة أخرى بالمربّي أحمد ذو الغنى.',['ahmadAymanMajidPortrait2010','ahmadMajidFamilyPortrait2013']],
@@ -361,6 +362,7 @@ export const priorityFamilyStudies=[
     ['في الدائرة الثامنة يحيل مدخل Marie Clémence Ollier في المجلد V11E 158، الصورة ١٥ يمينًا، إلى ١٢ كانون الأول ١٩٠٨. ويسمّي أصل العقد ١٠٩٨ زوجها Jean Baptiste Bionaz ويذكر أن مهنتها الطهو. يتيح العقد فصل هذا المدخل عن خبر زواج رضا.',['marieClemenceOllierBionazMarriageParis1908']],
     ['لا يظهر اسم مارسيل في الموضع الأبجدي للصيغ المحتملة في قائمة متدرّبي الصيدلة بالمستشفيات الباريسية حتى ١٩٠٧. ويضع دليل الأرشيف الوطني ملفات الطلبة وسجلات الامتحان في مجموعة أخرى يمكن الرجوع إليها للتحقق من الاسم والمهنة.',['marcelleParisPharmacyInterns1908','marcelleParisPharmacyArchives']],
     ['يخص مدخل Olivier في صفحة الحرف O من معجم صيادلة باريس أوجين جوزف أوليفييه. وأمكن تعيين محفوظات المسابقة والتعيين في مستشفيات باريس بأرقامها ومددها. تعذّرت معاينة نتائج البحث الاسمي في البوابة، وبقي قيد دراسة مارسيل أو مزاولتها في باريس قيد البحث.',['marcelleParisPharmacyDebarre1925','marcelleParisHospitalNominationArchive']],
+    ['تقود إحالتا الميلاد والزواج في المعجم إلى قيد دوكلير وعقد فيلديو لو شاتو. يظهر فيهما أن أوجيني جوليت ماروم أمّ الصيدلي أوجين جوزف أوليفييه. وثّق عقد دوكلير لسنة ١٨٧٠ زواجها من ميدار جوزف أوليفييه. وتظل هوية أوجيني التي يذكرها بوبس وصلتها بالأسرة الفرنسية قيد التحقيق.',['olivierDuclairBirth1873','olivierPerineauMarriage1901','olivierMarommeDuclairMarriage1870','bobesRidaAcademyLecture']],
     ['تتيح أرقام مجلدات القنصلية الفرنسية في القسطنطينية تعيين سجلات الولادة والزواج وإعلاناته عند مراجعة خبر انتقال الأسرة. ويقتصر المتاح من ملفَّي حلب والمصالح الفرنسية في الأرشيف الهولندي على وصفهما في الفهرس.',['marcelleConstantinopleCivilRegisters','marcelleDutchAleppoInventory','marcelleDutchFrenchCivilInventory']],
     ['ترد سنة ١٩١٣ ضمن سنوات نسخ السجل القنصلي الفرنسي لدمشق تحت الرقم 486QO/77/1، وهي سنة ميلاد عدنان في قائمة الخريجين. ويبيّن فهرس نانت أن قنصلية إسبانيا حررت الأحوال المدنية للفرنسيين في دمشق من ١٩١٤ إلى مطلع آذار ١٩٢٢. يحدّد الدليلان مسار البحث ويبقى قيد الولادة نفسه مطلوبًا.',['saidAdnanMedicalGraduates1939','saidDamascusConsularCopies1913','saidDamascusConsularPrimata56EC']],
     ['تعيّن محفوظات نانت مسارًا للبحث عن رسم اسم مارسيل بالفرنسية. يشمل سجل قيد الفرنسيين في دمشق ٦٦ قيدًا سنة ١٩١٤، ويضم ملف القنصلية الإسبانية ٥٢١ قيدًا من آذار ١٩١٨ مع صور تعريفية وبعض المرفقات. ويحصر دليل الحفظ قائمة الأسماء الملحقة في المسجلين من شمال أفريقيا. الإحالتان إلى وصف المجموعتين، وقيد مارسيل بعينه قيد البحث.',['marcelleDamasFrenchRegistration1914','marcelleDamasSpanishProtection1918']]
@@ -368,6 +370,7 @@ export const priorityFamilyStudies=[
   article('adnan-rida-said-ophthalmology-book-1961','عدنان رضا سعيد وجوزيف قنوح في فهرس أمراض العين سنة ١٩٦١','modern','يصل قيد التخرج بقيد كتاب جامعي ويحدد دور كل اسم في بطاقة النشر.',[medical,city],[said,adnan,'rida-adnan-said-ophthalmology'],[
     ['يثبت المدخل ١١٦ من فهرس مطبوعات جامعة دمشق صدور الجزء الثاني من «الوجيز في أمراض العين» سنة ١٩٦١، ويسمي عدنان رضا سعيد مؤلفًا وجوزيف قنوح بصفة المساعدة.',['adnanSaidEyeBookUniversityCatalogue']],
     ['يسمي سجل الخريجين للعام ١٩٣٨–١٩٣٩ المؤلف بصيغة أطول هي «عدنان بن رضا سعيد الأيتوني». وتذكر مادة الأسرة تدريسه لطب العيون. يجمع الأرشيف بين القيدين تحت الاسم الكامل ويبيّن نوع كل شاهد.',['saidAdnanMedicalGraduates1939','saidItuniFamilyDirectory','adnanSaidEyeBookUniversityCatalogue']],
+    ['يسمّي شرح صورة أساتذة الكلية مع خريجي ١٩٥٣–١٩٥٤ عدنان رضا سعيد في الصف الأمامي. تقع الصورة بين تاريخ تخرّجه وصدور كتابه، ويظل تاريخ بدء تدريسه قيد البحث.',['saidAdnanFacultyPhoto1954','saidAdnanMedicalGraduates1939','adnanSaidEyeBookUniversityCatalogue']],
     ['يخص رقم المدخل والسنة هذا الجزء المذكور في الفهرس. ويفيد تعيين جوزيف قنوح في تتبع التعاون على التأليف الطبي داخل الجامعة.',['adnanSaidEyeBookUniversityCatalogue']],
     ['تذكر مادة الإيتوني في الطبعة المصوّرة من موسوعة الأسر الدمشقية رضا بن عدنان طبيبَ عيون. ويظهر رضا عدنان سعيد في محضر مجلس الشعب في ١٨ تشرين الثاني ٢٠٠٩ وزيرًا للصحة. ويسمّي تقرير شام نيوز في ٢٠١٠ عدنان والدًا للوزير.',['sawwafSaidItuniFamilyScan','ridaAdnanSaidParliament2009','saidDhahabiFamilyReport2010']]
   ]),
@@ -549,6 +552,7 @@ export const priorityFamilyProfiles=[
       ['مارسيل ماري أوليف في عقد الدائرة السادسة','يعيّن العقد ٤٥ جاك شارل أنطوان جان دوري زوجًا لها في ٢٠ كانون الثاني ١٩٠٩. يوافقه هامش قيد ميلادها ومدخل الزوج في الفهرس، بينما يذكر مدخلها يوم ٣٠. وفاتها المؤرخة في لا غارد سنة ١٩٨٦ تستبعد مطابقتها بمارسيل زوجة رضا في الرواية الدمشقية.',['marcelleOliveDuretParisMarriage1909','marcelleDuretParisSixthMarriageTable','marcelleParisSixthMarriageTable','marcelleOliveBirthParis1887','marcelleOliveDeathInsee1986']],
       ['دليل الصيادلة وملفات الدراسة','رُوجع موضع الألقاب القريبة في قائمة متدرّبي الصيدلة في مستشفيات باريس حتى ١٩٠٧. لم يظهر اسم مارسيل في هذا الموضع. ويعيّن فهرس الأرشيف الوطني مجموعات ملفات كلية الصيدلة.',['marcelleParisPharmacyInterns1908','marcelleParisPharmacyArchives']],
       ['محاضر المسابقة والتعيين','يفهرس أرشيف المستشفيات محاضر التعيين 679 FOSS وسجلات المسابقة 761 FOSS 10–28. وفي معجم مزاولي الصيدلة بباريس يظهر في موضع Olivier اسم أوجين جوزف. بقي الوصول إلى نتيجة اسمية لملف مارسيل غير متاح أثناء المراجعة.',['marcelleParisHospitalNominationArchive','marcelleParisPharmacyDebarre1925']],
+      ['أوجيني ماروم وقيود أسرة الصيدلي أوليفييه | بحث مفتوح','تسمّي صورة قيد ولادة أوجين جوزف أوليفييه أوجيني جوليت ماروم أمًّا له. ويذكر عقده في فيلديو لو شاتو أنه صيدلي مقيم في باريس. تتطلب مطابقة أوجيني في رواية بوبس مع هذه الأسرة الفرنسية وثيقة تُعيّن مارسيل وأهلها.',['olivierDuclairBirth1873','olivierPerineauMarriage1901','olivierMarommeDuclairMarriage1870','bobesRidaAcademyLecture']],
       ['سجلات قنصلية للفترة','يفهرس أرشيف نانت مجلدات الولادة وإعلانات الزواج في القسطنطينية حول فترة الانتقال التي ذكرها بوبس. وتعرض بطاقتا الأرشيف الهولندي وصف ملف حلب وملف المصالح الفرنسية من دون صور الوثائق.',['marcelleConstantinopleCivilRegisters','marcelleDutchAleppoInventory','marcelleDutchFrenchCivilInventory']],
       ['رحلة حلب في نصّي بوبس وقباني','يذكر بوبس وفاة مارسيل ودفنها في حلب، وإقامة جدّتها أوجيني وعدنان في فندق بارون. ويضع العرض الصحفي خبر الوفاة في سنة ١٩١٨. ويذكر قباني سفر رضا مع طفلين وجدّتهما الكبرى في رحلة العودة إلى دمشق.',['bobesRidaAcademyLecture','saidMarriageBobesReading','saidKabbaniAleppoReturnPreview']],
       ['موضع البحث عن ولادة عدنان','يدرج فهرس النسخ القنصلية الفرنسية لدمشق سنة ١٩١٣، سنة ولادة عدنان في قائمة الخريجين. ويصف فهرس الأصول تولّي قنصلية إسبانيا أحوال الفرنسيين خلال السنوات التالية.',['saidAdnanMedicalGraduates1939','saidDamascusConsularCopies1913','saidDamascusConsularPrimata56EC']],
@@ -582,6 +586,7 @@ export const priorityFamilyProfiles=[
     places:[medical,city],articles:priorityFamilyStudies.filter(study=>study.families.includes(adnan)).map(study=>study.id),claims:[
       ['اسم الأب في قائمة الخريجين','يسمي السطر الثامن عدنان بن رضا سعيد الأيتوني، من مواليد دمشق عام ١٩١٣.',['saidAdnanMedicalGraduates1939']],
       ['الأم | ثقة متوسطة','يسمّي عرض كتاب صباح قباني مارسيل أمًّا لعدنان. ويذكر تقرير سنة ٢٠١٠ أن عدنان ورفيق ابنا الزوجة الفرنسية.',['saidQabbaniFamilyReview','saidDhahabiFamilyReport2010']],
+      ['صورة الكلية | ١٩٥٣–١٩٥٤','يسمّي شرح الصورة عدنان رضا سعيد بين أساتذة كلية الطب مع خريجي تلك السنة. يظهر في الصف الأمامي، الثالث عشر من اليمين.',['saidAdnanFacultyPhoto1954']],
       ['كتاب مثبت في فهرس الجامعة','ينسب الفهرس الجزء الثاني من الوجيز في أمراض العين إلى عدنان رضا سعيد، بمساعدة جوزيف قنوح، سنة ١٩٦١.',['adnanSaidEyeBookUniversityCatalogue']],
       ['اختصاص وتدريس منقولان عن الصواف','تذكر مادة بيت الإيتوني أن عدنان تخصص في الأمراض العينية ودرّس في كلية الطب.',['saidItuniAwqaf']]
     ]},
@@ -746,6 +751,7 @@ export const priorityFamilyEvents=[
   {year:'٤ حزيران ١٩٤٥',label:'زيارة بهيرة الدالاتي جرحى قصف دمشق في مستشفيَين',range:[1945,1945],refs:['bahiraDalatiJuneHospitals1945'],article:'bahira-dalati-hospital-visits-june-1945'},
   {year:'١٩٤٦–١٩٥٠م',label:'دراسة أحمد ذو الغنى في كلية العلوم بحسب ترجمة ابنه',range:[1946,1950],refs:['ahmadDhulGhinaScienceBiography'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
   {year:'١٩٦١م',label:'صدور الجزء الثاني من الوجيز في أمراض العين لعدنان رضا سعيد في فهرس الجامعة',range:[1961,1961],refs:['adnanSaidEyeBookUniversityCatalogue'],article:'adnan-rida-said-ophthalmology-book-1961'},
+  {year:'١٩٥٣–١٩٥٤م',label:'عدنان رضا سعيد في صورة أساتذة الطب مع خريجي الكلية',range:[1953,1954],refs:['saidAdnanFacultyPhoto1954'],family:adnan},
   {year:'١٩٢٥م',label:'زواج رضا سعيد وخيرية ماميش بحسب عرض كتاب صباح قباني',range:[1925,1925],refs:['saidQabbaniWatanNotice','saidMarriageBobesReading'],article:'khayriya-mamish-rida-said-marriage-1925'},
   {year:'١ شباط ١٩٥٠',label:'كتاب استقالة خيرات ماميش من مفوضية كشاف اللاذقية بحسب نص الخبر',range:[1950,1950],refs:['khayratMamishResignation1950','khayratMamishKhabarIssue1950'],family:'muhammad-khayrat-mamish-latakia-scouts'},
   {year:'١٩٣٦م',label:'جنازة خليل ماميش في اللاذقية بحسب تعليق الصورة العائلية',range:[1936,1936],refs:['mamishKhalilFuneral1936'],article:'khayriya-mamish-rida-said-marriage-1925'},

@@ -39,6 +39,7 @@ const budayriFamily = 'budayri-hallaq-household-damascus';
 const jibawiBrothers = 'yahya-ibrahim-yusuf-jibawi-shaghur';
 const jibawiFamily = 'al-saadi-jibawi';
 const ibnHashish = 'ahmad-hallaq-ibn-hashish-bab-al-barid';
+const sulaymanHashish = 'sulayman-ibn-al-hashish-damascus-storyteller';
 const glass = 'hallaq-qazzaz-glass-family';
 const muhammad = 'muhammad-khalid-mustafa-hallaq-glass';
 const ahmad = 'ahmad-hallaq-glass-shaghur';
@@ -502,6 +503,9 @@ export const hallaqSources = {
   [budayriMother]: ['أحمد بن بدير، حوادث دمشق اليومية، وفاة والدته في حادي عشر شوال ١١٥٥ هـ',
     'https://dhadproject.org/books/ahmad-budayri-hawadith-dimashq/1#:~:text=توفيت%20والدتي',
     'خبر بصيغة المتكلم في تنقيح القاسمي، في الفقرة ٧٠ من طبعة ضاد، يعيّن ليلة السبت حادي عشر شوال ويذكر صلاة الأم وأورادها دون التصريح باسمها.'],
+  hallaqSulaymanHashishObituary: ['أحمد بن بدير، حوادث دمشق اليومية، رثاء سليمان بن الحشيش',
+    'https://dhadproject.org/books/ahmad-budayri-hawadith-dimashq/2#:~:text=سليمان%20بن%20الحشيش%20الحكواتي',
+    'الفقرة الأولى من الجزء الثاني في نشر ضاد لتنقيح القاسمي. يضع الخبر وفاة سليمان يوم السبت منتصف ذي الحجة قبل افتتاح سنة ١١٥٦ هـ، ويصفه بالتعليم والتربية ورواية السير بالعربية والتركية.'],
   [budayriMustafa]: ['أحمد بن بدير، حوادث دمشق اليومية، زيارة السيدة زينب مع مصطفى سنة ١١٦٥ هـ',
     'https://dhadproject.org/books/ahmad-budayri-hawadith-dimashq/8#:~:text=ومعي%20ولدي%20مصطفى',
     'يقول أحمد في رواية زيارته للمقام «ومعي ولدي مصطفى». وتذكر الفقرة ٢٠ من الجزء الثامن أعمال أسعد باشا العظم في المقام ومباشرة مصطفى بك أعمال الحمام.'],
@@ -1284,11 +1288,19 @@ export const hallaqProfiles = [
     ]),
   profile(ibnHashish, 'أحمد الحلاق ابن حشيش، معلّم ابن بدير في باب البريد',
     'تجمع الصفحة خبر ابن بدير عن معلّمه في الحلاقة وقراءة مخطوطته، وتراجع سؤال القرابة مع سليمان ابن حشيش الحكواتي.',
-    ['أحمد الحلاق ابن حشيش','الحاج أحمد الحلاق بن حشيش','أحمد الحلاق ابن الحشيش','سليمان بن الحشيش الحكواتي','سليمان ابن حشيش'],
+    ['أحمد الحلاق ابن حشيش','الحاج أحمد الحلاق بن حشيش','أحمد الحلاق ابن الحشيش'],
     ['bab-al-barid','damascus'], [], [
       ['التلمذة في باب البريد', 'يعيّن ابن بدير في الرثاء أحمد ابن حشيش أستاذه في الصنعة، وتضع قراءة دانا سجدي دكانه في باب البريد. تذكر اليوميات أنه كان يحلق لعبد الغني النابلسي ومراد أفندي النقشبندي ومحمد العجلوني.', [budayriHousehold,budayriApprenticeship]],
       ['تاريخ الوفاة في اليوميات', 'تضع النسخة المنقّحة خبر وفاة أحمد في ٢٣ رمضان ضمن حوادث ١١٥٥ هـ. يرد الخبر بعد رصد دخول رمضان وقبل ذكر عيد الفطر في السنة نفسها.', [budayriHousehold]],
-      ['سليمان ابن حشيش الحكواتي | بحث مفتوح', 'ينقل رثاء سليمان وصفه بالأب والمعلّم والمربّي. ويصف رثاء أحمد صلته بصنعة الحلاقة. يبقى تفسير لفظ الأب وتعيين القرابة بين أحمد وسليمان وأصل صلتهما ببيت ابن بدير قيد التحقق.', [budayriHousehold,budayriHashishReading]]
+      ['سليمان ابن حشيش الحكواتي | بحث مفتوح', 'يروِي ابن بدير رثاءين مؤرّخين لأحمد الحلاق وسليمان الحكواتي. يذكر في الأول تعلّم الحلاقة، وفي الثاني يصف سليمان بالأب والمعلّم والمربّي. تبقى قرابة الرجلين وصلتهما العائلية ببيت ابن بدير قيد التحقيق.', [budayriHousehold,'hallaqSulaymanHashishObituary',budayriHashishReading]]
+    ]),
+  profile(sulaymanHashish, 'سليمان بن الحشيش الحكواتي في يوميات ابن بدير',
+    'يوثّق نعي الحكواتي وصلته التربوية بابن بدير، ويبيّن ما تسمح به القرائن حول بيت ابن الحشيش.',
+    ['سليمان بن الحشيش','سليمان بن حشيش','سليمان بن الحشيش الحكواتي','Sulayman ibn al-Hashish'],
+    ['damascus'], [], [
+      ['التربية والتعليم | ثقة عالية', 'يصفه ابن بدير في رثائه بالأستاذ والمربّي، ويقول إنه كان يروي سير الظاهر وعنترة وسيف بالعربية والتركية. وتنقل دانا سجدي الرثاء في دراستها للنسخة السابقة للتنقيح.', ['hallaqSulaymanHashishObituary',budayriHashishReading]],
+      ['تاريخ الوفاة', 'يؤرخ النص الوفاة بيوم السبت منتصف ذي الحجة، ويقع الخبر قبل افتتاح سنة ١١٥٦ هـ. يقع منتصف ذي الحجة من سنة ١١٥٥ هـ في شباط ١٧٤٣ بحسب التحويل الحسابي.', ['hallaqSulaymanHashishObituary']],
+      ['النسب إلى أحمد الحلاق ابن حشيش | بحث مفتوح', 'يذكر ابن بدير أحمد الحلاق في رثاء آخر في رمضان من السنة نفسها. تسمية ابن الحشيش وعبارات التبجيل في الرثاء قرائن للبحث. تحتاج درجة القرابة إلى وثيقة تسمي الأبوين أو تصرّح بالصلة.', [budayriHousehold,'hallaqSulaymanHashishObituary',budayriOwnership]]
     ]),
   profile(glass, 'الحلاق والقزّاز في الشاغور وباب شرقي',
     'يقابل شهادة أحمد الحلاق عن أهل أمه بتصريحاته عن انتقال نفخ الزجاج وموضع ورشة الأسرة.',
@@ -1341,7 +1353,7 @@ export const hallaqProfiles = [
 
 export const hallaqFamilyGroup = ['آل الحلاق في دمشق والبيوت المرتبطة بهم',
   [hub, sanjari, aliBakri, qasim, qasimiAncestors, mustafa, aliMustafa, aisha, hasan, ahmadJubayna, fatimaDasuqi, muhammadDasuqi, salihDasuqi, saidiyya, qasimChildren, ahmadQasimi, said, saidChildren, fatimaQasimi, khalilAzm, jamal, khayr, salah, zafir,
-    jamalChildren, fatimaAbuQura, abdAlGhaniAbuQura, munira, ghabbra, budayri, budayriFamily, jibawiBrothers, ibnHashish, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, habib, khidr, yahyaKashk, moubayed]];
+    jamalChildren, fatimaAbuQura, abdAlGhaniAbuQura, munira, ghabbra, budayri, budayriFamily, jibawiBrothers, ibnHashish, sulaymanHashish, glass, ahmad, muhammad, rashid, merchants, industry, akram, tawfiq, habib, khidr, yahyaKashk, moubayed]];
 export const hallaqTrack = ['hallaq','آل الحلاق في دمشق والبيوت المرتبطة بهم',hub];
 
 export const hallaqFamilyRelations = [
@@ -1402,6 +1414,8 @@ export const hallaqFamilyRelations = [
   [budayriFamily,jibawiBrothers,'وصف ابن بدير يحيى الجباوي بلفظ «نسيبنا» في خبر وصوله إلى دمشق. وجه الصلة قيد البحث.',[jibawiArrival,jibawiCourt]],
   [jibawiBrothers,jibawiFamily,'يجمع الأرشيف قيودًا من بيوت الجباوي في دمشق. ويحتاج تعيين صلة الأخوين بأبي جبر المذكور في جرد التركات إلى قيد يسمّيها.',[jibawiCourt,'ifpoMobility']],
   [budayri,ibnHashish,'أحمد ابن حشيش معلّم ابن بدير في الحلاقة بحسب شهادة ابن بدير في اليوميات.',[budayriHousehold,budayriApprenticeship]],
+  [budayri,sulaymanHashish,'يدعو ابن بدير سليمان الحكواتي أستاذًا ومربّيًا في خبر وفاته.',['hallaqSulaymanHashishObituary',budayriHashishReading]],
+  [ibnHashish,sulaymanHashish,'يرثي ابن بدير أحمد الحلاق وسليمان الحكواتي في موضعين من سنة ١١٥٥ هـ. تبقى صلة النسب بينهما قيد البحث.',[budayriHousehold,'hallaqSulaymanHashishObituary']],
   [budayri,said,'صلة نصية بين مؤلف حوادث دمشق اليومية ومنقّحها تثبتها صفحة عنوان طبعة ١٩٥٩.',[daily,dailyEdition]],
   [glass,ahmad,'شهادة أحمد عن القرابة من جهة والدته وانتقال معرفة الزجاج بين البيتين.',[maternalGlass,glassAP]],
   [ahmad,muhammad,'يذكر تحقيق الميادين عمل أحمد مع أخيه محمد عند استئناف نشاط ورشة باب شرقي. ثقة متوسطة.',[glassSharedWorkshop,glassMuhammadWorkshop,glassWorkshopVisit]]
@@ -1812,8 +1826,14 @@ export const hallaqReview = [
     [[jibawiArrival,'يقول أحمد «نسيبنا» عند ذكر وصول يحيى الجباوي من مصر'],[jibawiCourt,'يعيّن القيد فرع يحيى وإبراهيم في الشاغور من جهة الأب'],[jibawiObituary,'يرد وصف شيخنا في نعي إبراهيم أخي يحيى']],
     'ورد وصف النسيب على لسان ابن بدير. وتعيّن المقابلة هوية يحيى، وتظل طريقة اتصال البيتين غير محسومة.',
     'عقد زواج أو حجة عائلية أو نص آخر من يوميات ابن بدير يصرّح بوجه الصلة بين البيتين.'),
-  review('hallaq-ibn-hashish-budayri-kinship','صلة بيت ابن حشيش ببيت أحمد بن بدير','قرابة عائلية','open',[budayri,ibnHashish],
-    [[budayriHousehold,'يصف ابن بدير أحمد ابن حشيش بمعلّمه في الحلاقة'],[budayriHashishReading,'تنقل قراءة المخطوط استعمال لفظ الأب والمعلّم في رثاء سليمان الحكواتي']],
+  review('hallaq-ahmad-hashish-barber-apprenticeship','أحمد الحلاق ابن حشيش وتعليم ابن بدير صنعة الحلاقة','تلمذة','high',[budayri,ibnHashish],
+    [[budayriHousehold,'يصرّح ابن بدير بتعلّمه الحلاقة من أحمد في رثائه'],[budayriApprenticeship,'تعيّن ترجمة مؤرخي الدولة العثمانية دكان المعلّم في باب البريد']],
+    'يورد ابن بدير شهادته عن التلمذة في خبر وفاة معلّمه المؤرخ في ٢٣ رمضان ١١٥٥ هـ.'),
+  review('hallaq-sulayman-hashish-budayri-mentorship','سليمان بن الحشيش الحكواتي وتعليم ابن بدير','تلمذة وتربية','high',[budayri,sulaymanHashish],
+    [['hallaqSulaymanHashishObituary','يصف ابن بدير سليمان بالمعلّم والمربّي في خبر ١٥ ذي الحجة ١١٥٥ هـ'],[budayriHashishReading,'تنقل دراسة المخطوط وصف صلته بابن بدير وروايته السير بالعربية والتركية']],
+    'تدل ألفاظ الرثاء مباشرةً على صلة التعليم والتربية. ويبقى تفسير ألفاظ الأبوة في ضوء سجل عائلي قيد البحث.'),
+  review('hallaq-ibn-hashish-budayri-kinship','صلة بيت ابن حشيش ببيت أحمد بن بدير','قرابة عائلية','open',[budayri,ibnHashish,sulaymanHashish],
+    [[budayriHousehold,'يصف ابن بدير أحمد ابن حشيش بمعلّمه في الحلاقة'],['hallaqSulaymanHashishObituary','رثاء منفصل لسليمان الحكواتي يصفه بالأب والمربّي'],[budayriOwnership,'قيد التملّك المطبوع يسمّي المؤلف أحمد الحلاق ابن بدير']],
     'تثبت الشهادة صلة التلمذة، وتحتمل ألفاظ رثاء سليمان معنى الرعاية والتربية. تبقى قرابة أحمد وسليمان وصلتهما الأسرية بابن بدير قيد التحقق.',
     'تركة أو حجة عائلية تسمي أحمد وسليمان أو تعيّن أحدهما قريبًا لابن بدير.'),
   review('hallaq-budayri-qasimi-origin','صلة أحمد البديري الحلاق ببيت الحلاق القاسمي','تعيين فرع','open',[hub,budayri,said],
@@ -1853,6 +1873,7 @@ export const hallaqEvents = [
   {year:'١١٦٥ هـ', label:'زيارة أحمد بن بدير مقام السيدة زينب برفقة ابنه مصطفى', range:[1752,1752], refs:[budayriMustafa,budayriSajdiChildren], family:budayriFamily},
   {year:'١١٧٠ هـ', label:'نعي إبراهيم الجباوي الشاغوري متولي الجامع الأموي في يوميات ابن بدير', range:[1756,1757], refs:[jibawiObituary,jibawiMuradi], family:jibawiBrothers},
   {year:'٢٣ رمضان ١١٥٥ هـ بحسب موضع الخبر في التنقيح', label:'وفاة أحمد ابن حشيش معلّم ابن بدير في الحلاقة', range:[1742,1742], refs:[budayriHousehold,budayriApprenticeship], family:ibnHashish},
+  {year:'١٥ ذو الحجة ١١٥٥ هـ', label:'وفاة سليمان بن الحشيش الحكواتي بحسب يوميات ابن بدير', range:[1743,1743], refs:['hallaqSulaymanHashishObituary',budayriHashishReading], family:sulaymanHashish},
   {year:'١٣٣٢ هـ', label:'ولادة حبيب بن عمر الحلاق في دار والده بداريا بحسب ترجمة تلميذه', range:[1913,1914], refs:[habibBiography], family:habib},
   {year:'١٢ ربيع الأول ١٤٠٧ هـ بحسب متن الترجمة', label:'وفاة حبيب الحلاق في داريا ودفنه في المقبرة الشمالية', range:[1986,1986], refs:[habibBiography,habibCalendar,habibSupplement], family:habib},
   {year:'٥ رجب ١٢٢٧ هـ', label:'ذكر حوش الحلاق ودار حسن الحلاق في عقد بيع داخل محلة اليهود', range:[1812,1812], refs:[hasanCourtyard,courtyardCalendar], family:hub},
