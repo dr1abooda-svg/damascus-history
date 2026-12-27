@@ -23,6 +23,8 @@ const mahmudBranches = 'mahmud-muhammad-dhul-ghina-midan-branches';
 const harraMarriage = 'asiriya-dhul-ghina-lakud-harra-marriages';
 const harraLater = 'dhul-ghina-lakud-later-harra-marriages';
 const foudaParliament = 'fouda-dakahlia-parliament-and-said-affinity';
+const foudaSayyidZahid = 'sayyid-fouda-and-aziza-zahid-dakahlia';
+const foudaDawudManzilawi = 'dawud-hussein-fouda-and-al-manzilawi';
 const rasha = 'rasha-wafic-said-foundation';
 const shibl = 'al-shibl-ayesha-dhul-ghina-damascus';
 const badi = 'rabia-and-muhammad-badi-dhul-ghina-midan';
@@ -168,7 +170,7 @@ export const priorityFamilyGroups=[
   wattarFamilyGroup,
   hallaqFamilyGroup,
   ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus']],
-  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament]],
+  ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union','muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
@@ -190,7 +192,8 @@ export const priorityFamilyRelations=[
   [aliDhulGhina,ayman,'يسمّي أيمن جدّه محمد علي في التعقيب الموقّع على ورقة الحسابات.',['dhulGhinaAliLedger1941']],
   [badi,rabia,'تسمّي ترجمة عبد الله ربيعة بنت سليمان أمًّا له وتعين نسبه في الجهتين.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahPaternalLinePdf2']],
   [rabia,mahmudBranches,'يقابل الملف ذكر محمود بن طالب في الترجمة مع محمود بن محمد عند الصوّاف.',['dhulGhinaRabiaMaternalLinePdf11','sawwafDhulGhinaBranches116']],
-  [badi,fakahani,'تذكر الترجمة زواج عبد الله بن محمد بديع من ناهد الفاكهاني عام ٢٠٠٤.',['dhulGhinaRabiaMaternalLinePdf11']],
+  [badi,fakahani,'يسمّي النعي والدة عبد الله وزوجته، وتؤرخ الترجمة مصاهرته لآل الفاكهاني مطلع ٢٠٠٤.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahFamilyObituary2022']],
+  [badi,ayman,'يخاطب عبد الله في إهدائه المكتوب بخطّه أيمن أحمد بصفة ابن عمّه.',['dhulGhinaAbdallahAymanDedication2022','dhulGhinaAbdallahPaternalLinePdf2']],
   [shibl,'majed-al-shibl-siblings-midan-riyadh','تتوافق قائمة إخوة ماجد وأخواته في شهادة الشبيلي وحاشية الصوّاف.',['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan']],
   [shibl,'samar-shibl-and-jawharji-family','يصرّح ماجد الشبل باسم ابنته سمر، ويعيّن الشبيلي أبناءها من الجوهرجي.',['shiblOkazDaughterAndGrandson','shiblShubayliFamily2015']],
   [mamishAzhari,'misbah-mamish-latakia-pharmacy','تسمّي صور محفوظات اللاذقية مصباحًا، ويعيّنه الفهرس في سجلات الصيدلة.',['mamishLatakiaAlbumJune1926','misbahMamishMidEastMed']],
@@ -200,6 +203,8 @@ export const priorityFamilyRelations=[
   [harraLater,'fahmi-and-hamdan-dhul-ghina-harra','تجمع الصفحات مصاهرات بيت ناصر لكود وبيوت ذو الغنى في الحارّة.',['lakudAminaNawaf76','lakudSamiraYahya98']],
   ['qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,'يصف نعي قدرية عضوية زوجها وأبيها في النواب والشيوخ، وتُراجع مطابقة الاسمين في الجداول النيابية.',['qadriyaFoudaAhramNotice2014','foudaHassanHouse459','foudaHusseinSenate503']],
   ['aziza-mehri-fouda-omar-rafiq-said',foudaParliament,'يعيّن نعي قدرية وبيت سعيد مصاهرة عمر لمهري ابنة حسن السيد فوده.',['qadriyaFoudaAhramNotice2014','saidFamilyAhramNotice2022','foudaHassanHouse459']],
+  [foudaParliament,foudaSayyidZahid,'يذكر نعي تميم جدّه السيد بك فوده، ويطابق الاسم واللقب اسم نائب السنبلاوين سنة ١٩٢٤.',['tamimFoudaAhramNotice2016','foudaSayyidHouse95','foudaSayyidMinutes1924']],
+  ['qadriya-hussein-fouda-and-hassan-fouda',foudaDawudManzilawi,'يصرّح النعي بأخوّة قدرية لداوود ويذكر مصاهرته لبيت المنزلاوي.',['qadriyaFoudaAhramNotice2014','foudaDawudCourt1983']],
   [textile,abuWalidHouseholds,'تذكر ترجمة أبي الوليد وطبعة الصوّاف زوجته الشامية وزوجته العراقية وذريته في البلدين.',['dhulGhinaTextileFamilyBio','maqsousaSawwafWaqfeyaPage118']],
   [zul,azzoBashir,'يسمي تعليق صورة الميدان محمد بشير بن عزو ويظهر اسم عزو في مسودة المشجّر.',['sawwafDhulGhinaMidanPhoto108','dhulGhinaTextileTreeSnapshot2013']],
   [zul,anisKhalid,'تسمّي صفوف صورة الميدان أنيس بن خالد، وعبد الوهاب وموفّق ابنَي أنيس.',['sawwafDhulGhinaMidanPhoto108']],
@@ -232,7 +237,7 @@ export const priorityFamilyStudies=[
     ['تعيّن ترجمة عبد الله ذو الغنى أباه محمد بديع بن عبد الهادي، وأمّه ربيعة بنت سليمان بن حسين. وتضع ولادة الوالدين في الميدان، سنة ١٩١٩ للأب و١٩٢١ للأم بحسب ضبط الكاتب.',['abdallahDhulGhinaFamilyBiography']],
     ['تصرح الترجمة بأن ربيعة ومحمدًا بن سليمان أخوان لأب. وتُسمّي ترجمة محمد زوجته أمينة بنت محمد علي بن حسن. يتيح الاسمان الكاملان تمييز بيت ربيعة ومحمد بديع من بيت أمينة ومحمد بن سليمان.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']],
     ['تسمي ص ١١ من ترجمة أيمن ربيعة بنت سليمان بن حسين بن محمود بن طالب بن محمد. وتورد ص ٢ محمود بن طالب بن محمد أيضًا في نسب عبد الله من جهة أبيه. وتقابل الطبعة المطبوعة في رواية أخرى اسم محمود بن محمد، وتبقى مطابقة الرجلين قيد البحث.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahPaternalLinePdf2','sawwafDhulGhinaBranches116']],
-    ['تضع الترجمة ولادة عبد الله في رقاق العصا بمحلة مصطبة سعد الدين، وتعزو تاريخها إلى تدوين والده. وتروي زواجه من ناهد بنت محمد الفاكهاني مطلع عام ٢٠٠٤، وتسمّي خليل الميس في خبر العقد.',['dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaRabiaMaternalLinePdf11']]
+    ['تضع الترجمة ولادة عبد الله في رقاق العصا بمحلة مصطبة سعد الدين، وتعزو تاريخها إلى تدوين والده. وتروي زواجه من ناهد بنت محمد الفاكهاني مطلع عام ٢٠٠٤، وتسمّي خليل الميس في خبر العقد. ويصرّح النعي باسم والدته واسم أرملته، بينما تعيّن الإجازة اسم والده.',['dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahFamilyObituary2022','dhulGhinaAbdallahRamadanIjaza1992']]
   ]),
   article('muhammad-badi-dhul-ghina-bahja-al-baytar-maternal-link','محمد بديع ذو الغنى وخاله محمد بهجة البيطار','modern','يفحص صلة الخؤولة ويسند نسب محمد بهجة في بيت البيطار بترجمته الذاتية وكتابة جدّه.',[midan,city],[zul,badi,baytar,bahija,bahaBaytar],[
     ['يسمّي أيمن ذو الغنى محمد بهجة البيطار خالًا لمحمد بديع، ثم يذكر في قسم الأسرة زواج عبد الهادي ذي الغنى من بهيجة بنت محمد بهاء الدين البيطار، شقيقة محمد بهجة. يعيّن الموضعان معًا واسطة الخؤولة في الشهادة العائلية.',['abdallahDhulGhinaFamilyBiography']],
@@ -361,11 +366,12 @@ export const priorityFamilyProfiles=[
   ...wattarProfiles,
   ...hallaqProfiles,
   {id:badi,title:'بيت ربيعة ومحمد بديع ذو الغنى في الميدان',
-    aliases:['ربيعة بنت سليمان','ربيعة ذو الغنى','أم نصوح','محمد بديع ذو الغنى','أبو نصوح','عبد الله ذو الغنى'],
-    summary:'ملف لأفراد بيت سمّتهم ترجمة عائلية، مع إحالات إلى فرع سليمان وصلتي البيطار واللبني.',
+    aliases:['ربيعة بنت سليمان','ربيعة ذو الغنى','أم نصوح','محمد بديع ذو الغنى','أبو نصوح','عبد الله ذو الغنى','نصوح ذو الغنى','هدى قويدر'],
+    summary:'يوثق الملف بيتي ربيعة ومحمد بديع من الإجازة والنعي والإهداء المكتوب بخط عبد الله، ويصل الأسرة ببيوت سليمان والبيطار واللبني.',
     places:[midan],articles:priorityFamilyStudies.filter(study=>study.families.includes(badi)).map(study=>study.id),claims:[
-      ['رواية عائلية مسمّاة','تسمّي الترجمة ربيعة بنت سليمان أمًّا لعبد الله، ومحمد بديع بن عبد الهادي أبًا له.',['abdallahDhulGhinaFamilyBiography']],
-      ['قرابة داخل الأسرة','تذكر الترجمة أن ربيعة ومحمد بن سليمان أخوان لأب. وتذكر ترجمة محمد صلته بأمينة بنت محمد علي.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']]
+      ['والدا عبد الله','تسمّي الترجمة ربيعة بنت سليمان أمًّا لعبد الله، ومحمد بديع بن عبد الهادي أبًا له. ويسمّي النعي ربيعة أمًّا له، وتصرّح إجازته باسم أبيه محمد بديع.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaAbdallahRamadanIjaza1992','dhulGhinaAbdallahFamilyObituary2022']],
+      ['قرابة أيمن ونصوح','يخاطب عبد الله أيمن في إهداء بخطّه بصفة ابن عمّه. ويذكر نعي الأسرة نصوحًا من أشقاء عبد الله ويعيّن هدى قويدر زوجةً لنصوح.',['dhulGhinaAbdallahAymanDedication2022','dhulGhinaAbdallahFamilyObituary2022']],
+      ['بيت سليمان','تذكر الترجمة أن ربيعة ومحمد بن سليمان أخوان لأب. وتذكر ترجمة محمد صلته بأمينة بنت محمد علي.',['abdallahDhulGhinaFamilyBiography','dhulGhinaSulaymanBio']]
     ]},
   {id:baytar,title:'محمد بهجة البيطار وصلته ببيت محمد بديع ذو الغنى',
     aliases:['محمد بهجة البيطار','محمد بهجت البيطار','آل البيطار','البيطار','Bahja al-Baytar'],
@@ -397,10 +403,10 @@ export const priorityFamilyProfiles=[
     ]},
   {id:fakahani,title:'عبد الله ذو الغنى وناهد بنت محمد الفاكهاني',
     aliases:['عبد الله بن محمد بديع ذو الغنى','ناهد الفاكهاني','ناهد بنت محمد الفاكهاني','الفاكهاني','خليل الميس'],
-    summary:'يوثّق ملف المصاهرة تسمية الزوجين في أصل الترجمة العائلية، وتاريخ الزواج التقريبي ومن تولّى العقد.',
+    summary:'يوثّق الملف اسمَي الزوجين من النعي والترجمة العائلية، ويقابل تاريخ الزواج التقريبي بتعليق الصورة.',
     places:[midan,rabiaMidan],articles:['rabia-sulayman-and-muhammad-badi-dhul-ghina-midan'],claims:[
       ['بيت عبد الله في الميدان','تصرّح ترجمة أيمن باسم أبيه محمد بديع بن عبد الهادي، وتعين محلة مصطبة سعد الدين موضعًا لولادته، وتسمّي ربيعة بنت سليمان أمًّا له.',['dhulGhinaAbdallahPaternalLinePdf2','dhulGhinaRabiaMaternalLinePdf11']],
-      ['زواج محفوظ في رواية الأسرة','يذكر الكاتب زواج عبد الله من ناهد بنت محمد الفاكهاني في مطلع ٢٠٠٤، ويسمّي خليل الميس في خبر تولّيه عقد القران. ويبقى تعيين يوم العقد ومكانه مرتبطًا بصورته.',['dhulGhinaRabiaMaternalLinePdf11']],
+      ['مصاهرة الفاكهاني | ثقة عالية','يسمّي نعي عبد الله ناهد محمد الفاكهاني أرملته. وتؤرّخ الترجمة الزواج بمطلع ٢٠٠٤، وتذكر تولّي خليل الميس عقد القران. ويورد تعليق صورة عبد الله يوم الزواج السنة نفسها. يبقى اليوم المحدد والموضع قيد التحقق.',['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahFamilyObituary2022','dhulGhinaAbdallahWeddingAlbum2004']],
       ['بيروت في ترجمة ناهد','يذكر المؤلف أن ناهد ولدت في بيروت، ويصف دراستها اللغة العربية والإنكليزية وعملها في التعليم والتحرير. ويبقى تعيين فرع والدها محمد من آل الفاكهاني قيد البحث.',['dhulGhinaRabiaMaternalLinePdf11']]
     ]},
   {id:muhammadSulayman,title:'محمد بن سليمان ذو الغنى وأمينة في الميدان',
@@ -555,7 +561,9 @@ export const priorityFamilyEvents=[
   {year:'٢٥ آب ١٩٢٣',label:'ذكر رضا سعيد أستاذًا للأمراض العينية في قرار اتحاد الدول السورية رقم ١٦٦',range:[1923,1923],refs:['rizaFederalBulletin166'],family:said},
   {year:'١٧–٢١ حزيران ١٩٣٥',label:'المؤتمر الطبي الثامن في دمشق وخطاب رضا سعيد في افتتاحه',range:[1935,1935],refs:['ridaSaidCongressKurun1935','ridaSaidEighthCongressOpening1935','ridaSaidEighthCongressPhoto1935'],family:said},
   {year:'٢٢ شباط ١٩٣٦',label:'مرسوم إحالة رضا سعيد رئيس الجامعة السورية ورئيس معهد الطب على التقاعد',range:[1936,1936],refs:['ridaSaidRetirementDecree1936'],family:said},
-  {year:'مطلع ٢٠٠٤ بحسب الترجمة',label:'زواج عبد الله ذو الغنى من ناهد بنت محمد الفاكهاني',range:[2004,2004],refs:['dhulGhinaRabiaMaternalLinePdf11'],family:fakahani},
+  {year:'١٠ أيلول ١٩٩٢',label:'إجازة محمد بن درويش رمضان لعبد الله بن محمد بديع ذو الغنى',range:[1992,1992],refs:['dhulGhinaAbdallahRamadanIjaza1992'],family:badi},
+  {year:'مطلع ٢٠٠٤ بحسب الترجمة',label:'زواج عبد الله ذو الغنى من ناهد بنت محمد الفاكهاني',range:[2004,2004],refs:['dhulGhinaRabiaMaternalLinePdf11','dhulGhinaAbdallahFamilyObituary2022','dhulGhinaAbdallahWeddingAlbum2004'],family:fakahani},
+  {year:'محرّم ١٤٤٤ هـ',label:'إهداء عبد الله ذو الغنى في بيروت إلى أيمن أحمد ذو الغنى',range:[2022,2022],refs:['dhulGhinaAbdallahAymanDedication2022'],family:badi},
   {year:'٤ أيلول ١٩٢٣',label:'قرار إجازة رضا سعيد رئيس الجامعة السورية للذهاب إلى مصر',range:[1923,1923],refs:['rizaFederalBulletin177'],family:said},
   {year:'١٩٤٤ بحسب الترجمة',label:'وفاة محمد عيد بن سعيد ذو الغنى المرتبط بمدرسة وقاية الأبناء',range:[1944,1944],refs:['sawwafMuhammadEidDhulGhina124'],family:'muhammad-eid-dhul-ghina-wiqayat-al-abnaa'},
   {year:'١٩٢٤م',label:'ورود رضا سعيد في سجل نقابة ملاكي مياه الفيجة',range:[1924,1924],refs:['fijehWaterOwnersFirstBoardRida'],article:'rida-said-water-owners-fijeh-board-1924'},
@@ -569,6 +577,7 @@ export const priorityFamilyEvents=[
   {year:'١٩٥٢م',label:'إجازتا عاصم البيطار في الآداب والتربية كما في سجل المجمع',range:[1952,1952],refs:['asemBaytarAcademyLife'],article:'asem-bahja-al-baytar-midan-school-and-family-testimony'},
   {year:'١٩٦١–١٩٦٣م',label:'نشر مجلدات حلية البشر بتحقيق محمد بهجة البيطار',range:[1961,1963],refs:['baytarDamascusAcademyCentenary'],article:'abd-al-razzaq-al-baytar-grandson-and-hilya-edition-1961-1963'},
   {year:'١٧ حزيران ٢٠١٤',label:'نعي فاطمة قدرية حسين فوده في الأهرام وتسمية أولادها وصلتها ببيت سعيد',range:[2014,2014],refs:['qadriyaFoudaAhramNotice2014'],family:'qadriya-hussein-fouda-and-hassan-fouda'},
+  {year:'١٠ أيار ١٩٢٤',label:'استجواب السيد فوده بك رئيس الوزراء سعد زغلول بشأن مفاوضات الجلاء عن مصر والسودان',range:[1924,1924],refs:['foudaSayyidHouse95','foudaSayyidMinutes1924'],family:foudaSayyidZahid},
   {year:'٢٨ نيسان ١٩٣٦',label:'فوز حسين فوده بك بالترشيح لمجلس الشيوخ عن دائرة السنبلاوين بالدقهلية',range:[1936,1936],refs:['foudaHusseinHouse179','foudaHusseinSenate503'],family:foudaParliament},
   {year:'٢١ آذار ١٩٤٢',label:'فوز حسن السيد فوده بالترشيح لمجلس النواب عن دائرة سنفا بالدقهلية',range:[1942,1942],refs:['foudaHassanHouse459','foudaHassanIndex600'],family:foudaParliament},
   {year:'٢٠١٢م',label:'استقبال زواج رشا سعيد وخالد خواجة في الأورانجري بفرساي',range:[2012,2012],refs:['versaillesSaidWeddingReport2012','orientLeJourSaidWedding2012'],family:rasha},
