@@ -44,6 +44,7 @@ const shibl = 'al-shibl-ayesha-dhul-ghina-damascus';
 const shiblSiblings = 'majed-al-shibl-siblings-midan-riyadh';
 const shiblJawharji = 'samar-shibl-and-jawharji-family';
 const said = 'rida-said-damascus-medical-institute';
+const muhammadSaid = 'muhammad-said-father-of-rida-ituni';
 const marcel = 'marcel-and-rida-said-ituni';
 const adnan = 'adnan-rida-said-ituni-ophthalmology';
 const ridaAdnan = 'rida-adnan-said-ophthalmology';
@@ -61,6 +62,8 @@ const khayrat = 'muhammad-khayrat-mamish-latakia-scouts';
 const mamishAzhari = 'omar-mamish-majd-al-din-azhari-latakia-archive';
 const saidAunts = 'hazama-rasha-umayma-said-family-notice';
 const khadija = 'khadija-al-muradi-mother-of-rida-said';
+const mininiMuradi = 'umm-al-khayr-khadija-minini-ahmad-said-muradi';
+const khalilMuradi = 'khalil-ali-muradi-sulk-durar';
 const naamat = 'naamat-ata-al-ayyubi-and-rafiq-said';
 const omar = 'omar-rafiq-said-ahram-notice';
 const aliya = 'aliya-rafiq-said-and-ahmad-kamal';
@@ -438,6 +441,76 @@ export const kinshipSources = {
     'نشرة اتحاد الدول السورية، قرار رقم ١٦٦ في ٢٥ آب ١٩٢٣',
     'https://mc.dlib.nyu.edu/files/books/aub_aco001496/aub_aco001496_lo.pdf#page=159',
     'ص ٢٠ من العدد في نسخة الجامعة الأميركية في بيروت. يثبت القرار استمرار أساتذة المعهد في وظائفهم ويسمّي رضا سعيد أستاذًا للأمراض العينية ويكتب اسمه Riza Said في العمود الفرنسي. يرد صدر القرار في اللوحة ١٥٨.'
+  ],
+  saidCavalrySalname18: [
+    'سالنامة ولاية سورية، الدفعة الثامنة عشرة، الفوج السابع والعشرون للفرسان',
+    'https://isamveri.org/pdfsal/indir.php?kodno=D02452130200000018#page=64',
+    'اللوحة ٦٤، تحت أركان اللواء الرابع عشر بقيادة طيار باشا. يرد «مير الاي سعيد بك» في الفوج السابع والعشرين وإلى جانبه اسم أمين الفوج علي بك.'
+  ],
+  saidCavalrySalname20: [
+    'سالنامة ولاية سورية، الدفعة العشرون، ص ٨٣، فوج الفرسان السابع والعشرون',
+    'https://isamveri.org/pdfsal/indir.php?kodno=D02452130400000020#page=84',
+    'اللوحة ٨٤. يرد «مير الاي سعيد بك» في فوج الفرسان السابع والعشرين، من اللواء الرابع عشر بقيادة طيار باشا. يضع غلاف الدفعة السنة الهجرية ١٣٠٥ إلى جانب الرومية ١٣٠٤.'
+  ],
+  saidCavalrySalname25: [
+    'سالنامة ولاية سورية، الدفعة الخامسة والعشرون، ص ١٥٤، سعيد بك في الفرسان',
+    'https://isamveri.org/pdfsal/indir.php?kodno=D02452130900000025#page=131',
+    'اللوحة ١٣١، في فرقة الفرسان الخامسة. يرد سعيد بك برتبة أميرلاي للفوج السابع والعشرين تحت اللواء الرابع عشر بقيادة طيار باشا.'
+  ],
+  saidCavalrySalname27: [
+    'سالنامة ولاية سورية، الدفعة السابعة والعشرون، ص ١٢٩، سعيد بك في الفرسان',
+    'https://isamveri.org/pdfsal/indir.php?kodno=D02452131100000027#page=130',
+    'اللوحة ١٣٠. تكرر صيغة «مير الاي سعيد بك» في الفوج السابع والعشرين، مع حسن بك قائمقامًا للفوج. تؤرخ صفحة العنوان الدفعة بسنتَي ١٣١٢ و١٣١٣ الهجريتين.'
+  ],
+  saidCavalrySalname29: [
+    'سالنامة ولاية سورية، الدفعة التاسعة والعشرون، ص ١٤٨، سعيد بك في الفرسان',
+    'https://isamveri.org/pdfsal/indir.php?kodno=D02452131500000029#page=146',
+    'اللوحة ١٤٦. في ص ١٤٨ من دفعة ١٣١٥ هـ يتكرر اسم سعيد بك برتبة أميرلاي في الفوج السابع والعشرين، وحسن بك قائمقامًا للفوج.'
+  ],
+  muhammadSaidAleppoSalname32: [
+    'سالنامة ولاية سورية، الدفعة الثانية والثلاثون، ص ١٥٠، محمد سعيد بك في حلب',
+    'https://isamveri.org/pdfsal/indir.php?kodno=D02452131800000032#page=148',
+    'اللوحة ١٤٨. يرد الاسم «مير الاي محمد سعيد بك» في الفوج النظامي الثامن والثلاثين بحلب، ضمن اللواء التاسع عشر، مع زهدي بك قائمقامًا للفوج.'
+  ],
+  muhammadAliCavalrySalname32: [
+    'سالنامة ولاية سورية، الدفعة الثانية والثلاثون، ص ١٥٢، قائد فوج الفرسان السابع والعشرين',
+    'https://isamveri.org/pdfsal/indir.php?kodno=D02452131800000032#page=150',
+    'اللوحة ١٥٠ من الدفعة نفسها. يرد محمد علي بك برتبة أميرلاي في الفوج السابع والعشرين، ضمن اللواء الرابع عشر. يسجل المجلد محمد سعيد بك في فوج حلب في ص ١٥٠.'
+  ],
+  syrianUniversityFederalBulletin132: [
+    'نشرة اتحاد الدول السورية، قرار تأسيس الجامعة السورية رقم ١٣٢ في ١٥ حزيران ١٩٢٣',
+    'https://mc.dlib.nyu.edu/files/books/aub_aco001496/aub_aco001496_lo.pdf#page=124',
+    'صدر النص العربي في اللوحة ١٢٤ وخاتمته في ١٢٧، وصدر النص الفرنسي في ١١٥. يضم القرار معهدي الحقوق والطب والمجمع العلمي العربي، ويلحق متحف دمشق بالجامعة. ويحدد بدء العمل في ١ تموز ١٩٢٣.'
+  ],
+  rizaFederalBulletin144: [
+    'نشرة اتحاد الدول السورية، قرار رقم ١٤٤ بشأن رئاسة المعهد الطبي العربي',
+    'https://mc.dlib.nyu.edu/files/books/aub_aco001496/aub_aco001496_lo.pdf#page=133',
+    'يعرض العمود العربي انتخاب أساتذة المعهد رضا بك سعيد بالإجماع وإبقاءه رئيسًا للمعهد سنة واحدة بدءًا من ١ تموز ١٩٢٣. ويقابله النص الفرنسي في اللوحة ١٢٥.'
+  ],
+  rizaFederalBulletin172: [
+    'نشرة اتحاد الدول السورية، قرار تعيين رضا سعيد رئيسًا للجامعة رقم ١٧٢',
+    'https://mc.dlib.nyu.edu/files/books/aub_aco001496/aub_aco001496_lo.pdf#page=164',
+    'تعيّن المادة الأولى رضا سعيد بك رئيسًا للجامعة السورية مدة سنة. يحمل ختام العمود العربي تاريخ ٢٧ آب ١٩٢٣ ويحيل صدر القرار إلى مضبطة ٢٣ آب. وتظهر صيغة Riza Said Bey في العمود الفرنسي.'
+  ],
+  muradiSulkAhmadBirth: [
+    'محمد خليل المرادي، سلك الدرر، ج ١، ص ١٤٥–١٤٦، أحمد السعيد المرادي',
+    'https://mc.dlib.nyu.edu/files/books/columbia_aco001494/columbia_aco001494_lo.pdf#page=149',
+    'يبدأ المؤلف الترجمة بتسمية أحمد السعيد بن علي ويصفه بالأخ. وفي الصفحة التالية يعين أبا النجاح أحمد المنيني جدّه لأمه، ويؤرخ ولادته في دمشق سنة ١١٥٠ هـ ويذكر داره بقرب الحمام العقيقي.'
+  ],
+  muradiSulkAhmadDeath: [
+    'محمد خليل المرادي، سلك الدرر، ج ١، ص ١٤٧، وفاة أخيه أحمد السعيد',
+    'https://mc.dlib.nyu.edu/files/books/columbia_aco001494/columbia_aco001494_lo.pdf#page=151',
+    'يذكر المؤلف وفاة أخيه صباح الأربعاء في ٤ شوال ١١٨٠ هـ ودفنه في دار الأسرة في المدرسة النقشبندية البرّانية بمحلة سوق صاروجا. ويذكر دفن الوالد ابنه بنفسه.'
+  ],
+  muradiSulkMininiMarriage: [
+    'محمد خليل المرادي، سلك الدرر، ج ١، ص ٢٤٢–٢٤٣، ترجمة إسماعيل المنيني',
+    'https://mc.dlib.nyu.edu/files/books/columbia_aco001494/columbia_aco001494_lo.pdf#page=247',
+    'يُسمّي أم الخير خديجة أمَّ أخيه أحمد السعيد وزوجة أبيه، ويذكر زواج عمّه من أم اليمن وولادة أبي الفخر مصطفى. وفي ص ٢٤٢ يسمّي العمّ حسينًا. يرد ذكر المصاهرتين في سياق تعاقب المفتين دون تاريخ للعقدين.'
+  ],
+  muradiSulkHusaynWifeFather: [
+    'محمد خليل المرادي، سلك الدرر، ج ٢، ص ٧٠–٧١، ترجمة عمّه حسين المرادي',
+    'https://mc.dlib.nyu.edu/files/books/columbia_aco001494/columbia_aco001494_lo.pdf#page=352',
+    'يعرّف حسينًا شقيق والده ويسمي أبا النجاح أحمد المنيني والدًا لزوجة حسين. ويؤرخ في الصفحة التالية وفاة والده في شوال ١١٨٤ هـ.'
   ],
   rizaFederalBulletin177: [
     'نشرة اتحاد الدول السورية، قرار رقم ١٧٧ في ٤ أيلول ١٩٢٣',
@@ -1718,14 +1791,37 @@ export const kinshipReview = [
   review('rida-said-ottoman-roster-identity', 'said', 'رضا سعيد في سجل خريجي مدرسة الطب العثمانية', 'تعيين شخص', 'high', [said],
     [['ridaSaidOttomanMedicalRoster174','الاسم الكامل والاختصاص ومستشفى دمشق وباريس'],['ridaSaidOttomanMedicalCohort179','عنوان الدفعة ١٣١٩ واسم توفيق سالم'],['ridaSaidOttomanCohortTevfik','قرينة مستقلة على تخرج توفيق سالم سنة ١٩٠٣'],['rizaFederalBulletin166','الاسم والاختصاص في القرار الرسمي لسنة ١٩٢٣']],
     'يتطابق اسم الطبيب واختصاصه في مطبوع مدرسة الطب ونشرة اتحاد الدول السورية. ويثبت المطبوع ضمن المسار المهني إتمام التحصيل في باريس.'),
-  review('muhammad-rida', 'said', 'محمد سعيد وابنه رضا', 'أبوّة', 'limited', [said],
+  review('muhammad-rida', 'said', 'محمد سعيد وابنه رضا', 'أبوّة', 'limited', [said,muhammadSaid],
     [[bookReview, 'عرض سيرة قباني يسمي والد رضا'], [bobesPaper, 'نص بوبس يسمّي الأب في فقرة الولادة والنشأة'], ['ridaSaidFatherAlwatan', 'عرض تاريخي يسمي محمد سعيد والدًا لرضا']],
     'يسمي نص أحمد بوبس وعرض سيرة صباح قباني محمد سعيد والدًا لرضا. ويذكر بوبس خدمته في الجيش العثماني الخامس، ويصفه عرض قباني بالأميرلاي.',
     'قيد ولادة رضا أو وثيقة الخدمة التي تعيّن الاسم الكامل لوالده.'),
+  review('muhammad-said-father-ottoman-yearbook-identity', 'said', 'محمد سعيد والد رضا ومطابقته بمدخل ضابط في السالنامات', 'مطابقة هوية', 'open', [said,muhammadSaid],
+    [[bookReview,'اسم الأب ورتبته في عرض سيرة قباني'],[bobesPaper,'خبر خدمة الأب في الجيش الخامس'],['saidCavalrySalname20','سعيد بك في فوج الفرسان السابع والعشرين'],['saidCavalrySalname29','تكرار اسم سعيد بك في الفوج نفسه'],['muhammadSaidAleppoSalname32','الاسم الكامل محمد سعيد بك في فوج حلب'],['muhammadAliCavalrySalname32','محمد علي بك في فوج الفرسان في الدفعة نفسها']],
+    'تفيد الرتبة والجيش في تضييق البحث. تعطي السالنامات اسمًا مختصرًا في الفرسان واسمًا كاملًا في فوج حلب، مع اختلاف الموضع والزمن. يبقى تحديد الضابط الذي كان والدًا لرضا قيد التحقق.',
+    'قيد خدمة يسمي الرجل وبلده أو أصله، ووثيقة عائلية أو قيد ولادة يعيّن الضابط أبًا لرضا.'),
   review('khadija-rida-muradi', 'said', 'خديجة المرادي وابنها رضا سعيد', 'أمومة', 'limited', [khadija, said],
     [[bookReview, 'رياض طبّارة يسمّي الأم في عرضه لسيرة قباني'], ['bobesRidaChildhoodAlwatan', 'عرض سيرة بوبس يذكر وفاة أم رضا في طفولته']],
     'يسمي رياض طبّارة خديجة المرادي أمًّا لرضا في عرضه لسيرة صباح قباني. وتطبع الصفحة تاريخ وفاتها ١٠ كانون الثاني ١٩٧٧، بعدما تؤرخ ولادة ابنها في ١٨٧٦، بينما يذكر عرض سيرة أحمد بوبس فقده أمه في طفولته. بقي التاريخ الصحيح وفرع خديجة من آل المرادي قيد التحقق.',
     'قيد الولادة أو وثيقة أسرية تُعيّن خديجة ووالدها.'),
+  review('muradi-minini-khadija-ahmad-said', 'said', 'أم الخير خديجة وابنها أحمد السعيد المرادي', 'أمومة', 'high', [mininiMuradi,khalilMuradi],
+    [['muradiSulkMininiMarriage','محمد خليل يصرح باسم أم أخيه في ترجمة المنيني'],['muradiSulkAhmadBirth','تعيين والد أحمد وجدّه من جهة الأم']],
+    'يعيّن المؤلف أمّ أخيه أحمد، ويذكر أبا النجاح أحمد المنيني جدًّا لأحمد من جهتها.'),
+  review('muradi-ali-minini-khadija-marriage', 'said', 'علي المرادي وأم الخير خديجة المنينية', 'زواج', 'high', [mininiMuradi,khalilMuradi],
+    [['muradiSulkMininiMarriage','إخبار المؤلف بزواج أبيه من أم الخير خديجة'],['muradiSulkAhmadBirth','أحمد السعيد ابن علي وأبو النجاح جدّه لأمّه']],
+    'يذكر محمد خليل زواج أبيه علي من خديجة ويسمّي أحمد السعيد ابنهما.'),
+  review('muradi-ahmad-said-khalil-brotherhood', 'said', 'أحمد السعيد ومحمد خليل ابنا علي المرادي', 'أخوّة', 'high', [mininiMuradi,khalilMuradi],
+    [['muradiSulkAhmadBirth','المؤلف يسميه أخاه ويورد نسبه إلى علي'],['muradiSulkAhmadDeath','خبر وفاة الأخ ودفنه بيد الوالد']],
+    'يصرّح المؤلف بالأخوّة، ويجتمع نسب الرجلين عند الأب علي المرادي.'),
+  review('muradi-husayn-umm-al-yaman-marriage', 'said', 'حسين المرادي وأم اليمن المنينية', 'زواج', 'high', [mininiMuradi,khalilMuradi],
+    [['muradiSulkMininiMarriage','تسمية الزوجة وابنها أبي الفخر مصطفى'],['muradiSulkHusaynWifeFather','التصريح باسم والد زوجة حسين']],
+    'يذكر محمد خليل زواج عمّه حسين من أم اليمن. ويؤكّد في ترجمة العم أن أبا النجاح أحمد المنيني والد زوجته.'),
+  review('muradi-umm-al-yaman-abu-al-fakhr-mustafa', 'said', 'أم اليمن وابنها أبو الفخر مصطفى المرادي', 'أمومة', 'high', [mininiMuradi],
+    [['muradiSulkMininiMarriage','ينسب المؤلف مولد أبي الفخر مصطفى إلى زواج عمّه بأم اليمن']],
+    'يسمي مؤلف سلك الدرر أبا الفخر مصطفى ابن عمّه حسين من أم اليمن.'),
+  review('muradi-khadija-ituni-minini-link', 'said', 'فرع خديجة المرادي أم رضا سعيد ومصاهرة المرادي والمنيني الأقدم', 'تعيين فرع', 'open', [khadija, mininiMuradi, said],
+    [[bookReview,'تسمية والدة رضا في عرض سيرته'],['muradiSulkMininiMarriage','أم الخير خديجة أم أحمد السعيد في أسرة من القرن الثامن عشر'],['muradiSulkAhmadDeath','وفاة أحمد السعيد سنة ١١٨٠ هـ']],
+    'تعيّن المصادر امرأتين في عصرين يفصل بينهما أكثر من قرن. تبقى صلة خديجة أم رضا ببيت علي المرادي قيد التحقيق.',
+    'وثيقة تسمّي أبا خديجة والدة رضا، ثم سلسلة موثقة تصل والدها بالبيت المدروس.'),
   review('rida-marcel', 'said', 'رضا سعيد ومارسيل أولييه', 'زواج', 'limited', [said, marcel],
     [[bobesPaper, 'المؤلف يسمّي الزوجة ويذكر باريس'], [bookReview, 'عرض سيرة صباح قباني'], ['saidKabbaniTakwinReview', 'قراءة أخرى لفصل التكوين'], ['saidParisMarriageTables', 'دليل فهارس الزواج في باريس'], ['saidParisMarriageNameIndex', 'فحص جزئي للدائرتين الأولى والثانية باسم Said'], ['marcelleParisFourthMarriageTable', 'فحص موضع Ollier في فهرس الدائرة الرابعة'], ['marcelleParisFifthMarriageTable', 'اللوحة ٦ من فهرس الدائرة الخامسة'], ['marcelleParisSixthMarriageTable', 'اللوحة ١٥ من فهرس الدائرة السادسة'], ['mariaOllierLeroyMarriageParis1910','أصل العقد ٣١٠ يعيّن زوج Maria Ollier'], ['marieClemenceOllierBionazMarriageParis1908','أصل العقد ١٠٩٨ يعيّن زوج Marie Clémence Ollier'], ['marcelleOliveJanuary1909Register','مقابلة مدخل Olive بعقود الدائرة السادسة'], ['marcelleParisDistrict13Index','مدخل Marcelle Léonie Olivier الموجود في الفهرس'], ['marcelleOlivierJuly1909Register','العقدان المتجاوران من ٢٩ و٣١ تموز'], ['marcelleOlivierJuly1908Register','عقود ٣٠ تموز من السنة السابقة'], ['marcelleConstantinopleCivilRegisters', 'تعيين أرقام مجلدات الحالة المدنية القنصلية في إسطنبول'], ['marcelleAleppoConsularInventory', 'تحديد فجوة سنة ١٩١٨ في السجل الفرنسي'], ['marcelleDutchAleppoInventory', 'دليل ملف حلب للفترة ١٩٠٠–١٩١٩'], ['marcelleDutchFrenchCivilInventory', 'دليل ملفات الحالة المدنية والمصالح الفرنسية']],
     'يسمي أحمد بوبس الصيدلانية مارسيل أولييه زوجةً لرضا في باريس، وتذكر مراجعة سيرة صباح قباني الزواج من مارسيل. توسّع فحص مواضع الألقاب الفرنسية المحتملة في جداول ١٩٠٣–١٩١٢ إلى الدوائر العشرين. عيّنت العقود زوجَي Maria Ollier وMarie Clémence Ollier، وبقيت مطابقة مدخلَي Marcelle Léonie Olivier وMarcelle Marie Olive بعقدٍ يسمّي الطرفين قيد البحث.',
@@ -2365,6 +2461,20 @@ export const kinshipProfiles = [
     ]
   },
   {
+    id:muhammadSaid,
+    title:'محمد سعيد والد رضا الإيتوني في التراجم وسالنامات الجيش الخامس',
+    aliases:['محمد سعيد والد رضا','الأميرلاي محمد سعيد','محمد سعيد الإيتوني','الأمير لاي محمد سعيد','جيش عثماني خامس','Mehmed Said Bey','Miralay Said Bey','Miralay Mehmed Said'],
+    summary:'يقابل الملف خبر أبوّة محمد سعيد ورتبته في سيرة ابنه بقيود للضباط في السالنامات العثمانية، ويضبط حدود المطابقة بين الأسماء.',
+    places:['damascus'],
+    articles:['said-ituni-damascus-name-and-three-generations'],
+    claims:[
+      ['الأب في التراجم | ثقة محدودة','يسمّي أحمد بوبس ورياض طبّارة محمد سعيد والدًا لرضا. ويذكر بوبس خدمته في الجيش الخامس، فيما يرد لقب الأميرلاي في عرض طبّارة لسيرة صباح قباني. يحتاج تثبيت الاسم الكامل إلى قيد معاصر.', [bobesPaper,bookReview,'ridaSaidFatherAlwatan']],
+      ['سعيد بك في الفرسان | ثقة عالية في قراءة القيود','تورد خمس دفعات من سالنامة ولاية سورية صيغة سعيد بك برتبة أميرلاي في الفوج السابع والعشرين للفرسان. تذكر الدفعات الأقدم اللواء الرابع عشر بقيادة طيار باشا. وتضيف الدفعتان السابعة والعشرون والتاسعة والعشرون اسم حسن بك قائمقامًا للفوج.', ['saidCavalrySalname18','saidCavalrySalname20','saidCavalrySalname25','saidCavalrySalname27','saidCavalrySalname29']],
+      ['محمد سعيد بك في حلب | ثقة عالية في قراءة القيد','يذكر عدد ١٣١٨ هـ محمد سعيد بك أميرلاي للفوج النظامي الثامن والثلاثين في حلب. ويضع العدد نفسه محمد علي بك أميرلاي في الفوج السابع والعشرين للفرسان.', ['muhammadSaidAleppoSalname32','muhammadAliCavalrySalname32']],
+      ['مطابقة اسم الأب | قيد التحقق','تتقارب الرتبة والاسم في القيود مع خبر والد رضا. يلزم قيد خدمة يثبت انتقال الضابط أو يذكر محل ولادته وأصله، أو قيد ولادة يحدد وظيفة الأب وفوجه عند تسجيل رضا.', [bobesPaper,bookReview,'saidCavalrySalname20','muhammadSaidAleppoSalname32']]
+    ]
+  },
+  {
     id:khadija,
     title:'خديجة المرادي في سيرة رضا سعيد الإيتوني',
     aliases:['خديجة المرادي','خديجة المرادي أم رضا سعيد','آل المرادي','Khadija al-Muradi'],
@@ -2373,7 +2483,23 @@ export const kinshipProfiles = [
     articles:['said-ituni-damascus-name-and-three-generations'],
     claims:[
       ['ثقة محدودة في تعيين الأم بالاسم','يذكر طبّارة خديجة المرادي أمًا لرضا. ويذكر عرض سيرة بوبس وفاة والدته في طفولته المبكرة.',['saidQabbaniFamilyReview','bobesRidaChildhoodAlwatan']],
+      ['تمييز الاسم عن أم الخير خديجة','يعيّن سلك الدرر أم الخير خديجة المنينية أمًّا لأحمد السعيد بن علي المرادي، المتوفى في ٤ شوال ١١٨٠ هـ. وتخص تسمية خديجة أم رضا سيرة أسرة من القرن التاسع عشر. يبقى تعيين فرعها المتأخر بحاجة إلى وثيقة أسرية.', ['muradiSulkMininiMarriage','muradiSulkAhmadDeath','saidQabbaniFamilyReview']],
       ['تعارض تاريخ الوفاة','يطبع عرض طبّارة سنة ١٩٧٧ للوفاة مع تاريخ ولادة رضا سنة ١٨٧٦. يتعارض تاريخ الوفاة المطبوع مع خبر وفاة الأم في طفولته، ويظل تعيين السنة الصحيحة معلقًا على قيد أو وثيقة مؤرخة.',['saidQabbaniFamilyReview','bobesRidaChildhoodAlwatan']]
+    ]
+  },
+  {
+    id:mininiMuradi,
+    title:'أم الخير خديجة المنينية وأحمد السعيد المرادي',
+    aliases:['أم الخير خديجة','خديجة المنينية','آل المنيني','أبو النجاح أحمد بن علي المنيني','أحمد السعيد المرادي','أبو المجد رشيد الدين المرادي','أم اليمن المنينية','أبو الفخر مصطفى المرادي'],
+    summary:'تضبط شهادة محمد خليل المرادي زواج أبيه من أم الخير خديجة وزواج عمّه من أم اليمن، وتسمّي أبناءهما ومواضع سكن أحمد السعيد ودفنه.',
+    places:['damascus','hammam-malik-zahir-aqiqi','souk-sarouja-damascus'],
+    articles:['khalil-muradi-printed-and-manuscript-signature'],
+    claims:[
+      ['أم الخير خديجة وزوجها وابنها','يسمّي محمد خليل أم الخير خديجة زوجة أبيه علي المرادي وأم أخيه أحمد السعيد. وفي ترجمة أحمد يذكر أن أبا النجاح أحمد بن علي المنيني جدّه لأمه.', ['muradiSulkMininiMarriage','muradiSulkAhmadBirth']],
+      ['أم اليمن وحسين المرادي وابنهما','يذكر المؤلف زواج عمّه حسين من أم اليمن ومجيء ابنهما أبي الفخر مصطفى. ويسمّي في ترجمة حسين أبا النجاح أحمد المنيني والدًا لزوجته، فيتضح أن زوجتي الشقيقين من بيت واحد.', ['muradiSulkMininiMarriage','muradiSulkHusaynWifeFather']],
+      ['زمن المصاهرة في النص','يرد ذكر المصاهرتين في سياق تعاقب المفتين بعد وفاة علي سنة ١١٨٤ هـ، بينما وُلد أحمد السعيد سنة ١١٥٠ هـ. يبقى تاريخ كل عقد قيد التوثيق.', ['muradiSulkAhmadBirth','muradiSulkMininiMarriage','muradiSulkHusaynWifeFather']],
+      ['دار أحمد السعيد وموضع دفنه','يذكر محمد خليل دارًا عمّرها أخوه بقرب الحمّام العقيقي، ويذكر دفنه في مدرسة الأسرة النقشبندية البرّانية في محلة سوق صاروجا يوم وفاته في ٤ شوال ١١٨٠ هـ. تقتصر دقة التعيين على الجوار والمحلة.', ['muradiSulkAhmadBirth','muradiSulkAhmadDeath']],
+      ['صلة خديجة والدة رضا | قيد التحقق','ترد خديجة المرادي أمًّا لرضا سعيد في عرض سيرة ينتمي موضوعها إلى القرن التاسع عشر. يلزم قيد يسمّي والدها لتحديد فرعها ومقارنته بالبيت المسمّى في سلك الدرر.', ['saidQabbaniFamilyReview','muradiSulkMininiMarriage']]
     ]
   },
   {

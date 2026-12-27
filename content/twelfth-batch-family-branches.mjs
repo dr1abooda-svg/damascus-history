@@ -56,6 +56,7 @@ export const branchFamilies = [
   ]},
   {id:'khalil-ali-muradi-sulk-durar',title:'بيت محمد خليل بن علي المرادي صاحب سلك الدرر',aliases:['محمد خليل المرادي','أبو الفضل المرادي','علي المرادي','سلك الدرر'],summary:'ملف لصاحب سلك الدرر وأبيه علي، مع ضبط دلالة تكرار الاسم في تراجم المفتين.',places:['damascus','old-city'],articles:['khalil-muradi-printed-and-manuscript-signature','husayn-and-ali-muradi-fatwa-offices'],claims:[
     ['موثّق في الفهرس ونص المؤلف','يعيّن الفهرس عليًّا والدًا لمحمد خليل. ويذكر المؤلف في سلك الدرر اشتغال والده بالإفتاء الحنفي.',['khalilMuradiAuthority','muradiSulkText']],
+    ['مصاهرة المنيني','يسمّي محمد خليل أم الخير خديجة أمًّا لأخيه أحمد السعيد من أبيه علي. ويسمي أم اليمن زوجة عمّه حسين وأم ابنه أبي الفخر مصطفى. وتعيّن روايته أبا النجاح أحمد المنيني في الجيل السابق للمصاهرتين.', ['muradiSulkAhmadBirth','muradiSulkMininiMarriage','muradiSulkHusaynWifeFather']],
     ['قيد التحقيق','يحتاج وصل هذا البيت بعلي بن حسين المرادي، المتأخر زمنًا، أو ببيت وكالة العصرونية إلى شواهد مستقلة عن تشابه اللقب.',['amidiAwqaf','weberMuradiAgency','khalilMuradiAuthority']]
   ]},
   {id:'amidi-mufti-damascus-households',title:'بيت عمر وطاهر الآمدي وأسرة المفتي',aliases:['الآمدي','الدياربكري','المفتي','طاهر الآمدي','فريد المفتي','مختار المفتي'],summary:'صلات من خربوت وديار بكر إلى دمشق، ثم إلى العمل الطبي في شرقي الأردن، ضمن الفروع المسمّاة في التراجم.',places:['damascus','ummayad-mosque','amidi-mufti-lane-sarouja','al-hariqa'],articles:['umar-and-tahir-amidi-umayyad-generations','tahir-amidi-houses-jamaqiyya-and-hariqa','farid-mukhtar-mufti-two-doctors-to-jordan'],claims:[
@@ -101,8 +102,9 @@ export const branchStudies = [
   study('khalil-muradi-printed-and-manuscript-signature','محمد خليل بن علي المرادي في فهارس سلك الدرر وطبعاته','ottoman',family,'تستعيد الدراسة سلسلة اسم المؤلف من فهرس العمل وتقابلها مع نصه عن والده.',['damascus','old-city'],[
     ['يعرض فهرس الرق المنشور سلك الدرر من تأليف محمد خليل بن علي بن محمد بن محمد مراد الحسيني، المتوفى سنة ١٢٠٦هـ. وتوفر الطبعة المصورة شاهدًا على عرضه في المطبوع.',['khalilMuradiAuthority','khalilMuradiPrint']],
     ['يذكر المؤلف في ترجمة إبراهيم بن عثمان أباه بوصفه مفتي الحنفية في دمشق، ويتحدث عن حضور القاضي دروسه في المدرسة السليمانية. هكذا يقترن اسم الأب في الفهرس بوصفه الوظيفي في النص.',['khalilMuradiAuthority','muradiSulkText']],
+    ['يورد محمد خليل مصاهرتين مع آل المنيني، ويسمّي في ترجمة أخيه أحمد السعيد جدّه لأمه، أبا النجاح أحمد المنيني. وفي ترجمة عمّه حسين يصف أبا النجاح بوالد زوجته. وتعيّن ترجمة إسماعيل اسمي الزوجتين وأمومة أم اليمن لأبي الفخر مصطفى.', ['muradiSulkAhmadBirth','muradiSulkMininiMarriage','muradiSulkHusaynWifeFather']],
     ['يسمّي كرد علي في باب التكية المرادية شيخًا بصيغة مراد بن علي بن داود. تحفظ دراسة الأسماء كل سلسلة في سياقها، ويحتاج إثبات صلة الشخصين إلى شاهد مستقل.',['muradiZawiyaKurdAli','khalilMuradiAuthority']]
-  ],{families:['khalil-ali-muradi-sulk-durar']}),
+  ],{families:['khalil-ali-muradi-sulk-durar','umm-al-khayr-khadija-minini-ahmad-said-muradi']}),
   study('husayn-and-ali-muradi-fatwa-offices','حسين وعلي المرادي في تراجم أمانة الفتوى بدمشق','ottoman',court,'تعيّن ترجمة طاهر الآمدي مفتِيَين من بيت واحد وتؤرخ انتقال الوظيفة إلى الآمدي.',['damascus','ummayad-mosque'],[
     ['تذكر مديرية الأوقاف أن طاهر الآمدي تولى أمانة الفتوى في عهد الشيخ حسين المرادي ثم ابنه علي. يصرح المدخل ببنوّة علي، ويضعه في موقع يلي حسينًا في سياق الترجمة.',['amidiAwqaf']],
     ['تذكر الترجمة تولي الآمدي الإفتاء بعد وفاة علي، واستعمال المدرسة الجقمقية دارًا للفتوى بالقرب من الجامع الأموي. يفيد خبر المدرسة في بيان موضع ممارسة الوظيفة أيام الآمدي.',['amidiAwqaf']],
