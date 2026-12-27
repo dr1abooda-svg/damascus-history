@@ -13,6 +13,7 @@ const khayrChildren = 'muhammad-khayr-araqsoosi-children';
 const ajjan = 'maryam-araqsoosi-and-muhyi-al-din-subhi-al-ajjan';
 const abdLatifBranch = 'abd-al-latif-and-muhammad-amir-araqsoosi';
 const sadiqBranches = 'sadiq-araqsoosi-damascus-and-al-shami-aleppo';
+const qaymariyyaHouse = 'ahmad-and-sons-araqsoosi-qaymariyya';
 const midanPhoto = 'sawwafDhulGhinaMidanPhoto108';
 const dhulGhina = 'dhul-ghina-midan-family';
 const ayman = 'ayman-ahmad-and-muhammad-ali-dhul-ghina';
@@ -57,9 +58,21 @@ const awqaf = 'araqsoosiNaimImanMosque';
 const theses = 'araqsoosiKhayrImamUniversity';
 const ridwanEdition = 'araqsoosiRidwanNasaiEdition';
 const naimEdition = 'araqsoosiNaimTawdihEdition';
+const qaymariyyaRecord = 'araqsoosiQaymariyyaCourtNotice2025';
+const naimInstitutionBiography = 'araqsoosiNaimEtisaqBiography';
+const naimKurdiMemoir = 'araqsoosiNaimKurdiDamascusAwqaf';
 const interview = 'aymanEditorialDhulGhinaInterview';
 
 export const araqsoosiSources = {
+  [qaymariyyaRecord]: ['الثورة السورية، العدد ٣، ٣ كانون الأول ٢٠٢٥، ص ٣، إعلان تنفيذ دمشق',
+    'https://thawra.sy/wp-content/uploads/2025/12/3.pdf#page=3',
+    'يسمّي الإعلان في أسفل الصفحة محمد مأمون ومحمد مازن ولدَي أحمد العرقسوسي في معاملة عقارية متصلة بالقيمرية. يقتصر الاستشهاد على الاسم وصلة الأبوة وموضع العقار في السجل.'],
+  [naimInstitutionBiography]: ['أكاديمية اتساق، بطاقة محمد نعيم العرقسوسي في صفحة العلماء',
+    'https://etisaqacademy.com/%D8%A7%D9%84%D8%B9%D9%84%D9%85%D8%A7%D8%A1/',
+    'تسمي البطاقة الشيخ أبا بشير محمد نعيم بن بشير العرقسوسي، وتذكر دراسته للأدب العربي والقراءات.'],
+  [naimKurdiMemoir]: ['مديرية أوقاف دمشق، ترجمة محيي الدين الكردي بقلم ابنه محمد نزار',
+    'https://www.awqaf-damas.com/PrintArticle.php?id=2149',
+    'يعدّ محمد نزار الكردي محمد نعيم العرقسوسي ممن قرؤوا على والده ختمة بالقراءات العشر.'],
   [shaghurEntry]: ['موسوعة الأسر الدمشقية، مادة العرق سوسي في الشاغور، ص ٦٧٧', saw+'n1471/mode/1up',
     'محمد شريف الصوّاف، الطبعة الثانية، ٢٠١٠، ج ٢، المدخل ٢٥٤. يبدأ بتعيين الحي، ويروي عن مذكرات فخري البارودي خبر محمد باشا.'],
   [marriagePage]: ['موسوعة الأسر الدمشقية، عز الدين ومصاهرة ذو الغنى، ص ٦٧٨', saw+'n1472/mode/1up',
@@ -156,14 +169,23 @@ const profile = (id, title, summary, aliases, places, articles, claims) =>
 
 export const araqsoosiProfiles = [
   profile(hub, 'أسرة عرقسوسي في دمشق',
-    'دليل لبيت الشاغور وبيت العقاد بساروجا، مع وثائق التعليم والنشر ومراجعة صلات النسب والمصاهرة.',
+    'دليل لبيت الشاغور وبيت العقاد بساروجا وبيت أحمد في قيد القيمرية، مع وثائق التعليم والنشر ومراجعة صلات النسب والمصاهرة.',
     ['عرقسوسي', 'العرقسوسي', 'عرق سوسي', 'العرق سوسي', 'عِرق سوسي', 'Araqsoosi', 'Arqsousi', 'Araksoussi'],
-    [shaghurPlace, saroujaPlace, sinaniyya], [], [
+    [shaghurPlace, saroujaPlace, sinaniyya, 'qaymariyya'], [], [
       ['تعيين بيتين في مصدر مطبوع', 'أفرد الصوّاف مدخل ٢٥٤ للعرق سوسي في الشاغور ومدخل ٢٥٥ لبيت العرق سوسي من العقاد في ساروجا. تفيد مطابقة الاسم الكامل والموضع في إلحاق الأشخاص بأحد البيتين حيث يسمح المصدر.', [shaghurEntry, saroujaEntry]],
+      ['أحمد وابناه في قيد القيمرية', 'يسمّي إعلان تنفيذي منشور سنة ٢٠٢٥ محمد مأمون ومحمد مازن ابنَي أحمد العرقسوسي. وتبقى صلة أبيهما ببيتي الشاغور وساروجا قيد التحقق.', [qaymariyyaRecord, marriagePage, saroujaEntry]],
       ['مصاهرة مع آل ذو الغنى، ثقة متوسطة', 'يسمّي مدخل الشاغور هناء بنت محمد عدنان بن عز الدين وزوجها محمد بن محمد بشير ذو الغنى. موضع التصريح ص ٦٧٨. يبقى عقد الزواج وتاريخه قيد البحث.', [marriagePage]],
       ['شبكات علمية في دمشق وخارجها', 'تبيّن شهادة خالد سويملي أثر حلقة عز الدين في تعليم طالب قدم من قونية، ويسجل فهرس جامعة دمشق أعمال محمد خير التربوية، وتُظهر طبعات الرسالة مساري محمد نعيم ومحمد رضوان في التحقيق.', [lesson, catalogue, naimEdition, ridwanEdition]],
       ['مصاهرات بيت ساروجا', 'تسمّي ص ٦٨٣ صلات ببيوت البزرة والحلو وشاكر الحرستاني. وظهرت قرائن مستقلة لبعض أطرافها في مصدر طبي وخبر عن حفيد محمد خير.', [saroujaMarriages, bazra, alHilu]],
       ['مسائل النسب المفتوحة', 'تحتاج صلة البيتين بعضهما ببعض وأي صلة نسب أو مصاهرة مع آل سعيد الإيتوني إلى وثيقة تسمّي الأطراف. وتُراجع الأسماء المفردة في سجلات المدينة بحسب اسم الأب والجد والحي والفترة.', [shaghurEntry, saroujaEntry, memoir]]
+    ]),
+  profile(qaymariyyaHouse, 'أحمد العرقسوسي وابناه محمد مأمون ومحمد مازن في قيد القيمرية',
+    'إعلان من سجلات التنفيذ في دمشق يعيّن اسم الأب المشترك في معاملة تتصل بالقيمرية.',
+    ['أحمد العرقسوسي', 'محمد مأمون العرقسوسي', 'محمد مازن العرقسوسي', 'محمد مازن أحمد العرقسوسي', 'عرقسوسي القيمرية'],
+    ['qaymariyya', 'damascus'], [], [
+      ['الأب والأخوان لأب | ثقة عالية', 'سمّى الإعلان محمد مأمون ومحمد مازن ولدَي أحمد العرقسوسي. ويعيد موضع آخر في الإعلان اسم محمد مازن أحمد العرقسوسي. تكفي صيغة الاسم الأولى لإثبات الأب المشترك، وتبقى هوية الأم قيد البحث.', [qaymariyyaRecord]],
+      ['موضع المعاملة', 'تظهر القيمرية في الإعلان بوصفها موضع العقار موضوع القيد. تبقى إقامة الأسرة وتاريخ اتصالها بالحي بحاجة إلى وثيقة تعيّنهما.', [qaymariyyaRecord]],
+      ['صلة الشاغور وساروجا | قيد التحقق', 'يسمّي مدخل الشاغور أحمد أبًا لعز الدين، بينما يعرض مدخل ساروجا سلسلة بيت العقاد. تحتاج مطابقة أحمد الوارد في الإعلان بأيٍّ من البيتين إلى اسم إضافي أو قيد يصرّح بالصلة.', [qaymariyyaRecord, marriagePage, saroujaEntry]]
     ]),
   profile(shaghur, 'بيت عرقسوسي في الشاغور',
     'قراءة للمدخل ٢٥٤ تتتبع بيت عز الدين وأخوي بيت بشير، وتضع روايات أواخر العهد العثماني في سياقها.',
@@ -203,7 +225,7 @@ export const araqsoosiProfiles = [
     'يتتبع الاسم المهني وبيت بشير، ودور الباحث في تحقيق التراث وخطابته في جامع الإيمان.',
     ['محمد نعيم العرقسوسي', 'محمد نعيم محمد بشير عرقسوسي', 'نعيم عرقسوسي'],
     ['damascus', shaghurPlace], [editorialStudy], [
-      ['الاسم والدراسة', 'تذكر الموسوعة محمد نعيم بن بشير وإجازته في الأدب العربي من جامعة دمشق سنة ١٩٧٦، وقراءته على محيي الدين الكردي. وتورد مجلة تراث كربلاء اسمه في تقديم كتاب من مطبوعات دار الفيحاء بصيغة محمد نعيم محمد بشير عرقسوسي.', [marriagePage, journal]],
+      ['الاسم والدراسة', 'تتفق الموسوعة وبطاقة أكاديمية اتساق على اسم محمد نعيم بن بشير، وتؤرخ الموسوعة إجازته في الأدب العربي من جامعة دمشق بسنة ١٩٧٦. وتورد مجلة تراث كربلاء صيغة محمد نعيم محمد بشير عرقسوسي. كما يسمّيه محمد نزار الكردي بين من ختموا القراءات العشر على والده محيي الدين الكردي.', [marriagePage, naimInstitutionBiography, journal, naimKurdiMemoir]],
       ['طبعة وشهادة عمل', 'تسميه بيانات توضيح المشتبه محققًا في طبعة مؤسسة الرسالة الأولى سنة ١٩٩٣. ويروي أيمن ذو الغنى التعلم منه ومن إبراهيم الزيبق ضمن تجربة التحقيق، وتجمعهما صورة منشورة مع شعيب الأرنؤوط.', [naimEdition, interview, photo]],
       ['خطابة موثقة مؤسسيًا', 'تدرجه مديرية أوقاف دمشق بين خطباء جامع الإيمان السابقين في حي المزرعة. وتشهد الموسوعة كذلك بخطابته في الجامع.', [awqaf, marriagePage]]
     ]),
@@ -283,10 +305,11 @@ export const araqsoosiProfiles = [
     ])
 ];
 
-export const araqsoosiFamilyGroup = ['آل العرقسوسي في الشاغور وساروجا والأسر المرتبطة بهم',
-  [hub, shaghur, sarouja, izz, hanna, naim, ridwan, khayr, osama, zubayda, marriages, khayrChildren, ajjan, abdLatifBranch, sadiqBranches]];
+export const araqsoosiFamilyGroup = ['آل العرقسوسي في دمشق والأسر المرتبطة بهم',
+  [hub, shaghur, sarouja, qaymariyyaHouse, izz, hanna, naim, ridwan, khayr, osama, zubayda, marriages, khayrChildren, ajjan, abdLatifBranch, sadiqBranches]];
 
 export const araqsoosiFamilyRelations = [
+  [hub, qaymariyyaHouse, 'يثبت إعلان التنفيذ اتصال المعاملة بالقيمرية ويسمّي محمد مأمون ومحمد مازن ابني أحمد العرقسوسي.', [qaymariyyaRecord]],
   [hub, shaghur, 'مدخل العرق سوسي في الشاغور في موسوعة الصوّاف.', [shaghurEntry]],
   [hub, sarouja, 'مدخل العرق سوسي (العقاد) في سوق ساروجا في موسوعة الصوّاف.', [saroujaEntry]],
   [shaghur, izz, 'تعرض الموسوعة عز الدين بن أحمد في مدخل بيت الشاغور.', [marriagePage, lesson]],
@@ -307,12 +330,25 @@ export const araqsoosiFamilyRelations = [
   [sarouja, sadiqBranches, 'يعيّن المدخل صادق بن حسن بدمشق وصادق الشامي بن علي بحلب في جيلين مختلفين.', [saroujaEntry, saroujaMaryam, saroujaLater]]
 ];
 
-export const araqsoosiTrack = ['araqsoosi', 'آل العرقسوسي في الشاغور وساروجا', hub];
+export const araqsoosiTrack = ['araqsoosi', 'آل العرقسوسي في دمشق', hub];
 
 const review = (id, title, type, grade, profiles, evidence, reading, missing = '') =>
   ({id, track: araqsoosiTrack[0], title, type, grade, profiles, evidence, reading, missing});
 
 export const araqsoosiReview = [
+  review('araqsoosi-qaymariyya-ahmad-mamun', 'أحمد العرقسوسي وابنه محمد مأمون',
+    'أبوّة', 'high', [qaymariyyaHouse],
+    [[qaymariyyaRecord, 'يسمّي محمد مأمون ضمن ولدَي أحمد العرقسوسي']],
+    'يصرح الإعلان التنفيذي المنشور باسم الأب والابن معًا.'),
+  review('araqsoosi-qaymariyya-ahmad-mazen', 'أحمد العرقسوسي وابنه محمد مازن',
+    'أبوّة', 'high', [qaymariyyaHouse],
+    [[qaymariyyaRecord, 'يسمّي محمد مازن ضمن ولدَي أحمد ويورد اسمه الثلاثي في الموضع نفسه']],
+    'يصرح الإعلان التنفيذي بالأبوة، وتطابقها صيغة محمد مازن أحمد العرقسوسي في الإعلان.'),
+  review('araqsoosi-qaymariyya-ahmad-identity', 'صلة أحمد العرقسوسي في قيد القيمرية ببيتي الشاغور وساروجا',
+    'تعيين فرع', 'open', [qaymariyyaHouse, izz, sarouja],
+    [[qaymariyyaRecord, 'صيغة الاسم في إعلان ٢٠٢٥'], [marriagePage, 'تسمية المقرئ عز الدين ابنًا لأحمد في مدخل الشاغور'], [saroujaEntry, 'سلسلة بيت العقاد في ساروجا']],
+    'يتكرر اسم أحمد في قيد القيمرية وترجمة المقرئ عز الدين. ويحفظ مدخل ساروجا سلسلة بيت العقاد بموضع وأسماء محددة.',
+    'قيد يعيّن أحمد باسم أبيه أو يصل أحد ابنَيه بفرد مسمّى من البيتين.'),
   review('araqsoosi-hanaa-dhul-ghina', 'هناء العرقسوسي ومحمد بن محمد بشير ذو الغنى',
     'زواج', 'medium', [hanna, shaghur, dhulGhina],
     [[marriagePage, 'تصريح مباشر باسم الزوجين في نسخة الموسوعة المطبوعة']],
@@ -339,7 +375,7 @@ export const araqsoosiReview = [
     'يتفق الموضعان على «عز الدين بن أحمد». ويربط سياق شهادة التلميذ الاسم بالمقرئ المعروف في دمشق.'),
   review('araqsoosi-naim-bashir', 'محمد نعيم العرقسوسي وأبوه بشير',
     'أبوّة', 'medium', [naim, shaghur],
-    [[marriagePage, 'تسمية الأب في ترجمة محمد نعيم'], [journal, 'صيغة محمد بشير في البيان الببليوغرافي']],
+    [[marriagePage, 'تسمية الأب في ترجمة محمد نعيم'], [naimInstitutionBiography, 'التصريح بصيغة ابن بشير في بطاقة أكاديمية اتساق'], [journal, 'صيغة محمد بشير في البيان الببليوغرافي']],
     'يسمي الصوّاف محمد نعيم بن بشير. وتورد المجلة في بيانات طبعة أخرى الاسم المركّب محمد بشير ضمن اسمه الكامل.',
     'توقيع للمحقق أو قيد يصرح بصيغة اسم أبيه كاملة.'),
   review('araqsoosi-ridwan-bashir', 'محمد رضوان العرقسوسي وأبوه بشير',
@@ -540,6 +576,7 @@ export const araqsoosiReview = [
 ];
 
 export const araqsoosiEvents = [
+  {year:'٣ كانون الأول ٢٠٢٥م', label:'نشر إعلان تنفيذ دمشق الذي يسمّي محمد مأمون ومحمد مازن ابنَي أحمد العرقسوسي في قيد القيمرية', range:[2025,2025], refs:[qaymariyyaRecord], family:qaymariyyaHouse},
   {year:'١٩٥٩م', label:'وفاة المقرئ عز الدين بن أحمد العرقسوسي بحسب الموسوعة', range:[1959,1959], refs:[marriagePage, lesson], family:izz},
   {year:'١٩٦٥م', label:'صدور التعبير في علم الحساب لمحمد خير حسن العرقسوسي في فهرس جامعة دمشق', range:[1965,1965], refs:[catalogue], family:khayr},
   {year:'١٩٩٣م', label:'الطبعة الأولى من توضيح المشتبه بتحقيق محمد نعيم العرقسوسي', range:[1993,1993], refs:[naimEdition], family:naim},
