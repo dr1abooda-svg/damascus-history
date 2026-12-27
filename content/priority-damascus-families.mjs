@@ -1,6 +1,10 @@
 import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } from './thirtieth-batch-priority-family-followup.mjs';
 
-import { additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish, hudaQuwaydar, quwaydarMidan, quwaydarArbin, wajihDamascus, wajihHouse, umaymaBeirut } from './priority-kinship-review.mjs';
+import {
+  additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish,
+  hudaQuwaydar, quwaydarMidan, quwaydarArbin, wajihDamascus, wajihHouse, umaymaBeirut,
+  lakudSubhiya, lakudBaytar, lakudQashshat, qalamounMuadamiyya, haqlaCemetery
+} from './priority-kinship-review.mjs';
 import { araqsoosiSources, araqsoosiProfiles, araqsoosiFamilyGroup, araqsoosiFamilyRelations, araqsoosiEvents } from './araqsoosi-damascus-family.mjs';
 import { wattarSources, wattarPlaces, wattarProfiles, wattarFamilyGroup, wattarFamilyRelations, wattarEvents } from './wattar-damascus-family.mjs';
 import { hallaqSources, hallaqPlaces, hallaqProfiles, hallaqFamilyGroup, hallaqFamilyRelations, hallaqEvents } from './hallaq-damascus-family.mjs';
@@ -153,6 +157,12 @@ export const priorityFamilySources={
 };
 
 export const priorityFamilyPlaces=[
+  {id:qalamounMuadamiyya,title:'معضمية القلمون في رواية انتقال بيت العرعوري',aliases:['معضمية القلمون','معضمية جيرود','القطيفة','Madamiyet Elqalmoun'],
+    description:'تذكر فاطمة لكود معضمية جيرود نقطة خروج عقيل العرعوري وبعض أقاربه إلى حي الميدان بدمشق. وتطابقها المصادر الجغرافية بمعضمية القلمون في منطقة القطيفة. تبقى سنة الانتقال قيد التحقق.',
+    refs:['lakudFatimaAraruriTestimony279','qalamounMuadamiyyaJayrud','qalamounMuadamiyyaOcha']},
+  {id:haqlaCemetery,title:'مقبرة الحقلة في حي الميدان',aliases:['الحقلة','مقبرة الحقلة','مدفن عبد المجيد لكود'],
+    description:'يسمّي محمد منير لكود الحقلة موضعًا لدفن عبد المجيد بن مفضي في الميدان. وتعيّن الخريطة المعاصرة المقبرة قرب مسجد عنابة. يبقى موضع القبر داخلها قيد التحقق.',
+    refs:['lakudAbdAlMajidSubhiya47','haqlaCemeteryMap','bawwabaCemeteryMidanGuide']},
   {id:wajihHouse,title:'دار وجيه بك الأيوبي في ألبوم رحلة ١٩٢٩',aliases:['دار وجيه الأيوبي','حديقة وجيه بك الأيوبي','بيت الأيوبي أوبنهايم','Wedjih Bey el Ejoubi'],
     description:'تعيّن بطاقة الصورة دمشق موضعًا لدار وجيه بك، وتصفه بين اثنين من أولاده في حديقتها. وتظهر أسرة الأيوبي مع أعضاء البعثة في الصفحة السابقة من الألبوم. يبقى تعيين عنوان الدار وحيّها قيد التحقق.',
     refs:['wajihAyyubiOppenheimPhoto140','wajihAyyubiOppenheimPhoto139','wajihAyyubiFamilyGardenPhoto']},
@@ -183,7 +193,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,hudaQuwaydar,quwaydarMidan,quwaydarArbin,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',asemFamily,hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,hudaQuwaydar,quwaydarMidan,quwaydarArbin,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,lakudSubhiya,lakudQashshat,lakudBaytar,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',asemFamily,hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,saidFather,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',diyaMamish,mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,wajihDamascus,'muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -210,6 +220,7 @@ export const priorityFamilyRelations=[
   [zul,aliDhulGhina,'ترد صيغة زلغنه في قائمة وفد الميدان، ويسمّي الحفيد محمد علي بن حسن في الترجمة وتعقيب دفتر الحسابات.',['dhulGhinaAliMidanDelegation1934','dhulGhinaAliLedger1941','dhulGhinaAliFamilyBio']],
   [aliDhulGhina,hamawi,'يعيّن الحفيد فاطمة الحموي زوجةً لمحمد علي بن حسن وأمًّا لأولاده الخمسة.',['dhulGhinaAliFamilyBio']],
   [aliDhulGhina,hasiba,'يعيّن الحفيد حسيبة بنت أحمد قشّاط أمًّا لمحمد علي بن حسن.',['dhulGhinaAliFamilyBio']],
+  [hasiba,lakudQashshat,'تسمّي إحدى الروايتين حسيبة بنت أحمد والثانية سحر بنت عبدو بن محمد. تبقى صلة فرعَي قشّاط قيد التحقق.',['dhulGhinaAliFamilyBio','lakudKamalKumaylQashshatBaytar50']],
   [aliDhulGhina,farra,'يذكر حفيد محمد علي أنه عهد إلى محمد الفرّا بالشهادة والنظر على وصيّته.',['dhulGhinaAliFamilyBio']],
   [labani,farra,'تذكر ترجمة محمد سليم اللبني تلمذة محمد الفرّا عليه ومصاهرته له.',['labaniMidanReciterFamilyBiography','labaniBarmawiRecitersBiography']],
   ['amina-dhul-ghina-midan-and-zahira',muhammadSulayman,'يسمي أيمن عمّته أمينة زوجةً لمحمد بن سليمان في ترجمته له.',['dhulGhinaSulaymanBio']],
@@ -227,6 +238,9 @@ export const priorityFamilyRelations=[
   [harraMarriage,'fandi-lakud-and-said-harra-family','يقابل الكتاب خبرَي مريم وعصرية في مدخلي فندي والسعيد من لكود.',['lakudAsriyaMahmudHarra','lakudMaryamMuhammadHilal136','lakudAsiriyaMarriageHarra']],
   [harraMarriage,'fahmi-and-hamdan-dhul-ghina-harra','يذكر كتاب لكود بيوت فهمي وحمدان ذو الغنى في أخبار المصاهرات بالحارّة.',['lakudAishaMuhammadFahmi75','lakudAnaNasirFahmi76','lakudFandiyaHamdan98']],
   [harraLater,'fahmi-and-hamdan-dhul-ghina-harra','تجمع الصفحات مصاهرات بيت ناصر لكود وبيوت ذو الغنى في الحارّة.',['lakudAminaNawaf76','lakudSamiraYahya98']],
+  [harraLater,lakudSubhiya,'يضم كتاب لكود مصاهرات ذو الغنى في الحارّة وروايات بيت عبد المجيد بن مفضي وصلاته بالميدان.',['lakudAminaNawaf76','lakudAbdAlMajidSubhiya47']],
+  [lakudSubhiya,lakudBaytar,'تنقل فاطمة بنت عبد المجيد نسب بيت زوجها محمد علي بن عايش، وتصرح بأن أسعد العرعوري جدها من أمها.',['lakudFatimaAraruriTestimony279','lakudBaytarAraruriHouse280']],
+  [lakudSubhiya,lakudQashshat,'يصرح خبر أولاد أنور بزواج كمال من سحر بنت عبدو قشّاط.',['lakudKamalKumaylQashshatBaytar50']],
   ['qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,'يصف نعي قدرية عضوية زوجها وأبيها في النواب والشيوخ، وتُراجع مطابقة الاسمين في الجداول النيابية.',['qadriyaFoudaAhramNotice2014','foudaHassanHouse459','foudaHusseinSenate503']],
   ['aziza-mehri-fouda-omar-rafiq-said',foudaParliament,'يعيّن نعي قدرية وبيت سعيد مصاهرة عمر لمهري ابنة حسن السيد فوده.',['qadriyaFoudaAhramNotice2014','saidFamilyAhramNotice2022','foudaHassanHouse459']],
   [foudaParliament,foudaSayyidZahid,'يذكر نعي تميم جدّه السيد بك فوده، ويطابق الاسم واللقب اسم نائب السنبلاوين سنة ١٩٢٤.',['tamimFoudaAhramNotice2016','foudaSayyidHouse95','foudaSayyidMinutes1924']],
@@ -572,6 +586,8 @@ export const priorityFamilyProfiles=[
 ];
 
 export const priorityFamilyEvents=[
+  {year:'١٩٣٤م بحسب كتاب الأسرة',label:'مولد فاطمة بنت عبد المجيد لكود في الحارّة',range:[1934,1934],refs:['lakudFatimaMuhammadAli49'],family:lakudBaytar},
+  {year:'١١ شباط ١٩٧٩ بحسب كتاب الأسرة',label:'وفاة عبد المجيد بن مفضي لكود ودفنه في الحقلة بالميدان',range:[1979,1979],refs:['lakudAbdAlMajidSubhiya47','haqlaCemeteryMap'],family:lakudSubhiya},
   {year:'١٣ تموز ١٩٢٠ بحسب كشف الخريجين المنقول',label:'ورود وجيه الأيوبي في قائمة خريجي المعهد الحقوقي في دمشق',range:[1920,1920],refs:['wajihAyyubiDamascusLawRoll1920'],family:wajihDamascus},
   {year:'١٩٢٩ بحسب ألبوم الرحلة',label:'صورتا أسرة الأيوبي ووجيه بك مع طفلين في دمشق في مجموعة أوبنهايم',range:[1929,1929],refs:['wajihAyyubiOppenheimPhoto139','wajihAyyubiOppenheimPhoto140'],family:wajihDamascus},
   {year:'١٩٤٣م بحسب ذكريات عاصم',label:'زمالة عاصم البيطار وأحمد ذو الغنى في صفّ ثانوية جودة الهاشمي بدمشق',range:[1943,1943],refs:['asemBaytarAhmadSchoolMemoir'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
