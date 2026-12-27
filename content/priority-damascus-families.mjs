@@ -1,7 +1,8 @@
 import { familyFollowupSources, familyFollowupStudies, familyFollowupProfiles } from './thirtieth-batch-priority-family-followup.mjs';
 
 import {
-  additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish, jamilMamish, shafiqMamish, shiblHammadBranch,
+  additionalParisMarriageIndexes, kinshipSources, kinshipProfiles, diyaMamish, jamilMamish, shafiqMamish,
+  shiblHammadBranch, shiblHamad, shubayliSulayman, shahaAssafi, shiblBasraTrade, shiblExileRoute, assafiBaghdadZubayr,
   hudaQuwaydar, quwaydarMidan, quwaydarArbin, wajihDamascus, wajihHouse, umaymaBeirut,
   ayyubiEarlyHouse, ayyubiKhalilSharq, ayyubiSaidHistorian, ayyubiSharqSquare,
   lakudSubhiya, lakudBaytar, lakudQashshat, qalamounMuadamiyya, haqlaCemetery
@@ -158,6 +159,15 @@ export const priorityFamilySources={
 };
 
 export const priorityFamilyPlaces=[
+  {id:shiblBasraTrade,title:'عنيزة والزبير والبصرة في شواهد الشبل والشبيلي',aliases:['عنيزة','الزبير','البصرة','خان الشبيلي','Unayzah','Basrah','Al Zubayr'],
+    description:'يسمّي حساب سنة ١٣١٣ هـ حمد الحمّاد الشبل في عنيزة، وتنقل حاشيته عن العبودي انتقاله إلى الزبير. وتعيّن الشواهد البصرة موضع تجارة سليمان الشبيلي وأعمال حمد بالنيابة.',
+    refs:['shiblHamadTradePrinted138','shubayliNasirKuwaitTrade73','shiblHamadDhukayr391']},
+  {id:shiblExileRoute,title:'من البصرة إلى قونية في أخبار حمد الحمّاد الشبل',aliases:['البصرة','بغداد','الآستانة','إسطنبول','قونية','Konia','Konya'],
+    description:'يذكر البسام خروج حمد من البصرة إلى الآستانة عن طريق بغداد في ذي القعدة ١٣٢٢ هـ. ويذكر الذكير إرساله إلى قونية، ويضع تقرير نوكس وكيل بيت الشبيلي فيها في رواية مبارك الصباح سنة ١٩٠٦.',
+    refs:['shiblHamadBassam1322','shiblHamadIbnIsa158','shiblHamadDhukayr391','shiblKnox380Konya1906']},
+  {id:assafiBaghdadZubayr,title:'بغداد والزبير في شهادة آل العسافي',aliases:['بغداد','الزبير','آل العسافي','دلول الشماس','شاهة العسافي'],
+    description:'ينقل الغملاس عن محمد العسافي زواج حمد ودلول في الزبير وانتقال دلول إلى بغداد، ومولد شاهة فيها. ويذكر عودة بيت العسافي من بغداد إلى الزبير سنة ١٣٢٧ هـ.',
+    refs:['shubayliGhumlasAssafiParents192','shubayliGhumlasShahaMarriage193']},
   {id:qalamounMuadamiyya,title:'معضمية القلمون في رواية انتقال بيت العرعوري',aliases:['معضمية القلمون','معضمية جيرود','القطيفة','Madamiyet Elqalmoun'],
     description:'تذكر فاطمة لكود معضمية جيرود نقطة خروج عقيل العرعوري وبعض أقاربه إلى حي الميدان بدمشق. وتطابقها المصادر الجغرافية بمعضمية القلمون في منطقة القطيفة. تبقى سنة الانتقال قيد التحقق.',
     refs:['lakudFatimaAraruriTestimony279','qalamounMuadamiyyaJayrud','qalamounMuadamiyyaOcha']},
@@ -195,7 +205,7 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,hudaQuwaydar,quwaydarMidan,quwaydarArbin,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,lakudSubhiya,lakudQashshat,lakudBaytar,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',asemFamily,hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh',shiblHammadBranch,'samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,hudaQuwaydar,quwaydarMidan,quwaydarArbin,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,lakudSubhiya,lakudQashshat,lakudBaytar,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',asemFamily,hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh',shiblHammadBranch,shiblHamad,shubayliSulayman,shahaAssafi,'samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,saidFather,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',diyaMamish,mamishAzhari,jamilMamish,shafiqMamish,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman',ayyubiEarlyHouse,ayyubiKhalilSharq,ayyubiSaidHistorian,'ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,wajihDamascus,'muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
@@ -237,6 +247,9 @@ export const priorityFamilyRelations=[
   [badi,ayman,'يخاطب عبد الله في إهدائه المكتوب بخطّه أيمن أحمد بصفة ابن عمّه.',['dhulGhinaAbdallahAymanDedication2022','dhulGhinaAbdallahPaternalLinePdf2']],
   [shibl,'majed-al-shibl-siblings-midan-riyadh','تتوافق قائمة إخوة ماجد وأخواته في شهادة الشبيلي وحاشية الصوّاف.',['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan']],
   ['majed-al-shibl-siblings-midan-riyadh',shiblHammadBranch,'ترجّح مقابلة حاشية الصوّاف بإفادة عبد الله بن يوسف الشبل تعيين زوجَي ماجدة وشكران بالأخوين عبد الرحمن وإبراهيم من آل حمّاد.',['sawwafDhulGhinaFamilyScan','shiblAlTayyibTribalEncyclopedia','shiblShubayliFamily2015']],
+  [shiblHammadBranch,shiblHamad,'تسمّي شهادة عبد الرحمن الشبيلي إبراهيم وعبد الله ابني حمد الحمّاد، وتذكرهما رواية العبودي مع عبد الرحمن.',['shiblHamadSonsShubayli2016','shiblHamadTradePrinted138']],
+  [shiblHamad,shubayliSulayman,'يعيّن المجموع سليمان الشبيلي في خبر عمل حمد لديه، ويصف الذكير حمدًا بالقائم بأعمال الشبيلي بالنيابة.',['shiblHamadIbnIsa158','shiblHamadDhukayr391']],
+  [shubayliSulayman,shahaAssafi,'يسمّي الغملاس زوج شاهة محمد بن سليمان الشبيلي. وترجّح مقارنة الأسماء والزمن أنه من بيت سليمان بن ناصر.',['shubayliGhumlasShahaMarriage193','shubayliManarPardon306','shubayliNasirKuwaitTrade73']],
   [shibl,'samar-shibl-and-jawharji-family','يصرّح ماجد الشبل باسم ابنته سمر، ويعيّن الشبيلي أبناءها من الجوهرجي.',['shiblOkazDaughterAndGrandson','shiblShubayliFamily2015']],
   [mamishAzhari,'misbah-mamish-latakia-pharmacy','تسمّي صور محفوظات اللاذقية مصباحًا، ويعيّنه الفهرس في سجلات الصيدلة.',['mamishLatakiaAlbumJune1926','misbahMamishMidEastMed']],
   [mamishAzhari,'muhammad-khayrat-mamish-latakia-scouts','تتصل شهادة خيرات المنشورة بصورة للكشاف وتاريخ المفوضية في اللاذقية.',['khayratMamishResignation1950','khayratMamishScoutsPhoto1950']],
@@ -364,13 +377,13 @@ export const priorityFamilyStudies=[
     ['يرد في افتتاح الترجمة تسلسل محمد بن عبد الرحمن بن أحمد بن محمود بن محمد ذو الغنى. وتفرد فقرة تالية لعبد الرحمن بن أحمد، والد أبي الوليد، وتصف نشاطه في تجارة الحبوب في خربة غزالة. تُنسب الصلات الأقدم إلى صيغة النسب التي أوردها الكاتب.',['dhulGhinaTextileFamilyBio']],
     ['ينسب تعليق الصورة الأخيرة المسودة إلى خط أبي الوليد. وتتيح لقطة ١ حزيران ٢٠١٣ قراءة محمود على الجذع الأيسر وطالب على غصن متصل به وإسماعيل على تفرّع من طالب. ويقع عزو على غصن في النصف الأيمن. تميّز الدراسة مواضع الكتابة في الرسم من ترتيب النسب الوارد في التراجم.',['dhulGhinaTextileFamilyBio','dhulGhinaTextileTreeSnapshot2013','dhulGhinaAbdallahPaternalLinePdf2']]
   ]),
-  article('ayesha-dhul-ghina-and-majid-al-shibl-midan','عائشة ذو الغنى وماجد الشبل في شواهد الميدان','modern','يقابل شهادة ماجد عن الميدان بحاشية الصواف وصورة عائلية لتعيين أولاد عائشة وبعض مصاهراتهم.',[midan,city],[zul,shibl,shiblHammadBranch],[
+  article('ayesha-dhul-ghina-and-majid-al-shibl-midan','عائشة ذو الغنى وماجد الشبل في شواهد الميدان','modern','يقابل شهادة ماجد عن الميدان بحاشية الصواف وصورة عائلية لتعيين أولاد عائشة وبعض مصاهراتهم.',[midan,city],[zul,shibl,shiblHammadBranch,shiblHamad],[
     ['تسمي ترجمة محمد علي ذو الغنى ابنته عائشة وتعيّنها بأنها أم ماجد الشبل. وتقدم مقابلة ماجد في عكاظ شاهدًا مستقلاً على نشأته في الميدان وأصل أمه الدمشقي، من دون أن تورد المقابلة اسمها الشخصي.',['dhulGhinaAliFamilyBio','shiblFirstPersonDamascus']],
     ['يصف أيمن ذو الغنى في بطاقة صورة مؤرخة في ١١ آب ٢٠١٣ المربّي أحمد ذو الغنى بأنه خال ماجد الشبل. وتعين ترجمة محمد علي وحاشية الصواف عائشةَ حلقة الوصل بينهما.',['ahmadMajidFamilyPortrait2013','dhulGhinaAliFamilyBio','sawwafDhulGhinaFamilyScan']],
     ['قال الشبل إن والده سماه محمدًا على اسم الجد لأبيه، بينما اختارت له والدته اسم ماجد. وتسميه سيرة الوطن السعودية محمد عبد الله محمد الشبل، وتذكر أن جده غادر عنيزة إلى الشام مع العقيلات.',['shiblFirstPersonDamascus','shiblMidanUneyzahBiography']],
     ['يذكر علي الطنطاوي آل الشبل بين الأسر النجدية في دمشق. ويورد حساب عبد اللطيف الموسى البحر اسم حمد الحماد الشبل في معاملة بعنيزة في جمادى الآخرة ١٣١٣ هـ. بقي ربط حمد وطريق سفره ببيت عبد الله بن محمد قيد البحث.',['shiblTantawiDamascusFamilies266','shiblOnizahQafilahTradeAccount']],
     ['نقرأ في الجانب الأيسر من مشجّر الشبل والشبيلي الموقّع حتى ١ شوال ١٤١٧ هـ تتابع سليمان ثم محمد ثم عبد الله. ويتفرّع عن عبد الله محمد وعاطف وبشار في هذا الموضع. تنقل موسوعة الطيب أن جدّ عبد الله هو شيخ العقيلات سليمان بن عبد الله بن عبد المحسن. يوافق المشجّر على الاسم الأول ويبقى تعيين أبي سليمان ومطابقته بشيخ العقيلات بحاجة إلى وثيقة مستقلة.',['shiblFamilyTree1417','shiblAlTayyibTribalEncyclopedia','shiblFirstPersonDamascus']],
-    ['يسمّي عبد الرحمن الشبيلي إخوة ماجد وأخواته، ويذكر زواج ماجدة وشكران من أبناء عمومتهما. وتسمّي حاشية الصوّاف الزوجين وتذكر عملهما. ترجّح مقابلة الحاشية بإفادة عبد الله بن يوسف وقيد العبودي المنقول تعيينهما بالأخوين عبد الرحمن وإبراهيم ابنَي حمد من آل حمّاد بدرجة متوسطة.',['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan','shiblAlTayyibTribalEncyclopedia','shiblHamadTradePrinted138']],
+    ['يسمّي عبد الرحمن الشبيلي إخوة ماجد وأخواته، ويذكر زواج ماجدة وشكران من أبناء عمومتهما. وتسمّي حاشية الصوّاف الزوجين وتذكر عملهما. وترجّح مقابلة الحاشية بإفادة عبد الله بن يوسف تعيينهما بالأخوين عبد الرحمن وإبراهيم من آل حمّاد بدرجة متوسطة. وتصرّح شهادة أخرى للشبيلي بأبوّة حمد الحمّاد لإبراهيم وأخيه عبد الله.',['shiblShubayliFamily2015','sawwafDhulGhinaFamilyScan','shiblAlTayyibTribalEncyclopedia','shiblHamadTradePrinted138','shiblHamadSonsShubayli2016']],
     ['تسمي حاشية الصواف عاطفًا وغالبًا وبشارًا من أولاد عائشة. ويسمّيهم أيمن ذو الغنى في وصف صورة التقطها سنة ٢٠١٣ مع أبيه أحمد. وفي تغطية الرياض سنة ٢٠١٠ يرد بشار بوصفه شقيق ماجد.',['sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013','shiblBasharRiyadh2010']],
     ['تذكر حاشية ص ١٢١ من مادة ذو الغنى أيضًا زيجات رحاب وماجدة وشكران الشبل، وزواج بشار من هدى التقي. ويظهر صياح المصري، زوج رحاب بحسب الحاشية، في وصف الصورة العائلية بصفة الصهر.',['sawwafDhulGhinaFamilyScan','dhulGhinaShiblFamilyPhoto2013']],
     ['تختلف التأريخات الصحفية لميلاده، بين ١٩٣٥ في مادة عكاظ ومنتصف الأربعينيات في جريدة الرياض. تحفظ البطاقة اختلافهما وتُثبت صلة الأم والابن بالدليل الذي يعيّنها، مع إبقاء سنة الميلاد بحاجة إلى شاهد أقرب إلى الواقعة.',['shiblBirthOkazBio','shiblBirthRiyadhBio','dhulGhinaAliFamilyBio']]
@@ -624,7 +637,13 @@ export const priorityFamilyEvents=[
   {year:'١٩٧٩ و١٩٨١',label:'مشاركة وديعة قدورة خرطبيل في دورتين للمجلس الوطني الفلسطيني في دمشق',range:[1979,1981],refs:['daoudiWadiaPalquest'],family:'wadia-qaddura-adib-khartabil-and-daoudi'},
   {year:'٢٠٠٢م',label:'بدء رئاسة رياض الداودي للجامعة الافتراضية السورية وفق السيرة المودعة لدى الأمم المتحدة',range:[2002,2002],refs:['daoudiRiadUNCurriculum2006'],family:'riad-rashad-daoudi-damascus'},
   {year:'١٤ نيسان ٢٠٠٧',label:'نشر نعي وديعة قدورة خرطبيل في بيروت وتسمية ابنتها أمل زوجة السفير أديب الداودي',range:[2007,2007],refs:['daoudiWadiaNotice2007'],family:'wadia-qaddura-adib-khartabil-and-daoudi'},
-  {year:'جمادى الآخرة ١٣١٣ هـ',label:'قيد حمد الحمّاد الشبل في حساب تجارة عنيزة',range:[1895,1895],refs:['shiblHamadTradePrinted138'],family:shiblHammadBranch},
+  {year:'١٣٠٠ هـ بحسب شهادة محمد العسافي',label:'زواج حمد العسافي من دلول بنت حمد الشماس في الزبير',range:[1882,1883],refs:['shubayliGhumlasAssafiParents192','shubayliGhumlasShahaMarriage193'],family:shahaAssafi},
+  {year:'١٣٠٥ هـ بحسب شهادة أخيها',label:'ولادة شاهة بنت حمد العسافي في بغداد',range:[1887,1888],refs:['shubayliGhumlasShahaMarriage193'],family:shahaAssafi},
+  {year:'جمادى الآخرة ١٣١٣ هـ',label:'قيد حمد الحمّاد الشبل في حساب تجارة عنيزة',range:[1895,1895],refs:['shiblHamadTradePrinted138'],family:shiblHamad},
+  {year:'١٣٢٠ هـ بحسب شهادة أخيها',label:'زواج شاهة بنت حمد العسافي من محمد بن سليمان الشبيلي',range:[1902,1903],refs:['shubayliGhumlasShahaMarriage193'],family:shahaAssafi},
+  {year:'٣ و١١ ذي القعدة ١٣٢٢ هـ',label:'أمر القبض على حمد الحمّاد في البصرة ثم ترحيله عن طريق بغداد',range:[1905,1905],refs:['shiblHamadBassam1322','shiblHamadIbnIsa158','shiblHamadDhukayr391'],family:shiblHamad},
+  {year:'١٦ ربيع الآخر ١٣٢٣ هـ',label:'نشر مراسلات العفو التي سمّت سليمان الشبيلي وابنه محمدًا في المنار',range:[1905,1905],refs:['shubayliManarPardon306'],family:shubayliSulayman},
+  {year:'٣٠ أيلول ١٩٠٦',label:'تقرير نوكس عن قول مبارك الصباح بشأن وكيل بيت الشبيلي في قونية',range:[1906,1906],refs:['shiblKnox380Konya1906','shiblHamadDhukayr391'],family:shiblHamad},
   {year:'تشرين الثاني ٢٠١٤',label:'منصور جوهرجي يتسلّم تكريم جدّه ماجد الشبل في الرياض',range:[2014,2014],refs:['mansurJawharjiRiyadhAward2014','shiblRiyadhMemorialAffinity2014'],family:'samar-shibl-and-jawharji-family'},
   {year:'١٣١٩ رومي',label:'رضا سعيد في دفعة مدرسة الطب العثمانية، نحو ١٩٠٣–١٩٠٤',range:[1903,1904],refs:['ridaSaidOttomanMedicalRoster174','ridaSaidOttomanMedicalCohort179','ridaSaidOttomanCohortTevfik'],article:'rida-said-paris-hotel-dieu-and-damascus-return-1911'},
   {year:'١٩١١م',label:'عودة رضا سعيد إلى دمشق بعد تخصصه في طب العيون بحسب ترجمته',range:[1911,1911],refs:['ridaSaidParisMedicalTraining','saidMarriageBobesReading'],article:'rida-said-paris-hotel-dieu-and-damascus-return-1911'},
