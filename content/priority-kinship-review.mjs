@@ -10,6 +10,7 @@ const fakahani = 'abdallah-dhul-ghina-nahid-al-fakahani';
 const baytar = 'muhammad-bahja-al-baytar-midan';
 const bahaBaytar = 'muhammad-baha-al-din-abd-al-ghani-al-baytar';
 const asem = 'asem-muhammad-bahja-al-baytar';
+const asemFamily = 'asem-baytar-siblings-and-daughter';
 const bahija = 'bahija-al-baytar-and-abd-al-hadi-dhul-ghina';
 const ayman = 'ayman-ahmad-and-muhammad-ali-dhul-ghina';
 const ahmadNadia = 'ahmad-dhul-ghina-and-nadia-daoudi';
@@ -1119,6 +1120,36 @@ const review = (id, track, title, type, grade, profiles, evidence, reading, miss
   ({id, track, title, type, grade, profiles, evidence, reading, missing});
 
 export const kinshipReview = [
+  review('baytar-bahja-father-asem','dhul-ghina','محمد بهجة البيطار وابنه عاصم','أبوّة','high',[baytar,asem,asemFamily],
+    [['asemBaytarShawishLetterAndSiblings','نقل رسالة محمد بهجة التي يسمي فيها عاصمًا ابنه'], ['asemBaytarOwnAccount','عاصم يعيّن أباه في سيرته'], ['asemBaytarNadaFamilySpeech','تقرأ ندى اسمي أبيها وجدّها في التأبين']],
+    'تتفق رواية الابن وكلمة الحفيدة مع العبارة التي ينقلها الشاويش من رسالة الأب.'),
+  review('baytar-bahja-father-yasar','dhul-ghina','محمد بهجة البيطار وابنه يسار','أبوّة','high',[baytar,asemFamily],
+    [['yasarBaytarAthariFamilyMemoir','يصرّح بأن يسارًا ابن محمد بهجة البيطار'], ['asemBaytarShawishLetterAndSiblings','يعيّن يسارًا أخًا لعاصم ويعيّن أبا عاصم']],
+    'يسمّي يسار الأثري يسار البيطار ابنًا لمحمد بهجة البيطار، وتوافقه شهادة الشاويش عن بيت عاصم.'),
+  review('baytar-asem-yasar-brothers','dhul-ghina','عاصم البيطار وأخوه الأكبر يسار','أخوّة','high',[asem,asemFamily],
+    [['asemBaytarShawishLetterAndSiblings','تسمّي شهادة الشاويش يسارًا أخًا أكبر لعاصم'], ['yasarBaytarAthariFamilyMemoir','يسمي الأب في بيت يسار'], ['asemBaytarOwnAccount','يسمي الأب في بيت عاصم']],
+    'يصرّح الشاويش بالأخوّة. وتُعيّن الشواهد الأخرى الأب المشترك؛ وتبقى تسمية الأم بحاجة إلى مصدر.'),
+  review('baytar-asem-abd-al-aziz-brothers','dhul-ghina','عاصم البيطار وأخوه الأصغر عبد العزيز','أخوّة','medium',[asem,asemFamily],
+    [['asemBaytarShawishLetterAndSiblings','يذكر عبد العزيز بصفته الأخ الأصغر لعاصم وأنه توفي قبله']],
+    'يصرّح الشاويش بالأخوّة في شهادة من عرف الأسرة. وتبقى تسمية والدَي عبد العزيز من وثيقة مستقلة مطلوبة.',
+    'نعي عائلي أو وثيقة مدنية تسمّي عبد العزيز وأحد والدَيه أو تعيد التصريح بأخوّته لعاصم.'),
+  review('baytar-asem-nada-father','dhul-ghina','عاصم البيطار وابنته ندى','أبوّة','high',[asem,asemFamily],
+    [['asemBaytarNadaFamilySpeech','تسمّي ندى والدها في مستهل كلمتها'], ['asemBaytarMemorialProgramme2005','يصف برنامج الحفل ندى عاصم البيطار بنجلة الفقيد']],
+    'تتفق شهادة الابنة بصيغة المتكلم مع تعريف المجمع لها في برنامج الحفل.'),
+  review('baytar-bahja-nada-paternal-grandfather','dhul-ghina','محمد بهجة البيطار وحفيدته ندى من جهة أبيها','جدودة من جهة الأب','high',[baytar,asem,asemFamily],
+    [['asemBaytarNadaFamilySpeech','تعيّن ندى أباها عاصمًا بن محمد بهجة'], ['asemBaytarShawishLetterAndSiblings','ينقل رسالة محمد بهجة التي يسمّي فيها عاصمًا ابنه']],
+    'تورد كلمة ندى سلسلة الأجيال الثلاثة، وتؤيد الرسالة المنقولة نسب عاصم إلى محمد بهجة.'),
+  review('baytar-asem-badi-first-cousins','dhul-ghina','عاصم البيطار ومحمد بديع ذو الغنى ابن عمّته','قرابة أبناء الإخوة','medium',[asemFamily,badi,bahija,baytar],
+    [['asemBaytarOwnAccount','يعيّن عاصم والده محمد بهجة'], [abdallahBio,'يصف بهيجة بشقيقة محمد بهجة ويصف محمد بهجة بخال محمد بديع']],
+    'تدعم شهادة الأسرة تعيين بهيجة أختًا لوالد عاصم وأمًّا لمحمد بديع. وبمقابلتها مع سيرة عاصم يُرجّح أن محمد بديع ابن عمّته.',
+    'وثيقة أسرية معاصرة تعيّن أمومة بهيجة لمحمد بديع أو تؤكد إحدى حلقات الصلة من مصدر مستقل.'),
+  review('bahija-muhammad-badi-mother','dhul-ghina','بهيجة البيطار وأمومتها لمحمد بديع ذو الغنى','أمومة','medium',[bahija,badi,asemFamily],
+    [[abdallahBio,'تسمية بهيجة زوجةً لعبد الهادي وشقيقةً لمحمد بهجة، الذي تصفه الترجمة بخال محمد بديع'], ['sawwafDhulGhinaBranches117','يورد اسم بهيجة في بيت عبد الهادي ويذكر ولده محمد بديع']],
+    'يجمع النص بين تسمية بهيجة زوجةً لأبي محمد بديع وأختًا لخاله محمد بهجة. ترجّح هاتان القرينتان تعيينها أمًّا له.',
+    'قيد نفوس أو نعي أو تدوين بخط محمد بديع يذكر اسم أمّه صراحة.'),
+  review('baytar-asem-ahmad-dhul-ghina-schoolmates','dhul-ghina','عاصم البيطار وأحمد ذو الغنى في ثانوية جودة الهاشمي','زمالة دراسية','high',[asem,asemFamily,ahmadNadia],
+    [['asemBaytarAhmadSchoolMemoir','يسمّي عاصم أحمد زميلًا له في صفّه ويصف واقعة إعارته كتاب الكيمياء']],
+    'الشهادة بقلم عاصم وتوثّق زمالة الصف. ويذكر ناشرها أيمن كذلك جوار البيتين وزمالة التدريس.'),
   ...araqsoosiReview,
   ...wattarReview,
   ...hallaqReview,

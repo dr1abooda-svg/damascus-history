@@ -4,6 +4,7 @@ const medical='damascus-arab-medical-institute-ghuraba-1919';
 const baytar='muhammad-bahja-al-baytar-midan';
 const bahaBaytar='muhammad-baha-al-din-abd-al-ghani-al-baytar';
 const asem='asem-muhammad-bahja-al-baytar';
+const asemFamily='asem-baytar-siblings-and-daughter';
 const said='rida-said-damascus-medical-institute';
 const marcel='marcel-and-rida-said-ituni';
 const rafiq='rafiq-rida-said-ituni';
@@ -16,6 +17,11 @@ const family='العائلات والأعلام';
 export const familyFollowupSources={
   asemBaytarAcademyLife:['مجمع اللغة العربية بدمشق، عاصم البيطار في أعلام المجمع','https://arabacademy-sy.org/uploads/academy_publication/books/a3lamalmajma3.pdf#page=322','ص ٣٢١–٣٢٢. يصرح باسم الأب ويسجل التعليم في الميدان وإجازتي عام ١٩٥٢ والعمل في دمشق وخارجها.'],
   asemBaytarOwnAccount:['عاصم البيطار، السيرة الذاتية في كتاب المجمع عن حياته','https://arabacademy-sy.org/uploads/academy_publication/books/asemalbitar.pdf#page=17','مطلع السيرة الذاتية، مع رواية سمعها من أبيه عن أصل الأسرة وتعليم البيت في دمشق.'],
+  asemBaytarNadaFamilySpeech:['ندى عاصم البيطار، كلمة الأسرة في تأبين عاصم، ص ١٦٦–١٦٩','https://arabacademy-sy.org/uploads/academy_publication/books/asemalbitar.pdf#page=166','تعرّف ندى عاصمًا والدًا لها ومحمد بهجة جدًّا لها. وتصف بيت والديها، وتذكر أن أباها خلّف ابنًا طبيبًا وخمس بنات. تورد ذكر أمها دون اسم في ص ١٦٦.'],
+  asemBaytarMemorialProgramme2005:['مجمع اللغة العربية بدمشق، حفل تأبين عاصم البيطار، ص ١٤٠','https://arabacademy-sy.org/uploads/academy_publication/books/asemalbitar.pdf#page=140','يؤرخ المجمع الحفل مساء الأربعاء ٢١ أيلول ٢٠٠٥، ويُدرج ندى عاصم البيطار بين المتحدثين ويصفها بأنها نجلة الفقيد.'],
+  asemBaytarShawishLetterAndSiblings:['زهير الشاويش، مات أخي عاصم البيطار، ضمن لقاءات ملتقى أهل الحديث، ج ٦ ص ٥٤','https://khzanah.com/books/4382?pageIndex=6','ينقل زهير من رسالة وصلته من محمد بهجة البيطار وفيها تسمية عاصم ابنه. ويذكر في الرثاء أن يسارًا أكبر الإخوة المذكورين وعبد العزيز أصغرهم، وأنهما توفيا قبل عاصم.'],
+  yasarBaytarAthariFamilyMemoir:['يسار محمد بهجة الأثري، الأثري وأعلام عصره، مجلة رؤى','https://www.rawamag.com/الأثري-وأعلام-عصره/','يميّز كاتب المقال والده محمد بهجة الأثري عن صديقه محمد بهجة البيطار، ويصرّح بأن يسار البيطار ابن محمد بهجة البيطار. ويروي بصيغة الاحتمال أنه سُمّي على اسمه.'],
+  asemBaytarAhmadSchoolMemoir:['عاصم بن محمد بهجة البيطار، من الذكريات المشرقة مع خدن الشباب الأستاذ أحمد ذو الغنى','https://www.alukah.net/culture/0/60515/','يستهل المؤلف روايته بسنة ١٩٤٣، ويعرّف أحمد زميلًا في صفّه بثانوية جودة الهاشمي، ويذكر إعارته كتاب الكيمياء. ويضيف أيمن في الحاشية أن والده أحمد وعاصمًا كانا جارين وزميلين في الدراسة والتدريس.'],
   baytarTwoAsrarEditions:['مجمع اللغة العربية بدمشق، عاصم البيطار وطبعة أسرار العربية','https://arabacademy-sy.org/uploads/academy_publication/books/asemalbitar.pdf#page=53','ص ٥٣–٥٤. يعرض طبعة ٢٠٠٤ وينسب التحقيق إلى محمد بهجة وعاصم، ويصف الفهارس الجديدة.'],
   bahjaBaytarGrandfather1910s:['أدهم الجندي، ترجمة محمد بهجة البيطار في أعلام الأدب والفن','https://dlib.nyu.edu/files/books/columbia_aco001057/columbia_aco001057_lo.pdf#page=143','الترجمة تسمي عبد الرزاق البيطار جد محمد بهجة من جهة الأم، وتذكر تلقيه العلم عنه.'],
   ridaSaidPublicEducationCabinet1924:['مجموعة تاريخية في مكتبة جامعة نيويورك، جدول حكومة كانون الأول ١٩٢٤','https://mc.dlib.nyu.edu/files/books/columbia_aco004142/columbia_aco004142_hi.pdf#page=176','جدول حكومة دولة سورية في ١٠ كانون الأول ١٩٢٤. يسمّي رضا سعيد وزيرًا للمعارف.'],
@@ -55,9 +61,11 @@ export const familyFollowupSources={
 const study=(id,title,summary,places,families,paragraphs)=>({id,title,era:'modern',axis:family,summary,places,families,paragraphs,batch:30});
 export const familyFollowupStudies=[
   study('asem-bahja-al-baytar-midan-school-and-family-testimony','عاصم بن محمد بهجة البيطار من بيت الميدان إلى التدريس',
-    'يقابل شهادة عاصم بتعريف المجمع للأب والابن، ويصل مسارهما بالتعليم في الميدان.',[midan,city],[baytar,asem],[
+    'يقابل شهادة عاصم بتعريف المجمع للأب والابن، ويصل مساره بالتعليم في الميدان وبزمالة أحمد ذو الغنى.',[midan,city],[baytar,asem,asemFamily],[
       ['يذكر عاصم في سيرته أنه ولد في دمشق سنة ١٩٢٧، ويسمي والده محمد بهجة البيطار. ويؤكد سجل المجمع الاسم ويورد المدرسة الابتدائية في حي الميدان.',['asemBaytarOwnAccount','asemBaytarAcademyLife']],
       ['يذكر سجل المجمع شهادتي عاصم الثانويتين في ١٩٤٤ و١٩٤٧، ثم إجازتي الآداب والتربية سنة ١٩٥٢. وعُيّن مدرسًا للعربية في ثانوية الكواكبي بالميدان، ثم عمل في قطر وعاد إلى مدارس دمشق.',['asemBaytarAcademyLife']],
+      ['يصف عاصم في شهادته أحمد ذو الغنى زميل صف في ثانوية جودة الهاشمي، ويروي إعارته كتاب الكيمياء. ويذكر أيمن في حاشية الشهادة أن بين والده وعاصمًا جوارًا وزمالة في الدراسة والتدريس.',['asemBaytarAhmadSchoolMemoir']],
+      ['عيّن مجمع اللغة العربية ندى عاصم البيطار في برنامج التأبين سنة ٢٠٠٥. وفي كلمتها تسمّي أباها عاصمًا وجدّها محمد بهجة، وتذكر عدد أبناء عاصم وبناته.',['asemBaytarMemorialProgramme2005','asemBaytarNadaFamilySpeech']],
       ['ينسب عاصم إلى أبيه رواية أقدم عن قدوم أحد أجدادهم من البليدة إلى دمشق. وسجّل الأرشيف الرواية منسوبةً إلى ناقلها، فيما يستند تعيين الأب والابن إلى تصريح مباشر وإلى السجل المؤسسي.',['asemBaytarOwnAccount','asemBaytarAcademyLife']]
     ]),
   study('baytar-father-and-son-asrar-al-arabiyya-editions-1957-2004','محمد بهجة وعاصم البيطار في طبعتَي أسرار العربية',
@@ -116,10 +124,21 @@ export const familyFollowupStudies=[
 export const familyFollowupProfiles=[
   {id:asem,title:'عاصم بن محمد بهجة البيطار في الميدان ومجمع اللغة العربية',
     aliases:['عاصم البيطار','عاصم بهجة البيطار','عاصم بن محمد بهجة البيطار','آل البيطار','Asem al-Baytar'],
-    summary:'ملف يربط سيرة عاصم الذاتية بسجل تعليمه وعمله ومشاركته والده في تحقيق النصوص.',
+    summary:'ملف يربط سيرة عاصم الذاتية بسجل تعليمه وعمله ومشاركته والده في تحقيق النصوص، وبشهادة ابنته وأخبار إخوته.',
     places:[midan,city],articles:familyFollowupStudies.filter(a=>a.families.includes(asem)).map(a=>a.id),claims:[
       ['أبوّة مصرّح بها في السيرة والسجل','يسمي عاصم والده محمد بهجة البيطار، ويؤيد سجل المجمع اسم الأب والولد ويذكر تعليمهما في دمشق.',['asemBaytarOwnAccount','asemBaytarAcademyLife']],
-      ['صلة علمية مثبتة في بيانات الطبعة','تحيل دراسة المجمع إلى طبعة ٢٠٠٤ من أسرار العربية بتحقيق الأب والابن.',['baytarTwoAsrarEditions']]
+      ['صلة علمية مثبتة في بيانات الطبعة','تحيل دراسة المجمع إلى طبعة ٢٠٠٤ من أسرار العربية بتحقيق الأب والابن.',['baytarTwoAsrarEditions']],
+      ['الإخوة وبيت عاصم','يسمّي زهير الشاويش يسارًا وعبد العزيز أخوين لعاصم، وينقل قول محمد بهجة عن ابنه عاصم. وتعيّن ندى في كلمتها أباها عاصمًا وجدّها محمد بهجة عبر سلسلة الأجيال الثلاثة.',['asemBaytarShawishLetterAndSiblings','asemBaytarNadaFamilySpeech']]
+    ]},
+  {id:asemFamily,title:'إخوة عاصم البيطار وابنته ندى في مراسلات البيت وشهاداته',
+    aliases:['يسار بن محمد بهجة البيطار','يسار البيطار','عبد العزيز البيطار أخو عاصم','ندى عاصم البيطار','ندى بنت عاصم البيطار','عاصم بن محمد بهجة البيطار'],
+    summary:'يتتبع الملف ثلاثة أجيال من بيت محمد بهجة البيطار ويضبط صلة عاصم بمحمد بديع ذو الغنى من جهة عمّته بهيجة.',
+    places:[midan,city],articles:['asem-bahja-al-baytar-midan-school-and-family-testimony'],claims:[
+      ['عاصم وأبوه محمد بهجة','تسمّي السيرة الذاتية والرسالة المنقولة محمد بهجة أبًا لعاصم. وتذكر ابنته ندى الاسمين في كلمة الأسرة بالمجمع، ويصفها برنامج الحفل بأنها نجلة عاصم.',['asemBaytarOwnAccount','asemBaytarShawishLetterAndSiblings','asemBaytarNadaFamilySpeech','asemBaytarMemorialProgramme2005']],
+      ['يسار وعبد العزيز','تتقاطع شهادة الشاويش مع مقال يسار الأثري على تعيين يسار ابنًا لمحمد بهجة البيطار وأخًا لعاصم. ويذكر الشاويش عبد العزيز أخًا أصغر لعاصم. وتبقى الصلة الأخيرة بدرجة متوسطة حتى يعضدها شاهد مستقل.',['asemBaytarShawishLetterAndSiblings','yasarBaytarAthariFamilyMemoir']],
+      ['أولاد عاصم في كلمة الأسرة','تذكر ندى أن عاصمًا خلّف ابنًا طبيبًا وخمس بنات، وتتحدث عن أمّها في سياق وصف حياة والديها. يقتصر تعيين الأسماء من هذه الكلمة على ندى وأبيها وجدّها.',['asemBaytarNadaFamilySpeech']],
+      ['محمد بديع ذو الغنى ابن عمّة عاصم | ثقة متوسطة','يسمّي عاصم أباه محمد بهجة في سيرته. وتصف ترجمة عبد الله ذو الغنى محمد بهجة بخال محمد بديع، وتعيّن بهيجة شقيقة محمد بهجة وزوجة عبد الهادي والد محمد بديع. تدعم هذه الشواهد تعيين بهيجة حلقة الوصل.',['abdallahDhulGhinaFamilyBiography','asemBaytarOwnAccount','asemBaytarNadaFamilySpeech']],
+      ['أحمد ذو الغنى في شهادة عاصم','يسمي عاصم أحمد زميلًا له في صفّ ثانوية جودة الهاشمي. وتذكر حاشية أيمن الجوار والزمالة في التدريس؛ وهي صلات موثّقة في سياق الميدان.',['asemBaytarAhmadSchoolMemoir']]
     ]},
   {id:rafiq,title:'رفيق بن رضا سعيد الإيتوني في سيرة الأسرة',
     aliases:['رفيق سعيد','رفيق رضا سعيد','رفيق سعيد الإيتوني','رفيق سعيد الأيتوني','Rafiq Rida Said','Rafic Said','Caravanserai'],

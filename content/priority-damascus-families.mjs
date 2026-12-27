@@ -35,6 +35,7 @@ const rabia = 'rabia-sulayman-talib-dhul-ghina-midan';
 const fakahani = 'abdallah-dhul-ghina-nahid-al-fakahani';
 const rabiaMidan = 'ruqaq-al-asa-mastabat-saad-al-din';
 const baytar = 'muhammad-bahja-al-baytar-midan';
+const asemFamily = 'asem-baytar-siblings-and-daughter';
 const bahaBaytar = 'muhammad-baha-al-din-abd-al-ghani-al-baytar';
 const aliya = 'aliya-rafiq-said-and-ahmad-kamal';
 const labani = 'salim-and-muhammad-al-labani-midan';
@@ -172,12 +173,15 @@ export const priorityFamilyGroups=[
   araqsoosiFamilyGroup,
   wattarFamilyGroup,
   hallaqFamilyGroup,
-  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
+  ['آل ذو الغنى والأسر المرتبطة بهم',[zul,aliDhulGhina,hasiba,mahmudBranches,azzoBashir,anisKhalid,harraMarriage,'fandi-lakud-and-said-harra-family','fahmi-and-hamdan-dhul-ghina-harra',harraLater,'muhammad-eid-dhul-ghina-wiqayat-al-abnaa',badi,rabia,fakahani,bahija,baytar,bahaBaytar,'asem-muhammad-bahja-al-baytar',asemFamily,hamawi,'muhammad-asad-and-abu-maruf-dhul-ghina-midan','amina-dhul-ghina-midan-and-zahira',muhammadSulayman,labani,farra,textile,maqsousa,abuWalidHouseholds,shibl,'majed-al-shibl-siblings-midan-riyadh','samar-shibl-and-jawharji-family','ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus',ayman,'safwan-adnan-al-daoudi-qanawat','adib-hashim-daoudi-damascus-diplomacy','marwa-daoudi-amal-khartabil-family','wadia-qaddura-adib-khartabil-and-daoudi','riad-rashad-daoudi-damascus',...Object.values(daoudiJerusalemFamilies)]],
   ['فرع سعيد الإيتوني والأسر المرتبطة به',[said,'khadija-al-muradi-mother-of-rida-said',mamish,'khalil-mamish-latakia-photos',diyaMamish,mamishAzhari,'misbah-mamish-latakia-pharmacy','muhammad-khayrat-mamish-latakia-scouts',adnan,'rida-adnan-said-ophthalmology',marcel,'rafiq-rida-said-ituni',aliya,'wafic-rida-said-education-damascus-oxford','rosemary-thompson-said','karim-rida-wafic-said','khaled-wafic-said-foundation',rasha,'naamat-ata-al-ayyubi-and-rafiq-said','atta-al-ayyubi-damascus-statesman','ata-ayyubi-children-and-said-affinity','saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,'muhammad-ali-atta-ayyubi-damascus','khalid-atta-ayyubi-damascus-commerce','hafza-amina-ayyubi-and-kazim-jazairi','kazim-al-jazairi-damascus-state-secretariat','muhammad-said-ali-al-hasani-jazairi','munira-bint-said-al-hasani-jazairi','thurayya-and-nasuh-al-ayyubi-damascus','omar-rafiq-said-ahram-notice',saidAunts,'aziza-mehri-fouda-omar-rafiq-said','qadriya-hussein-fouda-and-hassan-fouda',foudaParliament,foudaSayyidZahid,foudaDawudManzilawi]],
   ['ملفات من الأسر المعروفة في دمشق',['al-azm',quwatli,dalati,abid,bayhum,'jamil-salma-mardam-bey-family-papers','amin-and-alaa-ibn-abidin','bakdash-hamidiyya-parlour']]
 ];
 
 export const priorityFamilyRelations=[
+  ['asem-muhammad-bahja-al-baytar',asemFamily,'تشهد كلمة ندى ومراسلات محمد بهجة المنقولة لصلات بيت عاصم.',['asemBaytarNadaFamilySpeech','asemBaytarShawishLetterAndSiblings']],
+  [badi,asemFamily,'محمد بديع ابن بهيجة، شقيقة محمد بهجة والد عاصم، بحسب الشاهد العائلي والسيرة الذاتية.',['abdallahDhulGhinaFamilyBiography','asemBaytarOwnAccount']],
+  ['ahmad-dhul-ghina-and-nadia-daoudi','asem-muhammad-bahja-al-baytar','يسمّي عاصم أحمد ذو الغنى زميله في الصف في ثانوية جودة الهاشمي.',['asemBaytarAhmadSchoolMemoir']],
   ['saniya-al-ayyubi-damascus-womens-union',umaymaAyyubi,'يصرّح نعي أميمة بأن سنية عطا بك الأيوبي والدتها.',['umaymaWajihAyyubiFamilyNotice2015']],
   [umaymaAyyubi,'omar-rafiq-said-ahram-notice','أميمة وعمر ابنا الأختين سنية ونعمت بحسب نعيَي الأسرتين.',['umaymaWajihAyyubiFamilyNotice2015','saidFamilyAhramNotice2022']],
   ...araqsoosiFamilyRelations,
@@ -260,6 +264,7 @@ export const priorityFamilyStudies=[
   ]),
   article('ahmad-dhul-ghina-science-classroom-and-textbooks','أحمد بن محمد علي ذو الغنى من كلية العلوم إلى كتب الفيزياء','modern','يتتبع دراسة أحمد وعمله المدرسي وتأليف الكتب وما تسنده شهادة ابنه.',[midan,city],[zul,ayman,'ahmad-dhul-ghina-and-nadia-daoudi','nizar-yasin-al-daoudi-damascus','yasin-shakib-said-al-daoudi-damascus'],[
     ['تعيّن حاشية مادة الداودي أيمنَ ولدًا لناديا. ويوقّع شقيقها نزار إهداءً إلى أيمن بصفة خاله في ٢٢ شباط ١٩٨٩. وتعيّن صورة عائلية سنة ٢٠١٥ رامي بين أولاد أحمد، ويظهر اسمه الكامل في مجلة رواء.',['sawwafDaoudiFamilyScan','nizarDaoudiDedication1989','dhulGhinaSonsPhoto2015','ramiDhulGhinaRawaaSignature2021']],
+    ['يذكر عاصم البيطار في شهادة كتبها بنفسه أنه كان زميل أحمد في الصف بثانوية جودة الهاشمي، ويؤرخ بدايتها إلى ١٩٤٣. ويروي كيف أعاره أحمد كتاب الكيمياء حين تعذّر العثور عليه في المسكية. ويضيف أيمن في الحاشية أن الرجلين تجاورا وكانا زميلين في التدريس.',['asemBaytarAhmadSchoolMemoir']],
     ['يؤرخ أيمن ذو الغنى دخول والده أحمد كلية العلوم في الجامعة السورية سنة ١٩٤٦ وتخرجه فيها سنة ١٩٥٠، ويذكر دراسته الفيزياء والكيمياء والرياضيات. فُهرس الخبر بصفته شهادة الابن المنشورة.',['ahmadDhulGhinaScienceBiography','aymanDhulGhinaLiteraryInterview']],
     ['تسمّي الترجمة ثانوية الميدان المعروفة باسم عبد الرحمن الكواكبي وثانوية جودة الهاشمي ضمن المدارس التي درّس فيها، وتذكر تدريس الكيمياء في كلية الصيدلة. وتروي ترجمة عبد الله بن محمد بديع أنه تلقى الفيزياء والكيمياء على أحمد في ثانوية جودة الهاشمي.',['ahmadDhulGhinaScienceBiography','abdallahDhulGhinaFamilyBiography']],
     ['يورد الكاتب مؤلفات مدرسية لأحمد، منها كتب ألّفها بالاشتراك مع مدرسين آخرين. يُفصل بين تدريس المادة ووضع الكتاب، ويظل ضبط بيانات كل طبعة مهمة فهرسة لصفحة عنوانها.',['ahmadDhulGhinaScienceBiography']],
@@ -550,6 +555,8 @@ export const priorityFamilyProfiles=[
 ];
 
 export const priorityFamilyEvents=[
+  {year:'١٩٤٣م بحسب ذكريات عاصم',label:'زمالة عاصم البيطار وأحمد ذو الغنى في صفّ ثانوية جودة الهاشمي بدمشق',range:[1943,1943],refs:['asemBaytarAhmadSchoolMemoir'],article:'ahmad-dhul-ghina-science-classroom-and-textbooks'},
+  {year:'٢١ أيلول ٢٠٠٥',label:'كلمة ندى عاصم البيطار عن أبيها وأسرتها في حفل تأبينه بمجمع اللغة العربية بدمشق',range:[2005,2005],refs:['asemBaytarMemorialProgramme2005','asemBaytarNadaFamilySpeech'],family:asemFamily},
   {year:'٢٢ أيلول ٢٠١٥',label:'نشر نعي أميمة الأيوبي في بيروت وإعلان الصلاة عليها في جامع الخاشقجي',range:[2015,2015],refs:['umaymaWajihAyyubiFamilyNotice2015'],family:umaymaAyyubi},
   ...araqsoosiEvents,
   ...wattarEvents,
