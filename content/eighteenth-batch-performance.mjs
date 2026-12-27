@@ -4,6 +4,7 @@ const barzeh = 'barzeh-arab-cultural-centre';
 const memory = 'السكان والهجرات والذاكرة';
 const learning = 'التعليم والأديان والأوقاف';
 const consent = 'https://ich.unesco.org/doc/src/36723.pdf';
+const shadiConsent = 'hallaqShadiSignedUnescoStatement2016';
 const study = (id,title,era,axis,summary,places,paragraphs,extra={}) =>
   ({id,title,era,axis,summary,places,paragraphs,batch:18,...extra});
 
@@ -25,11 +26,12 @@ export const performancePlaces = [
 ];
 
 export const performanceFamilies = [
-  {id:'rashid-shadi-hallaq-nawfara-shadow-play',title:'رشيد وشادي الحلاق في الحكواتي وخيال الظل',aliases:['رشيد الحلاق','أبو شادي','شادي الحلاق','شادي رشيد الحلاق','شادي حلاق','Rashid al-Hallaq','Rashid Saeed al-Hallaq','رشيد سعيد الحلاق','Shadi Hallaq'],summary:'يوثق الملف رواية شادي عن أبيه رشيد، وورود اسم شادي بوصفه مخايلًا في ملف الترشيح السوري.',places:[nawfara,'damascus'],articles:['rashid-hallaq-nawfara-revival-1990','shadi-hallaq-shadow-workshops-2014-2017'],claims:[
-    ['أبوّة مصرّح بها في المقابلات','يسمّي خبر أسوشيتد برس شادي ابن رشيد الحلاق، ويتحدث شادي مباشرة عن عمله مع أبيه في العصرونية قبل التخصص في خيال الظل. وتضبط الهيئة العامة السورية للكتاب اسم الأب بصيغة رشيد سعيد الحلاق.', ['hallaqRashidSyriaAP2014','hallaqShadiShadowInterview2018','hallaqRashidSaeedSyrianBook']],
+  {id:'rashid-shadi-hallaq-nawfara-shadow-play',title:'رشيد وشادي الحلاق في الحكواتي وخيال الظل',aliases:['رشيد الحلاق','أبو شادي','شادي الحلاق','شادي رشيد الحلاق','شادي حلاق','Rashid al-Hallaq','Rashid Saeed al-Hallaq','رشيد سعيد الحلاق','Shadi Hallaq'],summary:'يوثق الملف صلة شادي بوالده رشيد في رسالة باسم الابن، ويتتبع نشاط الأسرة في النوفرة ومتحف التقاليد الشعبية.',places:[nawfara,'azm-palace-damascus','damascus'],articles:['rashid-hallaq-nawfara-revival-1990','shadi-hallaq-shadow-workshops-2014-2017','azm-museum-coffeehouse-hakawati-shadow-wonder-box'],claims:[
+    ['أبوّة رشيد لشادي | ثقة عالية','يعرّف شادي نفسه بابن حكواتي دمشق رشيد الحلاق في رسالته المؤرخة في ١٧ شباط ٢٠١٦ ضمن ملف ترشيح اليونسكو. وتؤيد المقابلتان الصلة ويذكر شادي أنه عمل مع أبيه في تجارة العصرونية.', [shadiConsent,'hallaqRashidSyriaAP2014','hallaqShadiShadowInterview2018']],
+    ['سعيد في اسم رشيد | ثقة محدودة','تطبع الهيئة العامة السورية للكتاب اسم الحكواتي بصيغة رشيد سعيد الحلاق. ويذكر رشيد وفاة أبيه حين كان في الخامسة عشرة من عمره. تبقى قراءة سعيد اسمًا للأب بحاجة إلى شاهد يصرح بالأبوّة.', ['hallaqRashidSaeedSyrianBook','hallaqRashidAlBayan2007']],
     ['طفولة رشيد وذاكرة شادي','ذكر رشيد في مقابلة ٢٠٠٧ أنه ترك المدرسة بعد وفاة أبيه لإعالة أمّه، وسمّى أحمد الربّاط صاحب النوفرة في روايته عن بدايته. وروى شادي أنه جمع كتب الحكواتية التي استُخدمت في عهد أبيه.',['hallaqRashidAlBayan2007','rashidShadiHallaqInterview']],
     ['صلة بتراث سيرة بيبرس','يذكر المعهد الفرنسي تعاون رشيد الحلاق مع محققي سيرة بيبرس لتوضيح جانبها الشفوي، ويقدم الجزء الثاني عشر بإهداء يخلد ذكراه. وتختلف التغطيات في تعيين مسقط رأسه بين دمشق والغوطة.', ['hallaqRashidBaybarsIfpo','hallaqRashidSyriaAP2014','hallaqRashidSaeedSyrianBook']],
-    ['دور شادي مؤيد بوثيقة الترشيح','يذكر خطاب تنسيق ورش خيال الظل اسم شادي حلاق بوصفه مخايلًا. ويثبت مجموع الشاهدين نشاط الأب والابن في صورتين من فنون السرد.', ['unescoShadowConsent','rashidShadiHallaqInterview']]
+    ['شادي ودمى خيال الظل في قصر العظم','ذكر شادي ممارسته خيال الظل منذ ١٩٩٣ ومشاركته في عرض دمى تاريخية بمتحف التقاليد الشعبية. وفي مقابلة ٢٠١٨ وضع عرضه الأول في ١٩٩٣. ويوثّق خطاب وحدة الصون مشاركته في الورش بين ٢٠١٤ و٢٠١٧.', [shadiConsent,'hallaqShadiShadowInterview2018','unescoShadowConsent']]
   ]},
   {id:'al-rabbat-nawfara-cafe-public-testimony',title:'أسرة الرباط في روايات مقهى النوفرة',aliases:['الرباط','محمد يامن الرباط','آل الرباط','al-Rabbat'],summary:'يربط الملف شهادة ابن صاحب المقهى بنشاط الأسرة في حفظ مجلسه، ضمن ما سمّته الصحافة.',places:[nawfara],articles:['al-rabbat-nawfara-cafe-stewardship-2026'],claims:[
     ['صلة أسرية مصرّح بها في المقابلة','قدّمت سانا محمد يامن الرباط بوصفه ابن صاحب المقهى، ونقلت وصفه لممارسات الإدارة الحالية.', ['nawfaraRamadan2026']],
@@ -58,10 +60,11 @@ export const performanceStudies = [
     ['يحدد القرار صناعة الدمى وتحريكها وراء ستارة شفافة يصل إليها الضوء بوصفها أجزاء من العرض. ويصف تراجع العروض في المقاهي وانتقال جانب منها إلى المهرجانات والمناسبات والمسارح.', ['unescoShadow2018']],
     ['يذكر القرار التدريب في المعهد العالي للفنون المسرحية وورش المجتمع إلى جانب الانتقال داخل الأسرة. وتبقى شهادات أصحاب هذه الأنشطة في مرفق الملف مرتبطة بكل صاحب شهادة وتاريخها.', ['unescoShadow2018','unescoShadowConsent']]
   ],{featured:true}),
-  study('shadi-hallaq-shadow-workshops-2014-2017','شادي الحلاق وورش نقل خيال الظل بين ٢٠١٤ و٢٠١٧','current',learning,'يقرأ النص العربي والإنجليزي في مرفق الترشيح ويعيّن مدة الورش المشتركة بينهما.',['damascus'],[
+  study('shadi-hallaq-shadow-workshops-2014-2017','شادي الحلاق وورش نقل خيال الظل بين ٢٠١٤ و٢٠١٧','current',learning,'يقابل شهادة شادي باسمه مع خطاب وحدة الصون عن ورش خيال الظل في دمشق.',['damascus','azm-palace-damascus'],[
+    ['في رسالة مؤرخة في ١٧ شباط ٢٠١٦، يعرّف شادي الحلاق نفسه بابن حكواتي دمشق رشيد الحلاق. ويذكر مشاركته في عرض دمى خيال الظل القديمة في متحف التقاليد الشعبية بقصر العظم. يرد النص في الصفحة الأولى من مرفق الترشيح.', [shadiConsent]],
     ['يسمي خطاب وحدة الصون شادي حلاق بوصفه مخايلًا عملت معه الوحدة في عروض وورش للأولاد واليافعين. وتتفق النسختان العربية والإنجليزية على مدة الورش بين ٢٠١٤ و٢٠١٧.', ['unescoShadowConsent']],
     ['يضع النص العربي بداية إجراءات الوحدة سنة ٢٠١٣، ويضعها النص الإنجليزي سنة ٢٠٠٣. يحتفظ سجل الأرشيف بالصياغتين إلى حين التحقق من تاريخ إنشاء برنامج الوحدة أو بدء نشاطه.', ['unescoShadowConsent']],
-    ['تذكر شهادة شادي المنشورة عن والده رشيد صلته العائلية بالحكواتي. وتثبت مساهمته في الورش دوره الخاص في تحريك دمى خيال الظل وتدريب الأطفال.', ['rashidShadiHallaqInterview','unescoShadowConsent']]
+    ['ذكر شادي سنة ١٩٩٣ لبداية عروضه في رسالته ومقابلته المنشورة سنة ٢٠١٨. وتصف وثيقة الوحدة دوره في تدريب الأطفال في مرحلة لاحقة.', [shadiConsent,'hallaqShadiShadowInterview2018','unescoShadowConsent']]
   ],{families:['rashid-shadi-hallaq-nawfara-shadow-play']}),
   study('midan-shadow-wonder-box-anwar-bakir-2026','أنور باكير وصندوق العجايب في ثقافي الميدان','current',learning,'يؤرخ عرضًا جمع وسائل فرجة مختلفة ويبين مصدر وصف الأدوات.',['midan-arab-cultural-centre','al-midan'],[
     ['شهد المركز الثقافي العربي بالميدان مساء ٤ حزيران ٢٠٢٦ فعالية جمعت خيال الظل وصندوق العجايب والحكواتي ضمن أسبوع التراث اللامادي.', ['midanShadowJune2026']],
