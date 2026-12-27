@@ -471,7 +471,27 @@ export const kinshipSources = {
   marcelleOliveJanuary1909Register: [
     'أرشيف باريس، سجل زواج الدائرة السادسة، 6M 205، كانون الثاني ١٩٠٩',
     'https://archives.paris.fr/_recherche-images/show/437041/image/314162/2/full/2800,/0/default.jpg',
-    'تمتد عقود ٣٠ كانون الثاني ١٩٠٩ من ٦٤ إلى ٧٤، من يمين الصورة ٣ إلى يمين الصورة ٨. لم يظهر مدخل Marcelle Marie Olive بين أسماء الزوجين في هذه العقود.'
+    'تمتد عقود ٣٠ كانون الثاني من ٦٤ إلى ٧٤. تقع الزيجة المفهرسة باسم Marcelle Marie Olive في الدفعة السابقة، في العقد ٤٥ المؤرخ في ٢٠ كانون الثاني.'
+  ],
+  marcelleOliveBirthParis1887: [
+    'أرشيف باريس، قيد ميلاد Marcelle Marie Olive، الدائرة الرابعة عشرة، العقد ٨٩٩',
+    'https://archives.paris.fr/_recherche-images/show/392137/image/269258/18/full/2800,/0/default.jpg',
+    'سجل V4E 6983، الصورة ١٩ يسارًا. حُرر القيد في ٢٠ شباط ١٨٨٧ عن ولادتها في ١٩ شباط. يسمّي والديها Gustave Joseph Henri Olive وMarie Joséphine Ernestine Bourget. ويحيل الهامش إلى زواجها بجاك دوري في ٢٠ كانون الثاني ١٩٠٩ وإلى وفاتها في لا غارد يوم ١ آب ١٩٨٦.'
+  ],
+  marcelleOliveDuretParisMarriage1909: [
+    'أرشيف باريس، عقد زواج Jacques Charles Antoine Jean Duret وMarcelle Marie Olive، الدائرة السادسة',
+    'https://archives.paris.fr/_recherche-images/show/437040/image/314161/23/full/2800,/0/default.jpg',
+    'سجل 6M 205، الصورة ٢٤ يسارًا، العقد ٤٥ في ٢٠ كانون الثاني ١٩٠٩. يذكر مولد الزوجة في ١٩ شباط ١٨٨٧ في الدائرة الرابعة عشرة ويسمّي والديها بالتطابق مع عقد الميلاد. يصف الزوجة بأنها بلا مهنة وقت العقد.'
+  ],
+  marcelleDuretParisSixthMarriageTable: [
+    'أرشيف باريس، فهرس زواج الدائرة السادسة، V11E 106، مدخل Jacques Charles Antoine Jean Duret',
+    'https://archives.paris.fr/_recherche-images/show/86839/image/81374/0/full/2800,/0/default.jpg',
+    'الصورة الأولى يمينًا. يضع الفهرس زواج جاك دوري في ٢٠ كانون الثاني ١٩٠٩، وهو التاريخ الوارد في متن العقد ٤٥ وهامش ميلاد مارسيل ماري أوليف.'
+  ],
+  marcelleOliveDeathInsee1986: [
+    'المعهد الوطني الفرنسي للإحصاء، ملف وفيات ١٩٨٦، قيد Marcelle Marie Olive',
+    'https://static.data.gouv.fr/resources/fichier-des-personnes-decedees/20191209-184725/deces-1986.txt',
+    'يطابق السطر OLIVE*MARCELLE MARIE/ مولدها في الدائرة الرابعة عشرة في ١٩ شباط ١٨٨٧ ووفاتها في لا غارد يوم ١ آب ١٩٨٦. وترد واقعة الوفاة أيضًا في هامش عقد الميلاد.'
   ],
   [abdallahPaternalPdf]: [
     'أيمن ذو الغنى، ترجمة عبد الله ذو الغنى، ص ٢، عمود نسب الأب',
@@ -1500,8 +1520,8 @@ export const kinshipSources = {
   ],
   marcelleParisSixthMarriageTable: [
     'أرشيف باريس، فهرس زواج الدائرة السادسة ١٩٠٣–١٩١٢، الورقة ٥٥',
-    'https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-tables-decennales',
-    'المجلد V11E 107، الصورة ١٥ من ٢١، يمين اللوحة. يفهرس زواج Maria Ollier في ٢٣ نيسان ١٩١٠ وزواج Marcelle Marie Olive في ٣٠ كانون الثاني ١٩٠٩ تحت لقب مختلف. يورد الفهرس كل طرف في مدخل منفصل.'
+    'https://archives.paris.fr/_recherche-images/show/86843/image/81378/14/full/2800,/0/default.jpg',
+    'المجلد V11E 107، الصورة ١٥ من ٢١، يمين اللوحة. يفهرس زواج Maria Ollier في ٢٣ نيسان ١٩١٠، ويكتب ٣٠ كانون الثاني ١٩٠٩ عند اسم Marcelle Marie Olive. يؤرخ عقدها الأصلي الزواج في ٢٠ كانون الثاني.'
   ],
   mariaOllierLeroyMarriageParis1910: [
     'أرشيف باريس، عقد زواج Jules Raphaël Leroy وMaria Ollier، الدائرة السادسة، ٢٣ نيسان ١٩١٠',
@@ -2377,13 +2397,16 @@ export const kinshipReview = [
     'تعيّن المصادر امرأتين في عصرين يفصل بينهما أكثر من قرن. تبقى صلة خديجة أم رضا ببيت علي المرادي قيد التحقيق.',
     'وثيقة تسمّي أبا خديجة والدة رضا، ثم سلسلة موثقة تصل والدها بالبيت المدروس.'),
   review('rida-marcel', 'said', 'رضا سعيد ومارسيل أولييه', 'زواج', 'limited', [said, marcel],
-    [[bobesPaper, 'المؤلف يسمّي الزوجة ويذكر باريس'], [bookReview, 'عرض سيرة صباح قباني'], ['saidKabbaniTakwinReview', 'قراءة أخرى لفصل التكوين'], ['saidParisMarriageTables', 'دليل فهارس الزواج في باريس'], ['saidParisMarriageNameIndex', 'فحص جزئي للدائرتين الأولى والثانية باسم Said'], ['marcelleParisFourthMarriageTable', 'فحص موضع Ollier في فهرس الدائرة الرابعة'], ['marcelleParisFifthMarriageTable', 'اللوحة ٦ من فهرس الدائرة الخامسة'], ['marcelleParisSixthMarriageTable', 'اللوحة ١٥ من فهرس الدائرة السادسة'], ['mariaOllierLeroyMarriageParis1910','أصل العقد ٣١٠ يعيّن زوج Maria Ollier'], ['marieClemenceOllierBionazMarriageParis1908','أصل العقد ١٠٩٨ يعيّن زوج Marie Clémence Ollier'], ['marcelleOliveJanuary1909Register','مقابلة مدخل Olive بعقود الدائرة السادسة'], ['marcelleParisDistrict13Index','مدخل Marcelle Léonie Olivier في الفهرس'], ['marcelleOlivierScagliaMarriage1909','أصل العقد ٩٩ يصحح الشهر ويعيّن الزوج'], ['marcelleOlivierJuly1909Register','العقدان المتجاوران من ٢٩ و٣١ تموز'], ['marcelleOlivierJuly1908Register','عقود ٣٠ تموز من السنة السابقة'], ['marcelleConstantinopleCivilRegisters', 'تعيين أرقام مجلدات الحالة المدنية القنصلية في إسطنبول'], ['marcelleAleppoConsularInventory', 'تحديد فجوة سنة ١٩١٨ في السجل الفرنسي'], ['marcelleDutchAleppoInventory', 'دليل ملف حلب للفترة ١٩٠٠–١٩١٩'], ['marcelleDutchFrenchCivilInventory', 'دليل ملفات الحالة المدنية والمصالح الفرنسية']],
-    'يسمي أحمد بوبس مارسيل أولييه زوجةً لرضا في باريس، وتذكر مراجعة سيرة صباح قباني الزواج من مارسيل. راجع الأرشيف مواضع الألقاب القريبة في جداول الدوائر العشرين. عيّنت العقود زوجَي Maria Ollier وMarie Clémence Ollier، وأثبت العقد ٩٩ زواج Marcelle Léonie Olivier من Jean Victor Scaglia في كانون الثاني ١٩٠٩. يبقى مدخل Marcelle Marie Olive وعقد رضا قيد البحث.',
+    [[bobesPaper, 'المؤلف يسمّي الزوجة ويذكر باريس'], [bookReview, 'عرض سيرة صباح قباني'], ['saidKabbaniTakwinReview', 'قراءة أخرى لفصل التكوين'], ['saidParisMarriageTables', 'دليل فهارس الزواج في باريس'], ['saidParisMarriageNameIndex', 'فحص جزئي للدائرتين الأولى والثانية باسم Said'], ['marcelleParisFourthMarriageTable', 'فحص موضع Ollier في فهرس الدائرة الرابعة'], ['marcelleParisFifthMarriageTable', 'اللوحة ٦ من فهرس الدائرة الخامسة'], ['marcelleParisSixthMarriageTable', 'مدخل أوليف في فهرس الدائرة السادسة'], ['mariaOllierLeroyMarriageParis1910','أصل العقد ٣١٠ يعيّن زوج Maria Ollier'], ['marieClemenceOllierBionazMarriageParis1908','أصل العقد ١٠٩٨ يعيّن زوج Marie Clémence Ollier'], ['marcelleOliveDuretParisMarriage1909','أصل العقد ٤٥ يعيّن زوج Marcelle Marie Olive'], ['marcelleOliveBirthParis1887','هامش الميلاد يذكر الزوج ووفاتها سنة ١٩٨٦'], ['marcelleParisDistrict13Index','مدخل Marcelle Léonie Olivier في الفهرس'], ['marcelleOlivierScagliaMarriage1909','أصل العقد ٩٩ يصحح الشهر ويعيّن الزوج'], ['marcelleOlivierJuly1909Register','العقدان المتجاوران من ٢٩ و٣١ تموز'], ['marcelleOlivierJuly1908Register','عقود ٣٠ تموز من السنة السابقة'], ['marcelleConstantinopleCivilRegisters', 'تعيين أرقام مجلدات الحالة المدنية القنصلية في إسطنبول'], ['marcelleAleppoConsularInventory', 'تحديد فجوة سنة ١٩١٨ في السجل الفرنسي'], ['marcelleDutchAleppoInventory', 'دليل ملف حلب للفترة ١٩٠٠–١٩١٩'], ['marcelleDutchFrenchCivilInventory', 'دليل ملفات الحالة المدنية والمصالح الفرنسية']],
+    'يسمّي أحمد بوبس مارسيل أولييه زوجةً لرضا في باريس، وتذكر مراجعة سيرة صباح قباني الزواج من مارسيل. فصلت مقابلة أصول العقود مدخلي Marcelle Léonie Olivier وMarcelle Marie Olive عن خبر زواج رضا، وعيّنت زوجَي Maria Ollier وMarie Clémence Ollier. ويؤرخ هامش قيد ولادة مارسيل ماري أوليف وفاتها في فرنسا سنة ١٩٨٦، في حين تذكر السيرة وفاة زوجة رضا في حلب. يبقى عقد رضا وتهجئة اسم زوجته في وثيقة قنصلية قيد البحث.',
     'تهجئة اسم مارسيل في وثيقة فرنسية، وبلدية تسجيل الزواج، ورقم العقد. ويمكن تتبّع الاسم في سجل دمشق 189PO/1/86 لعام ١٩١٤. ويتطلب البحث عن وفاتها في حلب مطالعة ملفَّي حلب ٦٣٤ والمصالح الفرنسية ١٠٦ في الأرشيف الهولندي.'),
   review('marcelle-olivier-scaglia-paris-1909', 'said', 'زواج مارسيل ليونيه أوليفييه وجان فيكتور سكاليا في قيد باريس', 'مطابقة قيد زواج', 'high', [marcel,said],
     [['marcelleParisDistrict13Index','تكرار الاسم الكامل في فهرس الدائرة الثالثة عشرة'],['marcelleOlivierJuly1909Register','تسلسل تموز يبيّن غياب يوم ٣٠ من سجل زواج الدائرة'],['marcelleOlivierScagliaMarriage1909','العقد رقم ٩٩ يسمّي الطرفين ويضبط تاريخ الزواج']],
     'الموضع الزمني للمدخل في فهرس Olivier قاد إلى سجل كانون الثاني. يطابق الاسم الكامل في العقد ٩٩ الاسم المفهرس، ويعيّن جان فيكتور سكاليا زوجًا يوم ٣٠ كانون الثاني ١٩٠٩. يخص التصحيح هوية الزوج في هذا القيد وتاريخه.',
     ''),
+  review('marcelle-olive-duret-paris-1909', 'said', 'زواج مارسيل ماري أوليف وجاك دوري في قيد باريس', 'مطابقة قيد زواج', 'high', [marcel],
+    [['marcelleParisSixthMarriageTable','مدخل أوليف يذكر ٣٠ كانون الثاني'],['marcelleDuretParisSixthMarriageTable','مدخل دوري يذكر ٢٠ كانون الثاني'],['marcelleOliveJanuary1909Register','موضع اليوم المدرج عند أوليف في المجلد نفسه'],['marcelleOliveDuretParisMarriage1909','العقد ٤٥ يسمّي الزوجين ويؤرخ الزواج في ٢٠ كانون الثاني'],['marcelleOliveBirthParis1887','قيد الميلاد يطابق الوالدين ويذكر الزواج والوفاة في الهامش'],['marcelleOliveDeathInsee1986','قيد الوفاة يطابق تاريخ الميلاد والوفاة']],
+    'يتفق العقد وهامش الميلاد ومدخل الزوج على ٢٠ كانون الثاني ١٩٠٩. وتشهد وثيقة الميلاد وملف الوفيات لوفاة مارسيل ماري أوليف في لا غارد في ١ آب ١٩٨٦. يثبت ذلك هوية صاحبة المدخل الفرنسي ويستبعدها من مطابقة زوجة رضا المذكورة في الرواية الدمشقية.'),
   review('eugenie-marcelle-grandmother', 'said', 'أوجيني جدّة مارسيل أولييه في رواية أحمد بوبس', 'جدّة', 'limited', [marcel],
     [[bobesPaper, 'نص المحاضرة يسمّي أوجيني ويصفها بالجدّة'],['saidKabbaniAleppoReturnPreview','النص المتاح من الفصل الثاني يذكر جدّة الطفلين الكبرى في العودة من حلب'],['saidReillyKabbaniReview2022','مراجعة رايلي تصف قريبة مرافقة للأسرة عند الانتقال إلى إسطنبول'],['marcelleDamasSpanishProtection1918','وصف ملف القنصلية الإسبانية للبحث عن الصيغة الفرنسية للاسم']],
     'يسمّي بوبس أوجيني جدّة لمارسيل ويذكر مرافقتها الأسرة. ويذكر قباني جدّة الطفلين الكبرى في رحلة العودة من حلب إلى دمشق. وتصف مراجعة رايلي مرافقة والدة الزوجة الأرملة في رحلة أخرى إلى إسطنبول، ويبقى تعيين المرأتين بالأسماء في وثائق الأسرة مطلوبًا.',
